@@ -27,7 +27,7 @@ theme:
 
 hooks: [hooks.py]
 extra_css: [assets/katex/katex.min.css, assets/css/book.css]
-extra_javascript: [assets/katex/katex.min.js, assets/js/answer.js, assets/js/book.js, assets/js/kit.js, assets/js/sims-1.js, assets/js/sims-2.js, assets/js/sims-3.js, assets/js/sims-4.js]
+extra_javascript: [assets/katex/katex.min.js, assets/js/answer.js, assets/js/book.js, assets/js/kit.js, assets/js/sims-1.js, assets/js/sims-2.js, assets/js/sims-3.js, assets/js/sims-4.js, assets/js/sims-5.js]
 
 markdown_extensions:
   - admonition

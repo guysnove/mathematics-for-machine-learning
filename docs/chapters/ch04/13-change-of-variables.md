@@ -1,0 +1,131 @@
+---
+title: Change of Variables
+idea: Stretch the values of a density, and its height must shrink, so that the area stays 1.
+needs: ["4.10", "4.12"]
+terms:
+  Jacobian determinant: "The factor by which small areas grow when you change variables."
+  z-score: "How many standard deviations a value lies above the mean."
+  normal distribution: "The famous bell curve."
+---
+Spread a fixed amount of butter over a slice of bread. Now spread the same amount over a slice that is twice as large. The layer is only half as thick. A probability density behaves exactly like butter: the total amount is always 1.
+
+## Stretch and thin
+
+$X$ is spread evenly over 0 to 1. Its density has the height 1. Now multiply every value by 2 and add 1: $Y=2X+1$. The values of $Y$ fill 1 to 3. The width is 2, so the height must be $\frac{1}{2}$.
+
+::: sim stretch
+Butter on bread
+Multiply and add. Which of the two changes the height? What happens for a factor below 1?
+:::
+
+::: rule Stretching a density
+If $Y=kX+c$, then the density of $Y$ is the density of $X$, stretched $k$ times in width and divided by $|k|$ in height. Adding $c$ only moves it.
+:::
+
+::: ask
+Q: A temperature is spread evenly over 0 to 10 degrees Celsius, so its density is 0.1. In Fahrenheit, $Y=1.8X+32$. What is the height of the density of $Y$, as a fraction?
+A: 1/18 := (1/10)/(18/10) !simplest
+H: The width grows 1.8 times.
+S: The values fill 32 to 50, a width of 18. So the height is $\frac{1}{18}$.
+W: 0.18 :: You multiplied. A wider density must be lower.
+:::
+
+For a function that is not a line, the stretching differs from place to place. The derivative tells you how strong it is. That is why substitution has the factor $\frac{dx}{du}$.
+
+## Make random numbers with any distribution
+
+A computer can easily give you random numbers $U$, spread evenly between 0 and 1. How do you get waiting times? Take the formula $F(x)=1-e^{-\lambda x}$ and turn it around:
+
+$$X=-\frac{\ln U}{\lambda}$$
+
+::: sim sampler
+From even to exponential
+Draw numbers and compare the bars with the yellow curve. When do they fit well?
+:::
+
+## In two dimensions
+
+If you stretch the plane 2 times in one direction and 3 times in the other, every small area grows 6 times. In general the factor comes from the partial derivatives. For $x=x(u,v)$ and $y=y(u,v)$ it is the size of
+
+$$J=\frac{\partial x}{\partial u}\cdot\frac{\partial y}{\partial v}-\frac{\partial x}{\partial v}\cdot\frac{\partial y}{\partial u}$$
+
+This is the **Jacobian determinant**. For $x=2u+v$ and $y=u+3v$ it is $2\times 3-1\times 1=5$. So a square of size 1 becomes a shape of size 5. In Chapter 5 you will see this number again, under the name determinant.
+
+For a circle it is easier to use the distance $r$ from the middle and the angle. Then a small area is $r\,dr\,d\theta$. The further out you are, the wider a small angle becomes.
+
+## The bell curve
+
+The most famous density is the **normal distribution**. Its simplest form is
+
+$$f(x)=\frac{1}{\sqrt{2\pi}}\,e^{-x^2/2}$$
+
+Why $\sqrt{2\pi}$? Because this is the exact area under $e^{-x^2/2}$. The proof uses the circle trick from above.
+
+Any normal quantity with the mean $\mu$ and the standard deviation $\sigma$ can be moved and shrunk to this simple form. The new value is the **z-score**:
+
+$$z=\frac{x-\mu}{\sigma}$$
+
+::: note Where this leads
+Z-scores are the "standardizing" from [[1.23]]. And the bell curve is everywhere in machine learning: in the starting values of a network, and in the noise that picture generators learn to remove.
+:::
+
+::: example Compare two tests
+Q: On test A the mean is 60 and the standard deviation is 8. You get 72. On test B the mean is 50 and the standard deviation is 20. You get 75. Which result is better, compared with the others?
+S: Test A: $z=\frac{72-60}{8}=1.5$.
+S: Test B: $z=\frac{75-50}{20}=1.25$.
+A: Test A. You are 1.5 standard deviations above the mean.
+:::
+
+::: example The area of a circle
+Q: Use $r\,dr\,d\theta$ to find the area of a circle with radius 3.
+S: Integrate $r$ from 0 to 3: $\frac{9}{2}$.
+S: The angle goes once around, $2\pi$: $\frac{9}{2}\cdot 2\pi=9\pi$.
+A: $9\pi$, and this fits the well-known formula $\pi r^2$.
+:::
+
+%% integrate(exp(-x**2/2),(x,-oo,oo)) == sqrt(2*pi)
+%% integrate(r,(r,0,3))*2*pi == 9*pi
+%% 2*3-1*1 == 5
+%% -log(0.2) ~ 1.61
+
+## Practice
+
+::: practice
+Q: $X$ is spread evenly over 0 to 1. $Y=4X+1$. What is the height of the density of $Y$?
+A: 0.25 := 1/4
+H: Which values does $Y$ fill?
+S: $Y$ fills 1 to 5, a width of 4. So the height is $\frac{1}{4}$.
+
+Q: The random number is $U=0.2$ and $\lambda=1$. Which waiting time do you get? Give two digits after the point.
+A: 1.61 := -log(0.2) !~0.005
+H: $-\ln 0.2$
+S: $-\ln 0.2\approx 1.61$
+
+Q: Find the Jacobian determinant of $x=2u$, $y=3v$.
+A: 6 := 2*3
+H: The plane is stretched 2 times and 3 times.
+S: $2\times 3-0\times 0=6$
+
+Q: The mean is 60 and the standard deviation is 8. What is the z-score of 52?
+A: -1 := (52-60)/8
+H: Is 52 above or below the mean?
+S: $\frac{52-60}{8}=-1$
+
+Q: Someone has the z-score 2 on a test with the mean 100 and the standard deviation 15. How many points is that?
+A: 130 := 100+2*15
+H: Go backwards: $x=\mu+z\sigma$.
+S: $100+2\times 15=130$
+
+Q: You add 10 to every value of a random quantity. What happens to its density?
+A: [x] It moves 10 to the right and keeps its shape. :: Yes. Nothing is stretched.
+A: [ ] It becomes 10 times lower. :: This would happen if you multiplied by 10.
+A: [ ] It becomes 10 higher. :: The area would not be 1 any more.
+S: Adding only moves the curve. The width and the height stay.
+:::
+
+## Common mistakes
+
+::: mistakes
+Stretching the values without changing the height. => The area would no longer be 1.
+The z-score of 52 is 8. => The distance is $-8$ points. Divide it by the standard deviation.
+:::
