@@ -1,7 +1,7 @@
 ---
 title: Scalars
 idea: A single number can stretch, shrink or flip a whole list of data.
-needs: ["1.23", "4.13"]
+needs: ["1.23", "2.3"]
 terms:
   scalar: "A single number, in contrast to a list or a table."
   shape: "How many rows and columns something has, such as 3 × 5."
