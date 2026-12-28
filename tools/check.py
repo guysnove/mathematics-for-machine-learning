@@ -90,9 +90,9 @@ OPP = {"\\ne", "\\neq"}
 def prose(t):
     """The words a reader sees, without formulas, marks and links."""
     t = re.sub(r"^%% .*$", "", re.sub(r"^---\n.*?\n---\n", "", t, flags=re.S), flags=re.M); t = t.replace(r"\$", "")
-    t = re.sub(r"\$\$.+?\$\$|\$[^$\n]+?\$", "F", t, flags=re.S); t = re.sub(r"^::: ?(sim|fig) \S+ ?(\{.*\})?", "", t, flags=re.M)
+    t = re.sub(r"\$\$.+?\$\$|\$[^$\n]+?\$", "¤", t, flags=re.S); t = re.sub(r"^::: ?(sim|fig) \S+ ?(\{.*\})?", "", t, flags=re.M)
     t = re.sub(r"^:::.*?( |$)", " ", t, flags=re.M); t = re.sub(r"^A: (?!\[).*$", " ", t, flags=re.M); t = re.sub(r"^W: .*? :: ", "", t, flags=re.M)
-    t = re.sub(r"^[QAHSP]: (\[[x ]\])?", "", t, flags=re.M); t = re.sub(r"\]\([^)]*\)", "] ", t); t = re.sub(r"\[\[[\d.]+\]\]", "L", t)
+    t = re.sub(r"^[QAHSP]: (\[[x ]\])?", "", t, flags=re.M); t = re.sub(r"\]\([^)]*\)", "] ", t); t = re.sub(r"\[\[[\d.]+\]\]", "¤", t)
     t = re.sub(r"<[^>]+>|\{\{.*?\}\}|\{[^}]*\}|`[^`]*`|https?://\S+", " ", t)
     return t
 src = sorted(glob.glob("docs/**/*.md", recursive=True)); lessons = [p for p in src if re.search(r"ch\d+/\d+-", p)]
@@ -106,13 +106,13 @@ for p in src:
     for m in re.finditer(BRIT, w, re.I): bad(n, f"British spelling: {m[0]}")
     for m in re.finditer(SECRET, t): bad(n, "looks like private data")
     for m in re.finditer(r"\b(\w+) \1\b", w):
-        if m[1] not in ("F", "L", "had", "that"): bad(n, f"word twice: {m[0]}")
+        if m[1] not in ("had", "that"): bad(n, f"word twice: {m[0]}")
     for m in re.finditer(r"\d ?[=+×÷] ?\d|\d - \d", w): bad(n, f"a sum outside a formula: “{w[max(0,m.start()-20):m.end()+15].strip()}”")
     for m in re.finditer(r"[“”‘’]|\bTODO\b|lorem|\?\?|\w ,|\w \.(?=\s)", w): bad(n, f"check this mark: “{w[max(0,m.start()-20):m.end()+10].strip()}”")
     for m in re.finditer(r"\b(a) (?=[aeio]\w)|\b(an) (?=[bcdfgjklmnpqrstvwxyz])", w, re.I):
         nx = w[m.end():m.end() + 6]
-        if not re.match(r"(one|eu|SD|SV|ML|and |or )", nx, re.I) and w[m.start() - 3:m.start()] != "F, ": bad(n, f"a or an: “{m[0]}{nx}”")
-    words.update((x, n) for x in re.findall(r"[A-Za-z][A-Za-z']+", re.sub(r"\b\w+\.\w+\b", " ", w)))
+        if not re.match(r"(one|eu|SD|SV|ML|and |or )", nx, re.I) and w[m.start() - 3:m.start()] != "¤, ": bad(n, f"a or an: “{m[0]}{nx}”")
+    words.update((x, n) for x in re.findall(r"[A-Za-zé][A-Za-zé']+", re.sub(r"\b\w+\.\w+\b", " ", w)))
     wrong = {i for b in re.finditer(r"^::: mistakes\n(.*?)^:::", t, re.S | re.M) for i in range(b.start(1), b.end(1))}
     for b in re.finditer(r"^::: mistakes\n(.*?)^:::", t, re.S | re.M):
         for l in b[1].strip().split("\n"):
@@ -200,6 +200,9 @@ for e in ex:
         if "text" in k: continue
         if not p["check"]: bad(i, f"answer {p['answer']} has no second calculation"); continue
         sep = ":" if "ratio" in k else "," if "list" in k or "set" in k else None
+        if re.search(r" for |range\(|sorted\(FiniteSet", p["check"]):   # a small Python list or count
+            got = eval(p["check"].replace("^", "**"), {**{q: getattr(sp, q) for q in ("FiniteSet", "divisors", "isprime", "Rational")}})
+            p["check"] = str(got) if isinstance(got, list) else str(sp.nsimplify(got))
         A = p["answer"].split(sep) if sep else [p["answer"]]; B = p["check"].split(sep) if sep and not re.search(r"\[|solve", p["check"]) else [p["check"]]
         if len(B) == 1 and sep: B = [str(x) for x in sp.sympify(p["check"], rational=True, locals=L)]
         fix = lambda s: sp.sympify(re.sub(r"^(-?)(\d+) (\d+)/(\d+)$", r"\1(\2+\3/\4)", s.strip()).replace("^", "**").replace("%", "/100"), rational=True, locals=L)

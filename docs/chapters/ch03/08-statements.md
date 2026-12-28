@@ -1,0 +1,128 @@
+---
+title: Logical Statements
+idea: Every statement is true or false, and "if, then" breaks in only one case.
+needs: ["3.4"]
+terms:
+  statement: "A sentence that is either true or false."
+  negation: "The opposite statement. It is true exactly when the first one is false."
+  conditional: "A statement of the form: if p, then q."
+  converse: "The conditional turned around: if q, then p."
+  contrapositive: "If not q, then not p. It always says the same as: if p, then q."
+  counterexample: "One case that shows that an 'always' statement is false."
+---
+Your friend promises: "If it rains, I will drive you home." The sun shines, and your friend does not drive you. Was the promise broken? No. It said nothing about sunny days. This small insight is the heart of logic.
+
+## True or false
+
+A **statement** is a sentence that is true or false. "7 is a prime number" is a true statement. "10 is less than 4" is a false one. "Is it late?" and "Close the door" are not statements.
+
+The **negation** of a statement is its opposite. The negation of "$x>3$" is "$x\le 3$". Don't forget the case $x=3$.
+
+Statements join with "and" and "or", and they work exactly like the sets in this chapter. "And" is true only if both parts are true. "Or" is true if at least one part is true.
+
+## If, then
+
+"If $p$, then $q$" is a **conditional**. In signs: $p\Rightarrow q$.
+
+::: sim truth
+When is the promise broken?
+p is "it rains". q is "the street is wet". Try all four cases. In which one is "if p then q" false? Which other line always agrees with it?
+:::
+
+::: rule The only broken case
+$p\Rightarrow q$ is false only when $p$ is true and $q$ is false.
+:::
+
+If $p$ is false, the promise is not broken, so the conditional counts as true.
+
+## Turn it around, but carefully
+
+Take "if a number is divisible by 4, then it is even". This is true.
+
+- The **converse** turns it around: "if a number is even, then it is divisible by 4". This is false. Think of 6.
+- The **contrapositive** turns it around and negates both parts: "if a number is not even, then it is not divisible by 4". This is true.
+
+A conditional and its contrapositive always say the same thing. A conditional and its converse do not.
+
+::: ask
+Q: "If you live in Paris, you live in France." Which sentence says the same?
+A: [ ] If you live in France, you live in Paris. :: This is the converse. You could live in Lyon.
+A: [ ] If you don't live in Paris, you don't live in France. :: Again, think of someone in Lyon.
+A: [x] If you don't live in France, you don't live in Paris. :: Yes. This is the contrapositive.
+S: Turn it around and negate both parts: not France, so not Paris.
+:::
+
+## All and some
+
+"For all $x$" is written $\forall x$. "There is an $x$" is written $\exists x$.
+
+What is the opposite of "all swans are white"? It is not "no swan is white". It is "some swan is not white". One black swan is enough. Such a case is a **counterexample**.
+
+::: rule Turn "all" and "some" around
+Not (all are) = some are not.
+
+Not (some are) = none are.
+:::
+
+::: note Where this leads
+"Every photo with a cat contains the word cat in its file name." A model may learn such a rule from your data. One counterexample shows that the rule is false in general. Testing a model means looking for counterexamples.
+:::
+
+::: example Negate a promise
+Q: What is the negation of "if you study, you pass"?
+S: A conditional is false only in one case: the first part is true and the second is false.
+A: "You study, and you do not pass."
+:::
+
+::: example Is it always so?
+Q: Is $x^2>x$ true for every real number $x$?
+S: Test some numbers: $3^2=9>3$. That works, but it proves nothing.
+S: Try a number between 0 and 1: $0.5^2=0.25<0.5$.
+A: No. $x=0.5$ is a counterexample.
+:::
+
+## Practice
+
+::: practice
+Q: Which one is a statement?
+A: [ ] Is it raining? :: A question is neither true nor false.
+A: [x] 12 is an odd number. :: Yes. It is a false statement, but it is a statement.
+A: [ ] $x+2=5$ :: This depends on $x$. Without knowing $x$ you can't say true or false.
+S: You must be able to say true or false. "12 is odd" is false.
+
+Q: $p$ is true and $q$ is false. Which one is true?
+A: [ ] $p$ and $q$ :: Both would have to be true.
+A: [x] $p$ or $q$ :: Yes. One true part is enough.
+A: [ ] $p\Rightarrow q$ :: This is exactly the case that breaks a conditional.
+S: "And" needs both, "or" needs one. The conditional is false when $p$ is true and $q$ is false.
+
+Q: What is the negation of "every bus in the city is electric"?
+A: [ ] No bus in the city is electric. :: This says too much. One bus is enough.
+A: [x] Some bus in the city is not electric. :: Yes. One such bus makes the sentence false.
+A: [ ] Some bus in the city is electric. :: This can be true together with the first sentence.
+S: Not (all are) = some are not.
+
+Q: What is the negation of $x\ge 5$?
+A: [ ] $x\le 5$ :: 5 would be in both.
+A: [x] $x<5$ :: Yes. All numbers that are not at least 5.
+A: [ ] $x>5$ :: These numbers fit $x\ge 5$ too.
+S: 5 itself fits $x\ge 5$, so it may not be in the negation.
+
+Q: "If 2 is greater than 3, then I am a king." Is this conditional true in logic?
+A: [x] Yes, because the first part is false :: Right. A conditional with a false first part is never broken.
+A: [ ] No, because the first part is false :: Look at the rule. Only true and then false breaks it.
+A: [ ] You can't say :: You can. The first part is false, and that is enough.
+S: The only broken case is "first part true, second part false". Here the first part is false.
+
+Q: Which integer is a counterexample to "$n^2>n$ for every integer $n$"? There are two. Type one of them.
+A: 1|0 := 1|0 !text
+H: Try very small numbers.
+S: $1^2=1$, and 1 is not greater than 1. The number 0 works as well.
+:::
+
+## Common mistakes
+
+::: mistakes
+"If it rains, the street is wet. The street is wet, so it rained." => Someone may have washed the street. This uses the converse.
+The opposite of "all" is "none". => It is "not all", so "some are not".
+:::

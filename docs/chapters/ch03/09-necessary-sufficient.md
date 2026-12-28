@@ -1,0 +1,118 @@
+---
+title: Necessary and Sufficient
+idea: Sufficient means "this is enough". Necessary means "without this, it can't happen".
+needs: ["3.8"]
+terms:
+  sufficient: "p is sufficient for q if p alone guarantees q."
+  necessary: "q is necessary for p if p can't be true without q."
+  if and only if: "Both directions are true. Each one is necessary and sufficient for the other."
+---
+Do you need a ticket to fly? Yes. Is a ticket enough? No, you also need a passport or an ID, and you must be on time. A ticket is needed, but it is not enough. People mix up these two ideas all the time, also in newspapers and in science.
+
+## Two questions
+
+Look at two statements $p$ and $q$.
+
+- Is $p$ **enough** for $q$? Then $p$ is **sufficient** for $q$.
+- Is $q$ **needed** for $p$? Then $q$ is **necessary** for $p$.
+
+A square is always a rectangle. So "it is a square" is sufficient for "it is a rectangle". And "it is a rectangle" is necessary for "it is a square".
+
+::: rule One arrow, two readings
+$p\Rightarrow q$ says two things at once: $p$ is sufficient for $q$, and $q$ is necessary for $p$.
+:::
+
+## How to test
+
+Look for cases that break it.
+
+- Find a case with $p$ but without $q$. Then $p$ is not sufficient.
+- Find a case with $q$ but without $p$. Then $p$ is not necessary.
+
+::: sim nested
+Hunt for counterexamples
+Move n and fill the four boxes. If "p true, q false" stays empty, p may be sufficient. If "p false, q true" stays empty, p may be necessary. Try all four pairs.
+:::
+
+::: ask
+Q: What is "$x=3$" for "$x^2=9$"?
+A: [x] Sufficient, but not necessary :: Yes. $x=3$ is enough, but $x=-3$ works too.
+A: [ ] Necessary, but not sufficient :: $x=-3$ also gives 9, so $x=3$ is not needed.
+A: [ ] Both :: Find another number whose square is 9.
+S: $3^2=9$, so it is enough. But $(-3)^2=9$ too, so it is not needed.
+:::
+
+## Both at once
+
+Sometimes both directions are true. "$n$ is divisible by 6" and "$n$ is divisible by 2 and by 3" always go together. Then we say **if and only if** and write $\Leftrightarrow$.
+
+The words "only if" give the necessary part. "You may drive only if you have a license" means: driving needs a license. It does not promise that a license is enough.
+
+## In probability
+
+If $A$ is sufficient for $B$, then every result in $A$ is also in $B$. As sets: $A\subseteq B$. So $P(A)\le P(B)$. "It is a 6" is sufficient for "it is even", and indeed $\frac{1}{6}\le\frac{1}{2}$.
+
+::: note Where this leads
+"Our model used a million examples, so it must be good." More data often helps. But it is not sufficient: a million examples from one city tell you little about the rest of the world. Ask which conditions are needed, and which are enough.
+:::
+
+::: example Ends in 0
+Q: Is "$n$ ends in 0" sufficient, necessary, or both for "$n$ is divisible by 5"?
+S: Enough? 10, 20, 130: every number that ends in 0 is divisible by 5. Yes.
+S: Needed? 15 is divisible by 5 but does not end in 0. No.
+A: Sufficient, but not necessary.
+:::
+
+::: example Four legs
+Q: Is "it has four legs" sufficient or necessary for "it is a healthy adult dog"?
+S: Enough? A cat has four legs too. No.
+S: Needed? A healthy adult dog has four legs. Yes.
+A: Necessary, but not sufficient.
+:::
+
+## Practice
+
+::: practice
+Q: What is "it is a dog" for "it is a mammal"?
+A: [x] Sufficient, but not necessary :: Yes. Every dog is a mammal, but a cat is one too.
+A: [ ] Necessary, but not sufficient :: A mammal need not be a dog.
+A: [ ] Both :: A whale is a mammal and not a dog.
+S: Dog is enough for mammal. But there are mammals that are not dogs.
+
+Q: What is "$x>0$" for "$x>5$"?
+A: [ ] Sufficient, but not necessary :: $x=2$ is greater than 0 but not greater than 5.
+A: [x] Necessary, but not sufficient :: Yes. A number above 5 is above 0, but not the other way round.
+A: [ ] Neither :: Can a number be greater than 5 without being greater than 0?
+S: Every number above 5 is also above 0, so it is needed. $x=2$ shows that it is not enough.
+
+Q: What is "$x=2$" for "$2x+1=5$"?
+A: [ ] Sufficient only :: Solve the equation. Is there another solution?
+A: [ ] Necessary only :: Put 2 in: the equation is true, so it is enough.
+A: [x] Both :: Yes. 2 is a solution, and it is the only one.
+S: $2\times 2+1=5$, so it is enough. The equation has no other solution, so it is needed.
+
+Q: "The alarm rings only if the door is opened." The alarm rings. What do you know?
+A: [x] The door was opened. :: Yes. Without opening the door, the alarm can't ring.
+A: [ ] Nothing about the door :: "Only if" tells you what is needed for the alarm.
+A: [ ] The door was not opened. :: Then the alarm could not ring.
+S: "Only if" says that opening the door is necessary. The alarm rings, so it must have happened.
+
+Q: And now: the door is opened. Does the alarm ring for certain?
+A: [ ] Yes :: The sentence does not say that opening the door is enough.
+A: [x] No :: Right. Opening the door is needed, but perhaps not enough.
+A: [ ] The alarm certainly does not ring :: It may ring. You just can't be certain.
+S: "Only if" gives a necessary condition, not a sufficient one.
+
+Q: $A$ is sufficient for $B$. Which one is certain?
+A: [ ] $P(A)\ge P(B)$ :: Turn it around: $B$ contains all of $A$, and maybe more.
+A: [x] $P(A)\le P(B)$ :: Yes. Every result in $A$ is also in $B$.
+A: [ ] $P(A)=P(B)$ :: Only if $B$ has nothing more than $A$.
+S: Whenever $A$ happens, $B$ happens too. So $B$ is at least as likely.
+:::
+
+## Common mistakes
+
+::: mistakes
+"You must be 18 to vote, so everyone who is 18 may vote." => Being 18 is needed. You may need more, such as being a citizen.
+"Only if" means the same as "if". => "Only if" gives what is needed, "if" gives what is enough.
+:::

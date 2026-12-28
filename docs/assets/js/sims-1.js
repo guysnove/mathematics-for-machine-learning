@@ -66,7 +66,7 @@ SIMS.distance = s => {
     s.h(160); const { a, b } = s.v, X = s.axis(96, -10, 10, 1), y = 96, m = (a + b) / 2, set = k => x => s.v[k] = Math.max(-10, Math.min(10, Math.round(X.inv(x) * 2) / 2));
     s.line(X(a), y, X(b), y, "y", 6); s.line(X(a), 56, X(b), 56, "y", 2); s.line(X(a), 50, X(a), 62, "y", 2); s.line(X(b), 50, X(b), 62, "y", 2);
     s.text(X(m), 44, fmt(Math.abs(a - b)), "y", 18, "middle", 1);
-    s.path(`M${X(m) - 6} ${y - 16}L${X(m)} ${y - 5}L${X(m) + 6} ${y - 16}Z`, "g", 1, "g"); s.text(X(m), 148, "midpoint " + fmt(m), "g", 14);
+    s.path(`M${X(m) - 6} ${y - 16}L${X(m)} ${y - 5}L${X(m) + 6} ${y - 16}Z`, "g", 1, "g"); s.label(X(m), 148, "midpoint " + fmt(m), "g", 14, 0);
     s.handle(X(a), y, "b", set("a")); s.handle(X(b), y, "p", set("b"));
     const n = x => x < 0 ? `(${x})` : x;
     s.say(`Distance: ${fmt(Math.abs(a - b))}. Midpoint: $(${a}+${n(b)})\\div2=${m}$. ` + (a * b < 0 ? `The points are on two sides of 0, so the distance is $${Math.abs(a)}+${Math.abs(b)}=${Math.abs(a - b)}$.` : `Drag a point to move it.`));

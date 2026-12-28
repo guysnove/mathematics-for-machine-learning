@@ -11,7 +11,7 @@ const vennDraw = (s, W, H, R, texts, cols = ["y", "g", "b"]) => {
   s.mk("circle", { cx: cx - d, cy, r, fill: R[0] ? CH.y : CH.k }); s.mk("circle", { cx: cx + d, cy, r, fill: R[2] ? CH.b : CH.k }); s.mk("circle", { cx: cx - d, cy, r, fill: R[1] ? CH.g : CH.k, "clip-path": `url(#${id})` });
   s.mk("circle", { cx: cx - d, cy, r, fill: "none", stroke: CH.w, "stroke-width": 2 }); s.mk("circle", { cx: cx + d, cy, r, fill: "none", stroke: CH.w, "stroke-width": 2 });
   s.text(cx - d - r * .72, cy - r * .82, "A", "w", 18, "middle", 1); s.text(cx + d + r * .72, cy - r * .82, "B", "w", 18, "middle", 1);
-  const P = [[cx - d - r * .38, cy], [cx, cy], [cx + d + r * .38, cy], [W - 34, H - 18]]; texts.forEach((t, i) => t.forEach((l, j) => s.text(P[i][0], P[i][1] + 6 + (j - (t.length - 1) / 2) * 19, l, R[i] && i < 3 ? "k" : "w", 16, "middle", 1)));
+  const P = [[cx - d - r * .38, cy], [cx, cy], [cx + d + r * .38, cy], [W - 34, H - 18 - (texts[3].length - 1) * 10]]; texts.forEach((t, i) => t.forEach((l, j) => s.text(P[i][0], P[i][1] + 6 + (j - (t.length - 1) / 2) * 19, l, R[i] && i < 3 ? "k" : "w", 16, "middle", 1)));
 };
 SIMS.venn = s => {
   const N = Object.keys(VR); s.select("op", "Show", N, 0); let A = new Set(s.o.A || [1, 2, 3, 4]), B = new Set(s.o.B || [3, 4, 5, 6]); const U = s.o.U || 8;
