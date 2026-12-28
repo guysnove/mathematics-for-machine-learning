@@ -42,8 +42,11 @@ def conv(s):
     if re.search(r"\d \d|\\", s): raise ValueError
     s = re.sub(r"([\d)])\s*(?=\(|Abs|RT|log|fact)", r"\1*", s); s = re.sub(r"\)\s*(?=\d)", ")*", s)
     if re.sub(r"Abs|RT|pi|log|factorial|E|[\d.+\-*/(), ]", "", s) or not re.search(r"\d", s): raise ValueError
-    try: return sp.sympify(s, rational=True, locals={"RT": lambda a, n: sp.real_root(a, n)})
+    s = re.sub(r"(?<!RT)\(([^()]*,[^()]*)\)", r"VEC(\1)", s.replace("\\ ", " "))   # (3, 4) is a vector
+    try: v = sp.sympify(s, rational=True, locals={"RT": lambda a, n: sp.real_root(a, n), "VEC": lambda *q: sp.ImmutableMatrix(q)})
     except Exception: raise ValueError
+    if isinstance(v, (tuple, sp.Tuple)): raise ValueError
+    return v
 def value(side):
     if side.count(":") == 1 and "\\:" not in side: a, b = side.split(":"); return conv(a) / conv(b)
     return conv(side)
@@ -56,6 +59,9 @@ def chain(tex):
             l, op, r = bits[i:i + 3]
             try: a, b = value(l), value(r)
             except (ValueError, IndexError): continue
+            if hasattr(a, "shape") or hasattr(b, "shape"):
+                if op != "=" or getattr(a, "shape", 0) != getattr(b, "shape", 0): continue
+                SUMS += 1; yield l.strip(), op, r.strip(), sp.simplify(a - b) == sp.zeros(*a.shape); continue
             SUMS += 1
             d = sp.N(a - b, 30)
             if op == "=": ok = abs(d) < 1e-20
@@ -183,7 +189,7 @@ def typed(s):
         if i and re.match(r"[a-z(]|\d", k) and (re.match(r"\d|\)$|pi$|[a-z]$", b[i - 1])): o += "*"
         o += k
     return o.replace("^", "**")
-L = {**NS, "cbrt": lambda x: sp.real_root(x, 3), "Abs": sp.Abs, "C": sp.binomial}
+L = {**NS, "list": lambda m: [*m], "cbrt": lambda x: sp.real_root(x, 3), "Abs": sp.Abs, "C": sp.binomial}
 for e in ex:
     i, ch, pa = e["id"], e["choices"], e["parts"]
     if not e["steps"]: bad(i, "no solution")
@@ -203,7 +209,7 @@ for e in ex:
         if re.search(r" for |range\(|sorted\(FiniteSet", p["check"]):   # a small Python list or count
             got = eval(p["check"].replace("^", "**"), {**{q: getattr(sp, q) for q in ("FiniteSet", "divisors", "isprime", "Rational")}})
             p["check"] = str(got) if isinstance(got, list) else str(sp.nsimplify(got))
-        A = p["answer"].split(sep) if sep else [p["answer"]]; B = p["check"].split(sep) if sep and not re.search(r"\[|solve", p["check"]) else [p["check"]]
+        A = p["answer"].split(sep) if sep else [p["answer"]]; B = p["check"].split(sep) if sep and not re.search(r"\[|solve|list\(", p["check"]) else [p["check"]]
         if len(B) == 1 and sep: B = [str(x) for x in sp.sympify(p["check"], rational=True, locals=L)]
         fix = lambda s: sp.sympify(re.sub(r"^(-?)(\d+) (\d+)/(\d+)$", r"\1(\2+\3/\4)", s.strip()).replace("^", "**").replace("%", "/100"), rational=True, locals=L)
         try:

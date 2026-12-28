@@ -1,0 +1,115 @@
+---
+title: Matrices
+idea: A matrix is a table of numbers, and each number has an address.
+needs: ["5.2"]
+terms:
+  matrix: "A table of numbers with rows and columns."
+  entry: "One number in a matrix. a₂₃ stands in row 2, column 3."
+  identity matrix: "The square matrix with 1 on the diagonal and 0 everywhere else. It changes nothing."
+  symmetric: "A square matrix that stays the same when you mirror it at its diagonal."
+---
+Look very closely at a black-and-white photo on a phone. It is a grid of tiny squares, and each square has a brightness. Write these numbers in a table, and you have the whole photo. A photo is a matrix.
+
+## Rows, columns, addresses
+
+A **matrix** is a table of numbers. This one has 2 rows and 3 columns, so its size is $2\times 3$:
+
+$$A=\begin{pmatrix}3&-1&0\\4&2&6\end{pmatrix}$$
+
+Each number is an **entry**. It has an address: $a_{23}$ is the entry in row 2, column 3. Here $a_{23}=6$. Rows always come first.
+
+::: sim pixels
+A picture made of numbers
+Tap a cell, or choose its row and column. Then change its brightness. Can you draw your own picture?
+:::
+
+::: ask
+Q: Let $B=\begin{pmatrix}7&-3&1\\0&4&2\end{pmatrix}$. Find $b_{12}$.
+A: -3 := -3
+H: Row 1, column 2.
+S: Row 1 is $7,-3,1$. The second number is $-3$.
+W: 0 :: This is $b_{21}$. Rows come first.
+:::
+
+## Data as a matrix
+
+In a data table, each row is one case and each column is one kind of fact. For 200 people with 5 facts each, the matrix has the size $200\times 5$. The name $x_{ij}$ means: fact $j$ of person $i$.
+
+::: rule Data matrix
+Rows are cases. Columns are features.
+:::
+
+## Matrices with special names
+
+- **Square matrix:** as many rows as columns. The entries $a_{11},a_{22},\dots$ are its **diagonal**.
+- **Identity matrix** $I$: 1 on the diagonal, 0 everywhere else. It plays the part of the number 1.
+- **Diagonal matrix:** only the diagonal may have numbers other than 0.
+- **Triangular matrix:** all entries on one side of the diagonal are 0.
+- **Symmetric** matrix: mirrored at the diagonal, it stays the same. So $a_{12}=a_{21}$, and so on.
+
+$$I=\begin{pmatrix}1&0\\0&1\end{pmatrix}\qquad S=\begin{pmatrix}2&-1\\-1&3\end{pmatrix}$$
+
+$S$ is symmetric. A table of distances between cities is symmetric too: from Rome to Paris is as far as from Paris to Rome.
+
+::: note Where this leads
+A color photo has three such matrices: one each for red, green and blue. A model that reads images receives nothing else. No cat, no tree, only three tables of numbers.
+:::
+
+::: example Fill in a rule
+Q: Write the $2\times 3$ matrix with $a_{ij}=i\times j$.
+S: Row 1: $1\times 1,\ 1\times 2,\ 1\times 3$. So 1, 2, 3.
+S: Row 2: $2\times 1,\ 2\times 2,\ 2\times 3$. So 2, 4, 6.
+A: $\begin{pmatrix}1&2&3\\2&4&6\end{pmatrix}$.
+:::
+
+::: example Make it symmetric
+Q: For which $x$ and $y$ is $\begin{pmatrix}1&x&4\\7&5&y\\4&-1&6\end{pmatrix}$ symmetric?
+S: $a_{12}$ must equal $a_{21}$: $x=7$.
+S: $a_{23}$ must equal $a_{32}$: $y=-1$.
+S: And $a_{13}=a_{31}=4$ already fits.
+A: $x=7$ and $y=-1$.
+:::
+
+%% M([1,2,3],[2,4,6])[1,2] == 6
+%% M([1,7,4],[7,5,-1],[4,-1,6]) == M([1,7,4],[7,5,-1],[4,-1,6]).T
+%% eye(2)*V(3,5) == V(3,5)
+
+## Practice
+
+::: practice
+Q: A matrix has 4 rows and 2 columns. How many entries does it have?
+A: 8 := 4*2
+H: Rows times columns.
+S: $4\times 2=8$
+
+Q: Two matrices are equal: $\begin{pmatrix}x&2\\3&y+1\end{pmatrix}=\begin{pmatrix}5&2\\3&4\end{pmatrix}$.
+A: $x=$ || 5 := 5
+A: $y=$ || 3 := 4-1
+H: Compare entries with the same address.
+S: $x=5$. And $y+1=4$ gives $y=3$.
+
+Q: In a $50\times 4$ data matrix, the columns are age, height, weight and income. What is $x_{73}$?
+A: [x] The weight of person 7 :: Yes. Row 7, column 3.
+A: [ ] The height of person 73 :: There are two numbers in the address: 7 and 3.
+A: [ ] The seventh fact of person 3 :: Rows come first, and there are only 4 facts.
+S: Row 7 is person 7. Column 3 is the weight.
+
+Q: Which matrix is symmetric?
+A: [ ] $\begin{pmatrix}1&2\\3&1\end{pmatrix}$ :: The entries 2 and 3 should be equal.
+A: [x] $\begin{pmatrix}4&5\\5&-1\end{pmatrix}$ :: Yes. The two entries off the diagonal are equal.
+A: [ ] $\begin{pmatrix}1&2&3\\2&1&3\end{pmatrix}$ :: Only a square matrix can be symmetric.
+S: Mirror it at the diagonal. The 5 meets the 5.
+
+Q: How many ones does the $5\times 5$ identity matrix have?
+A: 5 := 5
+H: They stand on the diagonal.
+S: One in each row, so 5.
+W: 25 :: All entries off the diagonal are 0.
+:::
+
+## Common mistakes
+
+::: mistakes
+Reading $a_{23}$ as row 3, column 2. => Rows come first: row 2, column 3.
+Calling a matrix with 5 rows and 2 columns $2\times 5$. => It is $5\times 2$.
+:::

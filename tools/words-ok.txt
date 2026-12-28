@@ -1,3 +1,4 @@
 guysnove github mccreary microsims microsim openstax katex hyperlegible mkdocs atkinson
 hht hth thh café
 backpropagation antiderivative antiderivatives
+unmix multicollinearity eigenvector eigenvectors eigenvalue eigenvalues pca svd semidefinite diagonalization pytorch lora orthonormal

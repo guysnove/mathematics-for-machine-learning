@@ -1,0 +1,128 @@
+---
+title: Positive Definite Matrices
+idea: Some matrices describe a bowl. In a bowl there is exactly one lowest point.
+needs: ["5.14", "4.7"]
+terms:
+  quadratic form: "The function xᵀAx. For two variables: ax² + 2bxy + cy²."
+  positive definite: "A symmetric matrix with xᵀAx > 0 for every x that is not zero. A bowl."
+  covariance matrix: "The table of all variances and covariances of several quantities."
+  covariance: "A number that says whether two quantities rise together (positive) or against each other (negative)."
+---
+Put a ball into a bowl, and it rolls to the one lowest point. Put it on a saddle, and it falls off to one side. Before you search for a minimum, it is good to know which of the two you have. For this there is a quick test, and it needs only two numbers.
+
+## A matrix makes a landscape
+
+Take a symmetric matrix $A=\begin{pmatrix}a&b\\b&c\end{pmatrix}$ and form $\mathbf{x}^TA\mathbf{x}$:
+
+$$\mathbf{x}^TA\mathbf{x}=ax^2+2bxy+cy^2$$
+
+This is a **quadratic form**. For each point $(x,y)$ it gives a height.
+
+::: sim bowl
+Bowl, saddle or valley?
+Green points are above zero and pink points are below. The matrix starts as a bowl. Make b larger until the bowl breaks.
+:::
+
+$A$ is **positive definite** if the height is positive everywhere except at the origin. Then the landscape is a bowl.
+
+::: rule Two quick tests for a symmetric matrix
+$2\times 2$: positive definite exactly when $a>0$ and $ac-b^2>0$.
+
+Any size: positive definite exactly when all eigenvalues are positive.
+:::
+
+If some eigenvalues are positive and others negative, it is a saddle. If the smallest one is 0 and the others are positive, it is a valley with a flat bottom. We call it positive **semidefinite**.
+
+::: ask
+Q: What kind of matrix is $\begin{pmatrix}2&3\\3&4\end{pmatrix}$?
+A: [ ] Positive definite, because all entries are positive :: The entries alone don't decide. Work out $ac-b^2$.
+A: [x] A saddle :: Yes. $8-9=-1$ is negative.
+A: [ ] A valley with a flat bottom :: For this, $ac-b^2$ would have to be 0.
+S: $ac-b^2=2\times 4-3^2=-1<0$. So there are directions up and directions down.
+:::
+
+## Why XᵀX is so friendly
+
+For any matrix $X$ and any vector $\mathbf{v}$:
+
+$$\mathbf{v}^TX^TX\,\mathbf{v}=(X\mathbf{v})^T(X\mathbf{v})=\|X\mathbf{v}\|^2\ge 0$$
+
+A squared length is never negative. So $X^TX$ is always positive semidefinite. If the columns of $X$ are independent, it is positive definite. That is why least squares has exactly one best answer: its error is a bowl.
+
+## The covariance matrix
+
+The **covariance** of two quantities is like a variance for two: the mean of the products of their distances from their means. Put all variances on a diagonal and all covariances next to it. This is the **covariance matrix** $\Sigma$. (The Greek letter $\Sigma$ is only a name here, not a sum.)
+
+It answers questions about mixtures. For the mixture $\mathbf{w}\cdot(X,Y)$, the variance is $\mathbf{w}^T\Sigma\,\mathbf{w}$. So
+
+$$\text{Var}(X+Y)=\text{Var}(X)+\text{Var}(Y)+2\,\text{Cov}(X,Y)$$
+
+A variance is never negative. So every covariance matrix is positive semidefinite.
+
+::: note Where this leads
+For the error of a model, the matrix of second derivatives (the Hessian) plays the part of $A$. If it is positive definite at a flat point, you stand at the bottom of a bowl. This is the second derivative test of [[4.7]] for many variables. More about it in [[6.2]].
+:::
+
+::: example Test a matrix
+Q: Is $\begin{pmatrix}3&2\\2&5\end{pmatrix}$ positive definite? Write its quadratic form.
+S: $a=3>0$ and $ac-b^2=15-4=11>0$.
+A: Yes. The form is $3x^2+4xy+5y^2$.
+:::
+
+::: example Variance of a mixture
+Q: $\text{Var}(X)=9$, $\text{Var}(Y)=4$, $\text{Cov}(X,Y)=3$. Find the variance of $X+2Y$.
+S: $\Sigma=\begin{pmatrix}9&3\\3&4\end{pmatrix}$ and $\mathbf{w}=(1,2)$.
+S: $\Sigma\mathbf{w}=(9+6,\ 3+8)=(15,11)$
+S: $\mathbf{w}\cdot(15,11)=15+22=37$
+A: 37.
+:::
+
+%% V(1,2).dot(M([9,3],[3,4])*V(1,2)) == 37
+%% expand((V(x,y).T*M([3,2],[2,5])*V(x,y))[0]) == 3*x**2+4*x*y+5*y**2
+%% M([3,2],[2,5]).is_positive_definite == True
+%% V(1,1).dot(M([5,-1],[-1,2])*V(1,1)) == 5
+%% V(1,-1).dot(M([5,-1],[-1,2])*V(1,-1)) == 9
+
+## Practice
+
+::: practice
+Q: Write the quadratic form of $\begin{pmatrix}4&-1\\-1&2\end{pmatrix}$.
+A: 4x^2-2xy+2y^2 := 4*x^2-2*x*y+2*y^2 !expr
+H: $ax^2+2bxy+cy^2$
+S: $a=4$, $2b=-2$, $c=2$.
+
+Q: What is its value at $(1,2)$?
+A: 8 := 4-4+8
+H: Put $x=1$ and $y=2$ in.
+S: $4-4+8=8$
+
+Q: The eigenvalues of a symmetric matrix are 3, 1 and 0.2. What is the matrix?
+A: [x] Positive definite :: Yes. All eigenvalues are positive.
+A: [ ] A saddle :: There is no negative eigenvalue.
+A: [ ] Only semidefinite, because 0.2 is small :: Small is enough, as long as it is above 0.
+S: All eigenvalues are above 0, so it is a bowl.
+
+Q: For which $b$ is $\begin{pmatrix}1&b\\b&9\end{pmatrix}$ exactly at the border, with a flat bottom? Type the positive one.
+A: $b=$ || 3 := sqrt(9)
+H: $ac-b^2=0$
+S: $9-b^2=0$, so $b=3$ (or $-3$).
+
+Q: $\Sigma=\begin{pmatrix}5&-1\\-1&2\end{pmatrix}$.
+A: Variance of $X+Y$ || 5 := 5+2-2
+A: Variance of $X-Y$ || 9 := 5+2+2
+H: $\text{Var}(X)+\text{Var}(Y)\pm 2\,\text{Cov}(X,Y)$
+S: $5+2-2=5$ and $5+2+2=9$.
+
+Q: Why can a covariance matrix not have a negative eigenvalue?
+A: [ ] Because its entries are positive :: Covariances can be negative.
+A: [x] Because then some mixture would have a negative variance :: Yes. A variance is a mean of squares.
+A: [ ] Because it is square :: Many square matrices have negative eigenvalues.
+S: In the direction of the eigenvector, the variance is the eigenvalue. A variance is never negative.
+:::
+
+## Common mistakes
+
+::: mistakes
+A matrix with only positive entries is positive definite. => $\begin{pmatrix}2&3\\3&4\end{pmatrix}$ is a saddle.
+Using $b$ instead of $2b$ in the quadratic form. => The entry $b$ appears two times in the matrix.
+:::
