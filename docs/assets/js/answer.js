@@ -51,7 +51,7 @@
       return { ok: false, msg: a.length === 2 && same(a[0], b[1]) && same(a[1], b[0]) ? "The numbers are right. Check the order." : "" };
     }
     if (has("list") || has("set")) {
-      const p = s => s.split(/[;,<>]/).map(x => x.trim()).filter(Boolean).map(x => parse(x)), a = p(typed), b = p(want);
+      const p = s => s.trim().replace(/^[a-z]\s*=\s*/i, "").replace(/^[[({]([^()]*)[\])}]$/, "$1").replace(/\b(and|or)\b/g, ",").split(/[;,<>]/).map(x => x.trim()).filter(Boolean).map(x => parse(x)), a = p(typed), b = p(want);
       if (a.some(isNaN)) return { ok: false, msg: "Write the numbers with commas between them, like 1, 2, 3." };
       const srt = x => [...x].sort((m, n) => m - n), eq = (m, n) => m.length === n.length && m.every((v, i) => same(v, n[i], +tol || 0));
       if (has("set") ? eq(srt(a), srt(b)) : eq(a, b)) return { ok: true };
@@ -62,13 +62,13 @@
       const ps = [0.37, 1.61, 2.3, -0.83, 3.7, -1.9]; let used = 0;
       for (let k = 0; k < ps.length; k++) {
         const v = {}; "abcdfghijklmnopqrstuvwxyz".split("").forEach((c, j) => v[c] = ps[k] + j * 0.013 * (k + 1));
-        const x = parse(typed, v), y = parse(want, v);
+        const x = parse(String(typed).replace(/^[a-z](\([a-z]\))?\s*=\s*/i, ""), v), y = parse(want, v);
         if (isNaN(y)) continue; if (isNaN(x)) return { ok: false, msg: "I can’t read this. Write it like 2x + 3 or x^2." };
         used++; if (Math.abs(x - y) > 1e-7 * Math.max(1, Math.abs(y))) return { ok: false, msg: "" };
       }
       return { ok: used > 1 };
     }
-    let s = String(typed).trim();
+    let s = String(typed).trim().replace(/^[a-z]\s*=\s*/i, "");
     if (unit) { const u = unit.trim().toLowerCase(); if (s.toLowerCase().endsWith(u)) s = s.slice(0, -u.length).trim(); }
     const v = parse(s), w = parse(want);
     if (isNaN(v)) return { ok: false, msg: "I can’t read this as a number. Write it like 3/4, 0.75 or −2." };

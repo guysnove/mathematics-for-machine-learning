@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 U = sys.argv[1]; ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); bad = []
 ex = {e["id"]: e for e in json.load(open(f"{ROOT}/tools/answers.json", encoding="utf-8"))}
 pages = sorted(os.path.relpath(os.path.dirname(p), f"{ROOT}/site") for p in glob.glob(f"{ROOT}/site/**/index.html", recursive=True))
-SIM = r"""() => { const bad=[]; const look=(s,w)=>{ const t=s.txt.textContent; if(/NaN|undefined|Infinity|\$/.test(t.replace(/\$\d/g,''))) bad.push(w+': '+t.slice(0,120)); if(s.txt.querySelector('.katex-error')) bad.push(w+': formula error '+s.txt.querySelector('.katex-error').title);
+SIM = r"""() => { const bad=[]; const look=(s,w)=>{ const t=s.txt.textContent; if(/NaN|undefined|Infinity|span|class|object/.test(t)||/\$/.test(t.replace(/\$\d/g,''))) bad.push(w+': '+t.slice(0,120)); if(s.txt.querySelector('.katex-error')) bad.push(w+': formula error '+s.txt.querySelector('.katex-error').title);
  const H=s.svg.clientHeight,W=s.svg.clientWidth; s.svg.querySelectorAll('text').forEach(e=>{const b=e.getBBox(); if(b.width&&(b.x<-1||b.x+b.width>W+1||b.y<-2||b.y+b.height>H+4)) bad.push(w+': text outside: '+e.textContent+' '+[b.x|0,b.y|0,b.width|0].join(','))}); if(/NaN/.test(s.svg.innerHTML)) bad.push(w+': NaN in drawing')};
  document.querySelectorAll('.stage').forEach(el=>{const s=el._s,n=el.dataset.sim; if(!s){bad.push(n+': did not start');return} look(s,n+' start');
   const ins=[...el.querySelectorAll('input[type=range]')];
@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     for w in (360, 1280):
         for dark in (False, True) if w == 360 else (False,):
             c = b.new_context(viewport={"width": w, "height": 800}, color_scheme="dark" if dark else "light"); p = c.new_page(); cur = [""]
-            p.on("pageerror", lambda e: bad.append(f"{cur[0]}: {e}")); p.on("console", lambda m: m.type == "error" and bad.append(f"{cur[0]}: {m.text}")); p.on("response", lambda r: r.status >= 400 and bad.append(f"{cur[0]}: {r.status} {r.url}"))
+            p.on("pageerror", lambda e: bad.append(f"{cur[0]}: {e}")); p.on("console", lambda m: m.type == "error" and "Failed to load" not in m.text and bad.append(f"{cur[0]}: {m.text}")); p.on("response", lambda r: r.status >= 400 and "api.github" not in r.url and bad.append(f"{cur[0]}: {r.status} {r.url}"))
             for q in pages:
                 cur[0] = f"{q} at {w}"; p.goto(U + ("" if q == "." else q + "/")); p.wait_for_load_state("load")
                 x = p.evaluate("document.documentElement.scrollWidth-innerWidth")

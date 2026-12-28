@@ -1,0 +1,121 @@
+---
+title: Exponential Functions
+idea: Adding the same amount makes a line. Multiplying by the same factor makes an explosion, or a slow fade.
+needs: ["2.10", "1.19", "1.16"]
+terms:
+  exponential function: "A function of the form a · bˣ, with the variable in the exponent."
+  growth factor: "The number you multiply by in each step. For 5% growth it is 1.05."
+  half-life: "The time after which half of something is left."
+---
+Someone offers you a job for a month. You can have 100 dollars every day. Or you get 1 cent on the first day, 2 cents on the second, 4 cents on the third, and so on, always double. Which one do you take? After ten days the second offer still looks silly. On day 30, it pays more than 5 million dollars for that day alone.
+
+## Adding or multiplying
+
+- 1, 4, 7, 10: each step adds 3. This is a straight line.
+- 1, 3, 9, 27: each step multiplies by 3. This is exponential growth.
+
+An **exponential function** has the variable in the exponent:
+
+$$f(x)=a\cdot b^x$$
+
+(The dot means times.) The number $a$ is the value at the start, because $b^0=1$. The number $b$ is the **growth factor**. If $b$ is greater than 1, the function grows. If $b$ lies between 0 and 1, it shrinks.
+
+Remember the order: powers first. So $5\cdot 2^3=5\cdot 8=40$, not $10^3$.
+
+::: sim growth
+The race
+Blue adds the same amount in each step. Yellow multiplies. Move the step slider to the right. Who wins at the start? Who wins at the end? Then try a negative percentage.
+:::
+
+## Percent means a factor
+
+::: rule From percent to the factor
+Growth of 5% in each step: multiply by $1+0.05=1.05$.
+
+Loss of 20% in each step: multiply by $1-0.20=0.8$.
+:::
+
+1,000 dollars with 5% interest a year become $1000\cdot 1.05^t$ dollars after $t$ years. After 2 years: $1000\times 1.05^2=1102.5$. After 10 years: about 1,628.89.
+
+A medicine may have a **half-life** of 6 hours. This means that after every 6 hours, half of it is left: 200, 100, 50, 25 milligrams. It never becomes exactly 0. The graph comes closer and closer to 0, but it does not touch it.
+
+::: ask
+Q: 500 dollars grow by 10% a year. How much is it after 2 years?
+A: 605 := 500*1.1^2 !udollars
+H: The factor is 1.1, and you use it two times.
+S: $500\times 1.1^2=500\times 1.21=605$
+W: 600 :: You added 50 dollars two times. In the second year, the first 50 dollars grow too.
+:::
+
+::: note Where this leads
+Layers in a deep network multiply. If every layer makes a signal a little smaller, say times 0.9, then after 100 layers almost nothing is left: $0.9^{100}\approx 0.00003$. This is called the vanishing gradient problem, and it stopped deep learning for years.
+:::
+
+::: example Find the rule
+Q: A table shows the values 2, 6, 18, 54 for $x=0,1,2,3$. Which function is it?
+S: Divide neighbors: $6\div 2=3$, $18\div 6=3$, $54\div 18=3$. The factor is always 3.
+S: The value at the start is 2.
+A: $f(x)=2\cdot 3^x$.
+:::
+
+::: example Will there be a six?
+Q: You roll a die 10 times. What is the chance of at least one 6?
+S: The chance of no 6 in one roll is $\frac{5}{6}$.
+S: Ten times no 6: $\left(\frac{5}{6}\right)^{10}\approx 0.16$.
+S: At least one: $1-0.16=0.84$.
+A: About 84%.
+:::
+
+%% 2**29/100 == 5368709.12
+%% 1000*1.05**10 ~ 1628.89
+%% (5/6)**10 ~ 0.16
+%% 0.9**100 ~ 0.00003
+%% 5000*1.04**3 ~ 5624
+%% 18000*0.85**2 == 13005
+
+## Practice
+
+::: practice
+Q: What is $4\cdot 3^2$?
+A: 36 := 4*3^2
+H: Powers come first.
+S: $4\cdot 9=36$
+W: 144 :: You multiplied first. The power belongs only to the 3.
+
+Q: Which factor belongs to a growth of 8% in each step?
+A: 1.08 := 1+8/100
+H: You keep 100% and add 8%.
+S: $1+0.08=1.08$
+W: 0.08 :: With this factor, almost everything would be lost.
+
+Q: Which factor belongs to a loss of 30% in each step?
+A: 0.7 := 1-30/100
+H: How much is left?
+S: $1-0.3=0.7$
+W: 0.3 :: This is the part that is lost. You need the part that is left.
+
+Q: Let $f(x)=100\cdot\left(\frac{1}{2}\right)^x$. Find $f(3)$.
+A: 12.5 := 100*(1/2)^3
+H: Take a half three times.
+S: $100\div 8=12.5$
+
+Q: A car costs 18,000 dollars and loses 15% of its value each year. What is it worth after 2 years?
+A: 13005 := 18000*0.85^2 !udollars
+H: The factor is 0.85.
+S: $18{,}000\times 0.85^2=18{,}000\times 0.7225=13{,}005$
+W: 12600 :: You took away 30% of the first price. In the second year the 15% belong to the smaller value.
+
+Q: Can $a\cdot b^x$ be negative when $a$ and $b$ are positive?
+A: [ ] Yes, for negative $x$ :: A negative exponent makes the number small, not negative.
+A: [ ] Yes, if $b$ is less than 1 :: Then it shrinks towards 0, but it stays above 0.
+A: [x] No, it is always positive :: Yes. You only multiply and divide positive numbers.
+S: Multiplying and dividing positive numbers always gives a positive number. So the graph stays above 0.
+:::
+
+## Common mistakes
+
+::: mistakes
+$5\cdot 2^3=10^3$ => Powers first: $5\cdot 2^3=40$.
+Growth of 5% has the factor 0.05. => The factor is 1.05.
+A loss of 20% has the factor 0.2. => The factor is 0.8.
+:::

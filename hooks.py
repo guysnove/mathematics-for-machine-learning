@@ -7,6 +7,7 @@ DOCS = os.path.join(ROOT, "docs")
 TOK = {}          # token -> (tex, display)
 OUT = {}          # (tex, display) -> html
 CH = yaml.safe_load(open(f"{ROOT}/data/chapters.yml", encoding="utf-8"))
+SIMSEEN = {}
 ANSWERS = []      # every exercise, for tools/check.py
 
 
@@ -38,9 +39,9 @@ def on_config(config):
         ls = [l for l in LESSONS if l["ch"] == c["n"]]
         if not ls: continue
         book.append({f"{c['n']}. {c['title']}": [f"chapters/ch{c['n']:02d}/index.md"] + [{f"{l['ch']}.{l['n']} {l['title']}": l["src"]} for l in ls]})
-    nav += [{"The book": book}, {"Learning graph": "learning-graph.md"}, {"Words": "words.md"}, {"About": "about.md"}]
+    nav += [{"The book": book}, {"Learning graph": "learning-graph.md"}, {"Experiments": "experiments.md"}, {"Words": "words.md"}, {"About": "about.md"}]
     config["nav"] = nav
-    TOK.clear(); ANSWERS.clear()
+    TOK.clear(); ANSWERS.clear(); SIMSEEN.clear()
     return config
 
 
@@ -160,7 +161,9 @@ def block(kind, arg, body, key, count):
         name, _, opt = arg.partition(" ")
         title, _, text = body.strip().partition("\n")
         json.loads(opt or "{}")
-        return f'<div class="sim" id="sim-{name}"><p class="tag">Experiment</p><h3>{line(take_math(title))}</h3>{md(take_math(text))}<div class="stage" data-sim="{name}" data-opt="{esc(opt or "{}")}"></div></div>'
+        SIMSEEN[key + name] = SIMSEEN.get(key + name, 0) + 1
+        num = "" if SIMSEEN[key + name] == 1 else f"-{SIMSEEN[key + name]}"
+        return f'<div class="sim" id="sim-{name}{num}"><p class="tag">Experiment</p><h3>{line(take_math(title))}</h3>{md(take_math(text))}<div class="stage" data-sim="{name}" data-opt="{esc(opt or "{}")}"></div></div>'
     if kind == "fig":
         name, _, opt = arg.partition(" ")
         json.loads(opt or "{}")
@@ -184,6 +187,7 @@ def on_page_markdown(t, page, config, files):
     m = re.match(r"chapters/ch(\d+)/(\d+)-", src)
     c = re.match(r"chapters/ch(\d+)/index.md", src)
     key = f"{int(m[1])}-{m[2]}" if m else "p"
+    t = re.sub(r"^%% .*\n", "", t, flags=re.M)   # second calculations, only for tools/check.py
     t = refs(t, src.count("/"))
     keep = {}
     count = [0]
@@ -217,6 +221,17 @@ def on_page_markdown(t, page, config, files):
     if "{{words}}" in t:
         ws = sorted(((w, d, l) for l in LESSONS for w, d in (l.get("terms") or {}).items()), key=lambda x: x[0].lower())
         t = t.replace("{{words}}", '<dl class="words">' + "".join(f'<div id="{re.sub(r"[^a-z0-9]+", "-", w.lower()).strip("-")}"><dt>{w}</dt><dd>{line(take_math(d))} <a href="../{l["src"][:-3]}/">Lesson {l["ch"]}.{l["n"]}</a></dd></div>' for w, d, l in ws) + "</dl>")
+    if "{{sims}}" in t:
+        h = ""
+        for x in CH:
+            items = ""
+            for l in (l for l in LESSONS if l["ch"] == x["n"]):
+                n = {}
+                for q in re.finditer(r"^::: sim (\w+)[^\n]*\n([^\n]+)", open(os.path.join(DOCS, l["src"]), encoding="utf-8").read(), re.M):
+                    n[q[1]] = n.get(q[1], 0) + 1
+                    items += f'<li><a href="../{l["src"][:-3]}/#sim-{q[1]}{"" if n[q[1]] == 1 else "-" + str(n[q[1]])}">{line(take_math(q[2]))}</a> <span>{l["ch"]}.{l["n"]} {l["title"]}</span></li>'
+            if items: h += f'<h2 id="chapter-{x["n"]}">{x["title"]}</h2><ul class="simlist">{items}</ul>'
+        t = t.replace("{{sims}}", h)
     if "{{graph}}" in t:
         g = [dict(id=k, t=l["title"], i=line(l["idea"]) if "$" not in l["idea"] else re.sub(r"[$\\{}]", "", l["idea"]), n=l.get("needs", []), u="../" + l["src"][:-3] + "/") for k, l in BY.items()]
         t = t.replace("{{graph}}", f'<div id="graph" data-g="{esc(json.dumps(g, ensure_ascii=False))}"></div>')

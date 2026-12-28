@@ -9,4 +9,4 @@ You need nothing before you start. If you already know a topic, open its lesson,
 
 {{lessons}}
 
-Dan McCreary's collection of [MicroSims](https://github.com/dmccreary/microsims) gave us the idea to put one small experiment into every lesson. The experiments on these pages were written for this book.
+Dan McCreary's collection of [MicroSims](https://github.com/dmccreary/microsims) gave us the idea to put a small experiment into every lesson. The experiments on these pages were written for this book.

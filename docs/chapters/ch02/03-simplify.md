@@ -1,0 +1,133 @@
+---
+title: Simplifying Expressions
+idea: Count like terms together, and open brackets by multiplying every term inside.
+needs: ["2.2", "1.7"]
+terms:
+  distributive law: "A number in front of a bracket multiplies every term inside: a(b + c) = ab + ac."
+  expand: "To write an expression without its brackets."
+  factor out: "To go backwards: take a common factor out and put it in front of a bracket."
+---
+In a bag are 7 pens and 4 more pens. You don't say "7 pens plus 4 pens". You say "11 pens". Simplifying is the same thing: say the same amount with fewer words.
+
+## Count like terms
+
+Add the coefficients and keep the letter:
+
+$$7y+4y=11y\qquad 9ab-2ab=7ab$$
+
+In a longer expression, first find the like terms. Take each sign along with its term:
+
+$$5x+3-2x+8=3x+11$$
+
+Stop when no like terms are left. $3x+11$ can't become $14x$, because pens and apples stay pens and apples.
+
+Two similar signs are easy to mix up: $x+x=2x$, but $x\times x=x^2$.
+
+## Open a bracket
+
+::: sim spread
+One height, two parts
+The rectangle has the height a and two parts. Change the numbers. Why does the height belong to both parts?
+:::
+
+The whole area is $a$ times the whole width. It is also the sum of the two parts. This is the **distributive law**.
+
+::: rule Distributive law
+$a(b+c)=ab+ac$
+
+The number in front multiplies every term inside the bracket.
+:::
+
+To **expand** an expression means to write it without brackets: $4(3y-5)=12y-20$.
+
+Take care with a minus sign in front. It changes every sign inside:
+
+$$-3(x-4)=-3x+12\qquad -(x-5)=-x+5$$
+
+::: ask
+Q: Expand $-2(a-6)$.
+A: -2a+12 := -2*(a-6) !expr
+H: Multiply both terms by $-2$. What is $-2\times(-6)$?
+S: $-2\times a=-2a$ and $-2\times(-6)=12$.
+S: So $-2(a-6)=-2a+12$.
+:::
+
+## Go backwards
+
+To **factor out** means to go the other way. In $6x+9$, both terms have the factor 3:
+
+$$6x+9=3(2x+3)$$
+
+## Check with a number
+
+Did you simplify correctly? Put the same number into both forms. For $3(x+2)+4(x-1)$ we get $3x+6+4x-4=7x+2$. Try $x=1$. The long form gives $3\times 3+4\times 0=9$. The short form gives $7+2=9$. Both agree. Don't use 0 for the test, because 0 hides many mistakes.
+
+::: note Where this leads
+Simplifying is not only about beauty. A computer may work out the same formula billions of times during training. If a formula needs half as many steps, the training costs about half as much.
+:::
+
+::: example Expand and collect
+Q: Simplify $2(x+5)-3(x-2)$.
+S: First bracket: $2x+10$.
+S: Second bracket, with $-3$: $-3x+6$.
+S: Like terms: $2x-3x=-x$ and $10+6=16$.
+S: Check with $x=1$: the long form gives $2\times 6-3\times(-1)=15$, and the short form gives $-1+16=15$.
+A: $-x+16$, or $16-x$.
+:::
+
+::: example Why distances from the mean add to zero
+Q: The mean of three values $a$, $b$, $c$ is $m$. What is $(a-m)+(b-m)+(c-m)$?
+S: Collect: $a+b+c-3m$.
+S: The mean is $m=(a+b+c)\div 3$, so $3m=a+b+c$.
+S: Both parts are equal, so the difference is 0.
+A: Always 0, for any three numbers. You saw this in [[1.23]]. Now you know why.
+:::
+
+%% 2*(x+5)-3*(x-2) == 16-x
+%% 3*(x+2)+4*(x-1) == 7*x+2
+%% -3*(x-4) == -3*x+12
+%% 6*x+9 == 3*(2*x+3)
+%% 4*(3*y-5) == 12*y-20
+%% x**2+4*x-3*x**2+x == -2*x**2+5*x
+
+## Practice
+
+::: practice
+Q: Simplify $6m+2m-3m$.
+A: 5m := 6*m+2*m-3*m !expr
+H: Work with the coefficients: 6, 2 and $-3$.
+S: $6+2-3=5$, so the result is $5m$.
+
+Q: Simplify $9-4k+3k-2$.
+A: 7-k := 9-4*k+3*k-2 !expr
+H: Collect the numbers, then the terms with $k$.
+S: $9-2=7$ and $-4k+3k=-k$. Together $7-k$.
+
+Q: Simplify $x^2+4x-3x^2+x$.
+A: -2x^2+5x := x^2+4*x-3*x^2+x !expr
+H: $x^2$ and $x$ are different kinds of terms.
+S: $x^2-3x^2=-2x^2$ and $4x+x=5x$.
+
+Q: Multiply $-2p$ by $7q$.
+A: -14pq := (-2*p)*(7*q) !expr
+H: Multiply the numbers and write the letters next to each other.
+S: $-2\times 7=-14$, so the product is $-14pq$.
+
+Q: Simplify $3(y+4)+2(y-1)$.
+A: 5y+10 := 3*(y+4)+2*(y-1) !expr
+H: Open both brackets first.
+S: $3y+12+2y-2=5y+10$
+
+Q: Factor out the largest number you can: $8t+12$. Which bracket stays?
+A: $8t+12=4($ ___ $)$ || 2t+3 := (8*t+12)/4 !expr
+H: Divide both terms by 4.
+S: $8t\div 4=2t$ and $12\div 4=3$, so $8t+12=4(2t+3)$.
+:::
+
+## Common mistakes
+
+::: mistakes
+$x+x=x^2$ => $x+x=2x$, and $x\times x=x^2$.
+$2(x+3)=2x+3$ => The 2 multiplies both terms: $2(x+3)=2x+6$.
+$-3(x-4)=-3x-12$ => $-3\times(-4)$ is positive: $-3x+12$.
+:::

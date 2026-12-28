@@ -1,0 +1,122 @@
+---
+title: Function Notation
+idea: f(3) means the output of f for the input 3.
+needs: ["2.8"]
+terms:
+  function notation: "Writing f(x) for the output of the function f at the input x."
+  composition: "Using the output of one function as the input of the next one, such as f(g(x))."
+---
+"The price of 5 tickets is 40 dollars." With one letter for the price rule, this becomes $C(5)=40$. Six signs instead of a sentence. This short form is used in every book about machine learning.
+
+## Read it aloud
+
+In $f(x)$, read "f of x". The letter $f$ is the name of the function, $x$ is the input, and all of $f(x)$ together is the output. This is **function notation**.
+
+It does not mean $f$ times $x$. The brackets hold the input.
+
+Take $f(x)=2x+1$. Then
+
+$$f(3)=2\times 3+1=7\qquad f(-2)=2\times(-2)+1=-3$$
+
+## Any input
+
+The input can also be a letter or a whole expression. Put it in the place of every $x$, with brackets:
+
+$$f(x+1)=2(x+1)+1=2x+3$$
+
+Compare this with $f(x)+1=2x+2$. In the first case you change the input. In the second case you change the output.
+
+::: rule Input or output?
+$f(7)$ asks: what comes out when 7 goes in?
+
+$f(x)=7$ asks: what must go in so that 7 comes out?
+:::
+
+For $f(x)=2x+1$, the first answer is 15. For the second one you solve $2x+1=7$ and get $x=3$.
+
+::: ask
+Q: Let $f(x)=3x-4$. For which $x$ is $f(x)=14$?
+A: $x=$ || 6 := (14+4)/3
+H: Solve $3x-4=14$.
+S: $3x=18$, so $x=6$.
+W: 38 :: This is $f(14)$. Here 14 is the output.
+:::
+
+## One after another
+
+You can send the output of one function into another one. This is called **composition**. In $f(g(x))$, start inside: first $g$, then $f$.
+
+::: sim chain
+Two machines in a row
+The upper row does g first and then f. The lower row turns the order around. Find two rules where the order matters, and two where it does not.
+:::
+
+With $f(x)=x+2$ and $g(x)=3x$: $f(g(4))=f(12)=14$, but $g(f(4))=g(6)=18$.
+
+::: note Where this leads
+A deep neural network is a long composition: the output of the first layer goes into the second, the output of the second goes into the third, and so on. The word "deep" means only that there are many of them.
+:::
+
+::: example A square inside
+Q: Let $h(x)=3x^2-2x+1$. Find $h(2)$ and $h(-1)$.
+S: $h(2)=3\times 4-2\times 2+1=12-4+1=9$
+S: $h(-1)=3\times 1-2\times(-1)+1=3+2+1=6$
+A: $h(2)=9$ and $h(-1)=6$.
+:::
+
+::: example An expression as input
+Q: Let $f(x)=x^2$. Find $f(a+1)$ and write it without brackets.
+S: Put $a+1$ in the place of $x$: $f(a+1)=(a+1)^2$.
+S: $(a+1)(a+1)=a^2+a+a+1$
+A: $f(a+1)=a^2+2a+1$.
+:::
+
+%% 3*2**2-2*2+1 == 9
+%% 3*(-1)**2-2*(-1)+1 == 6
+%% expand((a+1)**2) == a**2+2*a+1
+%% 5-2*(a+3) == -1-2*a
+
+## Practice
+
+::: practice
+Q: Let $f(x)=3x-4$. Find $f(5)$.
+A: 11 := 3*5-4
+H: Put 5 in the place of $x$.
+S: $3\times 5-4=11$
+
+Q: Let $g(x)=x^2+x$. Find $g(-3)$.
+A: 6 := (-3)^2+(-3)
+H: Use brackets for $-3$.
+S: $(-3)^2+(-3)=9-3=6$
+W: -12 :: The square of $-3$ is positive.
+W: 12 :: The second term is $-3$, not 3.
+
+Q: Let $f(x)=5-2x$. Find $f(a+3)$ and simplify.
+A: -1-2a := 5-2*(a+3) !expr
+H: $5-2(a+3)$
+S: $5-2a-6=-1-2a$
+
+Q: Let $f(x)=x+5$ and $g(x)=2x$. Find $f(g(3))$.
+A: 11 := 2*3+5
+H: Start with the inner one, $g(3)$.
+S: $g(3)=6$ and $f(6)=11$.
+W: 16 :: This is $g(f(3))$. Start inside.
+
+Q: $C(n)$ is the price of $n$ tickets in dollars. What does $C(10)=82$ mean?
+A: [ ] $C$ times 10 is 82. :: The brackets hold the input. They don't mean times.
+A: [x] 10 tickets cost 82 dollars. :: Yes. 10 is the input and 82 is the output.
+A: [ ] 82 tickets cost 10 dollars. :: You mixed up input and output.
+S: The input stands in the brackets: 10 tickets. The output is the price: 82 dollars.
+
+Q: A fair die has $p(x)=\frac{1}{6}$ for each number $x$ from 1 to 6. Find $p(2)+p(4)+p(6)$.
+A: 1/2 := 3/6 !simplest
+H: Three equal numbers are added.
+S: $\frac{1}{6}+\frac{1}{6}+\frac{1}{6}=\frac{3}{6}=\frac{1}{2}$. This is the probability of an even number.
+:::
+
+## Common mistakes
+
+::: mistakes
+$f(x+1)$ is the same as $f(x)+1$. => For $f(x)=2x+1$ the first is $2x+3$ and the second is $2x+2$.
+$f(3)$ means $f$ times 3. => It means the output for the input 3.
+:::

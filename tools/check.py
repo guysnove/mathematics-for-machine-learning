@@ -8,7 +8,7 @@ import sympy as sp
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-ERR, SUMS = [], 0
+ERR, SUMS, CLAIMS = [], 0, 0
 def bad(where, what): ERR.append(f"{where}: {what}")
 def read(p): return open(p, encoding="utf-8").read()
 
@@ -23,6 +23,9 @@ def conv(s):
     """A formula with numbers only -> a sympy expression. Anything else -> ValueError."""
     s = re.sub(r"\\left|\\right|\\[,;!: ]|\\\$|\\quad", "", s.replace("{,}", ""))
     s = s.replace(r"\dfrac", r"\frac").replace(r"\tfrac", r"\frac").replace(r"\times", "*").replace(r"\cdot", "*").replace(r"\div", "/").replace(r"\lvert", "|").replace(r"\rvert", "|").replace(r"\pi", "(pi)")
+    arg = r"\s*(\([^()]*\)|[\d.]+)"
+    s = re.sub(r"\\log_\{?(\d+)\}?" + arg, r"(log(\2)/log(\1))", s); s = re.sub(r"\\log" + arg, r"(log(\1)/log(10))", s); s = re.sub(r"\\ln" + arg, r"(log(\1))", s)
+    s = re.sub(r"(\d+)!", r"factorial(\1)", s); s = re.sub(r"(?<![a-zA-Z\\])e\^", "(E)^", s)
     s = re.sub(r"(\d+(?:\.\d+)?)\\%", r"(\1/100)", s)
     s = re.sub(r"(\d+)\.(\d*)\\overline\{(\d+)\}", lambda m: f"({m[1]}+{int(m[2] or 0)}/{10**len(m[2])}+{int(m[3])}/{(10**len(m[3])-1)*10**len(m[2])})", s)
     while "\\frac" in s:
@@ -37,8 +40,8 @@ def conv(s):
     s = s.replace("{", "(").replace("}", ")").replace("[", "(").replace("]", ")").replace("^", "**").replace("−", "-").replace(";", ",")
     s = re.sub(r"\s+", " ", s)
     if re.search(r"\d \d|\\", s): raise ValueError
-    s = re.sub(r"([\d)])\s*(?=\(|Abs|RT)", r"\1*", s); s = re.sub(r"\)\s*(?=\d)", ")*", s)
-    if re.sub(r"Abs|RT|pi|[\d.+\-*/(), ]", "", s) or not re.search(r"\d", s): raise ValueError
+    s = re.sub(r"([\d)])\s*(?=\(|Abs|RT|log|fact)", r"\1*", s); s = re.sub(r"\)\s*(?=\d)", ")*", s)
+    if re.sub(r"Abs|RT|pi|log|factorial|E|[\d.+\-*/(), ]", "", s) or not re.search(r"\d", s): raise ValueError
     try: return sp.sympify(s, rational=True, locals={"RT": lambda a, n: sp.real_root(a, n)})
     except Exception: raise ValueError
 def value(side):
@@ -64,18 +67,29 @@ def chain(tex):
                 ok = 0 < abs(d) <= .5000001 * 10.0 ** -n * scale
             else: ok = bool({"<": d < 0, ">": d > 0}.get(op, d <= 0 if "l" in op else d >= 0))
             yield l.strip(), op, r.strip(), ok
+NS = {**{s: sp.Symbol(s, real=True) for s in "a b c d f g h k m n p q r s t u v w x y z lam mu eta".split()}, "e": sp.E, "log10": lambda q: sp.log(q, 10), "log2": lambda q: sp.log(q, 2), "norm": lambda q: q.norm(), "cbrt": lambda q: sp.real_root(q, 3), "V": lambda *q: sp.Matrix(q), "M": lambda *q: sp.Matrix(q), "exp": sp.exp, "C": sp.binomial}
+def claim(l):
+    """%% left == right (exact) or %% left ~ 3.17 (rounded)."""
+    ex = lambda s: sp.sympify(s, rational=True, locals=NS)
+    if " ~ " in l:
+        a, b = l.split(" ~ "); d = len(b.strip().split(".")[1]) if "." in b else 0
+        return abs(sp.N(ex(a) - ex(b), 20)) <= .5000001 * 10.0 ** -d
+    a, b = map(ex, l.split(" == "))
+    if isinstance(a, (list, tuple, sp.Tuple, dict)) or isinstance(a, (sp.Set, sp.logic.boolalg.Boolean)): return a == b or (isinstance(a, sp.Set) and a.symmetric_difference(b) == sp.EmptySet)
+    if hasattr(a, "shape"): return sp.simplify(a - b) == sp.zeros(*a.shape)
+    return a == b or sp.simplify(a - b) == 0
 def formulas(t):
     t = t.replace(r"\$", "\u0001")
     return [m[0].strip("$").replace("\u0001", "") for m in re.finditer(r"\$\$.+?\$\$|\$[^$\n]+?\$", t, re.S)]
 
 # ---------- the source ----------
-VIDEO = r"\b(videos?|watch(ing)?|on (the )?screen|narrat\w+|in this course|this course|the course|slides?|subtitles?|transcripts?|recording|pause here|see you|in the next video|welcome back|let's dive)\b"
+VIDEO = r"\b(videos?|(?<!to )watch(ing)? (this|the (video|lesson)|how i|me|as i|along)|on (the )?screen|narrat\w+|in this course|this course|the course|slides?|subtitles?|transcripts?|recording|pause here|see you|in the next video|welcome back|let's dive)\b"
 BRIT = r"\b(colour\w*|centre\w*|optimis\w+|regularis\w+|normalis\w+|maximis\w+|minimis\w+|behaviour\w*|metre\w*|litre\w*|favour\w*|labelled|modell\w+|recognis\w+|organis\w+|analys(e|ed|ing)\b|grey|whilst|practise\w*|cancelled|neighbour\w*|maths|programme)\b"
 SECRET = r"[\w.+-]+@[\w-]+\.\w+|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b|sk-[A-Za-z0-9-]{12,}|gh[pousr]_\w{20,}|AKIA\w{16}|C:\\Users"
 OPP = {"\\ne", "\\neq"}
 def prose(t):
     """The words a reader sees, without formulas, marks and links."""
-    t = re.sub(r"^---\n.*?\n---\n", "", t, flags=re.S); t = t.replace(r"\$", "")
+    t = re.sub(r"^%% .*$", "", re.sub(r"^---\n.*?\n---\n", "", t, flags=re.S), flags=re.M); t = t.replace(r"\$", "")
     t = re.sub(r"\$\$.+?\$\$|\$[^$\n]+?\$", "F", t, flags=re.S); t = re.sub(r"^::: ?(sim|fig) \S+ ?(\{.*\})?", "", t, flags=re.M)
     t = re.sub(r"^:::.*?( |$)", " ", t, flags=re.M); t = re.sub(r"^A: (?!\[).*$", " ", t, flags=re.M); t = re.sub(r"^W: .*? :: ", "", t, flags=re.M)
     t = re.sub(r"^[QAHSP]: (\[[x ]\])?", "", t, flags=re.M); t = re.sub(r"\]\([^)]*\)", "] ", t); t = re.sub(r"\[\[[\d.]+\]\]", "L", t)
@@ -113,9 +127,17 @@ for p in src:
     for f in formulas(clean):
         for c in chain(f):
             if not c[3]: bad(n, f"wrong sum: {c[0]} {c[1]} {c[2]}")
+    for l in re.findall(r"^%% (.*)$", t, re.M):
+        CLAIMS += 1
+        try: good = claim(l)
+        except Exception as q: good = False; print(n, l, repr(q)[:200])
+        if not good: bad(n, f"this claim is not true: {l}")
     if p in lessons:
         m = re.search(r"ch0?(\d+)/0?(\d+)-", n); key = f"{int(m[1])}.{int(m[2])}"; meta = yaml.safe_load(re.match(r"---\n(.*?)\n---", t, re.S)[1])
         exam = meta.get("exam")
+        if exam:
+            q = len(re.findall(r"^Q: ", t, re.M)); pt = sum(map(int, re.findall(r"^P: (\d+)$", t, re.M)))
+            if f"{q} questions, {pt} points" not in meta["idea"]: bad(n, f"the exam has {q} questions and {pt} points")
         for k in ("title", "idea"):
             if not meta.get(k): bad(n, f"no {k}")
         for x in meta.get("needs", []):
@@ -124,6 +146,7 @@ for p in src:
             if int(x.split(".")[0]) > len(chapters): bad(n, f"no lesson {x}")
         seen.append(key)
         have = lambda k: len(re.findall(rf"^::: {k}", t, re.M))
+        if int(m[1]) in (2, 4, 5, 6) and not exam and len(re.findall(r"^%% ", t, re.M)) < 3: bad(n, "needs at least 3 second calculations (%%)")
         for k, low in ({"exam": 1} if exam else {"sim": 1, "example": 2, "practice": 1, "mistakes": 1, "rule": 1}).items():
             if have(k) < low: bad(n, f"needs at least {low} x {k}")
         for w_ in (meta.get("terms") or {}):
@@ -152,7 +175,15 @@ if r.returncode:
 
 # ---------- exercises ----------
 ex = json.load(open("tools/answers.json", encoding="utf-8")); ask = []
-L = {"cbrt": lambda x: sp.real_root(x, 3), "Abs": sp.Abs, "C": sp.binomial}
+FNS = "sqrt|cbrt|exp|ln|log|sin|cos|tan|pi"
+def typed(s):
+    """2x^2(x+1) -> 2*x**2*(x+1), as a reader types it"""
+    b = re.findall(rf"{FNS}|\d+\.?\d*|[a-z]|\S", s.replace("−", "-")); o = ""
+    for i, k in enumerate(b):
+        if i and re.match(r"[a-z(]|\d", k) and (re.match(r"\d|\)$|pi$|[a-z]$", b[i - 1])): o += "*"
+        o += k
+    return o.replace("^", "**")
+L = {**NS, "cbrt": lambda x: sp.real_root(x, 3), "Abs": sp.Abs, "C": sp.binomial}
 for e in ex:
     i, ch, pa = e["id"], e["choices"], e["parts"]
     if not e["steps"]: bad(i, "no solution")
@@ -169,11 +200,12 @@ for e in ex:
         if "text" in k: continue
         if not p["check"]: bad(i, f"answer {p['answer']} has no second calculation"); continue
         sep = ":" if "ratio" in k else "," if "list" in k or "set" in k else None
-        A = p["answer"].split(sep) if sep else [p["answer"]]; B = p["check"].split(sep) if sep and "[" not in p["check"] else [p["check"]]
+        A = p["answer"].split(sep) if sep else [p["answer"]]; B = p["check"].split(sep) if sep and not re.search(r"\[|solve", p["check"]) else [p["check"]]
         if len(B) == 1 and sep: B = [str(x) for x in sp.sympify(p["check"], rational=True, locals=L)]
         fix = lambda s: sp.sympify(re.sub(r"^(-?)(\d+) (\d+)/(\d+)$", r"\1(\2+\3/\4)", s.strip()).replace("^", "**").replace("%", "/100"), rational=True, locals=L)
         try:
-            a, b = [fix(x) for x in A], [fix(x) for x in B]
+            a, b = [fix(typed(x) if "expr" in k else x) for x in A], [fix(x) for x in B]
+            if "set" in k: a, b = sorted(a), sorted(b)
             if "ratio" in k: a, b = [a[0] / x for x in a], [b[0] / x for x in b]
             good = len(a) == len(b) and all(abs(sp.N(x - y, 20)) <= (float(tol) if tol else 1e-15) if not (x - y).free_symbols else sp.simplify(x - y) == 0 for x, y in zip(a, b))
         except Exception as q: good = False; print(i, q)
@@ -213,4 +245,4 @@ for p in pages:
     for x in re.finditer(r"\{\{|\}\}|\*\*|:::|MATHX|BLOCKX|\[\[|\]\]|^#+ |\bundefined\b|\bNaN\b|:=|\|\||(?<!\S)!(u|~)", v): bad(n, f"leftover mark: “{v[max(0,x.start()-25):x.end()+25].strip()}”")
 if ERR:
     print("\n".join(ERR)); sys.exit(f"\n{len(ERR)} problems. The book is not published.")
-print(f"All good: {len(pages)} pages, {len(seen)} lessons, {len(ex)} exercises, {len(ask)} answers tried, {SUMS} sums worked out again.")
+print(f"All good: {len(pages)} pages, {len(seen)} lessons, {len(ex)} exercises, {len(ask)} answers tried, {SUMS} sums and {CLAIMS} other claims worked out again.")

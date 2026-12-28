@@ -23,7 +23,7 @@ Chapters appear here one after another as they are finished.
 
 ## How to use a lesson
 
-**Move something.** Every lesson has an experiment. Guess what will happen, then move the slider and see.
+**Move something.** The dark green boards are small experiments with one idea each. Guess what will happen, then move the slider and see.
 
 **Answer before you look.** Type your answer and press "Check". You can write 3/4, 0.75 or 75%. If you are wrong, the page often tells you which step to look at. There is a hint, and a solution with every step.
 

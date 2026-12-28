@@ -96,3 +96,4 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .md-typeset h1 .sub{display:block;font-size:.62em;font-weight:700;color:var(--soft);margin-top:.3rem;letter-spacing:0}
 .page.mid{margin-inline:auto}
+.md-typeset ul.simlist{list-style:none;margin:.4rem 0 0;padding:0}.md-typeset .simlist li{margin:0;border-top:1px solid var(--rule);padding:.45rem 0}.simlist a{font-weight:700}.simlist span{color:var(--soft);font-size:.78rem;margin-left:.4rem}
