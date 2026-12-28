@@ -19,8 +19,6 @@ Almost every modern model learns like this, only with millions of numbers at onc
 
 {{contents}}
 
-Chapters appear here one after another as they are finished.
-
 ## How to use a lesson
 
 **Move something.** The dark green boards are small experiments with one idea each. Guess what will happen, then move the slider and see.

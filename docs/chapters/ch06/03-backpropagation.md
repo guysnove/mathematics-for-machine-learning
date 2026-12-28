@@ -1,0 +1,137 @@
+---
+title: Backpropagation
+idea: Go forward to find the error, then go backward to find out who is responsible.
+needs: ["6.2", "5.5"]
+terms:
+  forward pass: "Working out the output and the loss from the input."
+  backward pass: "Working out the derivative of the loss for every weight, from the end to the start."
+  backpropagation: "The chain rule, done from the loss back to the weights, with every result used again."
+  ReLU: "The function max(0, h). It lets positive numbers through and turns negative ones into 0."
+---
+A team of five people makes a product, one after the other. The product is bad. Who must change something, and how much? You start at the end and go back: the last person did this, the one before did that. Each one gets a share of the blame. Networks learn in the same way.
+
+## The smallest deep network
+
+It has two weights in a row and a bend between them:
+
+$$h=w_1x\qquad a=\max(0,h)\qquad\hat{y}=w_2a\qquad L=(\hat{y}-y)^2$$
+
+The bend $\max(0,h)$ is called **ReLU**. Without a bend, two layers would be nothing more than one matrix. With it, a network can make curves.
+
+## Forward, then backward
+
+::: sim backprop
+Follow the numbers
+Press "Next step". Yellow numbers go forward. Pink numbers come back. Then make w₁ negative and do it again. What happens to the slopes?
+:::
+
+**Forward pass.** With $x=2$, $w_1=3$, $w_2=0.5$ and the right answer $y=1$: $h=6$, $a=6$, $\hat{y}=3$, and the loss is $(3-1)^2=4$.
+
+**Backward pass.** Start at the loss and go back, one step at a time:
+
+- $\frac{\partial L}{\partial\hat{y}}=2(\hat{y}-y)=4$
+- $\frac{\partial L}{\partial w_2}=4\times a=24$
+- $\frac{\partial L}{\partial a}=4\times w_2=2$
+- The bend: $h$ is positive, so the slope is 1. $\frac{\partial L}{\partial h}=2$
+- $\frac{\partial L}{\partial w_1}=2\times x=4$
+
+Every line uses the line before. This is **backpropagation**.
+
+::: rule Three local rules
+Times a weight, $h=wx$: the slope for $w$ is (slope of $h$) times $x$. The slope for $x$ is (slope of $h$) times $w$.
+
+ReLU: pass the slope on if the input was positive. Otherwise pass on 0.
+
+A value that is used in several places: add the slopes that come back.
+:::
+
+::: ask
+Q: A slope of 5 comes back to a ReLU. In the forward pass, its input was $-1$. Which slope goes further back?
+A: 0 := 5*0
+H: What did the ReLU do with the $-1$?
+S: The output was 0 and stays 0 for small changes. So the slope is $5\times 0=0$.
+W: 5 :: It would be 5 for a positive input.
+:::
+
+## Why backward?
+
+You could also change each weight a little and look at the loss. With a million weights, you would need a million forward passes. Backpropagation needs one pass forward and one pass back, and then you know **all** slopes. The price is memory: you must keep the numbers of the forward pass.
+
+## With matrices
+
+For a layer $\mathbf{z}=W\mathbf{x}$, call the slopes that come back $\boldsymbol\delta$. Then
+
+$$\frac{\partial L}{\partial W}=\boldsymbol\delta\,\mathbf{x}^T\qquad\frac{\partial L}{\partial\mathbf{x}}=W^T\boldsymbol\delta$$
+
+Look at the shapes. If $W$ is $3\times 2$, then $\boldsymbol\delta$ is $3\times 1$ and $\mathbf{x}^T$ is $1\times 2$. The product is $3\times 2$, just like $W$. The transpose in the second formula carries the slopes back.
+
+## Trust, but check
+
+Change $w_1$ from 3 to 3.01. The loss becomes $(3.01\times 2\times 0.5-1)^2=4.0401$. The change divided by 0.01 is 4.01, very close to 4. This test is called a **gradient check**. It has found many bugs.
+
+::: note Where this leads
+When you write `loss.backward()` in PyTorch, exactly this happens: the program walks back through all steps and applies the local rules. It is one line of code, and now you know what is inside.
+:::
+
+::: example Used two times
+Q: Let $f=xy+y$ at $x=4$, $y=2$. Find both derivatives.
+S: $\frac{\partial f}{\partial x}=y=2$
+S: $y$ is used two times. From $xy$ comes $x=4$, and from $+y$ comes 1.
+S: Add them: $4+1=5$.
+A: 2 and 5.
+:::
+
+::: example A layer
+Q: $W=\begin{pmatrix}1&2\\0&1\end{pmatrix}$, $\mathbf{x}=(1,1)$, and the slopes $\boldsymbol\delta=(2,0)$ come back. Find $\frac{\partial L}{\partial W}$ and $\frac{\partial L}{\partial\mathbf{x}}$.
+S: $\boldsymbol\delta\mathbf{x}^T=\begin{pmatrix}2\times 1&2\times 1\\0\times 1&0\times 1\end{pmatrix}=\begin{pmatrix}2&2\\0&0\end{pmatrix}$
+S: $W^T\boldsymbol\delta=\begin{pmatrix}1&0\\2&1\end{pmatrix}\begin{pmatrix}2\\0\end{pmatrix}=\begin{pmatrix}2\\4\end{pmatrix}$
+A: $\begin{pmatrix}2&2\\0&0\end{pmatrix}$ and $(2,4)$.
+:::
+
+%% diff((p*2*q-1)**2,p).subs({p:3,q:1/2}) == 4
+%% diff((p*2*q-1)**2,q).subs({p:3,q:1/2}) == 24
+%% (3.01*2*0.5-1)**2 == 4.0401
+%% V(2,0)*V(1,1).T == M([2,2],[0,0])
+%% M([1,2],[0,1]).T*V(2,0) == V(2,4)
+
+## Practice
+
+::: practice
+Q: $h=w_1x$, $\hat{y}=w_2h$, $L=(\hat{y}-y)^2$ with $x=1$, $w_1=2$, $w_2=3$, $y=4$. There is no bend.
+A: Loss $L$ || 4 := (6-4)^2
+A: $\frac{\partial L}{\partial w_2}$ || 8 := diff((p*q-4)^2,q).subs({p:2,q:3})
+A: $\frac{\partial L}{\partial w_1}$ || 12 := diff((p*q-4)^2,p).subs({p:2,q:3})
+H: Forward: $h=2$, $\hat{y}=6$. Then $\frac{\partial L}{\partial\hat{y}}=2(6-4)$.
+S: $L=(6-4)^2=4$ and $\frac{\partial L}{\partial\hat{y}}=4$.
+S: For $w_2$: $4\times h=8$. For $w_1$: $4\times w_2\times x=12$.
+
+Q: Let $f=xy+x$ at $x=3$, $y=2$. Find $\frac{\partial f}{\partial x}$.
+A: 3 := 2+1
+H: $x$ is used two times.
+S: From $xy$ comes $y=2$, and from $+x$ comes 1. Together 3.
+W: 2 :: You forgot the second place where $x$ is used.
+
+Q: $W$ has the size $5\times 8$. What is the size of $\frac{\partial L}{\partial W}$?
+A: [x] $5\times 8$ :: Yes. There is one slope for each weight.
+A: [ ] $8\times 5$ :: The gradient has the same shape as the weights.
+A: [ ] $5\times 5$ :: $\boldsymbol\delta$ is $5\times 1$ and $\mathbf{x}^T$ is $1\times 8$.
+S: $(5\times 1)(1\times 8)$ gives $5\times 8$, one slope for each weight.
+
+Q: $W=\begin{pmatrix}2&0\\1&1\end{pmatrix}$ and $\boldsymbol\delta=(1,-1)$. Find $W^T\boldsymbol\delta$.
+A: 1, -1 := list(M([2,0],[1,1]).T*V(1,-1)) !list
+H: First write $W^T=\begin{pmatrix}2&1\\0&1\end{pmatrix}$.
+S: $2-1=1$ and $0-1=-1$.
+
+Q: Why does backpropagation go backward and not forward?
+A: [ ] Because the input is not known :: The input is known before the forward pass.
+A: [x] Because one backward pass gives the slopes for all weights :: Yes. There is one loss but there are many weights.
+A: [ ] Because matrices can only be multiplied from the right :: This is not true.
+S: There is only one output, the loss. Going back from it, every result can be used again for all earlier weights.
+:::
+
+## Common mistakes
+
+::: mistakes
+Overwriting a slope when a value is used two times. => Add both slopes.
+Using $W\boldsymbol\delta$ to go back. => It is $W^T\boldsymbol\delta$. Check the shapes.
+:::
