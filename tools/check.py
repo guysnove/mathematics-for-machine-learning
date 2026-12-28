@@ -1,0 +1,216 @@
+"""Builds the book and stops if anything is wrong. The publishing job runs this file, so a mistake can't go online.
+
+It checks: every sum in every formula, every exercise answer (worked out again by a second program), quiz questions,
+solutions and hints, spelling, wording left over from the video lessons, links, leftover marks, and private data."""
+import glob, html, json, os, re, subprocess, sys
+from collections import Counter
+import sympy as sp
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+ERR, SUMS = [], 0
+def bad(where, what): ERR.append(f"{where}: {what}")
+def read(p): return open(p, encoding="utf-8").read()
+
+# ---------- arithmetic ----------
+def group(s, i):
+    d = 0
+    for j in range(i, len(s)):
+        d += (s[j] == "{") - (s[j] == "}")
+        if d == 0: return s[i + 1:j], j + 1
+    raise ValueError
+def conv(s):
+    """A formula with numbers only -> a sympy expression. Anything else -> ValueError."""
+    s = re.sub(r"\\left|\\right|\\[,;!: ]|\\\$|\\quad", "", s.replace("{,}", ""))
+    s = s.replace(r"\dfrac", r"\frac").replace(r"\tfrac", r"\frac").replace(r"\times", "*").replace(r"\cdot", "*").replace(r"\div", "/").replace(r"\lvert", "|").replace(r"\rvert", "|").replace(r"\pi", "(pi)")
+    s = re.sub(r"(\d+(?:\.\d+)?)\\%", r"(\1/100)", s)
+    s = re.sub(r"(\d+)\.(\d*)\\overline\{(\d+)\}", lambda m: f"({m[1]}+{int(m[2] or 0)}/{10**len(m[2])}+{int(m[3])}/{(10**len(m[3])-1)*10**len(m[2])})", s)
+    while "\\frac" in s:
+        i = s.rindex("\\frac"); a, j = group(s, i + 5); b, k = group(s, j)
+        m = re.search(r"(\d+)\s*$", s[:i])
+        s = (s[:m.start()] + f"({m[1]}+({a})/({b}))" if m else s[:i] + f"(({a})/({b}))") + s[k:]
+    while "\\sqrt" in s:
+        i = s.rindex("\\sqrt"); j = i + 5; n = "2"
+        if s[j] == "[": e = s.index("]", j); n = s[j + 1:e]; j = e + 1
+        a, k = group(s, j); s = s[:i] + f"RT({a};{n})" + s[k:]
+    s = re.sub(r"\|([^|]*)\|", r"Abs(\1)", s); s = re.sub(r"\|([^|]*)\|", r"Abs(\1)", s)
+    s = s.replace("{", "(").replace("}", ")").replace("[", "(").replace("]", ")").replace("^", "**").replace("−", "-").replace(";", ",")
+    s = re.sub(r"\s+", " ", s)
+    if re.search(r"\d \d|\\", s): raise ValueError
+    s = re.sub(r"([\d)])\s*(?=\(|Abs|RT)", r"\1*", s); s = re.sub(r"\)\s*(?=\d)", ")*", s)
+    if re.sub(r"Abs|RT|pi|[\d.+\-*/(), ]", "", s) or not re.search(r"\d", s): raise ValueError
+    try: return sp.sympify(s, rational=True, locals={"RT": lambda a, n: sp.real_root(a, n)})
+    except Exception: raise ValueError
+def value(side):
+    if side.count(":") == 1 and "\\:" not in side: a, b = side.split(":"); return conv(a) / conv(b)
+    return conv(side)
+def chain(tex):
+    """Yields (left, sign, right, true?) for every pair of neighbors that can be worked out."""
+    global SUMS
+    for part in re.split(r"\\\\|\\qquad|&|\\Rightarrow|,\s*\\ |\\text\{[^}]*\}", tex.replace("&=", "=")):
+        bits = re.split(r"(\\approx|\\neq?(?![a-z])|\\leq?(?![a-z])|\\geq?(?![a-z])|=|<|>)", part)
+        for i in range(0, len(bits) - 2, 2):
+            l, op, r = bits[i:i + 3]
+            try: a, b = value(l), value(r)
+            except (ValueError, IndexError): continue
+            SUMS += 1
+            d = sp.N(a - b, 30)
+            if op == "=": ok = abs(d) < 1e-20
+            elif op.startswith(r"\ne"): ok = abs(d) > 1e-20
+            elif op == r"\approx":
+                m = re.search(r"\.(\d+)", r); n = len(m[1]) if m else 0; scale = 1
+                p = re.search(r"10\^\{?(-?\d+)", r); scale = 10.0 ** int(p[1]) if p else 1
+                if r"\%" in r: scale /= 100
+                ok = 0 < abs(d) <= .5000001 * 10.0 ** -n * scale
+            else: ok = bool({"<": d < 0, ">": d > 0}.get(op, d <= 0 if "l" in op else d >= 0))
+            yield l.strip(), op, r.strip(), ok
+def formulas(t):
+    t = t.replace(r"\$", "\u0001")
+    return [m[0].strip("$").replace("\u0001", "") for m in re.finditer(r"\$\$.+?\$\$|\$[^$\n]+?\$", t, re.S)]
+
+# ---------- the source ----------
+VIDEO = r"\b(videos?|watch(ing)?|on (the )?screen|narrat\w+|in this course|this course|the course|slides?|subtitles?|transcripts?|recording|pause here|see you|in the next video|welcome back|let's dive)\b"
+BRIT = r"\b(colour\w*|centre\w*|optimis\w+|regularis\w+|normalis\w+|maximis\w+|minimis\w+|behaviour\w*|metre\w*|litre\w*|favour\w*|labelled|modell\w+|recognis\w+|organis\w+|analys(e|ed|ing)\b|grey|whilst|practise\w*|cancelled|neighbour\w*|maths|programme)\b"
+SECRET = r"[\w.+-]+@[\w-]+\.\w+|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b|sk-[A-Za-z0-9-]{12,}|gh[pousr]_\w{20,}|AKIA\w{16}|C:\\Users"
+OPP = {"\\ne", "\\neq"}
+def prose(t):
+    """The words a reader sees, without formulas, marks and links."""
+    t = re.sub(r"^---\n.*?\n---\n", "", t, flags=re.S); t = t.replace(r"\$", "")
+    t = re.sub(r"\$\$.+?\$\$|\$[^$\n]+?\$", "F", t, flags=re.S); t = re.sub(r"^::: ?(sim|fig) \S+ ?(\{.*\})?", "", t, flags=re.M)
+    t = re.sub(r"^:::.*?( |$)", " ", t, flags=re.M); t = re.sub(r"^A: (?!\[).*$", " ", t, flags=re.M); t = re.sub(r"^W: .*? :: ", "", t, flags=re.M)
+    t = re.sub(r"^[QAHSP]: (\[[x ]\])?", "", t, flags=re.M); t = re.sub(r"\]\([^)]*\)", "] ", t); t = re.sub(r"\[\[[\d.]+\]\]", "L", t)
+    t = re.sub(r"<[^>]+>|\{\{.*?\}\}|\{[^}]*\}|`[^`]*`|https?://\S+", " ", t)
+    return t
+src = sorted(glob.glob("docs/**/*.md", recursive=True)); lessons = [p for p in src if re.search(r"ch\d+/\d+-", p)]
+words = Counter()
+import yaml
+chapters = yaml.safe_load(read("data/chapters.yml")); seen = []
+for p in src:
+    t, n = read(p), os.path.relpath(p, "docs"); w = prose(t); full = re.sub(r"https?://\S+", "", t)
+    if "about" not in n:
+        for m in re.finditer(VIDEO, w, re.I): bad(n, f"sounds like a video: “{w[max(0,m.start()-30):m.end()+20].strip()}”")
+    for m in re.finditer(BRIT, w, re.I): bad(n, f"British spelling: {m[0]}")
+    for m in re.finditer(SECRET, t): bad(n, "looks like private data")
+    for m in re.finditer(r"\b(\w+) \1\b", w):
+        if m[1] not in ("F", "L", "had", "that"): bad(n, f"word twice: {m[0]}")
+    for m in re.finditer(r"\d ?[=+×÷] ?\d|\d - \d", w): bad(n, f"a sum outside a formula: “{w[max(0,m.start()-20):m.end()+15].strip()}”")
+    for m in re.finditer(r"[“”‘’]|\bTODO\b|lorem|\?\?|\w ,|\w \.(?=\s)", w): bad(n, f"check this mark: “{w[max(0,m.start()-20):m.end()+10].strip()}”")
+    for m in re.finditer(r"\b(a) (?=[aeio]\w)|\b(an) (?=[bcdfgjklmnpqrstvwxyz])", w, re.I):
+        nx = w[m.end():m.end() + 6]
+        if not re.match(r"(one|eu|SD|SV|ML|and |or )", nx, re.I) and w[m.start() - 3:m.start()] != "F, ": bad(n, f"a or an: “{m[0]}{nx}”")
+    words.update((x, n) for x in re.findall(r"[A-Za-z][A-Za-z']+", re.sub(r"\b\w+\.\w+\b", " ", w)))
+    wrong = {i for b in re.finditer(r"^::: mistakes\n(.*?)^:::", t, re.S | re.M) for i in range(b.start(1), b.end(1))}
+    for b in re.finditer(r"^::: mistakes\n(.*?)^:::", t, re.S | re.M):
+        for l in b[1].strip().split("\n"):
+            if l.count(" => ") != 1: bad(n, f"mistake line needs one =>: {l}"); continue
+            no, yes = l.split(" => ")
+            got = [c for f in formulas(no) for c in chain(f)]
+            if got and all(c[3] for c in got): bad(n, f"listed as a mistake, but it is true: {no}")
+            for f in formulas(yes):
+                for c in chain(f):
+                    if not c[3]: bad(n, f"wrong sum: {c[0]} {c[1]} {c[2]}")
+    clean = re.sub(r"^::: mistakes\n.*?^:::", "", t, flags=re.S | re.M)
+    for f in formulas(clean):
+        for c in chain(f):
+            if not c[3]: bad(n, f"wrong sum: {c[0]} {c[1]} {c[2]}")
+    if p in lessons:
+        m = re.search(r"ch0?(\d+)/0?(\d+)-", n); key = f"{int(m[1])}.{int(m[2])}"; meta = yaml.safe_load(re.match(r"---\n(.*?)\n---", t, re.S)[1])
+        exam = meta.get("exam")
+        for k in ("title", "idea"):
+            if not meta.get(k): bad(n, f"no {k}")
+        for x in meta.get("needs", []):
+            if str(x) not in seen: bad(n, f"builds on {x}, which does not come before it")
+        for x in re.findall(r"\[\[([\d.]+)\]\]", t):
+            if int(x.split(".")[0]) > len(chapters): bad(n, f"no lesson {x}")
+        seen.append(key)
+        have = lambda k: len(re.findall(rf"^::: {k}", t, re.M))
+        for k, low in ({"exam": 1} if exam else {"sim": 1, "example": 2, "practice": 1, "mistakes": 1, "rule": 1}).items():
+            if have(k) < low: bad(n, f"needs at least {low} x {k}")
+        for w_ in (meta.get("terms") or {}):
+            if not re.search(rf"\*\*{re.escape(w_)}", t, re.I): bad(n, f"the word “{w_}” is not explained in bold in the text")
+for c in chapters:
+    k = sum(1 for s in seen if s.startswith(f"{c['n']}."))
+    if k not in (0, c["lessons"]): bad("chapters.yml", f"chapter {c['n']} has {k} lessons, not {c['lessons']}")
+for s_ in glob.glob("docs/assets/js/*.js") + glob.glob("*.*") + glob.glob("data/*"):
+    if not s_.endswith((".svg",)) and re.search(SECRET, read(s_)): bad(s_, "looks like private data")
+try:
+    from spellchecker import SpellChecker
+    ok = set(read("tools/words-ok.txt").split()); sc = SpellChecker()
+    u = {}
+    for (x, n) in words: u.setdefault(x, n)
+    base = lambda x: re.sub(r"'s$|'$", "", x)
+    for x in u:
+        b = base(x)
+        if b.lower() in ok or b in ok or len(b) < 3: continue
+        if b.lower() not in sc and not (b.endswith("s") and b[:-1].lower() in sc): bad(u[x], f"spelling: {x}")
+except ImportError: print("(spelling not checked: pyspellchecker is not installed)")
+
+# ---------- build ----------
+r = subprocess.run([sys.executable, "-m", "mkdocs", "build", "--strict", "-q"], capture_output=True, text=True)
+if r.returncode:
+    print(r.stdout[-1500:], r.stderr[-3000:]); print("\n".join(ERR)); sys.exit("The book can't be built.")
+
+# ---------- exercises ----------
+ex = json.load(open("tools/answers.json", encoding="utf-8")); ask = []
+L = {"cbrt": lambda x: sp.real_root(x, 3), "Abs": sp.Abs, "C": sp.binomial}
+for e in ex:
+    i, ch, pa = e["id"], e["choices"], e["parts"]
+    if not e["steps"]: bad(i, "no solution")
+    if "##" in e["q"]: bad(i, "a heading inside a question")
+    if ch:
+        if sum(c["ok"] for c in ch) != 1: bad(i, "needs exactly one right choice")
+        if len({c["text"].strip().lower() for c in ch}) != len(ch) or len(ch) < 3: bad(i, "choices repeat, or fewer than 3")
+        for c in ch:
+            if len(c["why"].split()) < 3: bad(i, f"no explanation for the choice “{c['text']}”")
+    for p in pa:
+        k = " ".join(f[1:] for f in p["flags"] if not f.startswith(("!u", "!~"))); tol = next((f[2:] for f in p["flags"] if f.startswith("!~")), "")
+        unit = next((f[2:].replace("_", " ") for f in p["flags"] if f.startswith("!u")), "")
+        ask.append([i, p["answer"].split("|")[0] if "text" in k else p["answer"], p["answer"], k, tol, unit, True])
+        if "text" in k: continue
+        if not p["check"]: bad(i, f"answer {p['answer']} has no second calculation"); continue
+        sep = ":" if "ratio" in k else "," if "list" in k or "set" in k else None
+        A = p["answer"].split(sep) if sep else [p["answer"]]; B = p["check"].split(sep) if sep and "[" not in p["check"] else [p["check"]]
+        if len(B) == 1 and sep: B = [str(x) for x in sp.sympify(p["check"], rational=True, locals=L)]
+        fix = lambda s: sp.sympify(re.sub(r"^(-?)(\d+) (\d+)/(\d+)$", r"\1(\2+\3/\4)", s.strip()).replace("^", "**").replace("%", "/100"), rational=True, locals=L)
+        try:
+            a, b = [fix(x) for x in A], [fix(x) for x in B]
+            if "ratio" in k: a, b = [a[0] / x for x in a], [b[0] / x for x in b]
+            good = len(a) == len(b) and all(abs(sp.N(x - y, 20)) <= (float(tol) if tol else 1e-15) if not (x - y).free_symbols else sp.simplify(x - y) == 0 for x, y in zip(a, b))
+        except Exception as q: good = False; print(i, q)
+        if not good: bad(i, f"answer {p['answer']} is not equal to {p['check']}")
+    if pa and not e["hint"] and not i.startswith("exam") and not re.search(r"-25-", i) and not any("P" == x for x in e): 
+        l = next((x for x in lessons if re.search(rf"ch0?{i.split('-')[0]}/0?{int(i.split('-')[1])}-", x)), "") if i[0] != "p" else ""
+        if l and "exam: true" not in read(l): bad(i, "no hint")
+    for w in e["wrong"]:
+        for p in pa[:1]: ask.append([i, w, p["answer"], "", "", "", False])
+js = """const A=require('./docs/assets/js/answer.js');const q=JSON.parse(require('fs').readFileSync(0));
+console.log(JSON.stringify(q.map(x=>A.check(x[1],x[2],x[3],x[4],x[5]).ok===x[6]&&!A.check('',x[2],x[3],x[4],x[5]).ok&&!isNaN(x[6]?0:A.value(x[1])))))"""
+res = json.loads(subprocess.run(["node", "-e", js], input=json.dumps(ask), capture_output=True, text=True, check=True).stdout)
+for q, good in zip(ask, res):
+    if not good: bad(q[0], f"the page would {'refuse the right' if q[6] else 'accept or not read the wrong'} answer {q[1]}")
+
+# ---------- the finished pages ----------
+sims = set(re.findall(r"^SIMS\.(\w+)", "\n".join(read(f) for f in glob.glob("docs/assets/js/*.js")), re.M)); ids = {}
+pages = [p for p in glob.glob("site/**/*.html", recursive=True) if not p.endswith("404.html")]
+for p in pages: ids[os.path.normpath(p)] = re.findall(r'\sid="([^"]+)"', read(p))
+for p in pages:
+    h = read(p); n = os.path.relpath(p, "site"); m = h[h.index("<article"):h.index("</article>")] if "<article" in h else h
+    for k, c in Counter(ids[os.path.normpath(p)]).items():
+        if c > 1 and not k.startswith("__"): bad(n, f"the id {k} is used {c} times")
+    for s in re.findall(r'data-sim="(\w+)"', m):
+        if s not in sims: bad(n, f"no experiment called {s}")
+    for i in re.findall(r"<img [^>]*>", m):
+        if not re.search(r'alt="[^"]+"', i): bad(n, "a picture without a description")
+    for u in re.findall(r'(?:href|src)="([^"]+)"', h):
+        u = html.unescape(u)
+        if re.match(r"(https?:|mailto:|data:|javascript:)", u): continue
+        path, _, a = u.partition("#"); path = path.split("?")[0]
+        f = os.path.normpath(os.path.join("site", path[len("/mathematics-for-machine-learning/"):]) if path.startswith("/") else os.path.join(os.path.dirname(p), path)) if path else os.path.normpath(p)
+        if os.path.isdir(f): f = os.path.join(f, "index.html")
+        if not os.path.exists(f): bad(n, f"broken link: {u}")
+        elif a and f in ids and a not in ids[f] and not a.startswith("__"): bad(n, f"broken anchor: {u}")
+    v = re.sub(r"<(script|style|annotation|code|textarea)\b.*?</\1>|<[^>]+>", " ", re.sub(r'<span class="katex-html".*?(?=</span></span></span>)', " ", m), flags=re.S); v = html.unescape(v)
+    for x in re.finditer(r"\{\{|\}\}|\*\*|:::|MATHX|BLOCKX|\[\[|\]\]|^#+ |\bundefined\b|\bNaN\b|:=|\|\||(?<!\S)!(u|~)", v): bad(n, f"leftover mark: “{v[max(0,x.start()-25):x.end()+25].strip()}”")
+if ERR:
+    print("\n".join(ERR)); sys.exit(f"\n{len(ERR)} problems. The book is not published.")
+print(f"All good: {len(pages)} pages, {len(seen)} lessons, {len(ex)} exercises, {len(ask)} answers tried, {SUMS} sums worked out again.")

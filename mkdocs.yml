@@ -1,0 +1,43 @@
+site_name: "Mathematics for Machine Learning: From Arithmetic to Optimization"
+site_description: "A free interactive book. Start with counting, finish with the mathematics that trains a machine learning model. Every lesson has something to move, and exercises that check your answer."
+site_author: Guysnove
+# Change these lines if you use another GitHub name or repository name.
+site_url: https://guysnove.github.io/mathematics-for-machine-learning/
+repo_url: https://github.com/guysnove/mathematics-for-machine-learning
+repo_name: guysnove/mathematics-for-machine-learning
+edit_uri: ""
+
+theme:
+  name: material
+  font: false
+  icon: { logo: material/function-variant }
+  favicon: assets/icon.svg
+  features: [navigation.tabs, navigation.tabs.sticky, navigation.prune, navigation.top, navigation.footer, navigation.indexes, search.suggest, search.highlight, toc.follow]
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: Switch to dark }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-sunny, name: Switch to light }
+
+hooks: [hooks.py]
+extra_css: [assets/katex/katex.min.css, assets/css/book.css]
+extra_javascript: [assets/katex/katex.min.js, assets/js/answer.js, assets/js/book.js, assets/js/kit.js, assets/js/sims-1.js]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - smarty
+  - toc: { permalink: false, toc_depth: 2 }
+
+plugins:
+  - search
+
+# The menu is made by hooks.py from the lesson files, so it can never point to a page that doesn't exist.
