@@ -67,12 +67,13 @@
       return { ok: false, msg: eq(srt(a), srt(b)) ? "These are the right numbers. Check the order." : "" };
     }
     if (has("expr")) {
-      const ps = [0.37, 1.61, 2.3, -0.83, 3.7, -1.9]; let used = 0;
+      const ps = [0.37, 1.61, 2.3, -0.83, 3.7, -1.9]; let used = 0, r = 0;   // scale: 20-2x-2y <= 0 says the same as 10-x-y <= 0
       for (let k = 0; k < ps.length; k++) {
         const v = {}; "abcdfghijklmnopqrstuvwxyz".split("").forEach((c, j) => v[c] = ps[k] + j * 0.013 * (k + 1));
         const x = parse(String(typed).replace(/^[a-z](\([a-z]\))?\s*=\s*/i, ""), v), y = parse(want, v);
         if (isNaN(y)) continue; if (isNaN(x)) return { ok: false, msg: "I can’t read this. Write it like 2x + 3 or x^2." };
-        used++; if (Math.abs(x - y) > 1e-7 * Math.max(1, Math.abs(y))) return { ok: false, msg: "" };
+        used++; if (has("scale") && Math.abs(y) > 1e-6) { r = r || x / y; if (Math.abs(x - r * y) > 1e-7 * Math.max(1, Math.abs(x))) return { ok: false, msg: "" }; if (r < 0) return { ok: false, msg: "Check the signs. This describes the other side of the fence." }; if (!(r > 1e-9)) return { ok: false, msg: "" }; continue; }
+        if (Math.abs(x - y) > 1e-7 * Math.max(1, Math.abs(y))) return { ok: false, msg: "" };
       }
       if (used > 1 && has("expanded")) {   // brackets gone and like terms together: not more terms or numbers than in the answer
         const size = s => { const c = clean(s).replace(/^[a-z]\s*=\s*/, "").replace(/\s/g, "").replace(/\^\((\d+)\)/g, "^$1").replace(/^[-+]/, ""); return [c.split(/[-+]/).length, (c.match(/\d+\.?\d*/g) || []).filter(x => x !== "1").length, /[()]/.test(c) ? 1 : 0]; }, a = size(typed), b = size(want);

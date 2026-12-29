@@ -17,7 +17,15 @@ Four points are given: $(0,1)$, $(1,1)$, $(2,3)$ and $(3,3)$. Two models want to
 - **A line.** The best one is $\hat{y}=0.8+0.8x$. It misses every point a little. The squared errors are 0.04, 0.36, 0.36 and 0.04, and their mean is 0.2.
 - **A curve of degree 3.** It has four numbers to choose, one for each point. So it can hit all four exactly: $\hat{y}=1-\frac{7}{3}x+3x^2-\frac{2}{3}x^3$. Its error is 0.
 
-Is the curve the better model? Ask both about $x=4$. The line says $0.8+3.2=4$. The curve says $1-\frac{28}{3}+48-\frac{128}{3}=-3$. The points went up, and the curve suddenly dives down. It has learned the accidents of the four points by heart. This is **overfitting**. Look at its weights too: $-\frac{7}{3}$, 3 and $-\frac{2}{3}$. They are larger than the one weight of the line, and they fight against each other.
+Is the curve the better model? You can only find out with a point that neither of them has seen. Here is one: $(4,5)$. Ask both about $x=4$.
+
+| | Line | Curve |
+|---|---|---|
+| Mean squared error on the four old points | 0.2 | 0 |
+| Answer for $x=4$ | $0.8+3.2=4$ | $1-\frac{28}{3}+48-\frac{128}{3}=-3$ |
+| Squared error on the new point | $(4-5)^2=1$ | $(-3-5)^2=64$ |
+
+The curve is perfect on the old points and far off on the new one. It has learned the accidents of the four points by heart. This is **overfitting**. (One new point is only a hint. In practice you test with many.) Look at its weights too: $-\frac{7}{3}$, 3 and $-\frac{2}{3}$. They are larger than the one weight of the line, and they fight against each other.
 
 ::: sim overfit
 Fit the old points, or the new ones?

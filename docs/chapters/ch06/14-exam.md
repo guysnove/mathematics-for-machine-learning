@@ -1,6 +1,6 @@
 ---
 title: Final Exam
-idea: 22 questions, 88 points. The last exam of the book.
+idea: 23 questions, 94 points. The last exam of the book.
 needs: ["6.13"]
 exam: true
 ---
@@ -46,7 +46,7 @@ A: 4 := 8-0.25*16
 S: $8-0.25\times 16=4$. See [[6.6]].
 P: 2
 
-Q: The Hessian of a bowl has the eigenvalues 1 and 4. Which fixed learning rate is the best one?
+Q: The Hessian of a bowl has the eigenvalues 1 and 4. Which fixed learning rate is the best one for the worst start?
 A: 0.4 := 2/(1+4)
 S: $\frac{2}{1+4}=0.4$. See [[6.7]].
 P: 2
@@ -116,6 +116,18 @@ Q: Find the largest value of $x+y$ under the condition $x^2+4y^2=5$.
 A: 2.5 := 2+1/2
 S: $(1,1)=\lambda(2x,8y)$, so $x=4y$. Then $20y^2=5$ and $y=0.5$, $x=2$. The value is 2.5. See [[6.10]].
 P: 5
+
+Q: Make $f=(x-4)^2+(y-3)^2$ as small as possible, if $x+y$ may be at most 5. Write the condition as $g=x+y-5\le 0$. Then check your point with all four KKT tests.
+A: Best point || 3, 2 := list(M([1,-1],[1,1]).inv()*V(1,5)) !list
+A: $g$ at this point || 0 := 3+2-5
+A: $\nabla f$ at this point || -2, -2 := [2*(3-4),2*(2-3)] !list
+A: $\lambda$ || 2 := -2*(3-4)
+S: Without the fence, the best point is $(4,3)$. But $4+3=7$ is more than 5, so you must stand at the fence: $x+y=5$.
+S: Balance: $2(x-4)+\lambda=0$ and $2(y-3)+\lambda=0$. So $x-4=y-3$, which gives $x=y+1$. With $x+y=5$ you get $(3,2)$.
+S: Test 1, allowed: $g=3+2-5=0$. Test 2, the fence only pushes: $\lambda=-2(3-4)=2\ge 0$.
+S: Test 3, balance: $\nabla f=(-2,-2)$ and $\lambda\nabla g=2(1,1)=(2,2)$. The sum is $(0,0)$. Test 4: $\lambda\cdot g=2\times 0=0$.
+S: All four tests are passed, and $f$ and $g$ are convex. So $(3,2)$ is the best allowed point. See [[6.11]].
+P: 6
 :::
 
 ## Part C: train a model

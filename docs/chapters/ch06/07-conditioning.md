@@ -34,7 +34,7 @@ Blue is the size of the factor in the flat direction, pink in the steep directio
 Take a bowl with a fixed Hessian $H$ that is positive definite. Its smallest eigenvalue is $\lambda_{\min}$ and its largest is $\lambda_{\max}$. Use the same $\eta$ in every step.
 
 - Gradient descent converges to the bottom from every start exactly when $0<\eta<\frac{2}{\lambda_{\max}}$.
-- The best choice is $\eta=\frac{2}{\lambda_{\min}+\lambda_{\max}}$.
+- The best choice is $\eta=\frac{2}{\lambda_{\min}+\lambda_{\max}}$. Best means: best for the worst start. It makes the largest factor as small as possible.
 - With this choice, every step multiplies the distance to the bottom by at most
 $$\frac{\kappa-1}{\kappa+1}\qquad\text{with}\qquad\kappa=\frac{\lambda_{\max}}{\lambda_{\min}}$$
 :::
@@ -42,6 +42,8 @@ $$\frac{\kappa-1}{\kappa+1}\qquad\text{with}\qquad\kappa=\frac{\lambda_{\max}}{\
 This number is the **contraction factor**. The number $\kappa$ (kappa) is the condition number of $H$. You know it from [[5.18]] as the largest singular value divided by the smallest. For a symmetric positive definite matrix, the singular values are the eigenvalues.
 
 For the bowl above: $\lambda_{\min}=1$, $\lambda_{\max}=9$ and $\kappa=9$. The step must stay below $\frac{2}{9}\approx 0.22$, the best one is $\frac{2}{10}=0.2$, and the contraction factor is $\frac{8}{10}=0.8$.
+
+Why "for the worst start"? From a lucky start, another step can be faster. If you stand at $(0,1)$, the step $\eta=\frac{1}{9}$ takes you to the bottom at once, because $1-9\times\frac{1}{9}=0$. But from $(1,0)$ the same step has the factor $\frac{8}{9}$, and that is slower than 0.8. You don't know where you stand, so you choose the step that is safe for every start. In this lesson, "best" always means this.
 
 ::: why where the best step comes from
 **The factors.** Let $\mathbf{e}$ be the arrow from the bottom to your point. For a bowl with the Hessian $H$, the gradient is $H\mathbf{e}$. So one step gives $\mathbf{e}_{\text{new}}=\mathbf{e}-\eta H\mathbf{e}$. Now write $\mathbf{e}$ as a mix of eigenvectors of $H$. The part with the eigenvalue $\lambda$ gets the factor $1-\eta\lambda$. So every bowl works like the simple one above, also if it lies at an angle. (The eigenvectors stand at right angles, because $H$ is symmetric. So if every part shrinks at least by some factor, the whole length does too.)

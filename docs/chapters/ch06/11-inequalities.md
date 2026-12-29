@@ -19,6 +19,8 @@ A ball rolls downhill in a meadow with a fence. Where does it stop? There are on
 
 A condition with $\le$ or $\ge$ is an **inequality constraint**. We always write it as $g\le 0$. For example, $x+y\le 6$ becomes $g=x+y-6\le 0$, and $x\ge 2$ becomes $g=2-x\le 0$. If the point lies exactly on the border, $g=0$, the constraint is **active**.
 
+So $g$ tells you how much room is left. Take $g=x+y-6$. At $(2,3)$ it is $-1$: you have used 5 of 6, and 1 is left. At $(4,3)$ it is $+1$: you are 1 over the limit. (This is not always the distance in the picture. The point $(0,0)$ has $g=-6$, but the way to the line $x+y=6$ is $\frac{6}{\sqrt{2}}\approx 4.24$ long.)
+
 ::: sim fence
 Move the wish, move the fence
 The yellow point is where you would like to be. The shaded area behind the pink fence is forbidden. The green point is the best allowed place. When does the fence push? When does it play no role?
@@ -77,7 +79,7 @@ W: 5 :: This is the best place without the fence. But 5 is not allowed.
 
 ## The price of the fence
 
-As in [[6.10]], $\lambda$ is a price. Move the fence a little to the outside, and the best value of $f$ falls by about $\lambda$ times this distance. In the last question, $\lambda=4$. With $x\le 3.1$ the best value is $(3.1-5)^2=3.61$ instead of 4. It falls by 0.39, which is about $4\times 0.1$. If $\lambda=0$, moving the fence outward brings nothing.
+As in [[6.10]], $\lambda$ is a price. Allow a little more, $g\le t$ instead of $g\le 0$, with a small $t>0$. Then the best value of $f$ falls by about $\lambda\cdot t$. So $\lambda$ says how much a looser limit is worth. In the last question, $\lambda=4$. With $x\le 3.1$, which means $t=0.1$, the best value is $(3.1-5)^2=3.61$ instead of 4. It falls by 0.39, which is about $4\times 0.1$. If $\lambda=0$, moving the fence outward brings nothing.
 
 ## Worked examples
 
@@ -138,9 +140,10 @@ S: 2 is allowed. So $x=2$, and the fence has no force: $\lambda=0$.
 W: 1 :: You went to the fence. But nobody pushes you there: $x=2$ is allowed and better.
 
 Q: Write $x+y\ge 10$ in the form $g\le 0$. What is $g$?
-A: 10-x-y := 10-x-y !expr
+A: 10-x-y := 10-x-y !expr !scale
 H: Bring everything to the side where it becomes "at most 0".
 S: $x+y\ge 10$ means $0\ge 10-x-y$. So $g=10-x-y$. (With $x+y-10$ the test $g\le 0$ would mean $x+y\le 10$, the wrong side.)
+S: A positive multiple, such as $20-2x-2y$, describes the same side of the same fence. It is right too. (Only $\lambda$ would change with it.)
 
 Q: Find the point with the smallest $(x-3)^2+(y-3)^2$, if $x+y\le 4$.
 A: Point || 2, 2 := list(solve([2*(x-3)+lam,2*(y-3)+lam,x+y-4],[x,y,lam]).values())[0:2] !list
@@ -177,17 +180,19 @@ Forgetting the sign of $\lambda$. => For a minimum with $g\le 0$, $\lambda$ must
 ## On your own
 
 ::: own
-Q: You have two exams. With $x$ hours for mathematics and $y$ hours for a language, you gain $12x-x^2+8y-y^2$ points in all. You have at most 6 hours. How do you share them? How many points do you gain? What is one more hour worth to you, roughly? And what would you do with 12 hours?
+Q: You have two exams. With $x$ hours for mathematics and $y$ hours for a language, you gain $12x-x^2+8y-y^2$ points in all. You have at most 6 hours. How do you share them? How many points do you gain? How much is one more hour worth, if you estimate it with $\lambda$? How many points do you really gain if you have 7 hours instead of 6? And what would you do with 12 hours?
 A: x with 6 hours || 4 := solve([12-2*x-lam,8-2*y-lam,x+y-6],[x,y,lam])[x]
 A: y with 6 hours || 2 := solve([12-2*x-lam,8-2*y-lam,x+y-6],[x,y,lam])[y]
 A: points || 44 := 12*4-16+8*2-4
-A: value of one more hour || 4 := 12-2*4
+A: one more hour, estimate with lambda || 4 := 12-2*4
+A: one more hour, exact gain || 3.5 := 12*9/2-(9/2)^2+8*5/2-(5/2)^2-44
 A: x with 12 hours || 6 := solve(12-2*x,x)[0]
 A: y with 12 hours || 4 := solve(8-2*y,y)[0]
 S: The largest gain is the smallest value of $f=x^2-12x+y^2-8y$. The condition is $g=x+y-6\le 0$.
 S: Without the fence: $2x-12=0$ and $2y-8=0$, so $(6,4)$. That needs 10 hours, too many.
 S: At the fence: $2x-12+\lambda=0$ and $2y-8+\lambda=0$. Subtract: $2x-2y=4$, so $x=y+2$. With $x+y=6$ you get $x=4$ and $y=2$.
-S: The gain is $48-16+16-4=44$ points, and $\lambda=12-8=4$. So one more hour brings about 4 points. (Exactly it is 3.5, because the price falls on the way.)
+S: The gain is $48-16+16-4=44$ points, and $\lambda=12-8=4$. So the estimate for one more hour is 4 points.
+S: Exactly: with 7 hours, $x=y+2$ and $x+y=7$ give $x=4.5$ and $y=2.5$. The gain is $54-20.25+20-6.25=47.5$ points, so you really win $47.5-44=3.5$. It is less than 4, because the price $\lambda$ falls on the way.
 S: With 12 hours, $(6,4)$ is allowed. You use 10 hours, $\lambda=0$, and you go to sleep.
 :::
 
@@ -197,7 +202,7 @@ S: With 12 hours, $(6,4)$ is allowed. You use 10 hours, $\lambda=0$, and you go 
 
 ::: tell
 Q: Explain the rule $\lambda\cdot g=0$ with a ball and a fence. Why must one of the two numbers be 0?
-S: $g$ says how far you are from the fence. It is 0 exactly at the fence. $\lambda$ says how hard the fence pushes.
+S: $g$ says how much room is left. It is negative inside, and 0 exactly at the fence. $\lambda$ says how hard the fence pushes, or how much a looser limit is worth.
 S: If the ball lies inside the meadow, it does not touch the fence. So the fence can't push, and $\lambda=0$.
 S: If the fence pushes, the ball must touch it. So $g=0$. (Both can be 0 at once: the lowest point lies exactly on the border.)
 :::

@@ -59,7 +59,7 @@ A block starts with `:::` and a name, and ends with `:::`.
 | `::: rule TITLE`, `::: note TITLE` | a rule, a remark |
 | `::: mistakes` | wrong and right, with ` => ` between them |
 
-Inside an exercise: `Q:` question, `A:` answer, `H:` hint, `S:` one step of the solution, `W:` a typical wrong answer and what to say about it, `P:` points. An answer looks like `A: 3/4 := 18/24 !simplest`. (`!simplest` asks for the simplest form, `!fraction` takes any fraction with the right value, `!decimal` wants a decimal number. The question must say so too.) After `:=` stands a second calculation, which the checker compares with the answer.
+Inside an exercise: `Q:` question, `A:` answer, `H:` hint, `S:` one step of the solution, `W:` a typical wrong answer and what to say about it, `P:` points. An answer looks like `A: 3/4 := 18/24 !simplest`. (`!simplest` asks for the simplest form, `!fraction` takes any fraction with the right value, `!decimal` wants a decimal number, `!expr !scale` also takes positive multiples of an expression. The question must say so too.) After `:=` stands a second calculation, which the checker compares with the answer.
 
 ## Thanks
 
