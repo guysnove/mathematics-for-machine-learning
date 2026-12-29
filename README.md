@@ -14,8 +14,8 @@ Every lesson has the same ten steps: a question, what you need first, the idea, 
 | 2. Algebra | 16 | yes |
 | 3. Sets and Logic | 15 | yes |
 | 4. Calculus | 19 | yes |
-| 5. Linear Algebra | 23 | yes |
-| 6. Optimization for Machine Learning | 12 | yes |
+| 5. Linear Algebra | 24 | yes |
+| 6. Optimization for Machine Learning | 14 | yes |
 
 ## Build it on your computer
 

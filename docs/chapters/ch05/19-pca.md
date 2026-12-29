@@ -1,7 +1,7 @@
 ---
 title: Principal Component Analysis
 idea: Find the direction in which your data vary most. Keep it, and drop the directions in which almost nothing happens.
-needs: ["5.17", "5.16", "5.13"]
+needs: ["5.18", "5.17", "5.13"]
 terms:
   principal component analysis: "PCA: describe data with a few new directions that keep as much of the variance as possible."
   principal component: "One of the new directions: an eigenvector of the covariance matrix. The first one has the largest variance."
@@ -23,7 +23,7 @@ Is there one number for each student that says almost as much as these two?
 
 **Step 1: center.** The means are 5 and 4. Take them away: $(4,2)$, $(-4,-2)$, $(-1,2)$, $(1,-2)$.
 
-**Step 2: covariance matrix** ([[5.16]]). The variances are $\frac{16+16+1+1}{4}=8.5$ and $\frac{4+4+4+4}{4}=4$. The covariance is $\frac{8+8-2-2}{4}=3$.
+**Step 2: covariance matrix** ([[5.17]]). The variances are $\frac{16+16+1+1}{4}=8.5$ and $\frac{4+4+4+4}{4}=4$. The covariance is $\frac{8+8-2-2}{4}=3$.
 
 $$\Sigma=\begin{pmatrix}8.5&3\\3&4\end{pmatrix}$$
 
@@ -56,7 +56,7 @@ $$\text{distance}^2=\text{shadow}^2+\text{lost}^2$$
 The distance does not change when you turn the line. So when the shadow grows, the lost part must shrink.
 :::
 
-And why is the best direction an eigenvector? For a direction $\mathbf{u}$ of length 1, the variance of the shadow is $\mathbf{u}^T\Sigma\,\mathbf{u}$. The largest value it can have is the largest eigenvalue, in the direction of its eigenvector. You will find the proof in [[6.9]].
+And why is the best direction an eigenvector? For a direction $\mathbf{u}$ of length 1, the variance of the shadow is $\mathbf{u}^T\Sigma\,\mathbf{u}$. The largest value it can have is the largest eigenvalue, in the direction of its eigenvector. You will find the proof in [[6.10]].
 
 ## Scores, and the way back
 
@@ -128,7 +128,7 @@ A: The direction is about $(0.60,0.80)$, and it keeps about 97% of the variance.
 ## In machine learning
 
 ::: note
-Programs do not build the covariance matrix for large data. They use the SVD of the centered table $X$ ([[5.17]]). The columns of $V$ are the principal components, and each eigenvalue is $\frac{\sigma^2}{n}$. Many programs divide by $n-1$ instead of $n$. This changes the eigenvalues a little, but not the directions and not the percentages.
+Programs do not build the covariance matrix for large data. They use the SVD of the centered table $X$ ([[5.18]]). The columns of $V$ are the principal components, and each eigenvalue is $\frac{\sigma^2}{n}$. Many programs divide by $n-1$ instead of $n$. This changes the eigenvalues a little, but not the directions and not the percentages.
 :::
 
 ## Practice

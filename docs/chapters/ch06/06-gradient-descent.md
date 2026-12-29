@@ -1,7 +1,7 @@
 ---
 title: Gradient Descent
 idea: Step against the gradient, again and again. The size of the step decides everything.
-needs: ["6.5", "5.20"]
+needs: ["6.5", "5.21"]
 terms:
   gradient descent: "Repeat: new w = old w − η · gradient."
   learning rate: "The number η that sets how large each step is."
@@ -64,7 +64,7 @@ A long, narrow valley
 Start with η = 0.2 and take ten steps. The path jumps from side to side. Then set momentum to 0.7 and compare. What happens for η = 0.26?
 :::
 
-Two things help. **Scale the features**, so that all directions are about equally steep. (These are the z-scores from [[5.1]].) And use **momentum**: like a heavy ball, the step remembers the steps before it. Jumps from side to side cancel. Movement along the valley adds up.
+Two things help. **Scale the features**, so that all directions are about equally steep. (These are the z-scores from [[5.1]].) And use **momentum**: like a heavy ball, the step remembers the steps before it. Jumps from side to side cancel. Movement along the valley adds up. How much a narrow valley really costs is the subject of [[6.7]].
 
 ## Fit a line with it
 
@@ -104,7 +104,7 @@ A: $(1.25,1.25)$. The loss fell from 5 to 0.625 and then to about 0.16. The best
 ## In machine learning
 
 ::: note
-In practice, nobody knows the best learning rate before the training. You try some, for example 0.1, 0.01, 0.001, and look at the loss. If it explodes, $\eta$ is probably too large. If it hardly moves, $\eta$ may be too small. (Also check that you really go against the gradient.) Popular methods such as Adam ([[6.8]]) adjust the step for each weight on their own.
+In practice, nobody knows the best learning rate before the training. You try some, for example 0.1, 0.01, 0.001, and look at the loss. If it explodes, $\eta$ is probably too large. If it hardly moves, $\eta$ may be too small. (Also check that you really go against the gradient.) Popular methods such as Adam ([[6.9]]) adjust the step for each weight on their own.
 :::
 
 ## Practice

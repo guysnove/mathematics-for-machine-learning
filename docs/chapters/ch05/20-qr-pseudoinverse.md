@@ -1,7 +1,7 @@
 ---
 title: QR and the Pseudo-Inverse
 idea: Two safe ways to a best answer. One turns the problem into a staircase, the other one works even when no inverse exists.
-needs: ["5.17", "5.13", "5.6"]
+needs: ["5.18", "5.13", "5.6"]
 terms:
   QR decomposition: "A = QR: Q has orthonormal columns, and R is a triangular matrix."
   pseudo-inverse: "A⁺, a replacement for the inverse that exists for every matrix. It gives the shortest of the best answers."
@@ -48,7 +48,7 @@ $$R^TQ^TQR\,\mathbf{b}=R^TQ^T\mathbf{y}$$
 In the middle, $Q^TQ=I$ cancels, and $R^TR\,\mathbf{b}=R^TQ^T\mathbf{y}$ is left. The columns of $X$ are independent, so $R$ has no 0 on its diagonal. Then $R^T$ has an inverse, and you may remove it from both sides. What stays is $R\,\mathbf{b}=Q^T\mathbf{y}$.
 :::
 
-Why is it safer? The condition number from [[5.17]] says how much small errors can grow. If it is 1,000 for $X$, it is $1000^2=1{,}000{,}000$ for $X^TX$. The QR way never builds $X^TX$.
+Why is it safer? The condition number from [[5.18]] says how much small errors can grow. If it is 1,000 for $X$, it is $1000^2=1{,}000{,}000$ for $X^TX$. The QR way never builds $X^TX$.
 
 ::: ask
 Q: You have $R=\begin{pmatrix}2&1\\0&3\end{pmatrix}$ and $Q^T\mathbf{y}=(5,9)$. Find $\mathbf{b}$.
@@ -120,7 +120,7 @@ A: $A^+=\frac{1}{9}\begin{pmatrix}1&2&2\end{pmatrix}$ and $x=1$.
 ## In machine learning
 
 ::: note
-In Python, `lstsq(A, b)` from NumPy gives you the best answer, and it works with the SVD. Many large neural networks have more weights than data points. Then there are often endlessly many settings that fit the data equally well. Which one you get matters a lot. "Prefer the small one" is the same idea as regularization in [[6.10]].
+In Python, `lstsq(A, b)` from NumPy gives you the best answer, and it works with the SVD. Many large neural networks have more weights than data points. Then there are often endlessly many settings that fit the data equally well. Which one you get matters a lot. "Prefer the small one" is the same idea as regularization in [[6.12]].
 :::
 
 ## Practice

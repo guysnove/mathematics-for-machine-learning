@@ -4,7 +4,7 @@ import glob, json, os, re, sys
 from playwright.sync_api import sync_playwright
 U = sys.argv[1]; ONLY = sys.argv[2] if len(sys.argv) > 2 else ""; ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); bad = []
 ex = {e["id"]: e for e in json.load(open(f"{ROOT}/tools/answers.json", encoding="utf-8"))}
-pages = sorted(os.path.relpath(os.path.dirname(p), f"{ROOT}/site") for p in glob.glob(f"{ROOT}/site/**/index.html", recursive=True))
+pages = sorted(os.path.relpath(os.path.dirname(p), f"{ROOT}/site") for p in glob.glob(f"{ROOT}/site/**/index.html", recursive=True) if "http-equiv=\"refresh\"" not in open(p, encoding="utf-8").read())
 if ONLY: pages = [q for q in pages if ONLY in q]
 SIM = r"""() => { const bad=[]; const look=(s,w)=>{ const t=s.txt.textContent; if(/NaN|undefined|Infinity|span|class|object/.test(t)||/\$/.test(t.replace(/\$\d/g,''))) bad.push(w+': '+t.slice(0,120)); if(s.txt.querySelector('.katex-error')) bad.push(w+': formula error '+s.txt.querySelector('.katex-error').title);
  const H=s.svg.clientHeight,W=s.svg.clientWidth; s.svg.querySelectorAll('text:not([transform])').forEach(e=>{const b=e.getBBox(); if(b.width&&(b.x<-1||b.x+b.width>W+1||b.y<-2||b.y+b.height>H+4)) bad.push(w+': text outside: '+e.textContent+' '+[b.x|0,b.y|0,b.width|0].join(','))}); if(/NaN/.test(s.svg.innerHTML)) bad.push(w+': NaN in drawing')};

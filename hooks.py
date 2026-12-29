@@ -39,7 +39,7 @@ def on_config(config):
         ls = [l for l in LESSONS if l["ch"] == c["n"]]
         if not ls: continue
         book.append({f"{c['n']}. {c['title']}": [f"chapters/ch{c['n']:02d}/index.md"] + [{f"{l['ch']}.{l['n']} {l['title']}": l["src"]} for l in ls]})
-    nav += [{"The book": book}, {"Learning graph": "learning-graph.md"}, {"Experiments": "experiments.md"}, {"Words": "words.md"}, {"About": "about.md"}]
+    nav += [{"The book": book}, {"Learning graph": "learning-graph.md"}, {"Experiments": "experiments.md"}, {"Words": "words.md"}, {"Read next": "next.md"}, {"About": "about.md"}]
     config["nav"] = nav
     TOK.clear(); ANSWERS.clear(); SIMSEEN.clear()
     return config
@@ -266,5 +266,16 @@ def on_page_content(h, page, config, files):
     return f'<div class="page{" mid" if page.file.src_path in ("index.md", "about.md") else ""}">{h}</div>'
 
 
+# Lessons that got a new number when others were added before them: the old address leads to the new one.
+MOVED = {"ch05": {"16-positive-definite": 17, "17-svd": 18, "18-pca": 19, "19-qr-pseudoinverse": 20, "20-matrix-calculus": 21, "21-tensors": 22, "22-review": 23, "23-exam": 24},
+         "ch06": {"07-stochastic": 8, "08-adam": 9, "09-lagrange": 10, "10-regularization": 12, "11-review": 13, "12-exam": 14}}
+
+
 def on_post_build(config):
+    for c, m in MOVED.items():
+        for old, n in m.items():
+            new = f"{n:02d}{old[2:]}"
+            assert os.path.exists(f"{config['site_dir']}/chapters/{c}/{new}/index.html"), new
+            os.makedirs(f"{config['site_dir']}/chapters/{c}/{old}", exist_ok=True)
+            open(f"{config['site_dir']}/chapters/{c}/{old}/index.html", "w", encoding="utf-8").write(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>This lesson has moved</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../{new}/"><p>This lesson has moved: <a href="../{new}/">go to the lesson</a></p></html>')
     json.dump(ANSWERS, open(f"{ROOT}/tools/answers.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)

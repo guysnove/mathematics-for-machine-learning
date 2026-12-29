@@ -1,7 +1,7 @@
 ---
 title: Final Exam
-idea: 20 questions, 84 points. The last exam of the book.
-needs: ["6.11"]
+idea: 22 questions, 88 points. The last exam of the book.
+needs: ["6.13"]
 exam: true
 ---
 This is the last exam. Take paper, a pencil and a calculator with $e$. Plan about 60 minutes. Draw the routes, write the shapes, and check the direction of every step. Enjoy it. You have come a very long way from the apples on the shelf.
@@ -46,9 +46,14 @@ A: 4 := 8-0.25*16
 S: $8-0.25\times 16=4$. See [[6.6]].
 P: 2
 
+Q: The Hessian of a bowl has the eigenvalues 1 and 4. Which fixed learning rate is the best one?
+A: 0.4 := 2/(1+4)
+S: $\frac{2}{1+4}=0.4$. See [[6.7]].
+P: 2
+
 Q: 12,000 examples, batch size 60. How many steps are in one epoch?
 A: 200 := 12000/60
-S: $12{,}000\div 60=200$. See [[6.7]].
+S: $12{,}000\div 60=200$. See [[6.8]].
 P: 2
 
 Q: A softmax gives $(0.5,0.3,0.2)$, and the first answer is right. Find the gradient for the scores.
@@ -58,17 +63,22 @@ P: 2
 
 Q: A weight is 1 and its first gradient is 20. Where is it after one step of Adam with $\eta=0.1$? (Leave out $\varepsilon$.)
 A: 0.9 := 1-0.1*20/sqrt(20^2)
-S: The first step has the size $\eta$, against the sign of the gradient. See [[6.8]].
+S: The first step has the size $\eta$, against the sign of the gradient. See [[6.9]].
+P: 2
+
+Q: Which $x$ makes $(x-7)^2$ as small as possible, if $x$ may be at most 9?
+A: 7 := Min(7,9)
+S: 7 is allowed, so the fence at 9 plays no role. See [[6.11]].
 P: 2
 
 Q: Find the L1 norm of $(-2,1,2)$.
 A: 5 := 2+1+2
-S: $2+1+2=5$. See [[6.10]].
+S: $2+1+2=5$. See [[6.12]].
 P: 2
 
 Q: Find the best $w$ for $(w-3)^2+4|w|$.
 A: 1 := 3-4/2
-S: $3-\frac{4}{2}=1$. See [[6.10]].
+S: $3-\frac{4}{2}=1$. See [[6.12]].
 P: 2
 :::
 
@@ -104,7 +114,7 @@ P: 5
 
 Q: Find the largest value of $x+y$ under the condition $x^2+4y^2=5$.
 A: 2.5 := 2+1/2
-S: $(1,1)=\lambda(2x,8y)$, so $x=4y$. Then $20y^2=5$ and $y=0.5$, $x=2$. The value is 2.5. See [[6.9]].
+S: $(1,1)=\lambda(2x,8y)$, so $x=4y$. Then $20y^2=5$ and $y=0.5$, $x=2$. The value is 2.5. See [[6.10]].
 P: 5
 :::
 
@@ -116,7 +126,7 @@ A: The derivative at $w=0$, as a fraction || -22/3 := 2*(-1-4-6)/3 !fraction
 A: The best $w$, as a fraction || 11/14 := 11/14 !fraction
 A: Gradient of the single example $(3,2)$ at $w=0$ || -12 := 2*3*(0-2)
 S: $L'(w)=\frac{2}{3}\sum x_i(wx_i-y_i)=\frac{2}{3}(14w-11)$. At 0 this is $-\frac{22}{3}$.
-S: $14w=11$ gives $w=\frac{11}{14}$. The single example: $2\times 3\times(0-2)=-12$. See [[6.7]].
+S: $14w=11$ gives $w=\frac{11}{14}$. The single example: $2\times 3\times(0-2)=-12$. See [[6.8]].
 P: 11
 
 Q: One neuron: $z=wx+b$, $a=\sigma(z)$, $L=(a-y)^2$ with $x=1$, $y=1$, $w=0$, $b=0$, $\eta=2$.
@@ -125,7 +135,7 @@ A: $\frac{\partial L}{\partial w}$ || -0.25 := 2*(0.5-1)*0.25
 A: New $w$ (the new $b$ is the same) || 0.5 := 0+2*0.25
 A: New loss, three digits after the point || 0.072 := (1/(1+exp(-1))-1)^2 !~0.0005 !decimal
 S: $a=\sigma(0)=0.5$, so $L=0.25$. The slope is $2\times(-0.5)\times 0.25\times 1=-0.25$, for $w$ and for $b$.
-S: Both become $0+2\times 0.25=0.5$. Then $z=1$, $a\approx 0.731$, and $L\approx 0.072$. See [[6.11]].
+S: Both become $0+2\times 0.25=0.5$. Then $z=1$, $a\approx 0.731$, and $L\approx 0.072$. See [[6.13]].
 P: 12
 
 Q: The weights without a penalty are $\mathbf{c}=(3,-4,0,12)$. The loss is $\|\mathbf{w}-\mathbf{c}\|_2^2$ plus a penalty.
@@ -133,12 +143,12 @@ A: Length (L2 norm) of $\mathbf{c}$ || 13 := sqrt(9+16+144)
 A: Best $\mathbf{w}$ with the penalty $8\|\mathbf{w}\|_1$ || 0, 0, 0, 8 := [Max(0,3-4),0,0,12-4] !list
 A: Best $\mathbf{w}$ with the penalty $1\cdot\|\mathbf{w}\|_2^2$ || 1.5, -2, 0, 6 := [3/2,-4/2,0,12/2] !list
 S: $\sqrt{9+16+144}=\sqrt{169}=13$.
-S: The loss is a sum with one part for each weight, so you can solve each part alone. Lasso: each weight moves 4 towards 0 and stops there. Ridge: each weight is divided by $1+1=2$. See [[6.10]].
+S: The loss is a sum with one part for each weight, so you can solve each part alone. Lasso: each weight moves 4 towards 0 and stops there. Ridge: each weight is divided by $1+1=2$. See [[6.12]].
 P: 10
 :::
 
 ::: note Where to go from here
-You now have most of the mathematics that books on machine learning expect from their readers. Two subjects are still missing: probability and statistics. Learn them next. Then take one of these books and start. When you meet a formula, read it as you learned here: what goes in, what comes out, which shapes, and which way is down. And if something is not clear, the learning graph of this book shows you which lesson to open again.
+You now have most of the mathematics that books on machine learning expect from their readers. Two subjects are still missing: probability and statistics. Learn them next. Then take one of the books on the page [What to read next](../../next.md) and start. When you meet a formula, read it as you learned here: what goes in, what comes out, which shapes, and which way is down. And if something is not clear, the learning graph of this book shows you which lesson to open again.
 :::
 
 %% solve(diff((w-1)**2+(2*w-2)**2+(3*w-2)**2,w),w) == [11/14]

@@ -2,7 +2,9 @@
 (function () {
   const $$ = (q, e) => [...(e || document).querySelectorAll(q)], $ = (q, e) => (e || document).querySelector(q);
   const KEY = "mml-done";
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  const load = () => { try { return move(JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { return {}; } };
+  // Lessons were added in the middle of Chapters 5 and 6. Move old ticks to the new numbers, once.
+  const move = d => { if (d.v || !Object.keys(d).length) return d; const r = { v: 2 }; for (const k in d) { let [c, n] = k.split("-").map(Number); if (c === 5 && n > 15) n++; if (c === 6 && n > 6) n += n > 9 ? 2 : 1; r[c + "-" + n] = 1; } return r; };
   const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { } };
   const say = (ex, t, ok) => { const r = $(".res", ex); r.textContent = t; r.className = "res " + (ok ? "ok" : "no"); };
 
@@ -79,8 +81,8 @@
     nx.onclick = () => show(k > steps.length ? 0 : k + 1); all.onclick = () => show(steps.length + 1);
   });
 
-  const done = load();
-  $$("[data-lesson]").forEach(c => { c.checked = !!done[c.dataset.lesson]; c.onchange = () => { const d = load(); if (c.checked) d[c.dataset.lesson] = 1; else delete d[c.dataset.lesson]; save(d); }; });
+  const done = load(); if (done.v) save(done);
+  $$("[data-lesson]").forEach(c => { c.checked = !!done[c.dataset.lesson]; c.onchange = () => { const d = load(); d.v = 2; if (c.checked) d[c.dataset.lesson] = 1; else delete d[c.dataset.lesson]; save(d); }; });
   $$("[data-l]").forEach(l => l.classList.toggle("done", !!done[l.dataset.l]));
 
   const find = $("#find-word");

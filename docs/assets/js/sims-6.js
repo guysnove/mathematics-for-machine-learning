@@ -74,3 +74,35 @@ SIMS.adampath = s => {
   s.button("One step", () => go(1)); s.button("Ten steps", () => go(10)); s.button("Start again", st, 1);
   s.draw = W => { const z = Math.min(230, W * .55), P = s.plane(-4.2, 4.2, -4.2 * z / (W - 24), 4.2 * z / (W - 24), { H: z, sx: 2, sy: 2 }), k = s.v.k; contour(s, P, (x, y) => (x * x + k * y * y) / 2, [.25, 1, 2.5, 5, 8.5, 14, 22]); s.dot(P.X(0), P.Y(0), 5, "g"); const c = (v, m) => Math.max(-m, Math.min(m, v)); [[G, "b"], [A, "y"]].forEach(([H, col]) => { s.path("M" + H.map(q => P.X(c(q[0], 4.2)).toFixed(1) + " " + P.Y(c(q[1], P.y1)).toFixed(1)).join("L"), col, 2.5); const q = H.at(-1); s.dot(P.X(c(q[0], 4.2)), P.Y(c(q[1], P.y1)), 7, col); }); const d = H => Math.hypot(...H.at(-1)), out = d(G) > 6; s.say(`${plur(n, "step")}. <span class="b">Plain gradient descent: ${out ? "it runs away" : "distance " + fmt(d(G), 3)}</span>. <span class="y">Adam: distance ${fmt(d(A), 3)}</span>. ` + (n === 0 ? "Press a button." : out ? `Plain gradient descent needs η below $\\frac{2}{${k}}${near(2 / k)}$ here.` : n >= 100 && d(A) < .05 ? "Adam has arrived." : "")); };
 };
+SIMS.valleyrate = s => {
+  s.slider("e", "Learning rate η", .01, 1.2, .01, .05, x => x.toFixed(2)); s.slider("k", "How many times as steep is the steep direction?", 1, 10, 1, 9);
+  s.draw = W => {
+    const { e, k } = s.v, P = s.plane(0, 1.24, 0, 1.5, { xn: "η", sx: .2, sy: .5, H: 230 }), a = Math.abs(1 - e), b = Math.abs(1 - k * e), m = Math.max(a, b), best = 2 / (1 + k), n = v => +v.toFixed(2);
+    s.line(P.L, P.Y(1), W - 12, P.Y(1), "w", 1.5, "3 5"); const V = (c, q) => { const r = Math.min(1.24, 2.5 / q); s.path(`M${P.X(0)} ${P.Y(1)}L${P.X(1 / q)} ${P.Y(0)}L${P.X(r)} ${P.Y(q * r - 1)}`, c, 3); }; V("b", 1); V("p", k); if (Math.abs(e - best) > .006) s.line(P.X(e), P.t, P.X(e), P.t + P.H, "d", 1.5, "5 5"); s.dot(P.X(best), P.Y(Math.abs(1 - best)), 7, "g", 1); if (b <= 1.5) s.dot(P.X(e), P.Y(b), 7, "p"); s.dot(P.X(e), P.Y(a), 7, "b");
+    const steps = m < 1e-9 ? 1 : Math.ceil(Math.log(1000) / -Math.log(m) - 1e-9);
+    s.say(`<span class="b">Flat direction: $1-\\eta=${n(1 - e)}$</span>. <span class="p">Steep direction: $1-${k}\\eta=${n(1 - k * e)}$</span>. ` + (m > 1 + 1e-9 ? "One size is above 1, so it runs away." : m > 1 - 1e-9 ? "One size is exactly 1. This direction never gets smaller." : `The larger size is ${fmt(m)}. ${plur(steps, "step")} until the distance is surely at most a thousandth.`) + ` <span class="g">The best place is at η ${Math.abs(best - n(best)) < 1e-9 ? "=" : "≈"} ${fmt(best)}</span>.`);
+  };
+};
+SIMS.fence = s => {
+  s.slider("a", "Your wish: x", 2, 6, .5, 5); s.slider("b", "Your wish: y", 2, 6, .5, 4); s.slider("c", "The fence: x + y is at most", 4, 12, .5, 6);
+  s.draw = W => {
+    const { a, b, c } = s.v, z = Math.min(W - 24, 300), wx = 8.6 * (W - 24) / z, P = s.plane(-.6, wx - .6, -.6, 8, { H: z, sx: 2, sy: 2, xn: "x", yn: "y" }), l = Math.max(0, a + b - c), x = a - l / 2, y = b - l / 2, u = P.X(1) - P.X(0), lim = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    let q = []; const X = [P.x0, P.x1], Y = [P.y0, P.y1]; [[X[0], Y[0]], [X[1], Y[0]], [X[1], Y[1]], [X[0], Y[1]]].forEach((A, i, all) => { const B = all[(i + 1) % 4], f = A[0] + A[1] - c, g = B[0] + B[1] - c; if (f >= 0) q.push(A); if (f * g < 0) { const t = f / (f - g); q.push([A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1])]); } });
+    if (q.length > 2) s.path("M" + q.map(r => P.X(r[0]).toFixed(1) + " " + P.Y(r[1]).toFixed(1)).join("L") + "Z", null, 0, "p").setAttribute("opacity", .22);
+    const d = Math.hypot(a - x, b - y); [.7, 1.4, 2.1, 2.8].concat(d > .2 ? [d] : []).forEach((r, i) => s.mk("circle", { cx: P.X(a), cy: P.Y(b), r: r * u, fill: "none", stroke: CH[i === 4 ? "g" : "d"], "stroke-width": i === 4 ? 2.5 : 1, opacity: i === 4 ? 1 : .5 }));
+    const ends = [[lim(P.x0, c - P.y1, c - P.y0)], [lim(P.x1, c - P.y1, c - P.y0)]].map(([v]) => [v, c - v]); s.line(P.X(ends[0][0]), P.Y(ends[0][1]), P.X(ends[1][0]), P.Y(ends[1][1]), "p", 3.5);
+    if (l > 0) { const k = .35 + .16 * l; s.arrow(P.X(x), P.Y(y), P.X(x + k), P.Y(y + k), "y", 4); s.arrow(P.X(x), P.Y(y), P.X(x - k), P.Y(y - k), "b", 4); }
+    s.dot(P.X(a), P.Y(b), 7, "y"); s.dot(P.X(x), P.Y(y), l ? 8 : 5, "g");
+    s.say(`$f=(x-${a})^2+(y-${b})^2$ with $x+y\\le ${c}$. <span class="g">Best allowed place: (${fmt(x)}, ${fmt(y)})</span>. ` + (l ? `You are at the fence, so $g=0$. <span class="y">You want to go on</span>, and <span class="b">the fence pushes back</span>: $\\lambda=${l}$.` : a + b === c ? "Your wish lies exactly on the fence. You touch it, but nobody pushes: $g=0$ and $\\lambda=0$." : `Your wish is allowed. There is still room to the fence: $g=${a + b}-${c}=${a + b - c}$. The fence plays no role: $\\lambda=0$.`));
+  };
+};
+/* least squares with a polynomial of degree d; x runs from 0 to 7 */
+const polyFit = (X, Y, d) => { const t = x => (x - 3.5) / 3.5, n = d + 1, A = [...Array(n)].map((_, i) => [...Array(n + 1)].map((_, j) => X.reduce((s, x, k) => s + t(x) ** i * (j < n ? t(x) ** j : Y[k]), 0))); for (let c = 0; c < n; c++) { let p = c; for (let r = c; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]]; for (let r = 0; r < n; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k <= n; k++) A[r][k] -= f * A[c][k]; } } const w = A.map((r, i) => r[n] / r[i]); return x => w.reduce((s, v, i) => s + v * t(x) ** i, 0); };
+SIMS.overfit = s => {
+  const X = [0, 1, 2, 3, 4, 5, 6, 7], Y = [.2, 2.4, 2.4, 4.8, 4.8, 6, 7, 5.8], U = X.map(x => x + .5), V = [1.4, 3.2, 4.2, 4.6, 7, 4.6, 5.2, 6.8], mse = (f, A, B) => A.reduce((q, x, i) => q + (f(x) - B[i]) ** 2, 0) / A.length;
+  s.slider("d", "Degree of the curve", 0, 7, 1, 1);
+  s.draw = W => {
+    const d = s.v.d, f = polyFit(X, Y, d), P = s.plane(-.3, 7.8, -1, 10, { H: 250 }), a = mse(f, X, Y), b = mse(f, U, V); s.curve(P, f, "w", 3); X.forEach((x, i) => s.dot(P.X(x), P.Y(Y[i]), 7, "y")); U.forEach((x, i) => s.dot(P.X(x), P.Y(V[i]), 6, "b", 1));
+    s.say(`Degree ${d}: ${plur(d + 1, "number")} to choose. <span class="y">Mean squared error on the old points: ${a < 1e-6 ? "0" : fmt(a)}</span>. <span class="b">On the new points: ${fmt(b)}</span>. ` + (d === 0 ? "A flat line can't follow the points at all." : d === 1 ? "A straight line. Not bad. Can a bend help?" : d === 2 ? "The smallest error on the new points." : d < 6 ? "Better on the old points, but worse on the new ones." : d === 6 ? "Nearly perfect on the old points. Look at the ends of the curve." : "The curve hits every old point exactly. It has learned them by heart."));
+  };
+};

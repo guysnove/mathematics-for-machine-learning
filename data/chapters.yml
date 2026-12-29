@@ -2,5 +2,5 @@
 - {n: 2, title: Algebra, lessons: 16, about: "Letters for numbers, equations, functions and their graphs, logarithms, and the big sigma sign."}
 - {n: 3, title: Sets and Logic, lessons: 15, about: "Groups of things, true and false statements, and how to prove that something is always true."}
 - {n: 4, title: Calculus, lessons: 19, about: "How fast something changes, and how much it adds up to. Limits, derivatives, integrals and series."}
-- {n: 5, title: Linear Algebra, lessons: 23, about: "Vectors and matrices: the way a computer holds data. Projections, eigenvectors and the SVD."}
-- {n: 6, title: Optimization for Machine Learning, lessons: 12, about: "How a model learns: the chain rule, backpropagation, gradient descent and regularization."}
+- {n: 5, title: Linear Algebra, lessons: 24, about: "Vectors and matrices: the way a computer holds data. Projections, eigenvectors and the SVD."}
+- {n: 6, title: Optimization for Machine Learning, lessons: 14, about: "How a model learns: the chain rule, backpropagation, gradient descent and regularization."}

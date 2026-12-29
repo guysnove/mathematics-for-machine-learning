@@ -1,7 +1,7 @@
 ---
 title: "Review: Train a Model"
 idea: Data, model, loss, gradient, step. Put the whole book to work.
-needs: ["6.4", "6.8", "6.10"]
+needs: ["6.4", "6.7", "6.9", "6.11", "6.12"]
 terms:
   binary cross-entropy: "The log loss for a yes-or-no answer: −ln of the probability that the model gave to the right answer."
   logistic regression: "A model that gives a probability: the sigmoid of a weighted sum."
@@ -54,7 +54,7 @@ Take a yellow point. A model that says "yellow with 80%" is right. A model that 
 The gradient looks at the probability, not at right or wrong. So the weights keep changing, even when every point is on the correct side.
 :::
 
-Go back to the experiment and look at both numbers. When all 16 points are right, take 50 more steps. The number of right points can't grow any more, but the error still falls. Does this mean that the model also got better for new points? You can't tell from here. For that you need data that it has not seen, as in [[6.10]].
+Go back to the experiment and look at both numbers. When all 16 points are right, take 50 more steps. The number of right points can't grow any more, but the error still falls. Does this mean that the model also got better for new points? You can't tell from here. For that you need data that it has not seen, as in [[6.12]].
 
 ## Second model: a small neural network
 
@@ -95,7 +95,7 @@ A: The loss falls from 0.25 to about 0.07.
 
 ::: example Will it converge?
 Q: The loss is $f(x,y)=x^2+4y^2$. Which learning rates work? Take one step from $(1,1)$ with $\eta=0.2$.
-S: The largest second derivative is 8. So $\eta<\frac{2}{8}=0.25$.
+S: The Hessian has the eigenvalues 2 and 8. The largest one sets the limit ([[6.7]]): $\eta<\frac{2}{8}=0.25$.
 S: The gradient is $(2,8)$, and $(1,1)-0.2(2,8)=(0.6,-0.6)$.
 A: $\eta$ must be below 0.25. The step goes to $(0.6,-0.6)$: the steep direction jumps over the valley.
 :::

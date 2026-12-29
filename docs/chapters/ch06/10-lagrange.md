@@ -52,7 +52,7 @@ $\lambda$ has a meaning: it is the price of the condition. For the garden, $\lam
 
 ## Conditions with ≥ and ≤
 
-If the condition is an inequality, there are two cases. Take $(x-2)^2$ with $x\ge 3$. Without the condition the best point is 2, but that is not allowed. So the best allowed point is at the border, $x=3$. With $x\ge 1$, the point 2 is allowed, and the condition plays no role at all.
+If the condition is an inequality, there are two cases. Take $(x-2)^2$ with $x\ge 3$. Without the condition the best point is 2, but that is not allowed. So the best allowed point is at the border, $x=3$. With $x\ge 1$, the point 2 is allowed, and the condition plays no role at all. The next lesson, [[6.11]], gives one rule for both cases.
 
 ## Eigenvectors, once more
 
@@ -60,7 +60,7 @@ In which direction do data vary most? You look for a unit vector $\mathbf{w}$ th
 
 $$2\Sigma\mathbf{w}=\lambda\cdot 2\mathbf{w}\qquad\text{so}\qquad\Sigma\mathbf{w}=\lambda\mathbf{w}$$
 
-This is the equation for eigenvectors, so the best direction is one of them. Which one? Multiply both sides by $\mathbf{w}^T$ from the left. Because $\mathbf{w}^T\mathbf{w}=1$, you get $\mathbf{w}^T\Sigma\mathbf{w}=\lambda$. So the variance in this direction is the eigenvalue itself. Take the eigenvector with the largest eigenvalue. In [[5.14]] and [[5.18]] this was a claim. Now it is proved.
+This is the equation for eigenvectors, so the best direction is one of them. Which one? Multiply both sides by $\mathbf{w}^T$ from the left. Because $\mathbf{w}^T\mathbf{w}=1$, you get $\mathbf{w}^T\Sigma\mathbf{w}=\lambda$. So the variance in this direction is the eigenvalue itself. Take the eigenvector with the largest eigenvalue. In [[5.14]] and [[5.19]] this was a claim. Now it is proved.
 
 ## Worked examples
 
@@ -97,7 +97,7 @@ A: $p_1=p_2=p_3=\frac{1}{3}$. You are most uncertain when all answers are equall
 ## In machine learning
 
 ::: note
-"Make the error small, but keep the weights small too." This is a constrained problem. With a Lagrange multiplier it becomes "error plus $\lambda$ times the size of the weights". (Here $\lambda$ is not negative. We make the error small and allow the size to be at most some limit, so the penalty must push the size down.) That is regularization, the topic of the next lesson. The $\lambda$ there plays the same role: it is the price for large weights.
+"Make the error small, but keep the weights small too." This is a constrained problem. With a Lagrange multiplier it becomes "error plus $\lambda$ times the size of the weights". (Here $\lambda$ is not negative. We make the error small and allow the size to be at most some limit, so the penalty must push the size down.) That is regularization, the topic of [[6.12]]. The $\lambda$ there plays the same role: it is the price for large weights.
 :::
 
 ## Practice

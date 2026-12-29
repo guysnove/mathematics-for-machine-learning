@@ -87,7 +87,7 @@ A: $k=0$, and $(1,2,0)=-3(1,0,2)+2(2,1,3)$.
 ## In machine learning
 
 ::: note
-Data people call this "multicollinearity". The usual cure is to remove one of the columns, or to use regularization, which you will meet in [[6.10]].
+Data people call this "multicollinearity". The usual cure is to remove one of the columns, or to use regularization, which you will meet in [[6.12]].
 :::
 
 ## Practice

@@ -1,7 +1,7 @@
 ---
 title: Gradients with Matrices
 idea: Two short rules replace a page of partial derivatives.
-needs: ["5.16", "4.7"]
+needs: ["5.17", "4.7"]
 terms:
   matrix calculus: "Rules for derivatives of functions of whole vectors and matrices."
 ---
@@ -54,7 +54,7 @@ $$S(\mathbf{b})=\|\mathbf{y}-X\mathbf{b}\|^2=\mathbf{y}^T\mathbf{y}-2\,\mathbf{b
 
 $$\nabla S=-2X^T\mathbf{y}+2X^TX\,\mathbf{b}$$
 
-Set it to zero, and there they are again, the normal equations: $X^TX\,\mathbf{b}=X^T\mathbf{y}$. The second derivatives are $2X^TX$. From [[5.16]] you know that this is a bowl, or a valley with a flat bottom if columns are dependent. So a flat point is always a minimum.
+Set it to zero, and there they are again, the normal equations: $X^TX\,\mathbf{b}=X^T\mathbf{y}$. The second derivatives are $2X^TX$. From [[5.17]] you know that this is a bowl, or a valley with a flat bottom if columns are dependent. So a flat point is always a minimum.
 
 ## Take steps instead of solving
 
@@ -86,7 +86,7 @@ S: The gradient of $\|\mathbf{b}\|^2$ is $2\mathbf{b}$, which is $2I\mathbf{b}$.
 S: Set the sum to zero and divide by 2: $X^TX\,\mathbf{b}+I\,\mathbf{b}=X^T\mathbf{y}$.
 S: Take out $\mathbf{b}$: $(X^TX+I)\,\mathbf{b}=X^T\mathbf{y}$.
 S: $X^TX$ has no negative eigenvalue. So all eigenvalues of $X^TX+I$ are at least 1, and it always has an inverse.
-A: $\mathbf{b}=(X^TX+I)^{-1}X^T\mathbf{y}$. This is called ridge regression, and you will meet it in [[6.10]].
+A: $\mathbf{b}=(X^TX+I)^{-1}X^T\mathbf{y}$. This is called ridge regression, and you will meet it in [[6.12]].
 :::
 
 %% diff(a*x**2+2*b*x*y+c*y**2,x) == 2*a*x+2*b*y

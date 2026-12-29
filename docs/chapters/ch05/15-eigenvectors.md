@@ -121,7 +121,7 @@ A: $\frac{5}{6}+\frac{1}{6}\cdot 0.4^n$. The second part fades, and $\frac{5}{6}
 ## In machine learning
 
 ::: note
-The first version of Google's search did this with the web. Imagine a person who clicks on random links forever. The long-run probability of being on a page tells how important the page is. It is one eigenvector of a matrix with billions of rows.
+A robot that finds its way, or a program that learns to play a game, is often described by such chains: from each state you go to the next one with certain probabilities. The most famous example is the first version of Google's search. It ranked web pages with the long-run distribution of a person who clicks on random links forever. The next lesson, [[5.16]], shows how.
 :::
 
 ## Practice

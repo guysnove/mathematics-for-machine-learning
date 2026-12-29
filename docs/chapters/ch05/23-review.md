@@ -1,7 +1,7 @@
 ---
 title: Review
 idea: One small data set, and every tool of the chapter.
-needs: ["5.13", "5.18", "5.19", "5.21"]
+needs: ["5.13", "5.16", "5.19", "5.20", "5.22"]
 ---
 Four students studied 1, 2, 3 and 4 hours. They got 2, 3, 5 and 6 points. With this tiny table you can use almost everything from this chapter.
 
@@ -34,6 +34,7 @@ This is the data set from above. Look at the line and at the residuals. Then cha
 | Dot product | How much two vectors agree |
 | Projection | The closest point, a shadow |
 | Eigenvector | Only stretched, not turned |
+| PageRank | A page is important if important pages link to it |
 | Positive definite | A bowl with one lowest point |
 | SVD | Turn, stretch, turn; for every matrix |
 | PCA | Keep the directions with the largest variance |

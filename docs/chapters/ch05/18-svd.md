@@ -134,7 +134,7 @@ A: $\sigma_1=\sqrt{2}$, $\sigma_2=0$, and $A$ is one single layer. Its rank is 1
 ## In machine learning
 
 ::: note
-Take a data matrix, center its columns, and find its SVD. The directions in $V$ are the main directions of the data. This is how computers do PCA, which comes next in [[5.18]]. Shops use the same idea: a huge table of people and products becomes a few hidden "tastes", and with these you can guess what somebody will like.
+Take a data matrix, center its columns, and find its SVD. The directions in $V$ are the main directions of the data. This is how computers do PCA, which comes next in [[5.19]]. Shops use the same idea: a huge table of people and products becomes a few hidden "tastes", and with these you can guess what somebody will like.
 :::
 
 ## Practice

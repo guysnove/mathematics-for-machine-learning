@@ -1,7 +1,7 @@
 ---
 title: Chapter Exam
-idea: 21 questions, 86 points. Vectors, matrices, and everything they can do.
-needs: ["5.22"]
+idea: 22 questions, 88 points. Vectors, matrices, and everything they can do.
+needs: ["5.23"]
 exam: true
 ---
 Take paper, a pencil and a simple calculator. Plan about 60 minutes. Type a vector as numbers with commas between them, such as 3, -1, 2. Write the shapes first: this catches most mistakes.
@@ -59,6 +59,11 @@ A: -3, 2 := [-3,2] !set
 S: The matrix is triangular, so they stand on the diagonal. See [[5.14]].
 P: 2
 
+Q: A page has the PageRank 0.24 and links to 3 pages. There are no jumps. How much of its rank does it give to each of them?
+A: 0.08 := 0.24/3
+S: The rank is shared equally: $0.24\div 3=0.08$. See [[5.16]].
+P: 2
+
 Q: Row 1 is $(1,3,2)$ and row 2 is $(4,5,1)$. Take 4 times row 1 away from row 2.
 A: 0, -7, -7 := [4-4*1,5-4*3,1-4*2] !list
 S: $5-4\times 3=-7$ and $1-4\times 2=-7$. See [[5.6]].
@@ -66,17 +71,17 @@ P: 2
 
 Q: The eigenvalues of a covariance matrix are 7, 2 and 1. What percentage of the variance does the first principal component keep?
 A: 70 := 7/(7+2+1)*100 !u%
-S: $\frac{7}{10}=70\%$. See [[5.18]].
+S: $\frac{7}{10}=70\%$. See [[5.19]].
 P: 2
 
 Q: What is the shape of a $(6,1,4)$ tensor plus a $(3,1)$ tensor?
 A: 6, 3, 4 := [6,3,4] !list
-S: Line up on the right: 4 and 1 give 4, 1 and 3 give 3, and the 6 stays. See [[5.21]].
+S: Line up on the right: 4 and 1 give 4, 1 and 3 give 3, and the 6 stays. See [[5.22]].
 P: 2
 
 Q: Find the gradient of $\|\mathbf{x}\|^2$ at $(1,4)$.
 A: 2, 8 := [2,8] !list
-S: $2\mathbf{x}=(2,8)$. See [[5.20]].
+S: $2\mathbf{x}=(2,8)$. See [[5.21]].
 P: 2
 :::
 
@@ -110,7 +115,7 @@ Q: $\Sigma=\begin{pmatrix}5&2\\2&1\end{pmatrix}$ is a covariance matrix.
 A: Its determinant || 1 := 5-4
 A: Variance of $X-2Y$ || 1 := V(1,-2).dot(M([5,2],[2,1])*V(1,-2))
 S: $5-4=1>0$ and $5>0$, so it is positive definite.
-S: $\Sigma(1,-2)=(1,0)$, and $(1,-2)\cdot(1,0)=1$. See [[5.16]].
+S: $\Sigma(1,-2)=(1,0)$, and $(1,-2)\cdot(1,0)=1$. See [[5.17]].
 P: 5
 :::
 
@@ -123,7 +128,7 @@ A: $X^T\mathbf{y}$ || 6, 7 := list(M([1,0],[1,1],[1,2]).T*V(1,3,2)) !list
 A: $a=$ || 1.5 := (M([3,3],[3,5]).inv()*V(6,7))[0]
 A: $b=$ || 0.5 := (M([3,3],[3,5]).inv()*V(6,7))[1]
 S: $X^TX=\begin{pmatrix}3&3\\3&5\end{pmatrix}$ and $X^T\mathbf{y}=(6,7)$.
-S: $\frac{1}{6}\begin{pmatrix}5&-3\\-3&3\end{pmatrix}(6,7)=\frac{1}{6}(9,3)=(1.5,0.5)$. See [[5.22]].
+S: $\frac{1}{6}\begin{pmatrix}5&-3\\-3&3\end{pmatrix}(6,7)=\frac{1}{6}(9,3)=(1.5,0.5)$. See [[5.23]].
 P: 12
 
 Q: A machine that works today works tomorrow with probability 0.7. A broken one works tomorrow with probability 0.2.
@@ -139,6 +144,6 @@ A: First row of $A^TA$ || 5, 3 := list(M([2,2],[1,-1]).T*M([2,2],[1,-1]))[0:2] !
 A: Both eigenvalues of $A^TA$ || 2, 8 := solve(x^2-10*x+16,x) !set
 A: Condition number of $A$ || 2 := sqrt(8)/sqrt(2)
 S: $A^TA=\begin{pmatrix}5&3\\3&5\end{pmatrix}$, with the trace 10 and the determinant 16. So the eigenvalues are 8 and 2.
-S: The singular values are $\sqrt{8}$ and $\sqrt{2}$, and $\frac{\sqrt{8}}{\sqrt{2}}=2$. See [[5.17]].
+S: The singular values are $\sqrt{8}$ and $\sqrt{2}$, and $\frac{\sqrt{8}}{\sqrt{2}}=2$. See [[5.18]].
 P: 12
 :::

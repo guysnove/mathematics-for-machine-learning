@@ -133,3 +133,14 @@ SIMS.addgrid = s => {
     s.say(bad ? "Lined up on the right, 4 meets 3. They differ, and none of them is 1. This gives an error." : t ? ["The row was used again for every row of the table.", "The column was used again for every column of the table.", "The column was stretched to the right, and the row was stretched down. Every number meets every number: 12 results."][s.v.q] : "Press “Stretch and add”.");
   };
 };
+SIMS.pagerank = s => {
+  const N = "ABCD", G = [["A, B, C and D from the text", [[1], [0, 2], [0, 1, 3], [0]]], ["A trap: C and D link only to each other", [[1], [0, 2], [3], [2]]]]; let p, n; const st = () => { p = [0, 0, 0, 0]; p[s.v.s] = 1; n = 0; };
+  s.select("g", "Web", G.map(g => g[0]), 0); s.select("s", "The surfer starts on page", [...N], 0); s.slider("d", "Chance to follow a link", .5, 1, .05, 1, x => fmt(x * 100, 0) + "%"); s.on = st; st();
+  const step = q => { const r = [0, 0, 0, 0].map(() => (1 - s.v.d) / 4); G[s.v.g][1].forEach((L, i) => L.forEach(j => r[j] += s.v.d * q[i] / L.length)); return r; }, go = k => { for (let i = 0; i < k && n < 999; i++) { p = step(p); n++; } }; s.button("One click", () => go(1)); s.button("Ten clicks", () => go(10)); s.button("Start again", st, 1);
+  s.draw = W => {
+    s.h(290); const x0 = Math.max(56, W / 2 - 190), x1 = W - x0, C = [[x0, 78], [x1, 78], [x1, 212], [x0, 212]], R = p.map(v => 15 + 27 * Math.sqrt(v)), q = step(p), still = Math.max(...q.map((v, i) => Math.abs(v - p[i]))) < 5e-4;
+    G[s.v.g][1].forEach((L, i) => L.forEach(j => { const [a, b] = C[i], [c, d] = C[j], l = Math.hypot(c - a, d - b), u = [(c - a) / l, (d - b) / l], both = G[s.v.g][1][j].includes(i) ? 7 : 0, ox = -u[1] * both, oy = u[0] * both; s.arrow(a + u[0] * (R[i] + 3) + ox, b + u[1] * (R[i] + 3) + oy, c - u[0] * (R[j] + 5) + ox, d - u[1] * (R[j] + 5) + oy, "d", 2); }));
+    C.forEach(([a, b], i) => { s.dot(a, b, R[i], "y"); s.text(a, b + 6, N[i], "k", 18, "middle", 1); s.label(a, i < 2 ? b - R[i] - 9 : b + R[i] + 21, fmt(p[i] * 100, 1) + "%", "y", 16); });
+    const o = [0, 1, 2, 3].sort((a, b) => p[b] - p[a]); s.say(`After ${plur(n, "click")}. ` + (n === 0 ? "The surfer is certainly on the first page. Click." : still ? `Now almost nothing changes any more. Page ${N[o[0]]} ${p[o[0]] - p[o[1]] < 5e-4 ? "and page " + N[o[1]] + " are" : "is"} the most important${p[o[0]] - p[o[1]] < 5e-4 ? "" : " one"}.` : n > 25 && s.v.d === 1 && s.v.g === 1 ? "C and D have caught the surfer. The probability jumps back and forth between them forever." : s.v.g === 1 && s.v.d === 1 ? `C and D together already have ${fmt((p[2] + p[3]) * 100, 1)}%.` : "The probabilities still change."));
+  };
+};

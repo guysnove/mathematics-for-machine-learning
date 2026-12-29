@@ -1,7 +1,7 @@
 ---
 title: Adam
 idea: Give each weight its own step size. Look at the usual size of its gradient, and divide by it.
-needs: ["6.7"]
+needs: ["6.8"]
 terms:
   Adam: "Gradient descent with a memory for the direction (m) and for the usual size of the gradient (v), for each weight."
   moving average: "A mean that keeps most of the old value and mixes in a little of the new one."
@@ -114,7 +114,7 @@ A: Gradient descent: $(-0.5,-0.00005)$. Adam: $(-0.05,-0.05)$.
 ## In machine learning
 
 ::: note
-Many large language models are trained with a small variation called AdamW. It makes all weights a little smaller in each step, separate from the division by $\sqrt{\hat{v}}$. You will see in [[6.10]] why small weights are good. In PyTorch it is one line: `torch.optim.AdamW(model.parameters(), lr=1e-3)`.
+Many large language models are trained with a small variation called AdamW. It makes all weights a little smaller in each step, separate from the division by $\sqrt{\hat{v}}$. You will see in [[6.12]] why small weights are good. In PyTorch it is one line: `torch.optim.AdamW(model.parameters(), lr=1e-3)`.
 :::
 
 ## Practice

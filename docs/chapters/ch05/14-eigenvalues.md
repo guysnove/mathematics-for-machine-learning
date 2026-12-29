@@ -93,7 +93,7 @@ A: $a=10$ and $d=2$.
 ## In machine learning
 
 ::: note
-Take the table of variances of your data. Its eigenvectors show the main directions. Each eigenvalue is the variance in its direction, and their sum is the whole variance. The largest one belongs to the direction in which the data are spread out most. Keeping only the strongest directions is called principal component analysis, PCA. It can turn 1,000 columns into 20. [[5.18]] is about it.
+Take the table of variances of your data. Its eigenvectors show the main directions. Each eigenvalue is the variance in its direction, and their sum is the whole variance. The largest one belongs to the direction in which the data are spread out most. Keeping only the strongest directions is called principal component analysis, PCA. It can turn 1,000 columns into 20. [[5.19]] is about it.
 :::
 
 ## Practice

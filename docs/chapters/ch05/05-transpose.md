@@ -83,7 +83,7 @@ S: Symmetric means: the transpose is the same matrix. Use the rule: $(A^TA)^T=A^
 S: $(A^T)^T=A$, so this is $A^TA$ again.
 S: For the second part, put the brackets differently: $\mathbf{x}^TA^TA\,\mathbf{x}=(A\mathbf{x})^T(A\mathbf{x})$.
 S: This is the squared length of the vector $A\mathbf{x}$, and a sum of squares is never negative.
-A: Both are true for every matrix $A$. You will need this in [[5.16]].
+A: Both are true for every matrix $A$. You will need this in [[5.17]].
 :::
 
 %% M([1,0],[1,1],[1,2]).T*M([1,0],[1,1],[1,2]) == M([3,3],[3,5])
@@ -93,7 +93,7 @@ A: Both are true for every matrix $A$. You will need this in [[5.16]].
 ## In machine learning
 
 ::: note
-$X^TX$ compares every column of your data with every other column. It is always square and symmetric. You will meet it again in [[5.13]], [[5.16]] and [[5.17]]. Together with $X^T\mathbf{y}$, it holds all that you need to find the best line.
+$X^TX$ compares every column of your data with every other column. It is always square and symmetric. You will meet it again in [[5.13]], [[5.17]] and [[5.18]]. Together with $X^T\mathbf{y}$, it holds all that you need to find the best line.
 :::
 
 ## Practice

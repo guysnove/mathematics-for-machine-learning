@@ -1,7 +1,7 @@
 ---
 title: Tensors and Broadcasting
 idea: A tensor is a table with any number of directions. If you can read shapes, you can read machine learning code.
-needs: ["5.20", "5.4"]
+needs: ["5.21", "5.4"]
 terms:
   tensor: "In machine learning: numbers arranged along any number of axes. Vectors and matrices are tensors with one and two axes."
   axis: "One direction of a tensor. A matrix has two: down the rows and across the columns."

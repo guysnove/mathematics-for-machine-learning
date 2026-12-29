@@ -1,7 +1,7 @@
 ---
 title: Jacobian and Hessian
 idea: The Jacobian collects all slopes. The Hessian collects all bends.
-needs: ["6.1", "5.16"]
+needs: ["6.1", "5.17"]
 terms:
   Jacobian: "The matrix of all first derivatives. Row i belongs to output i."
   Hessian: "The matrix of all second derivatives of a function with one output."
@@ -90,7 +90,7 @@ If you know the bend, and the Hessian is positive definite, you can jump straigh
 
 $$\mathbf{x}_{\text{new}}=\mathbf{x}-H^{-1}\nabla f$$
 
-This is **Newton's method**. (Without a bowl, the same formula can jump to a top or to a saddle.) If the function really is a bowl of the form in [[5.16]], one step is enough.
+This is **Newton's method**. (Without a bowl, the same formula can jump to a top or to a saddle.) If the function really is a bowl of the form in [[5.17]], one step is enough.
 
 ::: why where Newton's step comes from
 The gradient changes when you take a step $\mathbf{h}$. Its Jacobian is the Hessian, so the new gradient is about $\nabla f+H\mathbf{h}$. You want to land where the gradient is zero:

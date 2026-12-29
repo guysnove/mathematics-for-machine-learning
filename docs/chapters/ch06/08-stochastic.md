@@ -48,7 +48,7 @@ Keep the weights fixed for a moment. If each example of a batch is drawn at rand
 ::: why why a small group is right on average, and how the noise shrinks
 **Right on average.** Draw one example at random. Each one has the probability $\frac{1}{n}$. So the expected value of its gradient is $\sum_{i=1}^{n}\frac{1}{n}\nabla\ell_i$. That is exactly the full gradient. The mean of several such draws has the same expected value.
 
-**The noise.** Let the variance of a single gradient be $\sigma^2$. For independent draws there is no covariance, so the variances add ([[5.16]]). A sum of $B$ gradients has the variance $B\sigma^2$. The mean divides the sum by $B$, and so it divides the variance by $B^2$:
+**The noise.** Let the variance of a single gradient be $\sigma^2$. For independent draws there is no covariance, so the variances add ([[5.17]]). A sum of $B$ gradients has the variance $B\sigma^2$. The mean divides the sum by $B$, and so it divides the variance by $B^2$:
 
 $$\frac{B\sigma^2}{B^2}=\frac{\sigma^2}{B}$$
 

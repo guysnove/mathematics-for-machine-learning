@@ -1,14 +1,30 @@
 ---
 title: Norms and Regularization
 idea: Punish large weights a little, and the model stops learning the noise.
-needs: ["6.9", "5.2", "5.9"]
+needs: ["6.11", "5.2", "5.9"]
 terms:
   L1 norm: "The sum of the sizes of all components. The distance along the streets."
   L2 norm: "The ordinary length, straight as the crow flies."
   regularization: "Adding a penalty for large weights to the loss."
   overfitting: "Learning the noise of the training data by heart, and failing on new data."
 ---
-A student learns the answers of all old exams by heart. On the old exams the result is perfect. In the new exam the student fails. Models do this too. To stop it, we make it expensive to have large weights. But first we must say what "large" means.
+A student learns the answers of all old exams by heart. On the old exams the result is perfect. In the new exam the student fails. Models do this too. To stop it, we make it expensive to have large weights. But first look at the problem itself. And then we must say what "large" means.
+
+## Learning by heart
+
+Four points are given: $(0,1)$, $(1,1)$, $(2,3)$ and $(3,3)$. Two models want to learn them.
+
+- **A line.** The best one is $\hat{y}=0.8+0.8x$. It misses every point a little. The squared errors are 0.04, 0.36, 0.36 and 0.04, and their mean is 0.2.
+- **A curve of degree 3.** It has four numbers to choose, one for each point. So it can hit all four exactly: $\hat{y}=1-\frac{7}{3}x+3x^2-\frac{2}{3}x^3$. Its error is 0.
+
+Is the curve the better model? Ask both about $x=4$. The line says $0.8+3.2=4$. The curve says $1-\frac{28}{3}+48-\frac{128}{3}=-3$. The points went up, and the curve suddenly dives down. It has learned the accidents of the four points by heart. This is **overfitting**. Look at its weights too: $-\frac{7}{3}$, 3 and $-\frac{2}{3}$. They are larger than the one weight of the line, and they fight against each other.
+
+::: sim overfit
+Fit the old points, or the new ones?
+The model learns only from the yellow points. The blue rings are new points that it has never seen. Raise the degree step by step. The error on the yellow points falls and falls. What happens to the error on the new ones?
+:::
+
+A model that is too simple is bad on both. (This is called underfitting.) A model that is too flexible is perfect on the old points and bad on the new ones. The best one lies in between, and only new points can show you where.
 
 ## Three ways to measure
 
@@ -34,7 +50,7 @@ W: 3 :: This is the L2 norm.
 
 ## Make large weights expensive
 
-**Overfitting** often shows itself in huge weights that balance each other in strange ways. **Regularization** adds a penalty:
+You saw it above: overfitting often shows itself in large weights that balance each other in strange ways. **Regularization** adds a penalty:
 
 $$\text{new loss}=\text{error}+\lambda\cdot\text{size of the weights}$$
 
@@ -61,7 +77,7 @@ Why this difference? Near 0, the slope of $w^2$ disappears, so the pull gets wea
 
 ## Weight decay
 
-One step of gradient descent on $\lambda w^2$ alone gives $w-\eta\cdot 2\lambda w=(1-2\eta\lambda)w$. If $\eta\lambda$ is small, the factor lies just below 1, and every step makes all weights a little smaller. That is why it is called weight decay. (With Adam, a penalty in the loss and a direct decay of the weights are not the same. That is the reason for AdamW in [[6.8]].)
+One step of gradient descent on $\lambda w^2$ alone gives $w-\eta\cdot 2\lambda w=(1-2\eta\lambda)w$. If $\eta\lambda$ is small, the factor lies just below 1, and every step makes all weights a little smaller. That is why it is called weight decay. (With Adam, a penalty in the loss and a direct decay of the weights are not the same. That is the reason for AdamW in [[6.9]].)
 
 ## A cure for dependent columns
 
@@ -96,6 +112,9 @@ S: So $(3.5,0)$, $(0,3.5)$ and every mix between them are equally good.
 A: Ridge shares the work equally: $\left(\frac{4}{3},\frac{4}{3}\right)$. The lasso does not decide. In practice it often keeps one column and drops the other.
 :::
 
+%% M([1,0],[1,1],[1,2],[1,3]).T*V(1,1,3,3) == M([1,0],[1,1],[1,2],[1,3]).T*M([1,0],[1,1],[1,2],[1,3])*V(4/5,4/5)
+%% [(1-7/3*x+3*x**2-2/3*x**3).subs(x,k) for k in [0,1,2,3,4]] == [1,1,3,3,-3]
+%% ((1/5)**2+(3/5)**2+(3/5)**2+(1/5)**2)/4 == 1/5
 %% solve(diff((w-4)**2+3*w**2,w),w) == [1]
 %% solve(diff((w-3)**2+lam*w**2,w),w) == [3/(1+lam)]
 %% (M([2,2],[2,2])+eye(2)).det() == 5
@@ -121,6 +140,12 @@ Q: What is the L1 distance between $(2,3)$ and $(5,7)$?
 A: 7 := 3+4
 H: Subtract first. Then take the L1 norm.
 S: The difference is $(3,4)$, and $3+4=7$.
+
+Q: Three models were trained on the same data. Their errors on the training data and on new data are: model A 2.1 and 2.3, model B 0.6 and 0.8, model C 0.01 and 5.2. Which one do you take?
+A: [ ] Model A :: Both errors are large. It is too simple and misses the pattern.
+A: [x] Model B :: Yes. It has the smallest error on new data, and that is what counts.
+A: [ ] Model C :: It is nearly perfect on the training data, but bad on new data. It has learned them by heart.
+S: Compare the errors on new data: 2.3, 0.8 and 5.2. The smallest one belongs to model B. The first model is too simple, and the third one has learned the data by heart.
 
 Q: Which $w$ makes $(w-6)^2+2w^2$ smallest?
 A: $w=$ || 2 := solve(diff((w-6)^2+2*w^2,w),w)[0]
