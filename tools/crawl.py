@@ -34,6 +34,8 @@ with sync_playwright() as pw:
                     if r["parts"] or r["choices"]:
                         e.evaluate("e=>e.querySelector('.go').onclick()")
                         if e.query_selector(".res").inner_text() != "Correct.": bad.append(f"{cur[0]}: exercise {r['id']} says {e.query_selector('.res').inner_text()}")
+                for e in p.query_selector_all('.tell') if p.query_selector('.score button') else []:   # in an exam the points stay closed until the exam is checked
+                    if not e.evaluate("e=>{const b=e.querySelector('textarea');b.value='x';e.querySelector('.cmp').onclick();b.value='';return e.querySelector('.pts').hidden}"): bad.append(f"{cur[0]}: the proof gives away an answer of the exam")
                 if p.query_selector_all(".exam"):   # one score for the whole exam: empty, half empty, complete, changed
                     r = p.evaluate("""() => { const P=[...document.querySelectorAll('.exam')], X=P.map(b=>[...b.querySelectorAll('.ex')]), B=document.querySelectorAll('.exam .score button'), T=document.querySelector('.exam .score .res'), sum=a=>a.reduce((s,e)=>s+ +e.dataset.points,0);
                       const set=(e,on)=>{e.querySelectorAll('.ins input').forEach(i=>{i.value=on?i.dataset.a.split('|')[0]:'';});e.querySelectorAll('.opts input').forEach(i=>i.checked=on&&i.hasAttribute('data-ok'))}, run=f=>{X.forEach((x,k)=>x.forEach(e=>set(e,f(k))));B[0].click();return T.textContent};
@@ -43,9 +45,6 @@ with sync_playwright() as pw:
                     if not good: bad.append(f"{cur[0]}: the exam score is wrong: {r}")
                     print(cur[0], r["half"][:40], "|", r["full"][:80])
                 for e in p.query_selector_all(".tell"):   # first your own words, then the points; all ticked = done
-                    if p.query_selector(".score button"):   # in an exam the points stay closed until the exam is checked
-                        if not e.evaluate("e=>{e.querySelector('textarea').value='x';e.querySelector('.cmp').onclick();const r=e.querySelector('.pts').hidden;e.querySelector('textarea').value='';return r}"): bad.append(f"{cur[0]}: the proof gives away an answer of the exam")
-                        p.evaluate("document.querySelector('.score button').onclick()")
                     r = e.evaluate('''e=>{const b=e.querySelector('.cmp'),q=e.querySelector('.pts'),s=e.querySelector('.res');b.onclick();const a=q.hidden&&/first/.test(s.textContent);e.querySelector('textarea').value='x';b.onclick();const o=!q.hidden;const c=[...q.querySelectorAll('input')];c[0].checked=true;c[0].onchange();const h=/^1 of/.test(s.textContent);c.forEach(i=>{i.checked=true;i.onchange()});return a&&o&&h&&/understood/.test(s.textContent)}''')
                     if not r: bad.append(f"{cur[0]}: the question to explain yourself does not work")
                 for e in p.query_selector_all(".example"): e.evaluate("e=>{const n=e.querySelector('.next');for(let k=0;k<20&&n.textContent!=='Start again';k++)n.onclick()}")
