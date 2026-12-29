@@ -65,7 +65,7 @@ A typical student is about 1.67 points away from the mean. In the other group it
 5. Take the square root.
 :::
 
-When the data are only a sample from a larger group, statisticians divide by one less than the number of values. In this chapter we always divide by the number of values.
+When the data are only a sample, and you want to estimate the variance of the larger group, statisticians usually divide by one less than the number of values. In this chapter we always divide by the number of values.
 
 ::: ask
 Q: The variance of some waiting times is 25. What is the standard deviation?
@@ -84,7 +84,7 @@ $$(1\times 2+2\times 5+3\times 3)\div 10=21\div 10=2.1$$
 Divide by the 10 people, not by the 3 rows of the table.
 
 ::: note Where this leads
-Before a model is trained, people often change every column of the data so that its mean is 0 and its standard deviation is 1. This is called standardizing. It stops a column with large numbers, such as income, from drowning a column with small numbers, such as age.
+Before a model is trained, people often change every column of the data so that its mean is 0 and its standard deviation is 1. This is called standardizing. (A column with the same value everywhere has the standard deviation 0. It can't be standardized, because you can't divide by 0.) It stops a column with large numbers, such as income, from drowning a column with small numbers, such as age.
 :::
 
 ::: example Mean and median

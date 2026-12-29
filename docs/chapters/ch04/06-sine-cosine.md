@@ -59,7 +59,7 @@ S: $180\div 6=30$
 After a full turn everything repeats. We say that $\sin x$ has the **period** $2\pi$. You can make the wave taller and faster:
 
 - $A\sin x$ goes up to $A$ and down to $-A$ (for a positive $A$).
-- $\sin(kx)$ runs $k$ times as fast, so its period is $\frac{2\pi}{k}$.
+- $\sin(kx)$ runs $k$ times as fast, so its period is $\frac{2\pi}{k}$ (for a positive $k$).
 
 ## The slope of a wave
 

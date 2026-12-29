@@ -46,7 +46,7 @@ Choose a row of A and a column of B. Fill all four places of the result.
 $(m\times n)$ times $(n\times p)$ gives $m\times p$. The inner numbers must be equal.
 :::
 
-The order matters. $AB$ and $BA$ are usually different, and sometimes only one of them exists. In pictures: first turning and then stretching is not the same as first stretching and then turning. In $AB\mathbf{x}$, the matrix $B$ works first, because it stands next to $\mathbf{x}$.
+The order matters. $AB$ and $BA$ are usually different, and sometimes only one of them exists. In pictures: first turning and then stretching in one direction is not the same as first stretching and then turning. In $AB\mathbf{x}$, the matrix $B$ works first, because it stands next to $\mathbf{x}$.
 
 ::: ask
 Q: $A$ has the size $4\times 2$ and $B$ has the size $2\times 5$. What is the size of $AB$?

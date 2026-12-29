@@ -18,7 +18,7 @@ A better and better copy
 Raise the highest power. The yellow polynomial follows the white curve further and further. Then try ln(1 + x) and look at the right side.
 :::
 
-A **Taylor polynomial** has the same value, the same first derivative, the same second derivative and so on as the function at one point.
+A **Taylor polynomial** with the highest power $n$ has the same value as the function at one point, and also the same first derivative, second derivative and so on, up to derivative $n$.
 
 ::: rule Taylor polynomial near 0
 $$f(x)\approx f(0)+f'(0)\,x+\frac{f''(0)}{2!}x^2+\frac{f'''(0)}{3!}x^3+\dots$$
@@ -48,7 +48,7 @@ The copy is good near the point and gets worse further away.
 
 ## How far can you trust it?
 
-With a small step $h$, the error of the tangent line is about as large as $h^2$. If you make the step 10 times smaller, the error becomes about 100 times smaller.
+With a small step $h$, the error of the tangent line usually shrinks like $h^2$. If you make the step 10 times smaller, the error becomes about 100 times smaller. (If the second derivative is 0 at the point, it shrinks even faster.)
 
 ## Spread of a function
 

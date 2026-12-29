@@ -29,7 +29,7 @@ $(A+B)^T=A^T+B^T$
 $(AB)^T=B^TA^T$. The order turns around.
 :::
 
-Why does the order turn around? If $A$ is $2\times 3$ and $B$ is $3\times 4$, then $A^TB^T$ would be $(3\times 2)(4\times 3)$, and that does not fit. $B^TA^T$ does.
+Why does the order turn around? If $A$ is $2\times 3$ and $B$ is $3\times 4$, then $A^TB^T$ would be $(3\times 2)(4\times 3)$, and that does not fit. $B^TA^T$ does. And it has the right numbers: row $i$ of $B^T$ is column $i$ of $B$, and column $j$ of $A^T$ is row $j$ of $A$. So both sides multiply row $j$ of $A$ with column $i$ of $B$.
 
 ## A row times a column
 
@@ -60,7 +60,7 @@ $$X^TX\,\mathbf{b}=X^T\mathbf{y}$$
 These are the **normal equations**. Three points or a million points: the formula is the same.
 
 ::: note Where this leads
-$X^TX$ compares every column of your data with every other column. It is always square and symmetric. You will meet it again in [[5.13]], [[5.16]] and [[5.17]]. It carries almost everything that a linear model can know about the data.
+$X^TX$ compares every column of your data with every other column. It is always square and symmetric. You will meet it again in [[5.13]], [[5.16]] and [[5.17]]. Together with $X^T\mathbf{y}$, it holds all that you need to find the best line.
 :::
 
 ::: example Product with its own transpose

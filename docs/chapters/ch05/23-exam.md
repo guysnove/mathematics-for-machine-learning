@@ -94,7 +94,7 @@ A: $y=$ || 2 := (M([2,3],[1,2]).inv()*V(8,5))[1]
 S: The inverse is $\begin{pmatrix}2&-3\\-1&2\end{pmatrix}$. $16-15=1$ and $-8+10=2$. See [[5.7]].
 P: 5
 
-Q: Project $(3,4)$ onto the line through $(2,1)$.
+Q: Project $(3,4)$ onto the line through the origin and $(2,1)$.
 A: Projection || 4, 2 := list(V(3,4).dot(V(2,1))/5*V(2,1)) !list
 A: What is left || -1, 2 := list(V(3,4)-2*V(2,1)) !list
 S: $\frac{10}{5}(2,1)=(4,2)$ and $(3,4)-(4,2)=(-1,2)$. See [[5.13]].

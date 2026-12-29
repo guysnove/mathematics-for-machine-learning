@@ -46,7 +46,7 @@ $$-3(x-4)=-3x+12\qquad -(x-5)=-x+5$$
 
 ::: ask
 Q: Expand $-2(a-6)$.
-A: -2a+12 := -2*(a-6) !expr
+A: -2a+12 := -2*(a-6) !expr !expanded
 H: Multiply both terms by $-2$. What is $-2\times(-6)$?
 S: $-2\times a=-2a$ and $-2\times(-6)=12$.
 S: So $-2(a-6)=-2a+12$.
@@ -60,10 +60,10 @@ $$6x+9=3(2x+3)$$
 
 ## Check with a number
 
-Did you simplify correctly? Put the same number into both forms. For $3(x+2)+4(x-1)$ we get $3x+6+4x-4=7x+2$. Try $x=1$. The long form gives $3\times 3+4\times 0=9$. The short form gives $7+2=9$. Both agree. Don't use 0 for the test, because 0 hides many mistakes.
+Did you simplify correctly? Put the same number into both forms. For $3(x+2)+4(x-1)$ we get $3x+6+4x-4=7x+2$. Try $x=1$. The long form gives $3\times 3+4\times 0=9$. The short form gives $7+2=9$. Both agree. If they don't, you know that there is a mistake. If they do, it is a good sign, but not a proof: $x^2$ and $x$ also agree at $x=1$. Don't use 0 for the test, because 0 hides many mistakes.
 
 ::: note Where this leads
-Simplifying is not only about beauty. A computer may work out the same formula billions of times during training. If a formula needs half as many steps, the training costs about half as much.
+Simplifying is not only about beauty. A computer may work out the same formula billions of times during training. If a formula needs half as many steps, this part of the work costs about half as much.
 :::
 
 ::: example Expand and collect
@@ -94,27 +94,27 @@ A: Always 0, for any three numbers. You saw this in [[1.23]]. Now you know why.
 
 ::: practice
 Q: Simplify $6m+2m-3m$.
-A: 5m := 6*m+2*m-3*m !expr
+A: 5m := 6*m+2*m-3*m !expr !expanded
 H: Work with the coefficients: 6, 2 and $-3$.
 S: $6+2-3=5$, so the result is $5m$.
 
 Q: Simplify $9-4k+3k-2$.
-A: 7-k := 9-4*k+3*k-2 !expr
+A: 7-k := 9-4*k+3*k-2 !expr !expanded
 H: Collect the numbers, then the terms with $k$.
 S: $9-2=7$ and $-4k+3k=-k$. Together $7-k$.
 
 Q: Simplify $x^2+4x-3x^2+x$.
-A: -2x^2+5x := x^2+4*x-3*x^2+x !expr
+A: -2x^2+5x := x^2+4*x-3*x^2+x !expr !expanded
 H: $x^2$ and $x$ are different kinds of terms.
 S: $x^2-3x^2=-2x^2$ and $4x+x=5x$.
 
 Q: Multiply $-2p$ by $7q$.
-A: -14pq := (-2*p)*(7*q) !expr
+A: -14pq := (-2*p)*(7*q) !expr !expanded
 H: Multiply the numbers and write the letters next to each other.
 S: $-2\times 7=-14$, so the product is $-14pq$.
 
 Q: Simplify $3(y+4)+2(y-1)$.
-A: 5y+10 := 3*(y+4)+2*(y-1) !expr
+A: 5y+10 := 3*(y+4)+2*(y-1) !expr !expanded
 H: Open both brackets first.
 S: $3y+12+2y-2=5y+10$
 

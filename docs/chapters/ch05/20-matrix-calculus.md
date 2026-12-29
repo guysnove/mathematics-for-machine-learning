@@ -45,7 +45,7 @@ Use the two rules:
 
 $$\nabla S=-2X^T\mathbf{y}+2X^TX\,\mathbf{b}$$
 
-Set it to zero, and there they are again, the normal equations: $X^TX\,\mathbf{b}=X^T\mathbf{y}$. The second derivatives are $2X^TX$. From [[5.16]] you know that this is a bowl. So the flat point is the minimum.
+Set it to zero, and there they are again, the normal equations: $X^TX\,\mathbf{b}=X^T\mathbf{y}$. The second derivatives are $2X^TX$. From [[5.16]] you know that this is a bowl, or a valley with a flat bottom if columns are dependent. So a flat point is always a minimum.
 
 ## Take steps instead of solving
 
@@ -56,7 +56,7 @@ $$\mathbf{x}_{\text{new}}=\mathbf{x}-\eta\,\nabla f(\mathbf{x})$$
 The small number $\eta$ (the Greek letter eta) is the learning rate. For $f=x_1^2+x_2^2$ from $(2,4)$ with $\eta=0.1$: the gradient is $(4,8)$, so the next point is $(2,4)-0.1(4,8)=(1.6,3.2)$. This is gradient descent, and Chapter 6 is all about it.
 
 ::: note Where this leads
-Libraries such as PyTorch find gradients for you, for models with billions of parameters. You will still need this lesson, because you must know what the gradient means, and which shape it has. When the shapes are right, the formula is usually right too.
+Libraries such as PyTorch find gradients for you, for models with billions of parameters. You will still need this lesson, because you must know what the gradient means, and which shape it has. If the shapes don't fit, the formula is wrong. If they fit, it can still be wrong: a missing factor 2 does not change a shape.
 :::
 
 ::: example The closest point
@@ -117,6 +117,6 @@ S: $2A\mathbf{x}-2\mathbf{b}=\mathbf{0}$ means $A\mathbf{x}=\mathbf{b}$.
 ## Common mistakes
 
 ::: mistakes
-The gradient of $\mathbf{x}^TA\mathbf{x}$ is $A\mathbf{x}$. => The 2 belongs to it: $2A\mathbf{x}$.
+The gradient of $\mathbf{x}^TA\mathbf{x}$ is $A\mathbf{x}$. => For a symmetric $A$ it is $2A\mathbf{x}$. For any square $A$ it is $(A+A^T)\mathbf{x}$.
 The gradient has another size than $\mathbf{x}$. => One partial derivative for each component.
 :::

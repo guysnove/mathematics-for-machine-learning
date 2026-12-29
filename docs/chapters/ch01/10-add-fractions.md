@@ -57,7 +57,7 @@ When you subtract, you sometimes have to open one whole. In $3\frac{1}{4}-1\frac
 $$3\frac{1}{4}-1\frac{3}{4}=1\frac{2}{4}=1\frac{1}{2}$$
 
 ::: note Where this leads
-In a survey, $\frac{1}{4}$ of the people choose A and $\frac{1}{3}$ choose B. Then $\frac{7}{12}$ choose A or B, and $1-\frac{7}{12}=\frac{5}{12}$ choose something else. You will use exactly this for probabilities in [[1.22]].
+In a survey, everybody chooses exactly one answer. $\frac{1}{4}$ of the people choose A and $\frac{1}{3}$ choose B. Then $\frac{7}{12}$ choose A or B, and $1-\frac{7}{12}=\frac{5}{12}$ choose something else. You will use exactly this for probabilities in [[1.22]].
 :::
 
 ::: example Subtract

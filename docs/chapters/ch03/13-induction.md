@@ -21,7 +21,7 @@ Try all three choices. What happens when the first push is missing? What happens
 ::: rule Proof by induction
 **Base case:** show the claim for $n=1$.
 
-**Inductive step:** assume the claim for $n=k$, and show it for $n=k+1$.
+**Inductive step:** take any number $k$ from 1 on. Assume the claim for $n=k$, and show it for $n=k+1$.
 :::
 
 You don't assume that the claim is true for all numbers. You only show: **if** it holds for one number, it also holds for the next.
@@ -117,7 +117,7 @@ S: Step: assume $2^k>k$. Then $2^{k+1}=2\cdot 2^k>2k=k+k\ge k+1$, because $k\ge 
 
 Q: A "proof" has a correct inductive step but no base case. What does it prove?
 A: [ ] The claim for all $n$ :: The first domino is missing.
-A: [ ] The claim for large $n$ :: Without a start, it holds for no number.
+A: [ ] The claim for large $n$ :: Without a start, the step alone proves it for no number, large or small.
 A: [x] Nothing about any single $n$ :: Yes. It shows only that one case would lead to the next.
 S: The step says "if one, then the next". Without a first true case, nothing starts.
 :::

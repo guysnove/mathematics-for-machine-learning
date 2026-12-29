@@ -13,7 +13,7 @@ How many times must you double 1 to get 8? Three times: 2, 4, 8. How many times 
 
 $$\log_2 8=3\quad\text{because}\quad 2^3=8$$
 
-A **logarithm** is an exponent. $\log_b y$ asks: which exponent does $b$ need to give $y$? The small number $b$ is the base.
+A **logarithm** is an exponent. $\log_b y$ asks: which exponent does $b$ need to give $y$? The small number $b$ is the base. It must be positive and not 1, and $y$ must be positive.
 
 | Power | Logarithm |
 |---|---|
@@ -74,7 +74,7 @@ Five towns on one line
 Look at the towns on the ordinary scale. Then press "Log scale". Move the pink town and watch the steps.
 :::
 
-On a **log scale**, every step multiplies by 10. So 10, 100 and 1,000 are equally far apart. It is used for incomes, for sounds, and for earthquakes.
+On a **log scale** with the base 10, every step multiplies by 10. So 10, 100 and 1,000 are equally far apart. It is used for incomes, for sounds, and for earthquakes.
 
 ::: note Where this leads
 A model that reads a long text multiplies thousands of small probabilities. The product is so small that a computer rounds it to 0. So everybody adds the logarithms instead. The most common error function for models that choose between labels is called "log loss".
@@ -88,7 +88,7 @@ A: After about 14.2 years.
 :::
 
 ::: example Take it apart
-Q: Write $\log\frac{x^3}{y}$ with simple logarithms.
+Q: $x$ and $y$ are positive. Write $\log\frac{x^3}{y}$ with simple logarithms.
 S: A fraction becomes a difference: $\log(x^3)-\log y$.
 S: The exponent comes down: $3\log x-\log y$.
 A: $3\log x-\log y$.

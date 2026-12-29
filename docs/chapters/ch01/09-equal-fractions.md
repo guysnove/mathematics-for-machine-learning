@@ -1,13 +1,13 @@
 ---
 title: Different Fractions, Same Amount
-idea: Multiply or divide the top and the bottom by the same number, and the value stays the same.
+idea: Multiply or divide the top and the bottom by the same number (not 0), and the value stays the same.
 needs: ["1.8"]
 terms:
   equivalent fractions: "Fractions that look different but have the same value, such as 1/2 and 2/4."
   simplest form: "A fraction whose top and bottom share no factor except 1."
   greatest common factor: "The largest number that divides two numbers without a remainder."
 ---
-Cut a pizza into 2 pieces and eat 1. Cut another pizza into 8 pieces and eat 4. In both cases you ate the same amount. So $\frac{1}{2}$ and $\frac{4}{8}$ are two names for one number.
+Take two pizzas of the same size. Cut the first one into 2 equal pieces and eat 1. Cut the second one into 8 equal pieces and eat 4. In both cases you ate the same amount. So $\frac{1}{2}$ and $\frac{4}{8}$ are two names for one number.
 
 ## Cut every part again
 

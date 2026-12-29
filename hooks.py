@@ -143,7 +143,8 @@ def block(kind, arg, body, key, count):
         r = []
         for p in parts:
             count[0] += 1; r.append(exercise(fields(p), f"{key}-{count[0]}", kind == "exam"))
-        return f'<div class="{kind}">' + "".join(r) + "</div>"
+        last = " data-last" if kind == "exam" and key.split("-")[0] == str(len(CH)) else ""
+        return f'<div class="{kind}"{last}>' + "".join(r) + "</div>"
     if kind == "ask":
         count[0] += 1
         return f'<div class="ask"><p class="tag">Try it</p>{exercise(fields(body), f"{key}-{count[0]}")}</div>'

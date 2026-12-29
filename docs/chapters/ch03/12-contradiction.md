@@ -33,7 +33,7 @@ In [[1.4]] you read that $\sqrt{2}$ is not a fraction. Now you can prove it. The
 
 **Claim.** $\sqrt{2}$ is irrational.
 
-**Proof.** Assume that $\sqrt{2}=\frac{p}{q}$ for integers $p$ and $q$, in simplest form.
+**Proof.** Assume that $\sqrt{2}=\frac{p}{q}$ for integers $p$ and $q$ (with $q$ not 0), in simplest form.
 
 - Square both sides: $p^2=2q^2$. So $p^2$ is even, and then $p$ is even (see [[3.11]]). Write $p=2k$.
 - Put it in: $4k^2=2q^2$, so $q^2=2k^2$. So $q^2$ is even, and $q$ is even too.
@@ -58,7 +58,7 @@ S: Assume the opposite: there is a largest one, $N$. But $N+2$ is even and large
 If you make a calculation error, you also get nonsense. A famous trick "proves" that 2 equals 1 by dividing by $x-1$ when $x=1$. That is dividing by 0. So check every step before you celebrate.
 
 ::: note Where this leads
-Some limits of machine learning are proved like this. One example: no learning method can be the best one for every possible problem. This result is called the "no free lunch" theorem. It tells you to compare several models on your own data.
+Some limits of machine learning are proved like this. One example: no learning method can be the best one for every possible problem. This result is called the "no free lunch" theorem. (Its exact form compares the methods over all possible problems together.) It tells you to compare several models on your own data.
 :::
 
 ::: example Letters and boxes

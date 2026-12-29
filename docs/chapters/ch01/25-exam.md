@@ -6,7 +6,7 @@ exam: true
 ---
 Take paper, a pencil and a simple calculator. Plan about 45 minutes. Type your answers below. At the end, press "Check the whole exam". You will see your points, and every question will show a solution.
 
-A question with several boxes gives you points for every correct box.
+A question with several boxes gives you a part of the points for every correct box, rounded down. An empty box gives 0 points.
 
 ::: note Before you start
 Read each question to the end. Write one step on each line. If you are stuck, go on and come back later. And before you press the button, ask yourself whether each answer makes sense.
@@ -138,7 +138,7 @@ Q: A factory makes 2,500 lamps, and 3.2% of them are broken.
 A: How many lamps are broken? || 80 := 2500*0.032
 A: Write 3.2% in scientific notation || 3.2*10^-2 := 0.032 !sci
 A: The next 2,500 lamps have 92 broken ones. Percentage change || 15 := (92-80)/80*100 !u%
-A: Take two lamps from the first group. Probability that both are broken, in scientific notation. Multiply as if the draws were independent. || 1.024*10^-3 := 0.032^2 !sci
+A: Take one lamp from the first group, put it back, and take a lamp again. Probability of a broken lamp both times, in scientific notation || 1.024*10^-3 := 0.032^2 !sci
 S: $0.032\times 2{,}500=80$, and $0.032=3.2\times 10^{-2}$.
 S: $92-80=12$ and $12\div 80=0.15=15\%$.
 S: $0.032\times 0.032=0.001024=1.024\times 10^{-3}$. See [[1.16]], [[1.21]] and [[1.22]].

@@ -40,7 +40,7 @@ Every line uses the line before. This is **backpropagation**.
 ::: rule Three local rules
 Times a weight, $h=wx$: the slope for $w$ is (slope of $h$) times $x$. The slope for $x$ is (slope of $h$) times $w$.
 
-ReLU: pass the slope on if the input was positive. Otherwise pass on 0.
+ReLU: pass the slope on if the input was positive. Otherwise pass on 0. (Exactly at 0, ReLU has a corner and no derivative. Programs simply use 0 there.)
 
 A value that is used in several places: add the slopes that come back.
 :::

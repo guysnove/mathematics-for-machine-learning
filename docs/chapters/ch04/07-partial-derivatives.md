@@ -54,7 +54,15 @@ Make the squares small
 Each pink square is a squared error. Change a and b until the total area is as small as you can make it.
 :::
 
-The sum depends on two numbers, $a$ and $b$. At the best place both partial derivatives are 0. This gives two equations for two unknowns, and you can solve those since [[2.6]]:
+The sum depends on two numbers, $a$ and $b$:
+
+$$S=(a-1)^2+(a+b-2)^2+(a+2b-4)^2$$
+
+At the best place both partial derivatives are 0. Use the chain rule and divide by 2:
+
+$$(a-1)+(a+b-2)+(a+2b-4)=0\qquad (a+b-2)+2(a+2b-4)=0$$
+
+Put like terms together. This gives two equations for two unknowns, and you can solve those since [[2.6]]:
 
 $$3a+3b=7\qquad 3a+5b=10$$
 
@@ -112,7 +120,7 @@ S: $2x-6=0$ gives 3. $4y+8=0$ gives $-2$.
 Q: You are at a point where the gradient is $(4,1)$. In which direction do you walk to go down as fast as possible?
 A: [ ] $(4,1)$ :: This is the steepest way up.
 A: [x] $(-4,-1)$ :: Yes. Turn both signs around.
-A: [ ] $(1,-4)$ :: This is along the contour line. The height does not change there.
+A: [ ] $(1,-4)$ :: This is along the contour line. There the height does not change at first.
 S: The gradient points up. The opposite direction goes down fastest.
 
 Q: What does it mean if $\frac{\partial f}{\partial x}=0$ but $\frac{\partial f}{\partial y}=5$ at some point?

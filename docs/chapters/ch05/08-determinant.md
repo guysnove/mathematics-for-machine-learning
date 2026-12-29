@@ -3,7 +3,7 @@ title: The Determinant
 idea: One number tells you how much a matrix stretches areas, and whether it can be undone.
 needs: ["5.7"]
 terms:
-  determinant: "The factor by which a matrix multiplies areas. It is 0 if the matrix squashes the plane."
+  determinant: "Its size is the factor by which a matrix multiplies areas. It is negative for a mirror image, and 0 if the matrix squashes the plane."
 ---
 In the last lesson the number $ad-bc$ decided whether a matrix has an inverse. Where does this strange combination come from? It has a simple meaning: it is an area.
 
@@ -32,9 +32,11 @@ W: 14 :: You added the two products. Subtract them.
 
 ## Three by three
 
-For a $3\times 3$ matrix, the determinant is the factor for volumes. Go along the first row with the signs $+,-,+$. Each time, cross out the row and the column of the entry, and take the small determinant that is left:
+For a $3\times 3$ matrix, the determinant is the factor for volumes, again up to its sign. Go along the first row with the signs $+,-,+$. Each time, cross out the row and the column of the entry, and take the small determinant that is left:
 
 $$\det\begin{pmatrix}1&2&0\\3&1&4\\0&2&1\end{pmatrix}=1\cdot(1-8)-2\cdot(3-0)+0=-13$$
+
+So every volume becomes 13 times larger, and the minus sign says that space is mirrored.
 
 If the matrix is triangular, it is much easier: multiply the numbers on the diagonal.
 
@@ -46,7 +48,7 @@ If the matrix is triangular, it is much easier: multiply the numbers on the diag
 - If you multiply a whole $n\times n$ matrix by $c$, the determinant grows by $c^n$. In the plane, both directions are stretched, so it is $c^2$.
 
 ::: note Where this leads
-In [[4.15]] the Jacobian determinant told you how a density gets thinner when you change variables. Now you can see why: it is the factor for small areas. If areas become 6 times larger, the density becomes 6 times lower.
+In [[4.15]] the Jacobian determinant told you how a density gets thinner when you change variables. Now you can see why: its size is the factor for small areas. If areas become 6 times larger, the density becomes 6 times lower.
 :::
 
 ::: example Area of a parallelogram

@@ -37,7 +37,7 @@ If you really want to add first, use brackets: $(2+3)\times 4=5\times 4=20$.
 
 A number next to a bracket means times: $3(4+2)=3\times 6=18$.
 
-A minus sign before a bracket turns every sign inside: $20-(5-2)=20-5+2=17$. Check it the other way: $20-3=17$.
+A minus sign before a bracket turns the sign of every part that is added or taken away inside: $20-(5-2)=20-5+2=17$. Check it the other way: $20-3=17$.
 
 A long fraction line works like brackets. First finish the top, then the bottom, then divide:
 
@@ -53,7 +53,7 @@ S: With brackets: $(5+7)\div 2=12\div 2=6$.
 :::
 
 ::: note Where this leads
-Python, spreadsheets and calculators all follow this order. A missing pair of brackets gives no error message. It just gives a wrong number. This is one of the most common bugs in data work.
+Python, spreadsheets and most calculators follow this order. (Not all of them do in every case, so brackets are always the safe way.) A missing pair of brackets gives no error message. It just gives a wrong number. This is one of the most common bugs in data work.
 :::
 
 ::: example One step on each line

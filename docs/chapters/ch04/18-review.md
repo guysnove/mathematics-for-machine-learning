@@ -7,7 +7,7 @@ At the start of this chapter, a speedometer and a distance seemed to be differen
 
 ## One example with everything
 
-Calls come at a rate $\lambda$ per minute. The time until the next call has the density $f(t)=\lambda e^{-\lambda t}$.
+Calls come at random, on average $\lambda$ per minute. The time until the next call has the density $f(t)=\lambda e^{-\lambda t}$.
 
 ::: sim waiting
 Waiting for a call
@@ -22,15 +22,15 @@ Change the rate and the time. The blue area is the probability that the call has
 | Which $\lambda$ fits my data? | Derivative of the log-likelihood | 1 divided by the mean of the data |
 | How do I create such times? | Change of variables | $-\frac{\ln U}{\lambda}$ |
 
-The fourth line deserves a look. For three waiting times 2, 3 and 7, the log-likelihood is $\ell(\lambda)=3\ln\lambda-12\lambda$. Its slope is $\frac{3}{\lambda}-12$. This is 0 for $\lambda=\frac{3}{12}=\frac{1}{4}$. The mean of the data is 4.
+The fourth line deserves a look. For three independent waiting times 2, 3 and 7, you multiply the densities. So the log-likelihood is $\ell(\lambda)=3\ln\lambda-12\lambda$. Its slope is $\frac{3}{\lambda}-12$. This is 0 for $\lambda=\frac{3}{12}=\frac{1}{4}$. The mean of the data is 4.
 
 ## The chapter on one page
 
-| Derivative | Integral |
+| Derivative | Integral (don't forget $+C$) |
 |---|---|
 | Slope at a point | Area under a curve |
 | Limit of slopes | Limit of sums |
-| $x^n$ becomes $n\,x^{n-1}$ | $x^n$ becomes $\frac{x^{n+1}}{n+1}$ |
+| $x^n$ becomes $n\,x^{n-1}$ | $x^n$ becomes $\frac{x^{n+1}}{n+1}$, if $n$ is not $-1$ |
 | $e^x$ stays $e^x$ | $e^x$ stays $e^x$ |
 | $\ln x$ becomes $\frac{1}{x}$ | $\frac{1}{x}$ becomes $\ln|x|$ |
 | $\sin x$ becomes $\cos x$ | $\cos x$ becomes $\sin x$ |
@@ -39,7 +39,7 @@ The fourth line deserves a look. For three waiting times 2, 3 and 7, the log-lik
 | Partial derivatives, gradient | Double integral, volume |
 
 ::: rule Which tool?
-Best value? Set the derivative to 0, and check the ends.
+Best value? Set the derivative to 0. Also check the ends, and the corners where there is no derivative.
 
 Total amount, area, probability, mean? Integrate.
 

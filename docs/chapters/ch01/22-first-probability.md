@@ -25,11 +25,11 @@ If all results are equally likely:
 Probability = number of results you want, divided by the number of all results.
 :::
 
-A probability is never less than 0 and never more than 1. Zero means "it can't happen". One means "it always happens".
+A probability is never less than 0 and never more than 1. In this chapter, zero means "it can't happen". One means "it always happens".
 
 ## What does 0.3 promise?
 
-It does not promise 3 red balls in 10 draws. Try it.
+It does not promise 3 red balls in 10 draws, if you put the ball back after each draw. Try it.
 
 ::: sim bag
 Draw from the bag
@@ -40,7 +40,7 @@ The share of red so far is the **relative frequency**. At first it jumps up and 
 
 ## Not, or, and
 
-**Not.** All probabilities together make 1. So the probability of "not red" is $1-\frac{3}{10}=\frac{7}{10}$.
+**Not.** If you list all possible results, their probabilities add up to 1. So the probability of "not red" is $1-\frac{3}{10}=\frac{7}{10}$.
 
 **Or.** What is the probability of red or green? A ball can't be both, so add: $\frac{3}{10}+\frac{2}{10}=\frac{5}{10}=\frac{1}{2}$.
 

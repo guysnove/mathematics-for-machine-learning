@@ -4,7 +4,7 @@ hide: [toc]
 ---
 # Experiments
 
-Every experiment looks at one idea. You move something and see what happens. This page lists all of them, so you can go directly to the one you need, or show it to a class.
+Every experiment looks at one idea. You move something and see what happens. This page lists all experiments of the lessons, so you can go directly to the one you need, or show it to a class.
 
 {{sims}}
 

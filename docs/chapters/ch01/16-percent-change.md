@@ -10,12 +10,12 @@ A price goes up by 20%. A week later it goes down by 20%. Is it back at the star
 
 ::: sim change
 Up and down again
-Start with +20 and −20. Then try +50 and −50. Can you find a second change that brings the price back to \$100?
+Start with +20 and −20. Then try +50 and −50. Now set the first change to +25. Which second change brings the price back to \$100?
 :::
 
 ## The rule
 
-**Percentage change** compares the change with the starting value:
+**Percentage change** compares the change with the starting value, which must be larger than 0:
 
 ::: rule Percentage change
 Change = new value − old value.
@@ -54,7 +54,7 @@ Sometimes the value itself is a percentage. A rate goes from 40% to 50%. There a
 A news story that does not say which one it means can mislead you.
 
 ::: ask
-Q: The number of people without work goes from 4% to 6%. Which sentence is correct?
+Q: The unemployment rate (the share of workers without a job) goes from 4% to 6%. Which sentence is correct?
 A: [ ] It went up by 2%. :: 2% of 4% would be tiny. The plain difference is 2 percentage points.
 A: [x] It went up by 2 percentage points. :: Yes. And as a percentage change it went up by 50%.
 A: [ ] It went up by 6 percentage points. :: 6% is the new value, not the change.

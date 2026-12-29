@@ -34,6 +34,14 @@ with sync_playwright() as pw:
                     if r["parts"] or r["choices"]:
                         e.evaluate("e=>e.querySelector('.go').onclick()")
                         if e.query_selector(".res").inner_text() != "Correct.": bad.append(f"{cur[0]}: exercise {r['id']} says {e.query_selector('.res').inner_text()}")
+                if p.query_selector_all(".exam"):   # one score for the whole exam: empty, half empty, complete, changed
+                    r = p.evaluate("""() => { const P=[...document.querySelectorAll('.exam')], X=P.map(b=>[...b.querySelectorAll('.ex')]), B=document.querySelectorAll('.exam .score button'), T=document.querySelector('.exam .score .res'), sum=a=>a.reduce((s,e)=>s+ +e.dataset.points,0);
+                      const set=(e,on)=>{e.querySelectorAll('.ins input').forEach(i=>{i.value=on?i.dataset.a.split('|')[0]:'';});e.querySelectorAll('.opts input').forEach(i=>i.checked=on&&i.hasAttribute('data-ok'))}, run=f=>{X.forEach((x,k)=>x.forEach(e=>set(e,f(k))));B[0].click();return T.textContent};
+                      const all=sum(X.flat()), a=sum(X[0]); const none=run(()=>false), half=run(k=>k===0), full=run(()=>true); const i=document.querySelector('.exam .ins input'); i.value='7777'; i.dispatchEvent(new Event('input',{bubbles:true}));
+                      return {n:B.length, none, half, full, again:T.textContent, all, a, last:P[0].hasAttribute('data-last')}; }""")
+                    good = r["n"] == 1 and f"0 of {r['all']} points (0%)" in r["none"] and f"{r['a']} of {r['all']} points ({100 * r['a'] // r['all']}%)" in r["half"] and "no answer yet" in r["half"] and "ready" not in r["half"] and f"{r['all']} of {r['all']} points (100%)" in r["full"] and ("finished the book" if r["last"] else "next chapter") in r["full"] and "again" in r["again"]
+                    if not good: bad.append(f"{cur[0]}: the exam score is wrong: {r}")
+                    print(cur[0], r["half"][:40], "|", r["full"][:80])
                 for e in p.query_selector_all(".example"): e.evaluate("e=>{const n=e.querySelector('.next');for(let k=0;k<20&&n.textContent!=='Start again';k++)n.onclick()}")
                 if p.query_selector_all(".example .an[hidden]"): bad.append(f"{cur[0]}: an example never shows its answer")
     b.close()

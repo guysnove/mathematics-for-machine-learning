@@ -23,7 +23,7 @@ One step can stand for 1, for 10, or for 100,000. You choose. But equal gaps mus
 
 ## Distance and middle
 
-The **distance** between two numbers is the number of steps between them. It is never negative. It says how far, not which way.
+The **distance** between two numbers says how far apart they are. It is never negative, and it does not say which way. Count the gaps between the two numbers, and multiply by what one gap stands for. If the marks are 0, 10, 20 and 30, then three gaps are a distance of 30.
 
 The **midpoint** is the number exactly halfway between two numbers.
 
@@ -32,7 +32,7 @@ How far apart?
 Drag the two points, or use the sliders. First put both on the same side of 0. Then put them on different sides. How do you find the distance each time?
 :::
 
-On the same side of 0, take one from the other: from 3 to 8 is $8-3=5$. On different sides, go through 0 and add the two parts: from $-4$ to 6 is $4+6=10$.
+On the same side of 0, take one from the other: from 3 to 8 is $8-3=5$. Left of 0 it works the same way: $-3$ and $-8$ are also $8-3=5$ apart. On different sides, go through 0 and add the two parts: from $-4$ to 6 is $4+6=10$.
 
 ::: rule Halfway
 The midpoint of two numbers $a$ and $b$ is $(a+b)\div 2$.

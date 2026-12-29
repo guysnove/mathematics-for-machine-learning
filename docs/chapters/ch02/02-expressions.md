@@ -60,7 +60,7 @@ W: 4 :: 4 belongs to $x^2$, not to $x$.
 But $2(x+3)$ and $2x+6$ give the same value for every $x$. Such expressions are equal, even if they look different. In the next lesson you will learn to turn one into the other.
 
 ::: note Where this leads
-The simplest model for the price of a house is an expression: price = $w\times$ area $+\,b$. The coefficient $w$ says how much one more square meter adds to the price. In machine learning it is called a weight.
+The simplest model for the price of a house is this: predicted price = $w\times$ area $+\,b$. The coefficient $w$ says how much one more square meter adds to the predicted price. In machine learning it is called a weight.
 :::
 
 ::: example Translate and work out

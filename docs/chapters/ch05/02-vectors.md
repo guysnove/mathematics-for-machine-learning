@@ -43,20 +43,20 @@ S: $(4,-8)-(6,3)=(-2,-11)$
 
 ## Length
 
-The theorem of Pythagoras says: in a triangle with a right angle, square the two short sides and add them, and you get the square of the long side. The arrow is the long side. So the length of $(3,4)$ is $\sqrt{3^2+4^2}=\sqrt{25}=5$. The length is called the **norm**:
+The theorem of Pythagoras says: in a triangle with a right angle, square the two short sides and add them, and you get the square of the long side. The arrow is the long side. So the length of $(3,4)$ is $\sqrt{3^2+4^2}=\sqrt{25}=5$. The length is called the **norm**, or more exactly the Euclidean norm:
 
 ::: rule Length of a vector
 $$\|\mathbf{v}\|=\sqrt{v_1^2+v_2^2+\dots+v_n^2}$$
 :::
 
-A **unit vector** has the length 1. To get one, divide a vector by its own length: $(3,4)$ becomes $\left(\frac{3}{5},\frac{4}{5}\right)$. The direction stays.
+A **unit vector** has the length 1. To get one, divide a vector by its own length: $(3,4)$ becomes $\left(\frac{3}{5},\frac{4}{5}\right)$. The direction stays. (The zero vector has no direction, so it can't become a unit vector.)
 
 ## Data are vectors
 
 The quiz points 2, 4, 9 are the vector $(2,4,9)$. Subtract the mean, 5: $(-3,-1,4)$. This is the centered vector. Its squared length is $9+1+16=26$. Divide it by 3, and you have the variance. So the standard deviation is a kind of length. Spread is distance.
 
 ::: note Where this leads
-A language model turns every word into a vector with hundreds or thousands of components. Words with a similar meaning get similar vectors. "Cat" lies near "kitten" and far from "tax".
+A language model turns every word, or piece of a word, into a vector with hundreds or thousands of components. Words with a similar meaning get similar vectors. "Cat" lies near "kitten" and far from "tax".
 :::
 
 ::: example A unit vector

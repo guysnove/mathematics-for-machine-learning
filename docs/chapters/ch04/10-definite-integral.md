@@ -32,6 +32,8 @@ Area below the axis counts as negative. So the integral of $x$ from $-2$ to 1 is
 You don't have to add thousands of strips. The **fundamental theorem of calculus** gives a much shorter way. Find a function $F$ whose derivative is $f$. Such a function is an **antiderivative**.
 
 ::: rule Fundamental theorem of calculus
+For a function $f$ that is continuous from $a$ to $b$:
+
 If $F'=f$, then
 
 $$\int_a^b f(x)\,dx=F(b)-F(a)$$

@@ -15,7 +15,7 @@ S: $2\times 9-4=14$. See [[2.1]].
 P: 2
 
 Q: Simplify $7x-3(x-2)$.
-A: 4x+6 := 7*x-3*(x-2) !expr
+A: 4x+6 := 7*x-3*(x-2) !expr !expanded
 S: $7x-3x+6=4x+6$. See [[2.3]].
 P: 2
 

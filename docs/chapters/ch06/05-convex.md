@@ -10,7 +10,7 @@ You walk downhill in the fog until the ground is flat. Are you at the lowest poi
 
 ## Shapes without dents
 
-In a **convex set** you can connect any two points with a straight line, and the line stays inside. A full circle is a convex set. A ring or a crescent moon is not.
+In a **convex set** you can connect any two points with a straight line, and the line stays inside. A filled circle is a convex set. A ring or a crescent moon is not.
 
 ## Functions without dents
 
@@ -22,6 +22,8 @@ Try the first three functions. The chord never lies below the curve. Then choose
 :::
 
 ::: rule How to test
+These tests work for functions that you can differentiate twice.
+
 One variable: $f$ is convex if $f''(x)\ge 0$ everywhere.
 
 Many variables: $f$ is convex if the Hessian is positive semidefinite everywhere.

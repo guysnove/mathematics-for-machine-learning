@@ -38,7 +38,7 @@ So the pattern itself tells us what these powers must be.
 $a^0=1$ and $a^{-n}=\frac{1}{a^n}$, for every base $a$ that is not 0.
 :::
 
-A negative exponent does not make the number negative. It makes it small: $10^{-2}=\frac{1}{100}=0.01$.
+A negative exponent does not make the number negative. It means 1 divided by the power: $10^{-2}=\frac{1}{10^2}=\frac{1}{100}=0.01$.
 
 ## A negative base
 
@@ -54,7 +54,7 @@ These rules need the same base. For $2^3\times 3^2$ you must calculate: $8\times
 
 ::: ask
 Q: Write $3^4\times 3^5$ as a single power of 3.
-A: 3^9 := 3^4*3^5
+A: 3^9 := 3^4*3^5 !power
 H: How many times do you use the 3 in all?
 S: $3^4\times 3^5=3^9$, because $4+5=9$.
 W: 3^20 :: You multiplied the exponents. When you multiply powers, add the exponents.
@@ -99,7 +99,7 @@ Q: Write $2^{-4}$ as a fraction.
 A: 1/16 := 2^(-4) !simplest
 H: $2^{-4}$ is 1 over something.
 S: $2^{-4}=\frac{1}{2^4}=\frac{1}{16}$
-W: -16 :: A negative exponent makes the number small, not negative.
+W: -16 :: A negative exponent does not make the number negative. It means 1 divided by the power.
 W: -8 :: You multiplied. A negative exponent means 1 over the power.
 
 Q: $7^8\div 7^6$

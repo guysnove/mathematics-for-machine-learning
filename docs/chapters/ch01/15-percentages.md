@@ -52,7 +52,7 @@ W: 7.2 :: This is 40% of 18. Here 18 is the part, not the whole.
 A shop offers "40% off". Another shop offers "30 dollars off". Which one is better? For a coat of 80 dollars, 40% is 32 dollars, so the first offer wins. For a coat of 60 dollars, 40% is only 24 dollars, so the second offer wins. A percentage alone does not tell you the amount.
 
 ::: note Where this leads
-"Our model is 95% correct." Ask: 95% of what? Of all emails? Of the spam only? The same model can have 95% in one place and 20% in the other. In machine learning these two numbers even have different names.
+"Our model is 95% correct." Ask: 95% of what? Of all emails? Of the spam only? The same model can have 95% in one place and 20% in the other. The first number is called **accuracy**: the share of all emails that the model sorts correctly. The second one is called **recall**: the share of the real spam that the model finds.
 :::
 
 ::: example A tip

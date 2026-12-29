@@ -29,7 +29,7 @@ Train with 1 example in each step, then with 40. Compare how many examples were 
 ::: rule Words of the trade
 **Batch size** $B$: how many examples in one step.
 
-**Epoch**: one pass through all the data. It has $\frac{n}{B}$ steps.
+**Epoch**: one pass through all the data. It has $\frac{n}{B}$ steps. If this is not a whole number, round up: the last batch is smaller.
 :::
 
 With a million examples and a batch size of 100, one epoch has 10,000 steps instead of one.
@@ -43,9 +43,9 @@ S: $50{,}000\div 250=200$
 
 ## How much noise?
 
-The noise of a mean shrinks with the square root of the number of examples. If the batch is 4 times larger, the noise is only halved, but the work is 4 times as much. So very large batches are often not worth it.
+If the examples are drawn at random and independently, the noise of a mean shrinks with the square root of their number. If the batch is 4 times larger, the noise is only halved, but the work is 4 times as much. So very large batches are often not worth it.
 
-With a fixed learning rate, SGD never stands still. It keeps shaking around the best point. If you make the learning rate smaller over time, the shaking dies down.
+With a fixed learning rate, SGD usually never stands still. It keeps shaking around the best point. If you make the learning rate smaller over time, the shaking dies down.
 
 ## A step by hand
 
@@ -104,7 +104,7 @@ A: 2.3 := 2-0.05*(-6)
 H: Subtract $\eta$ times the gradient.
 S: $2-0.05\times(-6)=2+0.3=2.3$
 
-Q: You make the batch 4 times larger. What happens to the noise of the gradient?
+Q: You make the batch 4 times larger. All examples are drawn independently. What happens to the noise of the gradient?
 A: [ ] It becomes 4 times smaller. :: The noise shrinks with the square root.
 A: [x] It is halved. :: Yes. The noise shrinks by $\sqrt{4}=2$.
 A: [ ] It stays the same. :: A mean of more examples is more exact.

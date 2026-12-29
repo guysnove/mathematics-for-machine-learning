@@ -4,7 +4,7 @@ idea: At a smooth top or bottom the slope is zero, so look there, and at the end
 needs: ["4.7", "2.7"]
 terms:
   critical point: "A point where the derivative is 0 or does not exist."
-  local minimum: "A point that is lower than all points nearby."
+  local minimum: "A point with no lower point nearby."
   global minimum: "The lowest point of all."
   saddle point: "A flat point that is a valley in one direction and a hill in another."
 ---
@@ -44,19 +44,21 @@ Walk along the curve. The derivative is 0 at two places. Which one is a top, and
 :::
 
 ::: rule Two tests
+These tests are for a point where the slope is 0.
+
 **Look at the signs.** Slope from $+$ to $-$: a top. From $-$ to $+$: a bottom.
 
 **Use the second derivative** (the derivative of the derivative). If it is positive, the curve bends up, and you have a bottom. If it is negative, you have a top. If it is 0, this test tells you nothing.
 :::
 
-A **local minimum** is lower than everything nearby. The **global minimum** is the lowest point of all. On an interval, compare the heights at all critical points **and at both ends**. The highest or lowest point may be at an end, where the slope is not 0.
+At a **local minimum**, nothing nearby is lower. The **global minimum** is the lowest point of all. On an interval, compare the heights at all critical points **and at both ends**. The highest or lowest point may be at an end, where the slope is not 0.
 
 ## With two inputs
 
 For $f(x,y)$, set both partial derivatives to 0. Now there is a third possibility. $x^2-y^2$ is flat at $(0,0)$. Along $x$ it is a valley, and along $y$ it is a hill. This is a **saddle point**, like the seat of a horse saddle.
 
 ::: note Where this leads
-The error of a large model has a landscape with millions of directions. In so many directions, most flat points are saddle points, not bottoms. This is good news. At a saddle there is still a way down.
+The error of a large model has a landscape with millions of directions. For a bottom, the curve must bend up in every one of them. In large networks, people have found that many flat points are saddle points, not bottoms. This is good news. At a saddle there is still a way down.
 :::
 
 ::: example Highest and lowest on an interval

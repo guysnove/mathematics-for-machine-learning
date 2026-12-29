@@ -4,7 +4,7 @@ idea: The inverse undoes what a matrix did, if nothing was lost.
 needs: ["5.5", "2.6"]
 terms:
   inverse: "The matrix A⁻¹ that undoes A. A⁻¹A is the identity matrix."
-  singular: "A matrix without an inverse. It loses information."
+  singular: "A square matrix without an inverse. It loses information."
 ---
 You put on your socks, then your shoes. To undo it, you take off the shoes first, then the socks. Some things can be undone, and some can't: you can't unmix paint. Matrices are like this as well.
 
@@ -19,7 +19,7 @@ There and back again
 Do A, then the inverse. Try all four matrices. Why does the last one have no way back?
 :::
 
-A matrix without an inverse is called **singular**. It squashes the plane onto a line or a point. Many inputs land on the same output, so nobody can tell where they came from.
+A square matrix without an inverse is called **singular**. It squashes the plane onto a line or a point. Many inputs land on the same output, so nobody can tell where they came from.
 
 ## Two by two
 
@@ -70,7 +70,7 @@ S: Divide by 2.
 A: $\begin{pmatrix}1&-1\\-1.5&2\end{pmatrix}$.
 :::
 
-::: example The line through three points
+::: example The best line for three points
 Q: $X^TX=\begin{pmatrix}3&3\\3&5\end{pmatrix}$ and $X^T\mathbf{y}=(7,10)$. Find $\mathbf{b}$.
 S: $ad-bc=15-9=6$, so the inverse is $\frac{1}{6}\begin{pmatrix}5&-3\\-3&3\end{pmatrix}$.
 S: $\frac{1}{6}(35-30,\ -21+30)=\frac{1}{6}(5,9)$

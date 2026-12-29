@@ -80,7 +80,7 @@ A: [ ] You can't know :: For two vectors, check whether one is a multiple of the
 S: $-1.5\times 4=-6$ and $-1.5\times 6=-9$. So they are dependent.
 
 Q: Are $(1,2)$, $(3,4)$ and $(5,6)$ independent? Try it without a calculation.
-A: [ ] Yes :: The plane has only two directions.
+A: [ ] Yes :: In the plane, at most two vectors can be independent.
 A: [x] No :: Right. Three vectors in the plane are always dependent.
 A: [ ] Only if you reorder them :: The order plays no role.
 S: Two independent vectors already reach the whole plane. So the third one can be made from them.

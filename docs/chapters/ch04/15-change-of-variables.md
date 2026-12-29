@@ -3,7 +3,7 @@ title: Change of Variables
 idea: Stretch the values of a density, and its height must shrink, so that the area stays 1.
 needs: ["4.12", "4.14"]
 terms:
-  Jacobian determinant: "The factor by which small areas grow when you change variables."
+  Jacobian determinant: "Its size is the factor by which small areas grow when you change variables. A minus sign means a mirror image."
   z-score: "How many standard deviations a value lies above the mean."
   normal distribution: "The famous bell curve."
 ---
@@ -19,7 +19,7 @@ Multiply and add. Which of the two changes the height? What happens for a factor
 :::
 
 ::: rule Stretching a density
-If $Y=kX+c$, then the density of $Y$ is the density of $X$, stretched $|k|$ times in width and divided by $|k|$ in height. A negative $k$ also mirrors it. Adding $c$ only moves it.
+If $Y=kX+c$ and $k$ is not 0, then the density of $Y$ is the density of $X$, stretched $|k|$ times in width and divided by $|k|$ in height. A negative $k$ also mirrors it. Adding $c$ only moves it.
 :::
 
 ::: ask
@@ -34,7 +34,7 @@ For a function that is not a line, the stretching differs from place to place. T
 
 ## Make random numbers with any distribution
 
-A computer can easily give you random numbers $U$, spread evenly between 0 and 1. How do you get waiting times? Take the formula $F(x)=1-e^{-\lambda x}$, set it equal to $U$ and solve for $x$. This gives $-\frac{\ln(1-U)}{\lambda}$. But $1-U$ is also spread evenly between 0 and 1, so you may use $U$ itself:
+A computer can easily give you random numbers $U$, spread evenly between 0 and 1 (never exactly 0). How do you get waiting times? Take the formula $F(x)=1-e^{-\lambda x}$, set it equal to $U$ and solve for $x$. This gives $-\frac{\ln(1-U)}{\lambda}$. But $1-U$ is also spread evenly between 0 and 1, so you may use $U$ itself:
 
 $$X=-\frac{\ln U}{\lambda}$$
 
@@ -51,7 +51,7 @@ $$J=\frac{\partial x}{\partial u}\cdot\frac{\partial y}{\partial v}-\frac{\parti
 
 This is the **Jacobian determinant**. For $x=2u+v$ and $y=u+3v$ it is $2\times 3-1\times 1=5$. So a square of size 1 becomes a shape of size 5. In Chapter 5 you will see this number again, under the name determinant.
 
-For a circle it is easier to use the distance $r$ from the middle and the angle. Then a small area is $r\,dr\,d\theta$. The further out you are, the wider a small angle becomes.
+For a circle it is easier to use the distance $r$ from the middle and the angle $\theta$ in radians ([[4.6]]), so a full turn is $2\pi$. Then a small area is $r\,dr\,d\theta$. The further out you are, the wider a small angle becomes.
 
 ## The bell curve
 
@@ -61,7 +61,7 @@ $$f(x)=\frac{1}{\sqrt{2\pi}}\,e^{-x^2/2}$$
 
 Why $\sqrt{2\pi}$? Because this is the exact area under $e^{-x^2/2}$. The proof uses the circle trick from above.
 
-Any normal quantity with the mean $\mu$ and the standard deviation $\sigma$ can be moved and shrunk to this simple form. The new value is the **z-score**:
+Any normal quantity with the mean $\mu$ and the standard deviation $\sigma>0$ can be moved and shrunk to this simple form. The new value is the **z-score**:
 
 $$z=\frac{x-\mu}{\sigma}$$
 

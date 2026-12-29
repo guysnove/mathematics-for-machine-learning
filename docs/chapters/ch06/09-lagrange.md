@@ -6,7 +6,7 @@ terms:
   constraint: "A condition that a solution must satisfy, such as x + y = 20."
   Lagrange multiplier: "The number λ in ∇f = λ∇g. It tells how much a looser condition is worth."
 ---
-You want the largest garden, but you have only 40 meters of fence. You want the best model, but it must fit into a phone. In real life, "as good as possible" nearly always comes with a condition. The slope is then not zero at the best point. Something else is true there.
+You want the largest garden, but you have only 40 meters of fence. You want the best model, but it must fit into a phone. In real life, "as good as possible" nearly always comes with a condition. The slope is then usually not zero at the best point. Something else is true there.
 
 ## Touch, don't cross
 
@@ -20,7 +20,7 @@ The white line is the condition. The blue curve joins all gardens with the same 
 If the contour curve **crosses** the line, you can still improve: move along the line to the better side. At the best point the curve only **touches** the line. Then both gradients point along the same line:
 
 ::: rule Lagrange multipliers
-At the best point of $f$ under the condition $g=c$:
+For smooth functions, at the best point of $f$ under the condition $g=c$ (where $\nabla g$ is not zero):
 
 $$\nabla f=\lambda\,\nabla g\qquad\text{and}\qquad g=c$$
 :::
@@ -30,7 +30,7 @@ The condition is called a **constraint**. The number $\lambda$ is the **Lagrange
 For the garden: $\nabla f=(y,x)$ and $\nabla g=(1,1)$. So $y=\lambda$ and $x=\lambda$. Both sides are equal, and with $x+y=20$ you get $x=y=10$. The area is 100.
 
 ::: ask
-Q: Find the largest value of $xy$ if $x+2y=8$.
+Q: For which $x$ and $y$ is $xy$ as large as possible, if $x+2y=8$?
 A: $x=$ || 4 := solve([y-lam,x-2*lam,x+2*y-8],[x,y,lam])[x]
 A: $y=$ || 2 := solve([y-lam,x-2*lam,x+2*y-8],[x,y,lam])[y]
 H: $\nabla f=(y,x)$ and $\nabla g=(1,2)$.
@@ -52,10 +52,10 @@ In which direction do data vary most? You look for a unit vector $\mathbf{w}$ th
 
 $$2\Sigma\mathbf{w}=\lambda\cdot 2\mathbf{w}\qquad\text{so}\qquad\Sigma\mathbf{w}=\lambda\mathbf{w}$$
 
-This is the equation for eigenvectors. The best direction is the eigenvector with the largest eigenvalue. In [[5.14]] this was a claim. Now it is proved.
+This is the equation for eigenvectors, so the best direction is one of them. Which one? Multiply both sides by $\mathbf{w}^T$ from the left. Because $\mathbf{w}^T\mathbf{w}=1$, you get $\mathbf{w}^T\Sigma\mathbf{w}=\lambda$. So the variance in this direction is the eigenvalue itself. Take the eigenvector with the largest eigenvalue. In [[5.14]] and [[5.18]] this was a claim. Now it is proved.
 
 ::: note Where this leads
-"Make the error small, but keep the weights small too." This is a constrained problem. With a Lagrange multiplier it becomes "error plus $\lambda$ times the size of the weights". That is regularization, the topic of the next lesson. The $\lambda$ there is this $\lambda$.
+"Make the error small, but keep the weights small too." This is a constrained problem. With a Lagrange multiplier it becomes "error plus $\lambda$ times the size of the weights". That is regularization, the topic of the next lesson. The $\lambda$ there plays the same role: it is the price for large weights.
 :::
 
 ::: example The closest point of a line

@@ -26,7 +26,7 @@ So the derivative of $3x^4-5x^2+7x-2$ is $12x^3-10x+7$.
 The power rule also works for negative exponents and for roots. Write them as powers first:
 
 - $\frac{1}{x}=x^{-1}$, so its derivative is $-x^{-2}=-\frac{1}{x^2}$.
-- $\sqrt{x}=x^{1/2}$, so its derivative is $\frac{1}{2}x^{-1/2}=\frac{1}{2\sqrt{x}}$.
+- $\sqrt{x}=x^{1/2}$, so its derivative is $\frac{1}{2}x^{-1/2}=\frac{1}{2\sqrt{x}}$, for $x>0$.
 
 ::: ask
 Q: What is the derivative of $5x^6-2x^3+x-9$?
@@ -50,7 +50,7 @@ The new area has a strip on the right and a strip on top. The corner becomes too
 ::: rule Product rule and quotient rule
 $(f\,g)'=f'\,g+f\,g'$
 
-$\left(\dfrac{f}{g}\right)'=\dfrac{f'\,g-f\,g'}{g^2}$
+$\left(\dfrac{f}{g}\right)'=\dfrac{f'\,g-f\,g'}{g^2}$, where $g$ is not 0
 :::
 
 ## A function inside a function

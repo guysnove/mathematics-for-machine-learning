@@ -72,7 +72,7 @@ For the photo: $(0.705,0.259,0.035)-(1,0,0)=(-0.295,0.259,0.035)$. Go against it
 
 ::: sim softgrad
 Let the scores learn
-Choose the right answer and take steps against the gradient. Why do the steps get smaller and smaller?
+Choose the right answer and take steps against the gradient. The right answer soon has the largest probability. Why do the scores still change, and why do the steps get smaller and smaller?
 :::
 
 From here, backpropagation carries $\mathbf{p}-\mathbf{y}$ back through the layers, exactly as in [[6.3]].
@@ -134,11 +134,11 @@ A: [ ] They all get larger :: They must still add up to 1.
 A: [ ] The largest one becomes almost 1 :: This would happen if you multiplied all scores by 100.
 S: Softmax depends only on the differences between the scores.
 
-Q: The model gives the right answer the probability 1. What is the gradient?
+Q: Imagine that the model gives the right answer the probability 1. What is the gradient?
 A: [x] A list of zeros :: Yes. Prediction and answer are the same, so there is nothing to change.
 A: [ ] A list of ones :: Subtract the one-hot list from the prediction.
 A: [ ] It does not exist :: The loss is 0 here, and prediction minus answer is a normal list.
-S: $\mathbf{p}=\mathbf{y}$, so $\mathbf{p}-\mathbf{y}$ is zero everywhere.
+S: $\mathbf{p}=\mathbf{y}$, so $\mathbf{p}-\mathbf{y}$ is zero everywhere. (In real training, softmax only comes very close to 1. So the gradient gets tiny, but never exactly 0.)
 :::
 
 ## Common mistakes

@@ -226,6 +226,14 @@ for e in ex:
         for p in pa[:1]: ask.append([i, w, p["answer"], "", "", "", False])
 js = """const A=require('./docs/assets/js/answer.js');const q=JSON.parse(require('fs').readFileSync(0));
 console.log(JSON.stringify(q.map(x=>A.check(x[1],x[2],x[3],x[4],x[5]).ok===x[6]&&!A.check('',x[2],x[3],x[4],x[5]).ok&&!isNaN(x[6]?0:A.value(x[1])))))"""
+# Right value, wrong form; and right answers in another form. Every line was once a mistake in this book.
+for typed_, want, k, ok_ in [("1 5/4", "9/4", "mixed", 0), ("2 1/4", "9/4", "mixed", 1), ("2¼", "9/4", "mixed", 1), ("0:0", "3:4", "ratio", 0), ("19683", "3^9", "power", 0), ("3^9", "3^9", "power", 1), ("3⁹", "3^9", "power", 1), ("27^3", "3^9", "power", 0), ("3^4*3^5", "3^9", "power", 0),
+        ("-2(a-6)", "-2a+12", "expr expanded", 0), ("12-2a", "-2a+12", "expr expanded", 1), ("7x-3(x-2)", "4x+6", "expr expanded", 0), ("7x-3x+6", "4x+6", "expr expanded", 0), ("6 + 4x", "4x+6", "expr expanded", 1), ("(-2p)(7q)", "-14pq", "expr expanded", 0), ("-14qp", "-14pq", "expr expanded", 1), ("-2a-1", "-1-2a", "expr expanded", 1), ("5x−2x²", "-2x^2+5x", "expr expanded", 1), ("y=3x+2", "3x+2", "expr expanded", 1), ("7-1k", "7-k", "expr expanded", 1),
+        ("{1,1,2,3,4}", "1, 2, 3, 4", "set", 1), ("1,2,3", "1, 2, 3, 4", "set", 0), ("{5}", "5", "set", 1), ("1,1,2", "1, 2", "list", 0), ("3.5!", "6", "", 0), ("(-1)!", "1", "", 0), ("4!", "24", "", 1)]:
+    got_ = json.loads(subprocess.run(["node", "-e", "const A=require('./docs/assets/js/answer.js');console.log(JSON.stringify(A.check(...JSON.parse(process.argv[1]))))", json.dumps([typed_, want, k, "", ""])], capture_output=True, text=True, check=True).stdout)
+    if bool(got_["ok"]) != bool(ok_): bad("answer.js", f"{typed_} for {want} ({k}) should be {'accepted' if ok_ else 'refused'}")
+for e in ex:   # an exercise that says "simplify" or "expand" must check the form
+    if re.match(r"\**(Simplify|Expand)\b", e["q"].strip()) and "$" in e["q"] and any(re.search("[a-z]", p["answer"]) and "!expanded" not in p["flags"] for p in e["parts"]): bad(e["id"], "asks for a short form, but does not check the form (!expanded)")
 res = json.loads(subprocess.run(["node", "-e", js], input=json.dumps(ask), capture_output=True, text=True, check=True).stdout)
 for q, good in zip(ask, res):
     if not good: bad(q[0], f"the page would {'refuse the right' if q[6] else 'accept or not read the wrong'} answer {q[1]}")

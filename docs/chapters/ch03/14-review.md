@@ -12,7 +12,7 @@ needs: ["3.5", "3.6", "3.9", "3.12", "3.13"]
 | A or B | $A\cup B$ | $P(A)+P(B)-P(A\cap B)$ |
 | A and B | $A\cap B$ | Multiply, if independent |
 | not A | $A^c$ | $1-P(A)$ |
-| if A, then B | $A\subseteq B$ | $P(A)\le P(B)$ |
+| if A, then B | $A\subseteq B$ | Then $P(A)\le P(B)$. (This alone does not prove "if A, then B".) |
 | can't happen together | $A\cap B=\varnothing$ | Simply add |
 
 ::: sim pairs {"two":1}
@@ -45,7 +45,7 @@ A: 15 guests order neither, and the probability of exactly one is 0.65.
 
 ::: example Why a set has $2^n$ subsets
 Q: Prove by induction that a set with $n$ elements has $2^n$ subsets.
-S: Base case: $\{a\}$ has the subsets $\varnothing$ and $\{a\}$. That is $2^1=2$.
+S: Base case: start with $n=0$. The empty set has one subset, itself. That is $2^0=1$.
 S: Step: assume that a set with $k$ elements has $2^k$ subsets. Add one new element.
 S: Every old subset can stay as it is, or take the new element. So there are $2^k+2^k=2\cdot 2^k=2^{k+1}$ subsets.
 A: This is the claim for $k+1$. ∎

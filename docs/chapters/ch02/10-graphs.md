@@ -33,9 +33,9 @@ The slope of the line through $(x_1,y_1)$ and $(x_2,y_2)$ is
 $$m=\frac{y_2-y_1}{x_2-x_1}$$
 :::
 
-From $(1,3)$ to $(4,9)$ we go 6 up and 3 across, so the slope is $\frac{9-3}{4-1}=2$. A negative slope means that the line falls. The slope 0 means that it is flat.
+From $(1,3)$ to $(4,9)$ we go 6 up and 3 across, so the slope is $\frac{9-3}{4-1}=2$. A negative slope means that the line falls. The slope 0 means that it is flat. If both points have the same $x$, the line goes straight up. Then you would divide by 0, so such a line has no slope.
 
-In $y=mx+b$ you can read both: $m$ is the slope, and $b$ is the height where the line crosses the $y$-axis. Such a crossing point is an **intercept**. To find where a graph crosses the $x$-axis, set $y=0$.
+In $y=mx+b$ you can read both: $m$ is the slope, and $b$ is the height where the line meets the $y$-axis. Such a point on an axis is an **intercept**. To find where a graph crosses the $x$-axis, set $y=0$.
 
 ::: ask
 Q: What is the slope of the line through $(-1,4)$ and $(3,-4)$?

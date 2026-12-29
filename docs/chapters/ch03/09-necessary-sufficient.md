@@ -63,10 +63,10 @@ S: Needed? 15 is divisible by 5 but does not end in 0. No.
 A: Sufficient, but not necessary.
 :::
 
-::: example Four legs
-Q: Is "it has four legs" sufficient or necessary for "it is a healthy adult dog"?
-S: Enough? A cat has four legs too. No.
-S: Needed? A healthy adult dog has four legs. Yes.
+::: example Even, or divisible by 4?
+Q: Is "$n$ is even" sufficient or necessary for "$n$ is divisible by 4"?
+S: Enough? 6 is even, but it is not divisible by 4. No.
+S: Needed? If 4 divides $n$, then 2 divides $n$ too. So $n$ must be even. Yes.
 A: Necessary, but not sufficient.
 :::
 
@@ -106,7 +106,7 @@ S: "Only if" gives a necessary condition, not a sufficient one.
 Q: $A$ is sufficient for $B$. Which one is certain?
 A: [ ] $P(A)\ge P(B)$ :: Turn it around: $B$ contains all of $A$, and maybe more.
 A: [x] $P(A)\le P(B)$ :: Yes. Every result in $A$ is also in $B$.
-A: [ ] $P(A)=P(B)$ :: Only if $B$ has nothing more than $A$.
+A: [ ] $P(A)=P(B)$ :: This can happen, for example if $A$ and $B$ are the same event. But it is not certain.
 S: Whenever $A$ happens, $B$ happens too. So $B$ is at least as likely.
 :::
 

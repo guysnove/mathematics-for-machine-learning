@@ -11,7 +11,7 @@ Which number is larger, 700000000 or 70000000? You have to count zeros, and it i
 
 $$4{,}500{,}000=4.5\times 10^6$$
 
-This is **scientific notation**. The front number holds the digits. It is at least 1 and less than 10. The power of ten holds the size.
+This is **scientific notation**. (In this lesson all numbers are positive. A negative number just keeps its minus sign in front.) The front number holds the digits. It is at least 1 and less than 10. The power of ten holds the size.
 
 ::: sim scale
 Walk along the powers of ten
@@ -62,7 +62,7 @@ A: $2.1\times 10^{-1}$, which is 0.21.
 :::
 
 ::: example How many visitors buy something?
-Q: A website had $6\times 10^6$ visits and $1.5\times 10^4$ sales. What proportion of the visits led to a sale?
+Q: A website had $6\times 10^6$ visits, and $1.5\times 10^4$ of these visits led to a sale. What proportion is that?
 S: Divide the front numbers: $1.5\div 6=0.25$. Subtract the exponents: $4-6=-2$.
 S: $0.25\times 10^{-2}=2.5\times 10^{-3}=0.0025$
 A: 0.0025, which is 0.25%. That is 1 sale in 400 visits.

@@ -32,7 +32,7 @@ Real map and prediction
 The bent grid shows the real map. Make the square smaller. How well does the yellow shape predict the blue one?
 :::
 
-The determinant of $J$ tells how much small areas grow. This is the Jacobian determinant from [[4.15]].
+The size of the determinant of $J$ tells how much small areas grow. This is the Jacobian determinant from [[4.15]].
 
 ::: rule Chain rule with matrices
 If you do $g$ first and then $f$, the Jacobian of both together is $J_f\,J_g$. A chain of functions becomes a product of matrices.
@@ -57,7 +57,7 @@ Near a point, the function looks like its Taylor polynomial, now with vectors:
 
 $$f(\mathbf{x}+\mathbf{h})\approx f(\mathbf{x})+\nabla f\cdot\mathbf{h}+\tfrac{1}{2}\mathbf{h}^TH\mathbf{h}$$
 
-At a flat point the middle part is gone, and the Hessian alone decides.
+At a flat point the middle part is gone, and the Hessian usually decides.
 
 ::: rule Flat point: which kind?
 $H$ positive definite: a minimum.
@@ -76,14 +76,14 @@ Think of the matrix as the Hessian at a flat point. Set a = 2, b = 0, c = −2. 
 
 ## Newton's method
 
-If you know the bend, you can jump straight to the lowest point of the local bowl:
+If you know the bend, and the Hessian is positive definite, you can jump straight to the lowest point of the local bowl:
 
 $$\mathbf{x}_{\text{new}}=\mathbf{x}-H^{-1}\nabla f$$
 
-This is **Newton's method**. If the function really is a bowl of the form in [[5.16]], one step is enough.
+This is **Newton's method**. (Without a bowl, the same formula can jump to a top or to a saddle.) If the function really is a bowl of the form in [[5.16]], one step is enough.
 
 ::: note Where this leads
-Why does nobody train large networks with Newton's method? With a million parameters, the Hessian has a million times a million entries. That does not fit into any memory. So people use only the gradient, and take many small steps.
+Why does nobody train large networks with Newton's method? With a million parameters, the Hessian has a million times a million entries. With 4 bytes for each entry, that is 4 terabytes, far more than the memory of a normal computer, and you would need it again in every step. So people use only the gradient, and take many small steps.
 :::
 
 ::: example Saddle or bowl?

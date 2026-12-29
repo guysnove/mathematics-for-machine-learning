@@ -47,11 +47,13 @@ If you know one point, you can find $C$. Suppose $F'(x)=2x+1$ and $F(0)=3$. Then
 
 ## From density to distribution function
 
-Take a density $f$. The **distribution function** $F(x)$ is the area up to $x$. It is the probability of a value that is at most $x$. For $f(x)=3x^2$ on 0 to 1, it is $F(x)=x^3$. So $P(X\le\frac{1}{2})=\frac{1}{8}$.
+Take a density $f$. The **distribution function** $F(x)$ is the area up to $x$. It is the probability of a value that is at most $x$. For $f(x)=3x^2$ on 0 to 1, it is $F(x)=x^3$ there. So $P(X\le\frac{1}{2})=\frac{1}{8}$.
 
-An important example is the **exponential distribution**. It describes waiting times when there are, on average, $\lambda$ calls in a minute. ($\lambda$ is the Greek letter lambda.)
+An important example is the **exponential distribution**. It describes waiting times when calls come at random, with no plan, and on average there are $\lambda$ calls in a minute. (Calls that come exactly every 15 minutes have the same average, but no such surprise.) ($\lambda$ is the Greek letter lambda.)
 
-$$f(x)=\lambda e^{-\lambda x}\qquad F(x)=1-e^{-\lambda x}$$
+$$f(x)=\lambda e^{-\lambda x}\qquad F(x)=1-e^{-\lambda x}\qquad\text{for }x\ge 0$$
+
+Below 0 both are 0, because you can't wait a negative time.
 
 ::: note Where this leads
 You will often see a formula with a strange number in front, such as $\frac{1}{\sqrt{2\pi}}$. Its only job is to make the whole area 1. It is called a normalizing constant.

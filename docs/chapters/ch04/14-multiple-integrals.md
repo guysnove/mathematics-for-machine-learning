@@ -44,16 +44,18 @@ Two quantities, such as height and weight, have a **joint density** $f(x,y)$: a 
 
 If you want only $X$, integrate $y$ away. The result is the **marginal density** of $X$. For $f(x,y)=x+y$ on the square from 0 to 1, it is $\int_0^1(x+y)\,dy=x+\frac{1}{2}$.
 
-If the density is the same everywhere on a square, probability is simply area. This makes a famous puzzle easy. Ana and Ben each arrive at a random time between 12 and 1 o'clock, independent of each other. Each one waits 20 minutes and then leaves. How likely is it that they meet?
+If the density is the same everywhere on a square, a probability is simply a share of the area. This makes a famous puzzle easy. Ana and Ben each arrive at a random time between 12 and 1 o'clock, independent of each other. Each one waits 20 minutes and then leaves. How likely is it that they meet?
 
 ::: sim meeting
 Will they meet?
-Each point is one day: across is Ana, up is Ben. In the blue area they meet. Try 200 days and compare. How long must they wait for a chance of 50%?
+Each point is one day: across is Ana, up is Ben. In the blue area they meet. Try 200 days and compare. From how many minutes on is the chance more than 50%?
 :::
 
 The two white corners are triangles with sides of 40 minutes. Together they make a square of $40\times 40$. So the probability is
 
 $$1-\frac{40\times 40}{60\times 60}=1-\frac{4}{9}=\frac{5}{9}$$
+
+For a chance of exactly 50%, the two white corners must fill half of the square. This happens for a waiting time of $60\times(1-\frac{1}{\sqrt{2}})\approx 17.6$ minutes.
 
 ::: note Where this leads
 A picture with a million dots has a joint density in a million dimensions. Nobody can work out such an integral directly. Finding good shortcuts is a large part of modern machine learning.

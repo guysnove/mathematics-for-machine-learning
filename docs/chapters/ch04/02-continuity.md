@@ -18,9 +18,9 @@ A function is **continuous** at $a$ if three things are true:
 
 In one line: $\displaystyle\lim_{x\to a}f(x)=f(a)$.
 
-It can fail in three ways:
+These are the most common ways it can fail:
 
-- A **hole**: the limit exists, but the point is missing. You can repair it by filling in the point.
+- A **hole**: the limit exists, but the point is missing, or it lies at a different height. You can repair it by putting the point in the right place.
 - A **jump**: the two sides arrive at different heights.
 - An **infinite** break: the values run away, as with $\frac{1}{x}$ at 0.
 
@@ -54,7 +54,7 @@ The blue point is below 0 and the pink one is above. Cut the interval in half an
 
 ## Two kinds of random numbers
 
-The number of emails you get today can be 3 or 4, but not 3.5. It is **discrete**. The time until the next email can be any positive number. It is **continuous**. For a continuous quantity, the probability of one exact value is 0. Only intervals have a probability above 0. You will see why in [[4.10]].
+The number of emails you get today can be 3 or 4, but not 3.5. It is **discrete**. The time until the next email can be any positive number. It is **continuous**. For a continuous quantity with a density, the probability of one exact value is 0. You need at least a small interval to get a probability above 0. You will see why in [[4.10]].
 
 ::: note Where this leads
 "Is it a cat, yes or no?" is a jump: 0 or 1. A tiny change of the model often changes nothing, and then suddenly everything. That is terrible for learning. So models give a smooth score between 0 and 1 instead. A smooth score tells you if you are getting warmer.

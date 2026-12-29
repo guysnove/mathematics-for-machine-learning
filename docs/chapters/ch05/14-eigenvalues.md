@@ -41,7 +41,7 @@ Solve $\det(A-\lambda I)=0$.
 For a $2\times 2$ matrix this is $\lambda^2-(\text{trace})\,\lambda+\det A=0$, where the trace is $a+d$.
 :::
 
-For the matrix above, the trace is 4 and the determinant is 3: $\lambda^2-4\lambda+3=0$. The solutions are 1 and 3.
+Take $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ again. The trace is 4 and the determinant is 3: $\lambda^2-4\lambda+3=0$. The solutions are 1 and 3.
 
 This gives you a quick check. The sum of the eigenvalues is the **trace**. Their product is the determinant.
 
@@ -121,5 +121,5 @@ S: $\frac{6}{6+1}=\frac{6}{7}$, about 86%.
 
 ::: mistakes
 The zero vector is an eigenvector. => It is not allowed. It would fit every $\lambda$.
-The eigenvalues are always the diagonal entries. => Only for triangular and diagonal matrices.
+The eigenvalues are always the diagonal entries. => You can be sure of this only for triangular and diagonal matrices.
 :::

@@ -32,7 +32,7 @@ A **rational number** is a number that you can write as one integer over another
 - $5$, because $5=\frac{5}{1}$
 - $0.75$, because $0.75=\frac{3}{4}$
 
-Written as a decimal number, a rational number does one of two things. It ends, like $\frac{1}{4}=0.25$. Or its digits repeat forever, like $\frac{1}{3}=0.333\dots$ and $\frac{2}{11}=0.1818\dots$
+Written as a decimal number, a rational number does one of two things. It ends, like $\frac{1}{4}=0.25$. Or, from some place on, the same group of digits repeats forever, like $\frac{1}{3}=0.333\dots$ and $\frac{2}{11}=0.1818\dots$
 
 ## Numbers that are not fractions
 
@@ -104,7 +104,7 @@ A: [x] $\pi$ :: Yes. The digits never end and never repeat.
 A: [ ] $\frac{22}{7}$ :: This is a fraction, so it is rational. It is only close to $\pi$.
 S: Three of the numbers can be written as a fraction of integers. $\pi$ can't.
 
-Q: A calculator shows $\sqrt{2}=$ 1.41421356. Does this prove that $\sqrt{2}$ is rational?
+Q: For $\sqrt{2}$, a calculator shows 1.41421356. Does this prove that $\sqrt{2}$ is rational?
 A: [ ] Yes, because the number ends. :: The number on the calculator ends. The real $\sqrt{2}$ does not.
 A: [x] No, the calculator shows only the first digits. :: Yes. The small window has no room for more digits.
 A: [ ] No, because the calculator is broken. :: It works well. It just can't show digits that never end.

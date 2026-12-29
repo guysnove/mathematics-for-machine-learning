@@ -77,6 +77,8 @@ A: \$285.
 
 ## Practice
 
+Some questions here use subtraction with larger numbers, or multiplication. If that is too early for you, go on and come back after [[1.7]].
+
 ::: practice
 Q: A warehouse had 120 boxes. It sent 45 boxes away. How many boxes are left?
 A: 75 := 120-45 !uboxes

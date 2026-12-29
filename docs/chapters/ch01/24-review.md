@@ -9,7 +9,7 @@ You have come a long way, from counting apples to the standard deviation. This l
 
 ::: sim forms
 Three red balls of eight
-Change the number of red balls and of all balls. The same number appears as a fraction, a decimal number, a percentage, a ratio, and a point on the line.
+Change the number of red balls and of all balls. The same situation appears as a fraction, a decimal number, a percentage, a ratio, and a point on the line.
 :::
 
 $$\frac{3}{8}=0.375=37.5\%$$
@@ -28,9 +28,9 @@ If 3 of 8 balls are red, then the ratio of red to not red is $3:5$, and the prob
 | Divide fractions | Turn the second one over, then multiply |
 | Percentage change | Divide by the old value |
 | Order | Brackets, powers, × and ÷, + and − |
-| Powers | $a^0=1$ and $a^{-n}=\frac{1}{a^n}$ |
+| Powers | $a^0=1$ and $a^{-n}=\frac{1}{a^n}$, if $a$ is not 0 |
 | Roots | $\sqrt{9+16}=5$, not 7 |
-| Probability | Not: 1 minus. Or: add. And: multiply |
+| Probability | Not: 1 minus. Or: add, if both can't happen together. And: multiply, if one does not change the other |
 | Spread | The root of the mean of the squared distances |
 
 ::: rule Three ways to check an answer

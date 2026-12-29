@@ -11,7 +11,7 @@ How a machine learns
 The height of the curve says how wrong the model is, so lower is better. Take some steps. Then make the steps larger. What goes wrong when they are too large?
 :::
 
-Almost every modern model learns like this, only with millions of numbers at once. This book takes you there from the very beginning. It starts with counting apples, and it ends with the mathematics behind that ball. You need no mathematics before you start.
+Neural networks, and many other models, learn like this, only with millions of numbers at once. This book takes you there from the very beginning. It starts with counting apples, and it ends with the mathematics behind that ball. You only need to know how to count. If you already know the first lessons, skip them.
 
 <a class="start" href="chapters/ch01/01-what-numbers-do/">Start with Lesson 1.1</a>
 

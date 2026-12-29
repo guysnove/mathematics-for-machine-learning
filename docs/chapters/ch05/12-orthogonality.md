@@ -57,7 +57,7 @@ For $\mathbf{v}_1=(1,2)$ and $\mathbf{v}_2=(3,1)$: the dot products are 5 and 5,
 
 ## Errors stand at a right angle
 
-Look at the best line through three points from [[5.7]]: $\hat{y}=\frac{5}{6}+\frac{3}{2}x$. The errors are $\frac{1}{6},-\frac{1}{3},\frac{1}{6}$. Their sum is 0. And their dot product with the $x$ values $(0,1,2)$ is $-\frac{1}{3}+\frac{2}{6}=0$. The errors are orthogonal to every column of $X$. That is no accident. In the next lesson you will see why.
+Look at the best line through three points from [[5.7]]: $\hat{y}=\frac{5}{6}+\frac{3}{2}x$. The errors (real value minus prediction) are $\frac{1}{6},-\frac{1}{3},\frac{1}{6}$. Their sum is 0. And their dot product with the $x$ values $(0,1,2)$ is $-\frac{1}{3}+\frac{2}{6}=0$. The errors are orthogonal to every column of $X$. That is no accident. In the next lesson you will see why.
 
 ::: note Where this leads
 In a very deep network, signals pass through many matrices. If each one stretches a little, the signal explodes. If each one shrinks a little, it dies. Orthogonal matrices do neither. So they are a good choice for starting values.
@@ -117,5 +117,5 @@ S: So they add up to 0: $1-2+3=2$, and the last one is $-2$.
 
 ::: mistakes
 An orthogonal matrix has orthogonal columns of any length. => The columns must also have the length 1.
-Orthogonal and independent mean the same. => Orthogonal vectors are independent, but $(1,0)$ and $(1,1)$ are independent without being orthogonal.
+Orthogonal and independent mean the same. => Orthogonal vectors are independent if none of them is zero. But $(1,0)$ and $(1,1)$ are independent without being orthogonal.
 :::

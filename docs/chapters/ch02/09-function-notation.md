@@ -92,7 +92,7 @@ W: -12 :: The square of $-3$ is positive.
 W: 12 :: The second term is $-3$, not 3.
 
 Q: Let $f(x)=5-2x$. Find $f(a+3)$ and simplify.
-A: -1-2a := 5-2*(a+3) !expr
+A: -1-2a := 5-2*(a+3) !expr !expanded
 H: $5-2(a+3)$
 S: $5-2a-6=-1-2a$
 

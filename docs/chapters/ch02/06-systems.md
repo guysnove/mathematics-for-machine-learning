@@ -23,7 +23,7 @@ One equation alone is not enough. $x+y=10$ is true for 1 and 9, for 4 and 6, and
 
 ::: sim lines2
 Where two lines meet
-Look at the pink point. Then give both lines the same slope. What happens to the point? Can the lines ever have two points in common, but not all?
+The slope says how steep a line is (more about it in [[2.10]]). Look at the pink point. Then give both lines the same slope. What happens to the point? Can the lines ever have two points in common, but not all?
 :::
 
 ## Two ways to solve
@@ -56,7 +56,7 @@ S: $2x=12$, so $x=6$. Then $y=9-6=3$.
 - $x+y=3$ and $2x+2y=6$ say the same thing twice. It is one line. There are **endlessly many solutions**.
 
 ::: note Where this leads
-With 3 unknowns you need 3 facts, and with 1,000 unknowns you need 1,000. Chapter 5 shows a way to write such large systems in one short line, and a computer solves them in a moment.
+With 3 unknowns you need 3 facts, and with 1,000 unknowns you need 1,000. Each fact must say something new, and no two may contradict each other. Chapter 5 shows a way to write such large systems in one short line, and a computer solves them in a moment.
 :::
 
 ::: example Tickets

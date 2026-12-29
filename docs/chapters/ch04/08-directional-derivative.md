@@ -44,12 +44,12 @@ W: 7 :: You added the two slopes. Each one counts only with its part of the step
 
 ::: sim compass
 Turn like a compass
-Turn the direction all the way around. The wave below shows the slope for each angle. At which angle is the top? Compare it with the pink arrow, the gradient.
+Turn the direction all the way around. The wave below shows the slope for each angle. Near which angle is the top? Compare it with the pink arrow, the gradient.
 :::
 
 ## Why the gradient is the steepest way
 
-Let the gradient be $(a,b)$. The slope in the direction $\theta$ is
+Let the gradient be $(a,b)$, and not $(0,0)$. The slope in the direction $\theta$ is
 
 $$D(\theta)=a\cos\theta+b\sin\theta$$
 
@@ -62,11 +62,13 @@ This is true when $(\cos\theta,\sin\theta)$ is a multiple of $(a,b)$. There are 
 $$D=\frac{a\cdot a+b\cdot b}{\sqrt{a^2+b^2}}=\sqrt{a^2+b^2}$$
 
 ::: rule What the gradient tells you
+If the gradient is not $(0,0)$:
+
 The gradient points in the direction of the steepest way up. Its **length** is the slope in this direction.
 
 Against the gradient the slope is the same number with a minus sign. That is the steepest way down.
 
-At a right angle to the gradient, the slope is 0. You walk along a contour line.
+At a right angle to the gradient, the slope is 0. You start along a contour line.
 :::
 
 For the hill with the slopes 3 and 4, the steepest slope is $\sqrt{9+16}=5$. No direction can give you 7. North-east is the direction $\left(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\right)$, and the slope there is $\frac{3+4}{\sqrt{2}}\approx 4.95$. That is almost the steepest way, but not quite.

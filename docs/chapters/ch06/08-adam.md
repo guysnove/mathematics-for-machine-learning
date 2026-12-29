@@ -21,7 +21,7 @@ For each weight, Adam keeps two of them. $g$ is the gradient of this weight.
 - $m$ is the average of $g$. It remembers the **direction**, like momentum in [[6.6]].
 - $v$ is the average of $g^2$. Its root is the **usual size** of the gradient.
 
-Then it takes the step $\eta\cdot\frac{m}{\sqrt{v}}$. Large gradients are divided by a large number, and small ones by a small number. So every weight moves with steps of a similar size, about $\eta$.
+Then it takes the step $\eta\cdot\frac{m}{\sqrt{v}}$. Large gradients are divided by a large number, and small ones by a small number. So weights with large and with small gradients move with steps of a similar size, usually not more than about $\eta$.
 
 ::: sim adamsize
 Any gradient, the same step
@@ -67,7 +67,7 @@ Blue is plain gradient descent, yellow is Adam. Take steps. Then make the valley
 ## What Adam does not do
 
 - You still have to choose $\eta$. Only the choice is easier, because the steps no longer depend on the size of the gradients.
-- With a fixed $\eta$, Adam keeps shaking around the best point, like SGD. So people make $\eta$ smaller towards the end.
+- With a fixed $\eta$, Adam usually keeps shaking around the best point, like SGD. So people make $\eta$ smaller towards the end.
 - It is not always the winner. For some tasks, SGD with momentum gives a model that works better on new data. Try both if you can.
 
 ::: note Where this leads

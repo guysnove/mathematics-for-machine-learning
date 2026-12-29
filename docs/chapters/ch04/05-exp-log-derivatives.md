@@ -6,13 +6,13 @@ terms:
   number e: "About 2.71828. The base for which the slope of the exponential function equals its height."
   log-likelihood: "The logarithm of the likelihood. It has its top at the same place, and it is easier to work with."
 ---
-The more rabbits there are, the more rabbits are born. The more money is in an account, the more interest it earns. When the growth depends on the size, you always meet the same function. And it has a very special derivative.
+The more rabbits there are, the more rabbits are born. The more money is in an account, the more interest it earns. Twice as many rabbits have twice as many young ones. When the growth is proportional to the size like this, you always meet the same kind of function. And it has a very special derivative.
 
 ## A base for which slope equals height
 
 ::: sim expslope
 Find the special base
-The blue line is the height and the pink line is the slope. Change the base until the two numbers agree. Then move x. Do they still agree?
+The blue line is the height and the pink line is the slope. Change the base until the two numbers are as close as you can get them. Then move x. Do they stay close?
 :::
 
 There is exactly one such base. It is called the **number e**:
@@ -44,7 +44,7 @@ If $y=A\,e^{kt}$, then $y'=k\,y$. The growth is always the same share of the siz
 
 ## The best guess, again
 
-In [[2.14]] you looked for the best guess $p$ for a coin. You saw 4 heads in 12 throws. The likelihood is $L(p)=p^4(1-p)^8$. This is a product, and products are hard to differentiate. So take the logarithm. The result is the **log-likelihood**:
+In [[2.14]] you looked for the best guess $p$ for a coin. Now take new data: 4 heads in 12 throws. For the exact order that you saw, the likelihood is $L(p)=p^4(1-p)^8$. (If you count all orders, a fixed number stands in front. It does not move the best $p$.) This is a product, and products are hard to differentiate. So take the logarithm. The result is the **log-likelihood**:
 
 $$\ell(p)=4\ln p+8\ln(1-p)$$
 

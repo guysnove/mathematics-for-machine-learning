@@ -49,7 +49,7 @@ If two events can't happen together, they are **mutually exclusive**. Then the l
 50 people buy tickets. 30 used the website, 28 have a printed ticket, 6 have neither. How many have both? At least one: $50-6=44$. If $x$ people have both, then $30+28-x=44$, so $x=14$.
 
 ::: note Where this leads
-Two models try to find sick patients. Model A finds 80 of them, model B finds 75, and 70 are found by both. Together they find $80+75-70=85$. Adding a second model helped only a little, because the two make almost the same mistakes. Teams of models work best when their mistakes are different.
+Two models try to find sick patients. Model A finds 80 of them, model B finds 75, and 70 are found by both. Together they find $80+75-70=85$. Adding a second model helped only a little, because the two find almost the same patients. Teams of models work best when each one finds what the others miss.
 :::
 
 ::: example Pets
@@ -96,7 +96,7 @@ A: 0.8 := 0.5+0.3
 H: What is $P(A\cap B)$ here?
 S: The overlap is 0, so $0.5+0.3=0.8$.
 
-Q: In which order do you fill a Venn diagram?
+Q: You know the sizes of $A$, of $B$ and of the overlap. In which order do you fill the Venn diagram?
 A: [ ] First the two outer parts, then the middle :: The numbers for $A$ and $B$ include the middle. You would count it twice.
 A: [x] First the middle, then the rest :: Yes. Then you can subtract the middle from each circle.
 A: [ ] The order does not matter :: You can't know "only A" before you know the overlap.

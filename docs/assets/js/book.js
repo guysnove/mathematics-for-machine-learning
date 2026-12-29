@@ -36,26 +36,32 @@
   $$(".ex").forEach(ex => {
     const go = $(".go", ex), hint = $(".hint", ex), sol = $(".sol", ex);
     if (go) go.onclick = () => check(ex);
-    $$(".ins input", ex).forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); check(ex); } }));
+    $$(".ins input", ex).forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); if (!go || !go.hidden) check(ex); } }));
     if (hint) hint.onclick = () => { const h = $(".h", ex); h.hidden = !h.hidden; hint.textContent = h.hidden ? "Hint" : "Hide the hint"; };
     if (sol) { const first = sol.textContent; sol.onclick = () => { const s = $("ol.s", ex); s.hidden = !s.hidden; sol.textContent = s.hidden ? first : "Hide the solution"; }; }
   });
 
-  $$(".exam").forEach(box => {
-    const exs = $$(".ex", box); let total = 0;
-    exs.forEach(e => { total += +e.dataset.points; $(".q", e).dataset.p = e.dataset.points; $(".go", e).hidden = true; $(".sol", e).hidden = true; });
-    const end = document.createElement("div"); end.innerHTML = '<div class="btns"><button type="button">Check the whole exam</button></div><p class="res" role="status"></p>'; box.append(end);
+  // One score for the whole exam: all parts together, one button after the last part.
+  const parts = $$(".exam");
+  if (parts.length) {
+    const exs = parts.flatMap(b => $$(".ex", b)), total = exs.reduce((n, e) => n + +e.dataset.points, 0); let checked = false;
+    exs.forEach(e => { $(".q", e).dataset.p = e.dataset.points; $(".go", e).hidden = true; $(".sol", e).hidden = true; });
+    const end = document.createElement("div"); end.className = "score"; end.innerHTML = '<div class="btns"><button type="button">Check the whole exam</button></div><p class="res" role="status"></p>'; parts[parts.length - 1].append(end);
+    const filled = e => $$(".ins input", e).some(i => i.value.trim()) || !!$(".opts input:checked", e);
     $("button", end).onclick = () => {
-      let got = 0;
+      let got = 0; const open = exs.filter(e => !filled(e)).length;
       exs.forEach(e => {
-        const n = $$(".ins input", e).length || 1, all = check(e), ok = $$(".ins input.ok", e).length;
-        got += all ? +e.dataset.points : $$(".ins input", e).length ? Math.floor(+e.dataset.points * ok / n) : 0;
+        const n = $$(".ins input", e).length, all = check(e), ok = $$(".ins input.ok", e).length;
+        got += all ? +e.dataset.points : n ? Math.floor(+e.dataset.points * ok / n) : 0;
         $(".go", e).hidden = false; $(".sol", e).hidden = false;
       });
-      const p = Math.round(100 * got / total);
-      say(end, `You have ${got} of ${total} points (${p}%). ` + (p >= 80 ? "You are ready for the next chapter." : p >= 60 ? "Good. Go back to the lessons of the questions you missed, then try those questions again." : "Do the review lesson again, and the practice of the lessons you missed. Then come back."), p >= 60);
+      checked = true;
+      const p = Math.floor(100 * got / total), last = parts[0].hasAttribute("data-last");
+      say(end, `You have ${got} of ${total} points (${p}%). ` + (open ? `${open} of ${exs.length} questions have no answer yet. ` : "")
+        + (p >= 80 ? last ? "You have finished the book. Well done!" : "You are ready for the next chapter." : p >= 60 ? "Good. Go back to the lessons of the questions you missed, then try those questions again." : "Do the review lesson again, and the practice of the lessons you missed. Then come back."), p >= 60);
     };
-  });
+    exs.forEach(e => e.addEventListener("input", () => { if (checked) say(end, "You changed an answer. Press “Check the whole exam” again to see your new score.", false); }));
+  }
 
   $$(".example").forEach(x => {
     const steps = $$("ol.s > li", x), an = $(".an", x), nx = $(".next", x), all = $(".all", x); let k = 0;

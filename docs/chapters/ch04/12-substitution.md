@@ -53,7 +53,7 @@ Move the right end. The two pictures look different. Compare their areas. Why mu
 
 ## A logarithm hides here
 
-If the top is the derivative of the bottom, the answer is a logarithm:
+If the top is the derivative of the bottom, the answer is $\ln|\text{bottom}|+C$, as long as the bottom does not become 0:
 
 $$\int\frac{2x}{x^2+1}\,dx=\ln(x^2+1)+C$$
 
@@ -70,7 +70,7 @@ A: $\frac{1}{2}(e^4-1)\approx 26.80$.
 :::
 
 ::: example A long wait
-Q: Calls come with the rate $\lambda=0.5$ in a minute. What is the probability of waiting longer than 4 minutes?
+Q: Calls come at random with the rate $\lambda=0.5$ in a minute. What is the probability of waiting longer than 4 minutes?
 S: $\int_4^{\infty}0.5\,e^{-0.5x}\,dx$. Take $u=0.5x$, so $du=0.5\,dx$. The start becomes 2.
 S: $\int_2^{\infty}e^{-u}\,du=e^{-2}$, because $e^{-u}$ goes to 0 far away.
 A: $e^{-2}\approx 0.135$, about 14%.

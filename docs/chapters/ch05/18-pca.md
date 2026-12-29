@@ -82,7 +82,7 @@ Common choices are: enough to keep 90% or 95% of the variance, or exactly two, b
 
 ## Two warnings
 
-**Units matter.** If one column is in grams and another one in kilometers, the column with the large numbers wins, only because of its unit. So people usually turn every column into z-scores first ([[5.1]]).
+**Units matter.** If one column is in grams and another one in kilometers, the column with the large numbers wins, only because of its unit. So people usually turn every column into z-scores first ([[5.1]]). A column with the same value everywhere has no spread. Leave it out.
 
 **The sign is free.** $(2,1)$ and $(-2,-1)$ lie on the same line. Two programs may give you opposite signs, and both are right.
 

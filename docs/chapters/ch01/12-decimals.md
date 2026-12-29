@@ -43,10 +43,11 @@ Multiply the digits. Then give the answer as many digits after the point as both
 
 ## Round
 
-**Rounding** makes a number shorter. Look at the first digit that you drop. If it is 5 or more, round up. If it is 4 or less, keep the digit before it.
+**Rounding** makes a number shorter. Look at the first digit that you drop. If it is 5 or more, round up. If it is 4 or less, keep the digit before it. (This is the usual rule for positive numbers.)
 
 - 3.476 with one digit after the point: the next digit is 7, so 3.5.
 - 3.476 with two digits after the point: the next digit is 6, so 3.48.
+- 9.96 with one digit after the point: the next digit is 6, so the last 9 goes up. It becomes 10, and you carry the 1. The result is 10.0.
 
 We write $3.476\approx 3.48$. The wavy sign means "is about".
 

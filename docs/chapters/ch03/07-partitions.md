@@ -3,7 +3,7 @@ title: Partitions and Intervals
 idea: Cut a set into parts so that every element is in exactly one of them.
 needs: ["3.4", "2.5"]
 terms:
-  partition: "A way to cut a set into parts that don't overlap and leave nothing out."
+  partition: "A way to cut a set into parts that are not empty, don't overlap and leave nothing out."
   half-open interval: "An interval that includes one end but not the other, such as [20, 30)."
 ---
 A museum has prices for ages 0 to 12, 12 to 18, and 18 to 65. You are exactly 12. Which price do you pay? And what about your grandmother, who is 70? This list has two mistakes: one age is in two groups, and some ages are in none.
@@ -46,7 +46,7 @@ The yellow interval includes its ends, the blue one does not. The green part is 
 The intersection of $[0,10]$ and $[5,15)$ is $[5,10]$. The union is $[0,15)$.
 
 ::: note Where this leads
-Before you train a model, you cut your data into a training part, a validation part and a test part. This must be a partition. If one example is in two parts, your test result is too good to be true. This mistake is called data leakage, and it happens to professionals too.
+Before you train a model, you cut your data into a training part, a validation part and a test part. This must be a partition. If one example is in two parts, your test result is too good to be true. Two different rows can also belong to the same person. Then keep all rows of this person in one part. This mistake is called data leakage, and it happens to professionals too.
 :::
 
 ::: example Museum prices

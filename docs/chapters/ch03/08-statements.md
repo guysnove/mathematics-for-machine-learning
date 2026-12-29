@@ -16,7 +16,7 @@ Your friend promises: "If it rains, I will drive you home." The sun shines, and 
 
 A **statement** is a sentence that is true or false. "7 is a prime number" is a true statement. "10 is less than 4" is a false one. "Is it late?" and "Close the door" are not statements.
 
-The **negation** of a statement is its opposite. The negation of "$x>3$" is "$x\le 3$". Don't forget the case $x=3$.
+The **negation** of a statement is its opposite. For a fixed number $x$, the negation of "$x>3$" is "$x\le 3$". Don't forget the case $x=3$.
 
 Statements join with "and" and "or", and they work exactly like the sets in this chapter. "And" is true only if both parts are true. "Or" is true if at least one part is true.
 
@@ -42,7 +42,7 @@ Take "if a number is divisible by 4, then it is even". This is true.
 - The **converse** turns it around: "if a number is even, then it is divisible by 4". This is false. Think of 6.
 - The **contrapositive** turns it around and negates both parts: "if a number is not even, then it is not divisible by 4". This is true.
 
-A conditional and its contrapositive always say the same thing. A conditional and its converse do not.
+A conditional and its contrapositive always say the same thing. A conditional and its converse are two different claims. One can be true while the other one is false.
 
 ::: ask
 Q: "If you live in Paris, you live in France." Which sentence says the same?

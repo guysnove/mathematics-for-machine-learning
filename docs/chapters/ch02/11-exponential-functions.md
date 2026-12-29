@@ -18,7 +18,7 @@ An **exponential function** has the variable in the exponent:
 
 $$f(x)=a\cdot b^x$$
 
-(The dot means times.) The number $a$ is the value at the start, because $b^0=1$. The number $b$ is the **growth factor**. If $b$ is greater than 1, the function grows. If $b$ lies between 0 and 1, it shrinks.
+(The dot means times.) The number $a$ is the value at the start, because $b^0=1$. The number $b$ is the **growth factor**. Here $a$ and $b$ are positive. If $b$ is greater than 1, the function grows. If $b$ lies between 0 and 1, it shrinks. If $b$ is 1, nothing changes.
 
 Remember the order: powers first. So $5\cdot 2^3=5\cdot 8=40$, not $10^3$.
 
@@ -52,7 +52,7 @@ When a deep network learns, a signal travels back through its layers and says wh
 :::
 
 ::: example Find the rule
-Q: A table shows the values 2, 6, 18, 54 for $x=0,1,2,3$. Which function is it?
+Q: A table shows the values 2, 6, 18, 54 for $x=0,1,2,3$. Which exponential function fits?
 S: Divide neighbors: $6\div 2=3$, $18\div 6=3$, $54\div 18=3$. The factor is always 3.
 S: The value at the start is 2.
 A: $f(x)=2\cdot 3^x$.
@@ -106,7 +106,7 @@ S: $18{,}000\times 0.85^2=18{,}000\times 0.7225=13{,}005$
 W: 12600 :: You took away 30% of the first price. In the second year the 15% belong to the smaller value.
 
 Q: Can $a\cdot b^x$ be negative when $a$ and $b$ are positive?
-A: [ ] Yes, for negative $x$ :: A negative exponent makes the number small, not negative.
+A: [ ] Yes, for negative $x$ :: A negative exponent means 1 divided by a power, and that is still positive.
 A: [ ] Yes, if $b$ is less than 1 :: Then it shrinks towards 0, but it stays above 0.
 A: [x] No, it is always positive :: Yes. You only multiply and divide positive numbers.
 S: Multiplying and dividing positive numbers always gives a positive number. So the graph stays above 0.

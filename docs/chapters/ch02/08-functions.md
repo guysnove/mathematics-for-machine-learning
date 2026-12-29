@@ -102,7 +102,7 @@ S: $x^2\ge 0$ for every $x$, so $x^2+1\ge 1$.
 
 Q: Which one is not a function?
 A: [ ] A student and his or her height today :: Every student has one height.
-A: [x] A month and the days in it :: Right. The month of May has 31 days, so one input would have 31 outputs.
+A: [x] A month and a day in it :: Right. The month of May has 31 days, so one input would have 31 outputs.
 A: [ ] A product and its price in one shop :: Each product has one price in this shop.
 S: One input must not have several outputs. A month has many days.
 :::

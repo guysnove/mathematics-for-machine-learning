@@ -16,7 +16,7 @@ Find the closest point
 Drag the blue vector. The yellow one is its shadow. At which angle does the pink line meet the white one? Turn the line until the pink part is as short as possible.
 :::
 
-The **projection** of $\mathbf{v}$ onto the line through $\mathbf{u}$ is the point of the line that is closest to $\mathbf{v}$:
+The **projection** of $\mathbf{v}$ onto the line through the origin and $\mathbf{u}$ (not zero) is the point of the line that is closest to $\mathbf{v}$:
 
 ::: rule Projection onto a line
 $$\text{proj}=\frac{\mathbf{v}\cdot\mathbf{u}}{\mathbf{u}\cdot\mathbf{u}}\,\mathbf{u}$$
@@ -45,7 +45,7 @@ These are the normal equations. You have now found them in three ways: with calc
 
 ::: sim regress
 Pull on the data
-Drag the points. The line follows. The errors always add up to zero. Pull one point far away: what does it do to the line?
+Drag the points. The line follows. The errors always add up to zero, because the line may move up and down freely. Pull one point far away: what does it do to the line?
 :::
 
 ::: note Where this leads
@@ -106,7 +106,7 @@ S: The mean is 5. The residuals are $-3,0,3$, and $9+0+9=18$.
 Q: Why are the residuals orthogonal to the columns of $X$?
 A: [ ] Because the data are normal :: No condition on the data is needed.
 A: [x] Because the closest point is exactly below :: Yes. If the angle were not 90°, a closer point would exist.
-A: [ ] Because $X$ is orthogonal :: $X$ can be any matrix with independent columns.
+A: [ ] Because $X$ is orthogonal :: This is true for any matrix $X$.
 S: The shortest way from a point to a flat space meets it at a right angle.
 :::
 
@@ -114,5 +114,5 @@ S: The shortest way from a point to a flat space meets it at a right angle.
 
 ::: mistakes
 Dividing by the length of $\mathbf{u}$ instead of $\mathbf{u}\cdot\mathbf{u}$. => Use the squared length, unless $\mathbf{u}$ is a unit vector.
-The residuals are zero if the model is the best one. => They are as small as possible, together. That is not zero.
+The residuals are zero if the model is the best one. => They are as small as possible, together. They are all zero only if every point lies exactly on the line.
 :::

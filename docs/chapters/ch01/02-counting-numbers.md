@@ -55,7 +55,7 @@ We use two signs to compare. $5<9$ says "5 is less than 9". $9>5$ says "9 is gre
 
 To compare two whole numbers:
 
-1. The number with more digits is larger: $809>98$.
+1. The number with more digits is larger: $809>98$. (Zeros in front don't count: 007 is just 7.)
 2. With the same number of digits, start at the left. The first place where the digits differ decides: $350>305$, because 5 tens are more than 0 tens.
 
 ::: note Where this leads

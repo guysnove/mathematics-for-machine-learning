@@ -15,7 +15,7 @@ Remember Gram-Schmidt from [[5.12]]: from a slanted set of vectors, you make one
 
 $$A=QR$$
 
-$Q$ has the straightened columns, all of length 1. $R$ is the notebook: a triangular matrix that says how to mix them to get $A$ back. In this form it exists if the columns of $A$ are independent.
+$Q$ has the straightened columns, all of length 1 and at right angles. $R$ is the notebook: a triangular matrix that says how to mix them to get $A$ back. In this form it exists if the columns of $A$ are independent.
 
 Take $A=\begin{pmatrix}3&1\\4&3\end{pmatrix}$ with the columns $\mathbf{a}_1=(3,4)$ and $\mathbf{a}_2=(1,3)$.
 

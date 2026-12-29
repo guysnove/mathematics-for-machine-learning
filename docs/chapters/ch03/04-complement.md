@@ -84,9 +84,9 @@ H: Everything is either inside or outside.
 S: $40-12=28$
 
 Q: $A=\{1,2,3,4\}$ and $B=\{3,4,5\}$. Find $B\setminus A$.
-A: 5 := sorted(FiniteSet(3,4,5)-FiniteSet(1,2,3,4))[0]
+A: 5 := sorted(FiniteSet(3,4,5)-FiniteSet(1,2,3,4)) !set
 H: Start with $B$. Take away what is also in $A$.
-S: 3 and 4 are in $A$. Only 5 is left.
+S: 3 and 4 are in $A$. Only 5 is left, so $B\setminus A=\{5\}$. This is a set with one element.
 
 Q: The complement of the complement of $A$ is
 A: [x] $A$ :: Yes. Outside of the outside is inside.

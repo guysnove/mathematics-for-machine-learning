@@ -38,7 +38,7 @@ W: 3 :: Look at the signs: $x+3=0$ gives $x=-3$.
 ## The formula that always works
 
 ::: rule Quadratic formula
-The solutions of $ax^2+bx+c=0$ are
+If $a$ is not 0, the solutions of $ax^2+bx+c=0$ are
 
 $$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$
 :::
@@ -67,7 +67,7 @@ A: $x=2$ or $x=-\frac{1}{2}$.
 :::
 
 ::: example Two tries
-Q: You try something two times. The chance of at least one success is 0.75. What is the chance $p$ in one try?
+Q: You try something two times. Both tries have the same chance $p$, and the first one does not change the second one. The chance of at least one success is 0.75. What is $p$?
 S: The chance of failing both times is $(1-p)^2$. So $1-(1-p)^2=0.75$.
 S: $(1-p)^2=0.25$, so $1-p$ is 0.5 or $-0.5$.
 S: This gives $p=0.5$ or $p=1.5$. A probability can't be 1.5.

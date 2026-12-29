@@ -46,7 +46,7 @@ A bar over the digits also says that they repeat: $\frac{1}{3}=0.\overline{3}$.
 Write the fraction in simplest form. Split the bottom number into prime numbers. If there are only 2s and 5s, the decimal number ends. If there is any other prime number, it repeats.
 :::
 
-For example, $20=2\times 2\times 5$, so $\frac{3}{20}$ ends. But $6=2\times 3$, and because of the 3, $\frac{1}{6}$ repeats. (A prime number, such as 2, 3, 5 or 7, can only be divided by 1 and by itself.)
+For example, $20=2\times 2\times 5$, so $\frac{3}{20}$ ends. But $6=2\times 3$, and because of the 3, $\frac{1}{6}$ repeats. (A prime number is a whole number greater than 1 that can only be divided by 1 and by itself, such as 2, 3, 5 or 7.)
 
 ## Good to know by heart
 
@@ -72,7 +72,7 @@ A: About 0.833.
 :::
 
 ::: example Who is better?
-Q: One player hits $\frac{9}{16}$ of her shots. Another player hits 0.55 of his shots. Who is better?
+Q: One player hits $\frac{9}{16}$ of her shots. Another player hits 0.55 of his shots. Who hits the larger share?
 S: $9\div 16=0.5625$
 S: $0.5625>0.55$
 A: The first player.

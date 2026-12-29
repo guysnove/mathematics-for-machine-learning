@@ -39,9 +39,9 @@ W: 3 :: This is the L2 norm.
 $$\text{new loss}=\text{error}+\lambda\cdot\text{size of the weights}$$
 
 ::: rule Two popular penalties
-**Ridge** (L2, also called weight decay): $\lambda\,\|\mathbf{w}\|_2^2$. All weights become smaller.
+**Ridge** (L2, also called weight decay): $\lambda\,\|\mathbf{w}\|_2^2$. The weights as a whole become smaller. (A single one can still grow, if two columns are similar and share the work.)
 
-**Lasso** (L1): $\lambda\,\|\mathbf{w}\|_1$. Some weights become exactly 0.
+**Lasso** (L1): $\lambda\,\|\mathbf{w}\|_1$. Some weights can become exactly 0.
 :::
 
 ::: sim penalty
@@ -59,13 +59,13 @@ Why this difference? Near 0, the slope of $w^2$ disappears, so the pull gets wea
 
 ## Weight decay
 
-One step of gradient descent on $\lambda w^2$ alone gives $w-\eta\cdot 2\lambda w=(1-2\eta\lambda)w$. Every step makes all weights a little smaller. That is why it is called weight decay.
+One step of gradient descent on $\lambda w^2$ alone gives $w-\eta\cdot 2\lambda w=(1-2\eta\lambda)w$. Every step makes all weights a little smaller. That is why it is called weight decay. (With Adam, a penalty in the loss and a direct decay of the weights are not the same. That is the reason for AdamW in [[6.8]].)
 
 ## A cure for dependent columns
 
-In [[5.9]] you saw that dependent columns make $X^TX$ singular. Ridge uses $X^TX+\lambda I$ instead. All eigenvalues grow by $\lambda$, so none of them is 0. There is always exactly one best answer.
+In [[5.9]] you saw that dependent columns make $X^TX$ singular. Ridge uses $X^TX+\lambda I$ instead. For $\lambda>0$, all eigenvalues grow by $\lambda$, so none of them is 0. There is always exactly one best answer.
 
-How do you choose $\lambda$? Not with the training data: there, no penalty always looks best. Keep some data aside, try several values, and take the one that works best on the data the model has not seen.
+How do you choose $\lambda$? Not with the training data: there, no penalty always looks best. Keep some data aside, try several values, and take the one that works best on the data the model has not seen. At the very end, test the chosen model once on a third part that you have never used.
 
 ::: note Where this leads
 There are other ways to fight overfitting: more data, stopping the training early, or switching off random parts of a network during training (dropout). All of them give up a little accuracy on the training data to be better on new data.
@@ -119,7 +119,7 @@ W: -1 :: The lasso stops at 0. It does not push the weight to the other side.
 
 Q: You have 1,000 features and think that only a few of them matter. Which penalty do you try first?
 A: [ ] Ridge (L2) :: It makes all weights small, but keeps all 1,000 features.
-A: [x] Lasso (L1) :: Yes. It sets many weights to exactly 0.
+A: [x] Lasso (L1) :: Yes. With a penalty that is strong enough, it sets many weights to exactly 0.
 A: [ ] No penalty :: With so many features, the model would probably learn the noise.
 S: The L1 penalty switches features off. What stays is a short list.
 

@@ -32,7 +32,7 @@ W: 13 :: You added. Each choice combines with all the others, so multiply.
 
 ## Two dice
 
-The results of two dice are the pairs in $D\times D$, where $D=\{1,2,3,4,5,6\}$. There are 36, and all are equally likely.
+The results of two dice are the pairs in $D\times D$, where $D=\{1,2,3,4,5,6\}$. There are 36. If the dice are fair, all are equally likely.
 
 ::: sim pairs
 The grid of two dice
@@ -48,7 +48,7 @@ The sum 7 has six cells, so its probability is $\frac{6}{36}=\frac{1}{6}$.
 Take all real numbers $\mathbb{R}$ two times. The pairs in $\mathbb{R}\times\mathbb{R}$ are all points of the plane, just as in [[2.10]]. We write $\mathbb{R}^2$. The graph of $y=2x+1$ is a subset of it: all points $(x,y)$ that make the equation true.
 
 ::: note Where this leads
-A house with 5 numbers (area, rooms, age and so on) is a point in $\mathbb{R}^5$. A small photo with 1,000 dots is a point in $\mathbb{R}^{1000}$. Nobody can draw such a space, but calculating with it works exactly as in the plane. Chapter 5 is about this.
+A house with 5 numbers (area, rooms, age and so on) is a point in $\mathbb{R}^5$. A small gray photo with 1,000 dots, one number for each dot, is a point in $\mathbb{R}^{1000}$. Nobody can draw such a space, but calculating with it works exactly as in the plane. Chapter 5 is about this.
 :::
 
 ::: example Passwords

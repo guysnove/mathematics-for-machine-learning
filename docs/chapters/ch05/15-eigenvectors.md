@@ -18,7 +18,7 @@ Take $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$. The trace is 7 and the determinan
 - For $\lambda=5$: $\begin{pmatrix}-1&1\\2&-2\end{pmatrix}\mathbf{v}=\mathbf{0}$, so $-x+y=0$. An eigenvector is $(1,1)$.
 - For $\lambda=2$: $\begin{pmatrix}2&1\\2&1\end{pmatrix}\mathbf{v}=\mathbf{0}$, so $y=-2x$. An eigenvector is $(1,-2)$.
 
-Every multiple works too. An eigenvector is really a whole line.
+Every multiple works too, except the zero vector. An eigenvector is really a whole line.
 
 ::: ask
 Q: $A=\begin{pmatrix}3&1\\1&3\end{pmatrix}$ has the eigenvalue 4. Which one is an eigenvector for it?
@@ -53,7 +53,7 @@ In the long run, the probabilities stop changing. Let $w$ be the long-run probab
 
 $$w=0.9w+0.5(1-w)\quad\text{so}\quad 0.6w=0.5\quad\text{and}\quad w=\frac{5}{6}$$
 
-This is the **long-run distribution**. It is an eigenvector with the eigenvalue 1. The other eigenvalue is $0.9-0.5=0.4$. Each day the influence of the start is multiplied by 0.4, so it fades quickly.
+This is the **long-run distribution**. As a vector it is $\left(\frac{5}{6},\frac{1}{6}\right)$, an eigenvector with the eigenvalue 1. The other eigenvalue is $0.9-0.5=0.4$. Each day the influence of the start is multiplied by 0.4, so it fades quickly.
 
 ::: note Where this leads
 The first version of Google's search did this with the web. Imagine a person who clicks on random links forever. The long-run probability of being on a page tells how important the page is. It is one eigenvector of a matrix with billions of rows.

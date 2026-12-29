@@ -89,11 +89,11 @@ S: For $w_2$: $6\times 2=12$. For $w_1$: $6\times 2\times 2=24$. See [[6.3]].
 P: 6
 
 Q: Let $f(x,y)=x^3-12x+y^2$.
-A: $x$ of the minimum || 2 := 2
+A: $x$ of the local minimum || 2 := 2
 A: $x$ of the saddle point || -2 := -2
-A: Value at the minimum || -16 := 8-24
+A: Value at the local minimum || -16 := 8-24
 S: $3x^2-12=0$ gives $x=2$ and $x=-2$, with $y=0$. The Hessian has $6x$ and 2 on its diagonal.
-S: At 2: 12 and 2, a minimum with the value $8-24=-16$. At $-2$: $-12$ and 2, a saddle. See [[6.2]].
+S: At 2: 12 and 2, a local minimum with the value $8-24=-16$. At $-2$: $-12$ and 2, a saddle. See [[6.2]].
 P: 6
 
 Q: Let $f(x,y)=x^2+4y^2$. Start at $(1,1)$ with $\eta=0.2$.
@@ -138,7 +138,7 @@ P: 10
 :::
 
 ::: note Where to go from here
-You now have the mathematics that most books on machine learning expect from their readers. Take one of them and start. When you meet a formula, read it as you learned here: what goes in, what comes out, which shapes, and which way is down. And if something is not clear, the learning graph of this book shows you which lesson to open again.
+You now have most of the mathematics that books on machine learning expect from their readers. Two subjects are still missing: probability and statistics. Learn them next. Then take one of these books and start. When you meet a formula, read it as you learned here: what goes in, what comes out, which shapes, and which way is down. And if something is not clear, the learning graph of this book shows you which lesson to open again.
 :::
 
 %% solve(diff((w-1)**2+(2*w-2)**2+(3*w-2)**2,w),w) == [11/14]

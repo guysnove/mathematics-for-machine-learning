@@ -35,7 +35,7 @@ In this valley every step multiplies $w$ by $1-2\eta$. So:
 - $\eta=0.9$: factor $-0.8$. It jumps over the valley and back, closer each time.
 - $\eta=1.1$: factor $-1.2$. It jumps further away each time.
 
-In a valley with the second derivative $c$, the steps stay under control as long as $\eta<\frac{2}{c}$. The steeper the bend, the smaller the step must be.
+In a valley with the same second derivative $c>0$ everywhere, the steps lead to the bottom as long as $0<\eta<\frac{2}{c}$. The steeper the bend, the smaller the step must be.
 
 ::: ask
 Q: Let $f(w)=(w-3)^2$. Start at $w=1$ with $\eta=0.25$. Where are you after one step?
@@ -61,7 +61,7 @@ Two things help. **Scale the features**, so that all directions are about equall
 The model $\hat{y}=wx$, the points $(1,1)$ and $(2,3)$, and the loss $\frac{1}{2}\left((w-1)^2+(2w-3)^2\right)$. The derivative is $(w-1)+2(2w-3)=5w-7$. The best $w$ is $\frac{7}{5}=1.4$. From $w=0$ with $\eta=0.1$, the first step goes to $0-0.1\times(-7)=0.7$. That is already half of the way.
 
 ::: note Where this leads
-In practice, nobody knows the best learning rate before the training. You try some, for example 0.1, 0.01, 0.001, and look at the loss. If it explodes, $\eta$ is too large. If it hardly moves, $\eta$ is too small. Popular methods such as Adam ([[6.8]]) adjust the step for each weight on their own.
+In practice, nobody knows the best learning rate before the training. You try some, for example 0.1, 0.01, 0.001, and look at the loss. If it explodes, $\eta$ is probably too large. If it hardly moves, $\eta$ may be too small. (Also check that you really go against the gradient.) Popular methods such as Adam ([[6.8]]) adjust the step for each weight on their own.
 :::
 
 ::: example Two directions

@@ -32,9 +32,11 @@ You can keep the numbers small by making them simpler first. In $\frac{4}{9}\tim
 
 Many people believe that multiplying always makes a number larger. Try $12\times\frac{1}{2}=6$. You took half of 12, so of course the answer is smaller.
 
+Start with a positive number:
+
 - Times a number greater than 1: the result grows.
 - Times 1: nothing changes.
-- Times a number between 0 and 1: a positive number shrinks.
+- Times a number between 0 and 1: the result shrinks.
 
 ## Dividing
 
@@ -42,7 +44,7 @@ $3\div\frac{1}{2}$ asks: how many halves fit into 3? Every whole holds two halve
 
 $$3\div\frac{1}{2}=6$$
 
-The **reciprocal** of a fraction is the fraction turned over. The reciprocal of $\frac{1}{2}$ is $\frac{2}{1}$, which is 2. And indeed $3\times 2=6$ too.
+The **reciprocal** of a fraction is the fraction turned over. (Only 0 has no reciprocal, because nothing can be divided by 0.) The reciprocal of $\frac{1}{2}$ is $\frac{2}{1}$, which is 2. And indeed $3\times 2=6$ too.
 
 ::: rule Divide by a fraction
 Keep the first number. Turn the second fraction over. Multiply.
@@ -65,7 +67,7 @@ Turn mixed numbers into single fractions first:
 $$1\frac{1}{2}\times 2\frac{2}{3}=\frac{3}{2}\times\frac{8}{3}=\frac{24}{6}=4$$
 
 ::: note Where this leads
-The chance of heads on a fair coin is $\frac{1}{2}$. The chance of heads two times in a row is $\frac{1}{2}\times\frac{1}{2}=\frac{1}{4}$. Multiplied chances get small very fast. A language model that works with long sentences meets this problem, and logarithms solve it.
+The chance of heads on a fair coin is $\frac{1}{2}$. The second throw knows nothing about the first one, so the chances are multiplied. The chance of heads two times in a row is $\frac{1}{2}\times\frac{1}{2}=\frac{1}{4}$. Multiplied chances get small very fast. A language model that works with long sentences meets this problem, and logarithms solve it.
 :::
 
 ::: example Make it simpler first

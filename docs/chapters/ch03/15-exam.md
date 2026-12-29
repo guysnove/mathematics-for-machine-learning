@@ -111,7 +111,7 @@ P: 6
 Q: Claim: $n^2+n+41$ is prime for every natural number $n$.
 A: Value for $n=3$ || 53 := 9+3+41
 A: Value for $n=40$ || 1681 := 1600+40+41
-A: Which number, multiplied by itself, gives this value? || 41 := sqrt(1681)
+A: Which positive number, multiplied by itself, gives this value? || 41 := sqrt(1681)
 S: $9+3+41=53$, which is prime. $1600+40+41=1681=41\times 41$, which is not.
 S: So $n=40$ is a counterexample, and the claim is false. See [[3.10]].
 P: 9

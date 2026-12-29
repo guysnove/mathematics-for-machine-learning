@@ -28,9 +28,9 @@ This is the data set from above. Look at the line and at the errors. Then change
 | Vector | A list, and an arrow |
 | Matrix | A table, and a movement of space |
 | Gaussian elimination | Make a staircase, then climb from the bottom up |
-| Determinant | How much areas grow |
+| Determinant | How much areas grow; a minus sign means a mirror image |
 | Independent | No vector can be made from the others |
-| Rank | The number of really different directions |
+| Rank | The number of independent directions |
 | Dot product | How much two vectors agree |
 | Projection | The closest point, a shadow |
 | Eigenvector | Only stretched, not turned |
@@ -39,7 +39,7 @@ This is the data set from above. Look at the line and at the errors. Then change
 | PCA | Keep the directions with the largest variance |
 | Pseudo-inverse | The shortest of the best answers |
 | Tensor | A table with any number of axes |
-| Gradient | $\nabla(\mathbf{x}^TA\mathbf{x})=2A\mathbf{x}$ |
+| Gradient | $\nabla(\mathbf{x}^TA\mathbf{x})=2A\mathbf{x}$, if $A$ is symmetric |
 
 ::: rule Shapes first
 Before you calculate, write the shape under every letter. $X^TX$ is $(2\times 4)(4\times 2)$, and that gives $2\times 2$. If the shapes don't fit, the formula is wrong.
@@ -53,8 +53,8 @@ S: Share: $\frac{15}{18}\approx 0.83$.
 A: About 0.67 and 83%.
 :::
 
-::: example An almost singular matrix
-Q: A matrix has the singular values 4 and 0.5. What is its condition number? What is the size of its determinant?
+::: example Singular values, condition number, determinant
+Q: A $2\times 2$ matrix has the singular values 4 and 0.5. What is its condition number? What is the size of its determinant?
 S: $4\div 0.5=8$
 S: The determinant is the product, up to the sign: $4\times 0.5=2$.
 A: 8 and 2.

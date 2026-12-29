@@ -27,8 +27,8 @@ So $0.05m=15$ and $m=300$. Below 300 minutes take plan A, above it take plan B. 
 | Substitute | Negative numbers in brackets |
 | Simplify | Only like terms; the factor meets every term in the bracket |
 | Equation | Do the same on both sides, then check |
-| Inequality | Turn the sign when you divide by a negative number |
-| System | Two unknowns, two facts |
+| Inequality | Turn the sign when you multiply or divide by a negative number |
+| System | Two unknowns, two facts that say different things |
 | Quadratic | Two solutions, one, or none |
 | Function | One output for each input |
 | Slope | Up divided by across |
@@ -64,7 +64,7 @@ A: After about 13.7 years, so during the 14th year.
 
 ::: practice
 Q: Simplify $3(2x-1)-(x-4)$.
-A: 5x+1 := 3*(2*x-1)-(x-4) !expr
+A: 5x+1 := 3*(2*x-1)-(x-4) !expr !expanded
 H: The minus sign changes both signs in the second bracket.
 S: $6x-3-x+4=5x+1$
 

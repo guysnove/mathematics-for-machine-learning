@@ -34,7 +34,7 @@ Move the slider and come closer to 1 from both sides. Then try the other two fun
 ## How to find a limit
 
 ::: rule Three steps
-1. Put the number in. If you get an ordinary number, this is the limit (for all the usual functions, where they are defined).
+1. Put the number in. If you get an ordinary number, this is the limit (for all the usual functions, where they are defined). If the function is made of pieces that meet at this point, go to number 3.
 2. If you get $\frac{0}{0}$, make the expression simpler first. Often a factor cancels.
 3. If only the bottom goes to 0, or if the function is made of pieces, look at the left side and the right side separately.
 :::
@@ -63,7 +63,7 @@ You can also ask what happens when $x$ grows forever. $\frac{1}{x}$ goes to 0. F
 $$\frac{2+\frac{1}{x}}{1+\frac{3}{x}}\quad\text{goes to}\quad\frac{2}{1}=2$$
 
 ::: note Where this leads
-Training a model is also a kind of limit. Step by step, the error comes closer to some value. It rarely arrives exactly. You stop when it is close enough.
+Training a model is also a kind of limit. If all goes well, the error comes closer to some value, step by step. It rarely arrives exactly. You stop when it is close enough.
 :::
 
 ::: example Factor and cancel

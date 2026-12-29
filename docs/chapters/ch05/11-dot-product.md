@@ -35,9 +35,9 @@ $$\cos\theta=\frac{\mathbf{x}\cdot\mathbf{y}}{\|\mathbf{x}\|\,\|\mathbf{y}\|}$$
 Positive: less than 90°. Zero: exactly 90°. Negative: more than 90°.
 :::
 
-If the dot product is 0, the vectors are **orthogonal**: they stand at a right angle.
+For two vectors that are not zero: if the dot product is 0, they are **orthogonal**: they stand at a right angle.
 
-The cosine alone, without the lengths, is the **cosine similarity**. It lies between $-1$ and 1. It asks only for the direction. A long text and a short text about cats point in the same direction, even if one vector is much longer.
+The cosine alone, without the lengths, is the **cosine similarity**. It lies between $-1$ and 1. (The zero vector has no direction, so it has no cosine similarity.) It asks only for the direction. A long text and a short text about cats point in the same direction, even if one vector is much longer.
 
 ::: ask
 Q: For which $k$ are $(k,3)$ and $(2,-4)$ orthogonal?
@@ -52,7 +52,7 @@ Many formulas are dot products. A bill: amounts · prices. An expected value: va
 
 ## Correlation is a cosine
 
-Take two columns of data. Subtract the mean from each one. Now take the cosine of the angle between them. This is the **correlation** $r$. It is 1 if the points lie exactly on a rising line, $-1$ on a falling line, and near 0 if there is no linear trend.
+Take two columns of data. In each one, the values must not all be the same. Subtract the mean from each column. Now take the cosine of the angle between them. This is the **correlation** $r$. It is 1 if the points lie exactly on a rising line, $-1$ on a falling line, and near 0 if there is no linear trend.
 
 ::: note Where this leads
 This is how search by meaning works: turn the question into a vector, turn every document into a vector, and show the documents with the largest cosine similarity. And inside a language model, the "attention" mechanism decides with dot products which words should look at each other.
@@ -95,7 +95,7 @@ S: $0.1+0.4+0.9+1.6=3$
 Q: Find the angle between $(2,0)$ and $(1,1)$ in degrees.
 A: 45 := acos(2/(2*sqrt(2)))*180/pi
 H: Draw the two arrows.
-S: $\cos\theta=\frac{2}{2\sqrt{2}}\approx 0.707$, and that is 45°.
+S: $\cos\theta=\frac{2}{2\sqrt{2}}\approx 0.707$, and that is 45°. (On a calculator, use the key $\cos^{-1}$ in degree mode.)
 
 Q: The dot product of two vectors is negative. What do you know?
 A: [ ] One of them has negative length. :: A length is never negative.

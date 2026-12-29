@@ -25,7 +25,7 @@ The left circle is A, the right one is B. Move numbers in and out, and look at t
 $A$ has 4 elements and $B$ has 4 elements. But the union has 6, not 8. The two shared elements would be counted twice.
 
 ::: rule Size of a union
-$n(A\cup B)$ is at most $n(A)+n(B)$. It is equal only if the sets share nothing.
+$n(A\cup B)$ is at most $n(A)+n(B)$. For sets that you can count to the end, it is equal only if they share nothing.
 :::
 
 ::: ask
@@ -49,7 +49,7 @@ Search engines and databases use unions all day: "show me documents with the wor
 :::
 
 ::: example Multiples
-Q: Find the union of the multiples of 3 and the multiples of 4, up to 12.
+Q: Find the union of the multiples of 3 and the multiples of 4, from 1 to 12.
 S: Multiples of 3: $\{3,6,9,12\}$. Multiples of 4: $\{4,8,12\}$.
 S: Together, with 12 only once: $\{3,4,6,8,9,12\}$.
 A: $\{3,4,6,8,9,12\}$, with 6 elements.

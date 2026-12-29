@@ -21,7 +21,7 @@
     const prod = () => { let v = un(); for (;;) { if (t[i] === "*") { i++; v *= un(); } else if (t[i] === "/") { i++; v /= un(); } else if (t[i] && /^[a-z(]/.test(t[i])) v *= pow(); else return v; } };
     const un = () => t[i] === "-" ? (i++, -un()) : t[i] === "+" ? (i++, un()) : pow();
     const pow = () => { let v = post(); if (t[i] === "^") { i++; v = Math.pow(v, un()); } return v; };
-    const post = () => { let v = atom(); for (;;) { if (t[i] === "%") { i++; v /= 100; } else if (t[i] === "!") { i++; let f = 1; for (let k = 2; k <= v; k++) f *= k; v = f; } else return v; } };
+    const post = () => { let v = atom(); for (;;) { if (t[i] === "%") { i++; v /= 100; } else if (t[i] === "!") { i++; if (!Number.isInteger(v) || v < 0 || v > 170) return NaN; let f = 1; for (let k = 2; k <= v; k++) f *= k; v = f; } else return v; } };
     const atom = () => {
       const x = t[i++];
       if (x === undefined) throw 0;
@@ -46,12 +46,14 @@
     if (has("ratio")) {
       const p = s => s.split(/:|\bto\b/).map(x => parse(x)), a = p(typed), b = p(want);
       if (a.length !== b.length || a.some(isNaN)) return { ok: false, msg: "Write a ratio with a colon, like 3 : 4." };
+      if (a.some(v => !(v > 0))) return { ok: false, msg: "Both numbers must be greater than 0." };
       if (a.every((v, i) => same(v, b[i]))) return { ok: true };
       if (a.every((v, i) => same(v * b[0], b[i] * a[0]))) return { ok: false, near: true, msg: "This ratio is equal to the answer, but it is not in simplest form yet." };
       return { ok: false, msg: a.length === 2 && same(a[0], b[1]) && same(a[1], b[0]) ? "The numbers are right. Check the order." : "" };
     }
     if (has("list") || has("set")) {
-      const p = s => s.trim().replace(/^[a-z]\s*=\s*/i, "").replace(/^[[({]([^()]*)[\])}]$/, "$1").replace(/\b(and|or)\b/g, ",").split(/[;,<>]/).map(x => x.trim()).filter(Boolean).map(x => parse(x)), a = p(typed), b = p(want);
+      const p = s => s.trim().replace(/^[a-z]\s*=\s*/i, "").replace(/^[[({]([^()]*)[\])}]$/, "$1").replace(/\b(and|or)\b/g, ",").split(/[;,<>]/).map(x => x.trim()).filter(Boolean).map(x => parse(x)), b = p(want); let a = p(typed);
+      if (has("set")) a = a.filter((x, i) => !a.slice(0, i).some(y => same(x, y)));   // in a set, repeating does not matter
       if (a.some(isNaN)) return { ok: false, msg: "Write the numbers with commas between them, like 1, 2, 3." };
       const srt = x => [...x].sort((m, n) => m - n), eq = (m, n) => m.length === n.length && m.every((v, i) => same(v, n[i], +tol || 0));
       if (has("set") ? eq(srt(a), srt(b)) : eq(a, b)) return { ok: true };
@@ -65,6 +67,10 @@
         const x = parse(String(typed).replace(/^[a-z](\([a-z]\))?\s*=\s*/i, ""), v), y = parse(want, v);
         if (isNaN(y)) continue; if (isNaN(x)) return { ok: false, msg: "I can’t read this. Write it like 2x + 3 or x^2." };
         used++; if (Math.abs(x - y) > 1e-7 * Math.max(1, Math.abs(y))) return { ok: false, msg: "" };
+      }
+      if (used > 1 && has("expanded")) {   // brackets gone and like terms together: not more terms or numbers than in the answer
+        const size = s => { const c = clean(s).replace(/^[a-z]\s*=\s*/, "").replace(/\s/g, "").replace(/\^\((\d+)\)/g, "^$1").replace(/^[-+]/, ""); return [c.split(/[-+]/).length, (c.match(/\d+\.?\d*/g) || []).filter(x => x !== "1").length, /[()]/.test(c) ? 1 : 0]; }, a = size(typed), b = size(want);
+        if (a.some((x, i) => x > b[i])) return { ok: false, near: true, msg: "The value is right, but this is not the short form yet. Remove the brackets and put like terms together." };
       }
       return { ok: used > 1 };
     }
@@ -82,6 +88,9 @@
       if (!m && !/^[-−]?\d+$/.test(s)) return { ok: false, near: true, msg: "The value is right. Now write it as a fraction." };
       if (m && gcd(+m[1], +m[2]) !== 1) return { ok: false, near: true, msg: "The value is right, but this fraction can still be made simpler." };
     }
+    if (has("power") && !/^\(?\d+\)?\^\(?-?\d+\)?$/.test(clean(s).replace(/\s/g, ""))) return { ok: false, near: true, msg: "The value is right. Now write it as one power, like 2^5." };
+    if (has("power") && clean(s).match(/\d+/)[0] !== clean(want).match(/\d+/)[0]) return { ok: false, near: true, msg: "The value is right. Now use the base of the question." };
+    if (has("mixed")) { const m = s.match(/(\d+)\s*\/\s*(\d+)$/); if (m && /\d\s+\d/.test(s) && +m[1] >= +m[2]) return { ok: false, near: true, msg: "The value is right, but the fraction part must be less than 1." }; }
     if (has("mixed") && !/^[-−]?\d+\s+\d+\s*\/\s*\d+$/.test(s) && !/[½¼¾⅓⅔⅛⅜⅝⅞⅕]/.test(s)) return { ok: false, near: true, msg: "The value is right. Now write it as a mixed number, like 1 3/4." };
     if (has("decimal") && !/^[-−]?[\d ,]*\.?\d+$/.test(s)) return { ok: false, near: true, msg: "The value is right. Now write it as a decimal number." };
     if (has("sci")) {

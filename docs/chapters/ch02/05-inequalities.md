@@ -1,7 +1,7 @@
 ---
 title: Inequalities
-idea: An inequality has a whole range of solutions, and a negative factor turns its sign around.
-needs: ["2.4", "1.5"]
+idea: An inequality usually has a whole range of solutions, and a negative factor turns its sign around.
+needs: ["2.4", "1.5", "1.18"]
 terms:
   inequality: "A statement with <, >, ≤ or ≥."
   interval notation: "A short way to write a range. A square bracket includes the end, a round one does not."
@@ -58,7 +58,7 @@ Every probability $p$ satisfies $0\le p\le 1$. And when a program decides "this 
 Q: $24+0.05t\le 30$. How many messages $t$ can you send?
 S: Take away 24: $0.05t\le 6$.
 S: Divide by 0.05, a positive number: $t\le 120$.
-A: At most 120 messages.
+A: At most 120 messages, so any whole number from 0 to 120.
 :::
 
 ::: example Three parts at once

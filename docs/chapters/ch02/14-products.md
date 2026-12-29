@@ -38,7 +38,7 @@ W: 2 :: This is $2!$. You can't subtract inside a factorial.
 
 ## The logarithm turns a product into a sum
 
-From [[2.12]] you know $\log(ab)=\log a+\log b$. For many factors:
+From [[2.12]] you know $\log(ab)=\log a+\log b$. For many factors, all of them positive:
 
 $$\log\prod_{i=1}^{n} x_i=\sum_{i=1}^{n}\log x_i$$
 
@@ -46,7 +46,7 @@ If you multiply 0.1 by itself 50 times, you get $10^{-50}$, a number with 49 zer
 
 ## Which guess fits the data best?
 
-You find a strange coin. You throw it three times: heads, heads, tails. What is its probability of heads, $p$? If $p$ is your guess, the probability of this result is
+You find a strange coin. You throw it three times: heads, heads, tails. (No throw changes the next one.) What is its probability of heads, $p$? If $p$ is your guess, the probability of this result is
 
 $$L(p)=p\cdot p\cdot(1-p)$$
 
@@ -61,7 +61,7 @@ Move your guess until the blue point is at the top of the curve. Then change the
 You have just trained a model with one parameter. "Find the numbers that make the data most likely" is called maximum likelihood, and it is the reason behind many of the error functions in machine learning. In practice, people use the logarithm, because sums are easier than products.
 :::
 
-::: example Four parts
+::: example Three parts
 Q: A machine has parts that work with the probabilities 0.9, 0.8 and 0.95, independent of each other. What is the probability that all of them work?
 S: "And" with independent events means multiply.
 S: $0.9\times 0.8\times 0.95=0.684$

@@ -13,7 +13,7 @@ A recipe for paint says: 3 cans of yellow for every 2 cans of blue. You need muc
 
 A **ratio** compares two amounts. We write $3:2$ and say "3 to 2". The order matters: yellow to blue is $3:2$, and blue to yellow is $2:3$.
 
-You can multiply or divide both sides by the same number, just as with fractions:
+You can multiply or divide both sides by the same positive number, just as with fractions:
 
 $$3:2=6:4=9:6$$
 
@@ -42,7 +42,7 @@ W: 2/3 :: This compares boys with girls. The question is about the whole group.
 
 ## The amount for one
 
-If a car drives 150 kilometers in 3 hours, then it drives $150\div 3=50$ kilometers in one hour. The amount for one of something is a **unit rate**. Unit rates make it easy to compare prices: find the price of one, or of 100 grams.
+If a car drives 150 kilometers in 3 hours, then on average it drives $150\div 3=50$ kilometers in one hour. The amount for one of something is a **unit rate**. Unit rates make it easy to compare prices: find the price of one, or of 100 grams.
 
 ## Find a missing number
 

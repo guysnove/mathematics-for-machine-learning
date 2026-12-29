@@ -43,7 +43,7 @@ The same formula can be read as a sum of simple layers:
 
 $$A=\sigma_1\mathbf{u}_1\mathbf{v}_1^T+\sigma_2\mathbf{u}_2\mathbf{v}_2^T+\dots$$
 
-Each layer has the rank 1: all its rows are multiples of one row. The first layer is the most important one. If you keep only the first $k$ layers, you get a **low-rank approximation**. No other matrix of rank $k$ comes closer to $A$.
+Each layer with $\sigma>0$ has the rank 1: all its rows are multiples of one row. The first layer is the most important one. If you keep only the first $k$ layers, you get a **low-rank approximation**. No other matrix of rank $k$ or less comes closer to $A$. (To measure how close, square the differences of all entries and add them up.)
 
 ::: sim layers
 Rebuild a face from layers
@@ -55,7 +55,7 @@ For an $m\times n$ matrix, a layer needs only $m+n+1$ numbers.
 ## Two more uses
 
 - The number of singular values above 0 is the **rank**.
-- The largest divided by the smallest is the **condition number**. If it is huge, the matrix almost squashes some direction, and small errors in the data become large errors in the answer.
+- The largest divided by the smallest is the **condition number**. If it is huge, the matrix almost squashes some direction, and small errors in the data can become large errors in the answer. If the smallest one is 0, the condition number is infinite.
 
 ::: note Where this leads
 Take a data matrix, center its columns, and find its SVD. The directions in $V$ are the main directions of the data. This is how computers do PCA, which comes next in [[5.18]]. Shops use the same idea: a huge table of people and products becomes a few hidden "tastes", and with these you can guess what somebody will like.
@@ -100,7 +100,7 @@ A: 2505 := 5*(400+100+1)
 H: $m+n+1$ for each layer.
 S: $5\times 501=2{,}505$, instead of 40,000.
 
-Q: The singular values are 10, 4 and 2. What share do the first two layers keep? Give a percentage with one digit after the point.
+Q: The singular values are 10, 4 and 2. What share of the squared size do the first two layers keep? Give a percentage with one digit after the point.
 A: 96.7 := (100+16)/120*100 !~0.05 !u%
 H: Use the squares: 100, 16, 4.
 S: $\frac{116}{120}\approx 0.967$

@@ -30,7 +30,15 @@ The gradient has a beautifully simple form. For each example it is
 
 $$(\sigma(z)-y)\,\mathbf{x}$$
 
-The error times the input. If the prediction is right, there is nothing to change. It is the same "prediction minus answer" as for softmax in [[6.4]].
+The error times the input. It is the same "prediction minus answer" as for softmax in [[6.4]].
+
+::: rule Right is not the same as sure
+Take a yellow point. A model that says "yellow with 80%" is right. A model that says "yellow with 95%" is right too, but its loss is smaller: $-\ln 0.95\approx 0.05$ instead of $-\ln 0.8\approx 0.22$.
+
+The gradient looks at the probability, not at right or wrong. So the weights keep changing, even when every point is on the correct side.
+:::
+
+Go back to the experiment and look at both numbers. When all 16 points are right, take 50 more steps. The number of right points can't grow any more, but the error still falls. Does this mean that the model also got better for new points? You can't tell from here. For that you need data that it has not seen, as in [[6.10]].
 
 ## Second model: a small neural network
 
@@ -38,7 +46,7 @@ A line can't bend. A network can. This one has eight hidden parts. Each of them 
 
 ::: sim tinynet
 A network learns a curve
-The blue points are the data. Press "500 steps" several times. The thin lines are the hidden parts. How does their sum become the curve?
+The blue points are the data. Press "500 steps" several times. The thin lines are the hidden parts. The curve is their sum, moved up or down by one more number, the bias. Watch how it finds the data.
 :::
 
 Behind the button is exactly what you know: a forward pass, a backward pass, a step with momentum. Models with billions of weights are trained in the same way.
@@ -93,6 +101,12 @@ Q: Logistic regression predicts 0.9, but the right answer is 0. The input is $\m
 A: 1.8, -0.9 := [0.9*2,-0.9] !list
 H: (prediction − answer) times input.
 S: $(0.9-0)(2,-1)=(1.8,-0.9)$
+
+Q: All training points are already on the correct side. You train 50 more steps, and the loss still falls. Why?
+A: [ ] There must be a bug, because nothing is wrong any more. :: The loss does not count wrong points. It looks at the probabilities.
+A: [x] The probabilities of the right answers still move closer to 1. :: Yes. The gradient is the prediction minus the answer, and 0.9 is not yet 1.
+A: [ ] The accuracy is still growing. :: All points are right already, so the accuracy can't grow.
+S: For a yellow point with the probability 0.9, the difference is $0.9-1=-0.1$. This is not 0, so the weights still change.
 
 Q: A softmax gives $(0.7,0.1,0.2)$, and the third answer is right. Find the gradient for the scores.
 A: 0.7, 0.1, -0.8 := [0.7,0.1,0.2-1] !list

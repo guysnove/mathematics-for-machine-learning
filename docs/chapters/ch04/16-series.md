@@ -30,7 +30,7 @@ The first term is 1, and each term is the one before times r. Add terms. Then ch
 If each term is the one before times a fixed factor $r$, we have a **geometric series**.
 
 ::: rule Geometric series
-If $r$ lies between $-1$ and 1, then
+If $-1<r<1$, then
 
 $$a+ar+ar^2+ar^3+\dots=\frac{a}{1-r}$$
 
@@ -50,7 +50,7 @@ The terms must go to 0. But this alone is not enough. $1+\frac{1}{2}+\frac{1}{3}
 
 ## Until the first success
 
-You roll a die until the first 6 comes. The probability that it comes exactly in roll $k$ is: no 6 in the first $k-1$ rolls, then a 6.
+You roll a die until the first 6 comes. No roll changes the next one, and each one has the same chance $p$ of success (above 0). The probability that the first success comes exactly in roll $k$ is: no success in the first $k-1$ rolls, then a success.
 
 $$P(X=k)=(1-p)^{k-1}p$$
 
@@ -70,7 +70,7 @@ A: $\frac{5}{11}$.
 :::
 
 ::: example The first miss
-Q: A player makes 80% of her shots. What is the probability that the first miss comes exactly in the third shot?
+Q: A player makes 80% of her shots, and no shot changes the next one. What is the probability that the first miss comes exactly in the third shot?
 S: She makes two and misses one: $0.8\times 0.8\times 0.2$.
 A: 0.128.
 :::

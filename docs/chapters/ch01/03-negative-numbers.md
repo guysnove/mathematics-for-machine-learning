@@ -5,7 +5,7 @@ needs: ["1.2"]
 terms:
   negative number: "A number less than 0, written with a minus sign, such as −3."
   positive number: "A number greater than 0."
-  opposites: "Two numbers equally far from 0 on different sides, such as 3 and −3."
+  opposites: "Two numbers equally far from 0 on different sides, such as 3 and −3. Zero is its own opposite."
   integers: "The whole numbers and their opposites: …, −2, −1, 0, 1, 2, …"
 ---
 It is 5 degrees outside. In the night it gets 8 degrees colder. How cold is it now? Count down: 5, 4, 3, 2, 1, 0. You have used only 5 of the 8 degrees. The numbers must continue below zero.

@@ -3,10 +3,10 @@ title: Vector Spaces and Rank
 idea: The rank counts how many really different directions a matrix has.
 needs: ["5.9"]
 terms:
-  subspace: "A line, plane or larger flat space through the origin."
+  subspace: "A flat space through the origin: only the origin itself, a line, a plane, or a larger one."
   basis: "Independent vectors that reach the whole space. The smallest complete set of directions."
   dimension: "How many vectors a basis has."
-  rank: "How many independent columns a matrix has."
+  rank: "The largest number of independent columns that you can find in a matrix."
   column space: "All outputs Ax that a matrix can produce."
   null space: "All inputs that a matrix sends to zero."
 ---

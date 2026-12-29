@@ -31,7 +31,7 @@ $2\times 2$: positive definite exactly when $a>0$ and $ac-b^2>0$.
 Any size: positive definite exactly when all eigenvalues are positive.
 :::
 
-If some eigenvalues are positive and others negative, it is a saddle. If the smallest one is 0 and the others are positive, it is a valley with a flat bottom. We call it positive **semidefinite**.
+If some eigenvalues are positive and others negative, it is a saddle. If no eigenvalue is negative, we call the matrix positive **semidefinite**. If one of them is 0, the landscape has a flat direction, like a valley with a flat bottom.
 
 ::: ask
 Q: What kind of matrix is $\begin{pmatrix}2&3\\3&4\end{pmatrix}$?
@@ -47,7 +47,7 @@ For any matrix $X$ and any vector $\mathbf{v}$:
 
 $$\mathbf{v}^TX^TX\,\mathbf{v}=(X\mathbf{v})^T(X\mathbf{v})=\|X\mathbf{v}\|^2\ge 0$$
 
-A squared length is never negative. So $X^TX$ is always positive semidefinite. If the columns of $X$ are independent, it is positive definite. That is why least squares has exactly one best answer: its error is a bowl.
+A squared length is never negative. So $X^TX$ is always positive semidefinite. If the columns of $X$ are independent, it is positive definite. That is why least squares then has exactly one best answer: its error is a bowl.
 
 ## The covariance matrix
 

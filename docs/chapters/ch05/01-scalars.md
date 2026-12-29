@@ -46,7 +46,7 @@ W: 45 :: The old variance is 9. It grows by the factor $5^2$, not by 5.
 
 ## One step to z-scores
 
-In [[4.15]] you met the z-score $z=\frac{x-\mu}{\sigma}$. Here $\mu$ is the mean and $\sigma$ is the standard deviation. Now you can see what it does. First it shifts the data, so that the mean is 0. Then it scales them, so that the standard deviation is 1. The units disappear, because you divide centimeters by centimeters.
+In [[4.15]] you met the z-score $z=\frac{x-\mu}{\sigma}$. Here $\mu$ is the mean and $\sigma$ is the standard deviation. Now you can see what it does. First it shifts the data, so that the mean is 0. Then it scales them, so that the standard deviation is 1. The units disappear, because you divide centimeters by centimeters. (This needs $\sigma>0$. If all values are the same, there is no spread and no z-score.)
 
 ::: note Where this leads
 In machine learning code, shapes are everything. "Shapes do not match" is probably the most common error message. Get used to asking of every object: is this a number, a list or a table, and how large is it?
@@ -98,7 +98,7 @@ S: $\frac{42-50}{4}=-2$
 
 Q: Why have z-scores no unit?
 A: [ ] Because they are rounded :: Rounding does not remove a unit.
-A: [x] Because you divide a length by a length :: Yes. The same unit is on top and below, so it cancels.
+A: [x] Because you divide two quantities with the same unit :: Yes. The same unit is on top and below, so it cancels.
 A: [ ] Because the mean is 0 :: A mean of 0 centimeters still has a unit.
 S: The top and the bottom have the same unit. In a fraction it cancels.
 :::
