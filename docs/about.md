@@ -6,7 +6,7 @@ hide: [navigation]
 
 This is a free interactive textbook. It teaches the mathematics that you need for machine learning, from the first numbers to gradient descent. It is not for sale.
 
-The lessons are based on the first six modules of a video course on mathematics, probability and statistics by [Guysnove](https://github.com/guysnove). They were written again as a book, so you do not need the videos. The text, the experiments and the exercises were written with the help of Claude, an AI model by Anthropic.
+The lessons are based on the first six modules of a video course on mathematics, probability and statistics by [Guysnove](https://github.com/guysnove). They were written again as a book, so you do not need the videos. The text, the experiments and the exercises were written with the help of Claude Code.
 
 ## How mistakes are caught
 
