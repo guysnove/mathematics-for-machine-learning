@@ -55,6 +55,16 @@ A sum may be split: $\sum(x_i+y_i)=\sum x_i+\sum y_i$
 The same number $c$, added $n$ times, is $nc$.
 :::
 
+::: why why a factor may go in front
+Write a short sum in full, and you see the reason:
+
+$$\sum_{i=1}^{3} c\,x_i=cx_1+cx_2+cx_3=c(x_1+x_2+x_3)$$
+
+This is the distributive law from [[2.3]], used backwards. For the second rule you only change the order. In $(x_1+y_1)+(x_2+y_2)$ you may add all the $x$ first and then all the $y$.
+
+A square is different. $(x_1+x_2)^2$ has the extra part $2x_1x_2$, so it is not $x_1^2+x_2^2$.
+:::
+
 But a square may not go outside. For 1, 2, 3 the sum of the squares is $1+4+9=14$. The square of the sum is $6^2=36$.
 
 ## What to expect
@@ -65,9 +75,7 @@ $$1\times\frac{1}{6}+2\times\frac{1}{6}+3\times\frac{1}{6}+4\times\frac{1}{6}+5\
 
 This is the **expected value**. No single roll gives 3.5. But the mean of many rolls comes close to it.
 
-::: note Where this leads
-Almost every formula in machine learning has a sum sign. "Mean squared error" is $\frac{1}{n}\sum(\text{guess}_i-\text{real}_i)^2$. Read it slowly: for each example take the error, square it, add them all, divide by how many there are.
-:::
+## Worked examples
 
 ::: example Use the rules
 Q: Work out $\sum_{i=1}^{4}(3i+2)$.
@@ -84,10 +92,25 @@ S: Bottom: $2+5+3=10$.
 A: $21\div 10=2.1$ stars.
 :::
 
+::: example The sum of the first hundred numbers
+Q: What is $\sum_{i=1}^{100} i$? Find it without adding 100 numbers.
+S: Write the sum twice, one time forward and one time backward, under each other.
+S: Each pair adds up to 101: 1 and 100, 2 and 99, 3 and 98, and so on.
+S: There are 100 pairs, so the two sums together are $100\times 101=10100$.
+S: One sum is half of it: $10100\div 2=5050$.
+A: 5,050. In general, $\sum_{i=1}^{n} i=\frac{n(n+1)}{2}$.
+:::
+
 %% Sum(3*k+2,(k,1,4)).doit() == 38
 %% Sum(k**2,(k,1,4)).doit() == 30
 %% Sum(2*k-1,(k,1,5)).doit() == 25
 %% Sum(k/6,(k,1,6)).doit() == 7/2
+
+## In machine learning
+
+::: note
+Almost every formula in machine learning has a sum sign. "Mean squared error" is $\frac{1}{n}\sum(\text{guess}_i-\text{real}_i)^2$. Read it slowly: for each example take the error, square it, add them all, divide by how many there are.
+:::
 
 ## Practice
 
@@ -134,4 +157,24 @@ S: There are four terms, and the term number $i$ is $2i$.
 ::: mistakes
 $\sum x_i^2$ is the same as $(\sum x_i)^2$. => For 1, 2, 3 one is 14 and the other is 36.
 Always starting at 1. => Read the number below the sign.
+:::
+
+## On your own
+
+::: own
+Q: For five values you know $\sum x_i=30$ and $\sum x_i^2=220$. What is $\sum(x_i-6)^2$?
+A: 40 := 220-12*30+5*36
+S: Expand each square: $(x_i-6)^2=x_i^2-12x_i+36$.
+S: Split the sum: $\sum x_i^2-12\sum x_i+\sum 36$.
+S: $220-12\times 30+5\times 36=220-360+180=40$
+S: (The mean is $30\div 5=6$. So you have just found the sum of the squared distances from the mean.)
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain the sign $\sum_{i=1}^{5}(2i+1)$ to somebody who has never seen it. What do you do, step by step?
+S: The $i$ starts at 1 and counts up to 5.
+S: For each value of $i$ you work out $2i+1$: this gives 3, 5, 7, 9 and 11.
+S: Then you add everything. The result is 35.
 :::

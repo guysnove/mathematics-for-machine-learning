@@ -48,6 +48,12 @@ You can add tensors of the same shape, entry by entry. But code is full of sums 
 In any other case you get an error.
 :::
 
+::: why why the shapes are lined up on the right
+The last axis usually holds the smallest pieces: the columns of a table, or the color of one point. If you add a row of 3 numbers to a $(200,3)$ table, you want each number to go to its own column. So the 3 of the row must stand under the last 3 of the table.
+
+An axis with the size 1 has only one entry. So there is no doubt which one to use: always this one. That is why it can be stretched to any size. An axis with the size 2 can't be stretched to 3, because nobody could say which of the two entries should come a second time.
+:::
+
 $$\begin{array}{rrrr}8&1&6\\&7&1\\\hline 8&7&6\end{array}$$
 
 So the shapes $(8,1,6)$ and $(7,1)$ give $(8,7,6)$. Nothing is really copied. The computer only reads the same numbers again.
@@ -85,9 +91,7 @@ Whenever a result looks strange, print the shape of everything first.
 
 If tensors have more than two axes, a matrix product works on the **last two**. All axes before them count examples. So $(32,5,4)$ times $(32,4,7)$ gives $(32,5,7)$: 32 products, each $(5\times 4)$ times $(4\times 7)$.
 
-::: note Where this leads
-In a language model, a batch of texts is a tensor with the shape (batch, words, features), for example $(8,512,768)$. Nearly every line of its code changes one shape into another. People who write such code put the shape next to each line as a comment. Do it too.
-:::
+## Worked examples
 
 ::: example Count and add
 Q: A tensor has the shape $(4,3,2)$. How many entries does it have? Which shape is left if you add along axis 1?
@@ -103,9 +107,24 @@ S: Second pair: 1 and 1, 4 and 1, 3 and 3 fit. The 5 has no partner, and that is
 A: The first pair gives an error. The second one gives $(5,3,4,1)$.
 :::
 
+::: example Center the rows, not the columns
+Q: $X$ has the shape $(4,3)$. You want to take the mean of each **row** away from this row. The row means have the shape $(4)$. Why does `X - means` fail, and how do you repair it?
+S: Line up on the right: $(4,3)$ and $(4)$. The 3 stands over the 4. They are not equal, and neither is 1. Error.
+S: Each mean belongs to one row. So the means must stand in a column: shape $(4,1)$.
+S: Line up again: 3 and 1 fit, 4 and 4 fit. The 1 is stretched to 3.
+S: The result has the shape $(4,3)$: each row minus its own mean.
+A: Give the means the shape $(4,1)$. In NumPy, `X.mean(axis=1, keepdims=True)` does it.
+:::
+
 %% 32*3*224*224 == 4816896
 %% M([1,2,3],[4,5,6]).T*V(1,1) == V(5,7,9)
 %% M([1,2,3],[4,5,6])*V(1,1,1) == V(6,15)
+
+## In machine learning
+
+::: note
+In a language model, a batch of texts is a tensor with the shape (batch, words, features), for example $(8,512,768)$. Nearly every line of its code changes one shape into another. People who write such code put the shape next to each line as a comment. Do it too.
+:::
 
 ## Practice
 
@@ -150,4 +169,24 @@ W: 50 :: This is what you want. But the 1 is stretched to 50.
 Lining the shapes up on the left. => Always start on the right.
 Adding along axis 0 of a $(2,3)$ matrix gives 2 numbers. => Axis 0 has the size 2, and it disappears. You get 3 numbers.
 No error message means that the shapes were right. => Broadcasting can hide a mistake. Print the shapes.
+:::
+
+## On your own
+
+::: own
+Q: You have 50 points in the plane as a tensor $P$ with the shape $(50,2)$. You reshape it into $(50,1,2)$ and into $(1,50,2)$, and take one minus the other. How many numbers does the result have? Then you square everything and add along the last axis. How many numbers are left?
+A: difference || 5000 := 50*50*2
+A: after adding || 2500 := 50*50
+S: Line up: 2 and 2 fit, 1 is stretched to 50, and the other 1 is stretched to 50. The shape is $(50,50,2)$: $50\times 50\times 2=5000$ numbers.
+S: Adding along the last axis removes it: $(50,50)$, so 2,500 numbers.
+S: What is it? The squared distance from every point to every other point. The whole table in one line, without a loop.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Your model learns nothing, but there is no error message. The predictions have the shape $(100,1)$ and the answers $(100)$. Explain to a colleague what happens.
+S: The shapes are lined up on the right. So the 100 answers stand under the 1.
+S: The 1 is stretched, and the result is a $(100,100)$ table: every prediction minus every answer.
+S: The error is then calculated from wrong pairs. Give both the same shape, and print the shapes to check.
 :::

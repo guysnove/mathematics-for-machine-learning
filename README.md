@@ -4,7 +4,7 @@ A free interactive book. It starts with counting and ends with the mathematics t
 
 **Read it here:** https://guysnove.github.io/mathematics-for-machine-learning/
 
-Every lesson has an experiment to play with, examples that open step by step, and exercises that check your answer.
+Every lesson has the same ten steps: a question, what you need first, the idea, an experiment, the rule, why it works, three worked examples (easy, medium, challenging), the use in machine learning, practice with a new problem to solve alone, and a question to explain in your own words.
 
 ## Status
 
@@ -33,6 +33,7 @@ mkdocs serve
 - works out every sum in every formula again,
 - solves every exercise a second time with SymPy and compares the answers,
 - tries the right and the typical wrong answers with the same code that readers use,
+- checks that every lesson has all ten steps, in the usual order,
 - checks that every choice in a quiz has an explanation and every exercise has a solution,
 - finds spelling mistakes, repeated words and wording left over from the video lessons,
 - finds broken links, unreadable formulas, leftover marks and private data.
@@ -51,6 +52,9 @@ A block starts with `:::` and a name, and ends with `:::`.
 | `::: example TITLE` | an example that opens step by step |
 | `::: ask` | one question inside the text |
 | `::: practice` | a list of exercises |
+| `::: why TITLE` | the reason behind a rule |
+| `::: own` | one new problem without a hint |
+| `::: tell` | a question to explain in your own words; each `S:` line is a point to compare with |
 | `::: exam` | exam questions with points |
 | `::: rule TITLE`, `::: note TITLE` | a rule, a remark |
 | `::: mistakes` | wrong and right, with ` => ` between them |

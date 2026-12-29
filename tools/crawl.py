@@ -42,6 +42,9 @@ with sync_playwright() as pw:
                     good = r["n"] == 1 and f"0 of {r['all']} points (0%)" in r["none"] and f"{r['a']} of {r['all']} points ({100 * r['a'] // r['all']}%)" in r["half"] and "no answer yet" in r["half"] and "ready" not in r["half"] and f"{r['all']} of {r['all']} points (100%)" in r["full"] and ("finished the book" if r["last"] else "next chapter") in r["full"] and "again" in r["again"]
                     if not good: bad.append(f"{cur[0]}: the exam score is wrong: {r}")
                     print(cur[0], r["half"][:40], "|", r["full"][:80])
+                for e in p.query_selector_all(".tell"):   # first your own words, then the points; all ticked = done
+                    r = e.evaluate('''e=>{const b=e.querySelector('.cmp'),q=e.querySelector('.pts'),s=e.querySelector('.res');b.onclick();const a=q.hidden&&/first/.test(s.textContent);e.querySelector('textarea').value='x';b.onclick();const o=!q.hidden;const c=[...q.querySelectorAll('input')];c[0].checked=true;c[0].onchange();const h=/^1 of/.test(s.textContent);c.forEach(i=>{i.checked=true;i.onchange()});return a&&o&&h&&/understood/.test(s.textContent)}''')
+                    if not r: bad.append(f"{cur[0]}: the question to explain yourself does not work")
                 for e in p.query_selector_all(".example"): e.evaluate("e=>{const n=e.querySelector('.next');for(let k=0;k<20&&n.textContent!=='Start again';k++)n.onclick()}")
                 if p.query_selector_all(".example .an[hidden]"): bad.append(f"{cur[0]}: an example never shows its answer")
     b.close()

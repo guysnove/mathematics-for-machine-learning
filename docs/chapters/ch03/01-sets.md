@@ -40,6 +40,12 @@ Go through all subsets with the second slider. Then add an element. How does the
 A set with $n$ elements has $2^n$ subsets, because each element is either in or out.
 :::
 
+::: why why the number doubles
+Build a subset of $\{1,2,3\}$ step by step. Ask for the 1: in or out? That is 2 ways. For each of them ask for the 2: again 2 ways, so $2\times 2=4$. For each of these ask for the 3: $2\times 2\times 2=8$. Every new element doubles the number, because each old subset can stay as it is or take the new element.
+
+Different answers always give different subsets, and every subset comes from one list of answers. So nothing is counted twice, and nothing is missing.
+:::
+
 ::: ask
 Q: How many subsets does a set with 6 elements have?
 A: 64 := 2^6
@@ -57,9 +63,7 @@ $$P(A)=\frac{n(A)}{n(S)}=\frac{3}{6}=\frac{1}{2}$$
 
 This makes probability very clear: list the set and count.
 
-::: note Where this leads
-A data set for spam detection is split into a training set and a test set. No email may be in both. Otherwise the model could simply remember the answer. The language of sets lets you say this in one line, and test it in one line of code.
-:::
+## Worked examples
 
 ::: example Letters of a word
 Q: Write the set of letters of MISSISSIPPI. How many elements does it have?
@@ -72,6 +76,21 @@ Q: You toss two fair coins, and neither one changes the other. Write the sample 
 S: Sample space: $\{HH,HT,TH,TT\}$, with 4 results.
 S: At least one head: $\{HH,HT,TH\}$, with 3 results.
 A: The probability is $\frac{3}{4}$.
+:::
+
+::: example Subsets with a condition
+Q: How many subsets of $\{1,2,3,4,5\}$ contain the 1? How many contain at least one even number?
+S: The set has 5 elements. If the 1 must be in, you decide only about the other 4: $2^4=16$ subsets.
+S: "At least one even number" is easier backwards. First count the subsets without any even number.
+S: Then only 1, 3 and 5 are left to choose from: $2^3=8$ subsets.
+S: All subsets are $2^5=32$. So $32-8=24$ have at least one even number.
+A: 16 subsets contain the 1, and 24 contain at least one even number.
+:::
+
+## In machine learning
+
+::: note
+A data set for spam detection is split into a training set and a test set. No email may be in both. Otherwise the model could simply remember the answer. The language of sets lets you say this in one line, and test it in one line of code.
 :::
 
 ## Practice
@@ -117,4 +136,23 @@ S: HHT, HTH and THH.
 $\{1,1,2\}$ has three elements. => It is the same as $\{1,2\}$, with two elements.
 $\{0\}$ is the empty set. => It contains the number 0.
 $\{a,b\}$ has 2 subsets. => It has 4: the empty set, $\{a\}$, $\{b\}$ and $\{a,b\}$.
+:::
+
+## On your own
+
+::: own
+Q: A set $B$ has 4 elements more than a set $A$. How many times as many subsets does $B$ have?
+A: 16 := 2^4
+S: Every new element doubles the number of subsets.
+S: Four new elements double it four times: $2\times 2\times 2\times 2=16$.
+S: Check with an example: 1 element gives 2 subsets, and 5 elements give 32. And $32\div 2=16$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: What is the difference between $\varnothing$, $\{0\}$ and 0? Explain it with bags.
+S: $\varnothing$ is an empty bag. It has no element.
+S: $\{0\}$ is a bag with one thing in it, the number 0. So it has one element.
+S: 0 is not a bag at all. It is a number.
 :::

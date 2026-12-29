@@ -29,6 +29,12 @@ One variable: $f$ is convex if $f''(x)\ge 0$ everywhere.
 Many variables: $f$ is convex if the Hessian is positive semidefinite everywhere.
 :::
 
+::: why why a positive bend means no dents
+$f''\ge 0$ says that the slope never falls when you walk to the right. Draw the tangent at some point $a$. To the right of $a$, the slope of the curve is at least as large as the slope of the tangent. So the curve rises at least as fast, and it stays above the tangent. To the left of $a$, the slope is at most as large. If you walk back, the curve again stays above.
+
+So the graph lies above every one of its tangents. Now take the tangent at a point between two others. Both ends of a chord lie on or above this tangent, so the chord does too, and at the point itself the tangent touches the graph. So the chord is never below the graph.
+:::
+
 $x^2$ and $e^x$ are convex. $|x|$ is convex too, although it has a corner. $x^4-2x^2$ is not: its second derivative $12x^2-4$ is negative at 0.
 
 ::: ask
@@ -59,9 +65,7 @@ You can also build convex functions from others: sums, positive multiples, the l
 | Logistic regression (you will train one in [[6.11]]) | log loss | Yes |
 | Neural network with hidden layers | almost any | No, in general |
 
-::: note Where this leads
-Neural networks are not convex, and still they learn well. Why? This is not fully understood. One observation: in very large networks, many different places in the landscape are almost equally good. You don't need the lowest point. You need a good one.
-:::
+## Worked examples
 
 ::: example The chord test with numbers
 Q: Check the chord of $x^2$ between $-1$ and 3 in the middle.
@@ -77,10 +81,25 @@ S: $f'(w)=2(w-2)+2(w-4)=4w-12$, which is 0 at $w=3$.
 A: $w=3$. The function is convex, so no other place can be lower.
 :::
 
+::: example Is the log loss convex?
+Q: For a blue point, the loss of logistic regression is $f(z)=\ln(1+e^z)$. Show that it is convex.
+S: First derivative with the chain rule: $f'(z)=\frac{e^z}{1+e^z}$.
+S: Divide the top and the bottom by $e^z$: $f'(z)=\frac{1}{e^{-z}+1}=\sigma(z)$, the sigmoid from [[6.1]].
+S: Second derivative: $f''(z)=\sigma(z)(1-\sigma(z))$.
+S: $\sigma(z)$ lies between 0 and 1. So both factors are positive.
+A: $f''(z)>0$ everywhere, so the loss is convex. And $z=\mathbf{w}\cdot\mathbf{x}+b$, so it is convex in the weights too.
+:::
+
 %% diff(x**4-2*x**2,x,2) == 12*x**2-4
 %% M([2,4],[4,2]).det() == -12
 %% solve(diff((w-2)**2+(w-4)**2,w),w) == [3]
 %% M([2,1],[1,2]).is_positive_definite == True
+
+## In machine learning
+
+::: note
+Neural networks are not convex, and still they learn well. Why? This is not fully understood. One observation: in very large networks, many different places in the landscape are almost equally good. You don't need the lowest point. You need a good one.
+:::
 
 ## Practice
 
@@ -124,4 +143,23 @@ S: Between $-1$ and 1 the two distances always add up to 2. So all these points 
 ::: mistakes
 Convex means shaped like a hill. => It bends upward, like a bowl. The other one is called concave.
 A convex function always has a minimum. => $e^x$ is convex and goes down forever without reaching a lowest point.
+:::
+
+## On your own
+
+::: own
+Q: You know only this about a function: it is convex, $f(-2)=7$ and $f(5)=3$. How high can $f(3)$ be at most? Give a fraction.
+A: 29/7 := 7+(3-7)*5/7
+S: The graph never lies above the chord between $(-2,7)$ and $(5,3)$.
+S: The slope of the chord: $\frac{3-7}{5-(-2)}=-\frac{4}{7}$.
+S: At $x=3$ you are 5 steps from the start: $7-5\times\frac{4}{7}=\frac{29}{7}\approx 4.14$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: You are in a valley, and the ground is flat. When can you be sure that this is the lowest point of all? Explain why.
+S: You can be sure if the function is convex.
+S: Then the graph lies above every tangent. At a flat point the tangent is horizontal, so no other place is lower.
+S: If it is not convex, there can be another, deeper valley. Then a flat point proves nothing.
 :::

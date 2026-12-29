@@ -38,6 +38,14 @@ The size of the determinant of $J$ tells how much small areas grow. This is the 
 If you do $g$ first and then $f$, the Jacobian of both together is $J_f\,J_g$. A chain of functions becomes a product of matrices.
 :::
 
+::: why why a chain becomes a product
+Take a small step $\mathbf{h}$. Up close, $g$ is a matrix, so its output moves by about $J_g\mathbf{h}$. This small change is the step that $f$ gets. Up close, $f$ is a matrix too, so its output moves by about
+
+$$J_f\,(J_g\mathbf{h})=(J_f\,J_g)\,\mathbf{h}$$
+
+So the matrix of both together is $J_f\,J_g$. The one that works first stands next to $\mathbf{h}$, as always.
+:::
+
 ::: ask
 Q: What is the first row of the Jacobian of $(x+y^2,\ 3xy)$ at $(2,1)$?
 A: 1, 2 := [diff(x+y^2,x).subs({x:2,y:1}),diff(x+y^2,y).subs({x:2,y:1})] !list
@@ -82,9 +90,13 @@ $$\mathbf{x}_{\text{new}}=\mathbf{x}-H^{-1}\nabla f$$
 
 This is **Newton's method**. (Without a bowl, the same formula can jump to a top or to a saddle.) If the function really is a bowl of the form in [[5.16]], one step is enough.
 
-::: note Where this leads
-Why does nobody train large networks with Newton's method? With a million parameters, the Hessian has a million times a million entries. With 4 bytes for each entry, that is 4 terabytes, far more than the memory of a normal computer, and you would need it again in every step. So people use only the gradient, and take many small steps.
+::: why where Newton's step comes from
+The gradient changes when you take a step $\mathbf{h}$. Its Jacobian is the Hessian, so the new gradient is about $\nabla f+H\mathbf{h}$. You want to land where the gradient is zero:
+
+$$\nabla f+H\mathbf{h}=\mathbf{0}\quad\text{so}\quad\mathbf{h}=-H^{-1}\nabla f$$
 :::
+
+## Worked examples
 
 ::: example Saddle or bowl?
 Q: What kind of point is $(0,0)$ for $f=x^2-4xy+y^2$?
@@ -100,11 +112,27 @@ S: $H^{-1}\nabla f=(-1,-2)$, so the new point is $(0,0)-(-1,-2)=(1,2)$.
 A: $(1,2)$. There the gradient is zero, so one step was enough.
 :::
 
+::: example Two flat points
+Q: Find all flat points of $f=x^3+y^3-3xy$, and say which kind each one is.
+S: Gradient: $(3x^2-3y,\ 3y^2-3x)$. Both are zero when $y=x^2$ and $x=y^2$.
+S: Put the first into the second: $x=x^4$, so $x(x^3-1)=0$. This gives $x=0$ and $x=1$. The points are $(0,0)$ and $(1,1)$.
+S: $H=\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix}$.
+S: At $(0,0)$ the determinant is $0-9=-9$. It is negative, so this is a saddle point.
+S: At $(1,1)$: $6>0$ and $36-9=27>0$. Positive definite, so this is a minimum.
+A: $(0,0)$ is a saddle point. $(1,1)$ is a minimum, at least compared with the points nearby.
+:::
+
 %% M([diff(x**2*y,x),diff(x**2*y,y)],[1,3]).subs({x:1,y:2}) == M([4,1],[1,3])
 %% hessian(x**3+2*x*y+y**2,(x,y)) == M([6*x,2],[2,2])
 %% M([2,-4],[-4,2]).det() == -12
 %% hessian(x**2*y+y**3,(x,y)).subs({x:1,y:1}) == M([2,2],[2,6])
 %% solve([2*x-2,2*y-4],[x,y]) == {x:1,y:2}
+
+## In machine learning
+
+::: note
+Why does nobody train large networks with Newton's method? With a million parameters, the Hessian has a million times a million entries. With 4 bytes for each entry, that is 4 terabytes, far more than the memory of a normal computer, and you would need it again in every step. So people use only the gradient, and take many small steps.
+:::
 
 ## Practice
 
@@ -148,4 +176,25 @@ S: $0-\frac{-6}{2}=3$. That is exactly the minimum.
 ::: mistakes
 Rows and columns of the Jacobian mixed up. => Rows are outputs, columns are inputs.
 Forgetting the $\frac{1}{2}$ in front of $\mathbf{h}^TH\mathbf{h}$. => It is the $\frac{1}{2!}$ of the Taylor polynomial.
+:::
+
+## On your own
+
+::: own
+Q: Look for the lowest point of $f(x)=\frac{x^3}{3}-5x$ for $x>0$ with Newton's method. Start at $x=2$. Where are you after one step, and after two steps? Give four digits after the point for the second one. Which famous number do you come close to?
+A: after one step || 2.25 := 2-(4-5)/4
+A: after two steps || 2.2361 := 2.25-(2.25^2-5)/4.5 !~0.00006
+S: $f'(x)=x^2-5$ and $f''(x)=2x$. So the step is $x-\frac{x^2-5}{2x}$.
+S: From 2: $2-\frac{-1}{4}=2.25$.
+S: From 2.25: $2.25-\frac{0.0625}{4.5}\approx 2.2361$.
+S: The flat point is where $x^2=5$. So you come close to $\sqrt{5}$, with four right digits after only two steps.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: What is the difference between the Jacobian and the Hessian? Explain it with a landscape and with a map.
+S: The Jacobian holds all first derivatives. It says how the outputs react to small steps, like a small map of the function near one point.
+S: The Hessian holds all second derivatives of a function with one output. It says how the landscape bends.
+S: At a flat point the Hessian tells you if you stand in a bowl, on a hill or on a saddle.
 :::

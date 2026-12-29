@@ -82,6 +82,8 @@ Behind the button is exactly what you know: a forward pass, a backward pass, a s
 | Vectors, matrices, shapes | Chapter 5 |
 | Backpropagation, steps, regularization | Chapter 6 |
 
+## Worked examples
+
 ::: example Train one neuron for one step
 Q: $a=\sigma(wx)$ with $x=2$, $w=0$. The right answer is 1, the loss is $(a-1)^2$, and $\eta=1$. Take one step. How does the loss change?
 S: Forward: $a=\sigma(0)=0.5$ and the loss is 0.25.
@@ -96,6 +98,16 @@ Q: The loss is $f(x,y)=x^2+4y^2$. Which learning rates work? Take one step from 
 S: The largest second derivative is 8. So $\eta<\frac{2}{8}=0.25$.
 S: The gradient is $(2,8)$, and $(1,1)-0.2(2,8)=(0.6,-0.6)$.
 A: $\eta$ must be below 0.25. The step goes to $(0.6,-0.6)$: the steep direction jumps over the valley.
+:::
+
+::: example A hidden unit with a bias, all by hand
+Q: A network computes $h=w_1x+b$, $a=\max(0,h)$ and $\hat{y}=w_2a$, with $L=(\hat{y}-y)^2$. Here $x=2$, $w_1=1$, $b=-1$, $w_2=2$ and $y=4$. Take one step with $\eta=0.01$. How does the loss change?
+S: Forward: $h=2-1=1$, $a=1$, $\hat{y}=2$ and $L=(2-4)^2=4$.
+S: Backward: $\frac{\partial L}{\partial\hat{y}}=-4$. For $w_2$: $-4\times 1=-4$. For $a$ and $h$: $-4\times 2=-8$.
+S: For $w_1$: $-8\times 2=-16$. For $b$: $-8$.
+S: Step: $w_1=1+0.16=1.16$, $b=-1+0.08=-0.92$ and $w_2=2+0.04=2.04$.
+S: New: $h=2.32-0.92=1.4$, $\hat{y}=2.04\times 1.4=2.856$, and $L=(2.856-4)^2\approx 1.31$.
+A: The loss falls from 4 to about 1.31.
 :::
 
 %% -log(0.8) ~ 0.22
@@ -172,4 +184,37 @@ W: 2.303 :: This is $-\ln 0.1$. It would be right for $y=1$.
 ::: mistakes
 Judging a model by its error on the training data. => Use data that it has never seen.
 Changing the weights before all slopes are known. => First the whole backward pass, then one step for all weights together.
+:::
+
+## On your own
+
+::: own
+Q: **Train a whole model by hand.** There are three points. For $x=-1$ and for $x=0$ the answer is 0, and for $x=1$ the answer is 1. The model is $p=\sigma(wx+b)$ with the log loss. Start with $w=0$ and $b=0$, and use the learning rate 1.
+
+1. What is the mean loss at the start? (Three digits after the point.)
+2. Find the mean gradient for $w$ and for $b$, over all three points.
+3. Take one step. What are $w$ and $b$ now?
+4. The model has never seen $x=2$. Which probability does it give for the answer 1? (Three digits after the point.)
+A: mean loss || 0.693 := log(2) !~0.0006
+A: gradient for w || -1/3 := ((1/2)*(-1)+(1/2)*0+(-1/2)*1)/3
+A: gradient for b || 1/6 := (1/2+1/2-1/2)/3
+A: new w || 1/3 := 0+1/3
+A: new b || -1/6 := 0-1/6
+A: p for x = 2 || 0.622 := 1/(1+exp(-1/2)) !~0.0006
+S: With $w=0$ and $b=0$, every $z$ is 0, and every $p$ is $\sigma(0)=\frac{1}{2}$. Each loss is $-\ln\frac{1}{2}=\ln 2\approx 0.693$, and so is the mean.
+S: The differences $p-y$ are $\frac{1}{2}$, $\frac{1}{2}$ and $-\frac{1}{2}$.
+S: For $w$, multiply each difference by its $x$: $-\frac{1}{2}$, 0 and $-\frac{1}{2}$. The mean is $-\frac{1}{3}$.
+S: For $b$, take the mean of the differences: $\frac{1}{2}\div 3=\frac{1}{6}$.
+S: Go against the gradient: $w=0+\frac{1}{3}$ and $b=0-\frac{1}{6}$.
+S: For $x=2$: $z=\frac{2}{3}-\frac{1}{6}=\frac{1}{2}$ and $\sigma\left(\frac{1}{2}\right)\approx 0.622$.
+S: After one step the model already leans to the right answer. You have done, by hand, what every training program does millions of times.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Somebody asks you: "How does a machine learn?" Explain it in your own words, with the five steps from this lesson. Name one piece of mathematics for each step.
+S: Data and model: rows of numbers go into a function with weights. This needs vectors and matrices.
+S: Loss: one number says how wrong the model is, for example with a logarithm or a square.
+S: Gradient and step: the chain rule says how the loss changes with each weight. Then every weight moves a little against it, again and again.
 :::

@@ -42,6 +42,16 @@ From [[2.12]] you know $\log(ab)=\log a+\log b$. For many factors, all of them p
 
 $$\log\prod_{i=1}^{n} x_i=\sum_{i=1}^{n}\log x_i$$
 
+::: why why the log of a product is a sum
+Use the law for two factors again and again. For three factors, take the first two together:
+
+$$\log(x_1x_2x_3)=\log(x_1x_2)+\log x_3=\log x_1+\log x_2+\log x_3$$
+
+For a fourth factor you do it once more. Every new factor adds one new logarithm.
+
+And why does the best guess stay the best? If one number is larger than another one, its logarithm is larger too. So the $p$ with the largest likelihood is also the $p$ with the largest logarithm.
+:::
+
 If you multiply 0.1 by itself 50 times, you get $10^{-50}$, a number with 49 zeros after the point. The logarithms are each $-1$, and their sum is simply $-50$.
 
 ## Which guess fits the data best?
@@ -57,9 +67,7 @@ Find the best guess
 Move your guess until the blue point is at the top of the curve. Then change the data to 8 heads and 2 tails. Where is the top now?
 :::
 
-::: note Where this leads
-You have just trained a model with one parameter. "Find the numbers that make the data most likely" is called maximum likelihood, and it is the reason behind many of the error functions in machine learning. In practice, people use the logarithm, because sums are easier than products.
-:::
+## Worked examples
 
 ::: example Three parts
 Q: A machine has parts that work with the probabilities 0.9, 0.8 and 0.95, independent of each other. What is the probability that all of them work?
@@ -75,11 +83,25 @@ S: $10\times 9\times 8=720$, and this is $\frac{10!}{7!}$.
 A: In 720 ways.
 :::
 
+::: example The same birthday
+Q: Four people meet. What is the probability that all four have birthdays on different days? (Take 365 days, all equally likely, and independent people.)
+S: The first person can have any day. The second must miss 1 day: $\frac{364}{365}$. The third must miss 2 days: $\frac{363}{365}$. The fourth: $\frac{362}{365}$.
+S: Multiply: $\frac{364}{365}\times\frac{363}{365}\times\frac{362}{365}\approx 0.984$.
+S: So the chance that at least two share a birthday is about $1-0.984=0.016$.
+A: About 98.4%. With 23 people it is already less than a half.
+:::
+
 %% factorial(10)/factorial(7) == 720
 %% 0.95**4 ~ 0.81
 %% (2/3)**2*(1/3) ~ 0.148
 %% solve(diff(p**2*(1-p),p),p) == [0,2/3]
 %% Product(k+1,(k,1,4)).doit() == 120
+
+## In machine learning
+
+::: note
+You have just trained a model with one parameter. "Find the numbers that make the data most likely" is called maximum likelihood, and it is the reason behind many of the error functions in machine learning. In practice, people use the logarithm, because sums are easier than products.
+:::
 
 ## Practice
 
@@ -124,4 +146,23 @@ W: 25 :: After the first song, only 4 are left.
 ::: mistakes
 $0!=0$ => $0!=1$. There is exactly one way to put nothing in order.
 $\prod 3$ with four factors is 12. => It is $3^4=81$.
+:::
+
+## On your own
+
+::: own
+Q: Look at the product $\prod_{k=2}^{10}\left(1-\frac{1}{k}\right)$. Write the first factors as fractions. What is the whole product, as a fraction?
+A: 1/10 := factorial(9)/factorial(10)
+S: The factors are $\frac{1}{2},\frac{2}{3},\frac{3}{4}$ and so on, up to $\frac{9}{10}$.
+S: Each top number cancels with the bottom number before it.
+S: Only the first top number and the last bottom number are left: $\frac{1}{10}$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A coin shows heads, heads, tails. Explain what "likelihood" means here, and why $p=0.9$ is a worse guess than $p=\frac{2}{3}$.
+S: The likelihood is the probability of exactly these data, if the guess $p$ is right.
+S: For heads, heads, tails it is $p\times p\times(1-p)$.
+S: For 0.9 this is $0.81\times 0.1=0.081$. For $\frac{2}{3}$ it is about 0.148. A coin with 0.9 would hardly ever show tails, so it explains the data worse.
 :::

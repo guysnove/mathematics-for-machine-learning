@@ -47,7 +47,9 @@ A better way uses all values. Subtract the mean of 7 from each one. A minus sign
 | 8 | 1 | 1 |
 | 9 | 2 | 4 |
 
+::: why why we square the differences
 These differences always add up to 0, so their mean tells us nothing. A square is never negative, so the squares can't hide each other. The mean of the squares is the **variance**:
+:::
 
 $$(9+0+0+1+4)\div 5=14\div 5=2.8$$
 
@@ -83,9 +85,7 @@ $$(1\times 2+2\times 5+3\times 3)\div 10=21\div 10=2.1$$
 
 Divide by the 10 people, not by the 3 rows of the table.
 
-::: note Where this leads
-Before a model is trained, people often change every column of the data so that its mean is 0 and its standard deviation is 1. This is called standardizing. (A column with the same value everywhere has the standard deviation 0. It can't be standardized, because you can't divide by 0.) It stops a column with large numbers, such as income, from drowning a column with small numbers, such as age.
-:::
+## Worked examples
 
 ::: example Mean and median
 Q: Find the mean and the median of 12, 15, 11, 18, 14, 20.
@@ -102,6 +102,21 @@ S: Differences: $-2$, 0, 2. Squares: 4, 0, 4.
 S: Variance: $8\div 3\approx 2.67$.
 S: Standard deviation: $\sqrt{\frac{8}{3}}\approx 1.63$.
 A: The variance is about 2.67, and the standard deviation is about 1.63.
+:::
+
+::: example Find the missing value
+Q: Five numbers have the mean 12. Four of them are 8, 10, 13 and 14. What is the fifth number? How large is the standard deviation of all five?
+S: The mean is 12, so the sum is $5\times 12=60$.
+S: The four known numbers: $8+10+13+14=45$. The fifth one is $60-45=15$.
+S: Differences from 12: $-4$, $-2$, 1, 2 and 3. Squares: 16, 4, 1, 4 and 9.
+S: Variance: $(16+4+1+4+9)\div 5=34\div 5=6.8$. Standard deviation: $\sqrt{6.8}\approx 2.61$.
+A: The fifth number is 15, and the standard deviation is about 2.61.
+:::
+
+## In machine learning
+
+::: note
+Before a model is trained, people often change every column of the data so that its mean is 0 and its standard deviation is 1. This is called standardizing. (A column with the same value everywhere has the standard deviation 0. It can't be standardized, because you can't divide by 0.) It stops a column with large numbers, such as income, from drowning a column with small numbers, such as age.
 :::
 
 ## Practice
@@ -150,4 +165,24 @@ S: The mean adds all values, and the range uses the largest one. The median look
 The median of 9, 1, 5 is 1, because it is in the middle. => Put them in order first: 1, 5, 9. The median is 5.
 Giving the variance as the standard deviation. => Take the square root at the end.
 "Two groups have the same mean, so they are the same." => Look at the spread too.
+:::
+
+## On your own
+
+::: own
+Q: The numbers 3, 5, 7 and 9 have the mean 6 and the variance 5. Now add 100 to every number. Then multiply every new number by 2. What are the mean and the variance at the end?
+A: mean || 212 := 2*(6+100)
+A: variance || 20 := 4*5
+S: Adding 100 moves all values and the mean together. The mean is 106. The differences from the mean stay the same, so the variance is still 5.
+S: Multiplying by 2 doubles the mean: $2\times 106=212$.
+S: It also doubles every difference. The squares become 4 times as large, so the variance is $4\times 5=20$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Two classes have the same mean in a test, 70 points. Class A has the standard deviation 3, and class B has 15. What does this tell you about the two classes?
+S: The center is the same. On average the classes are equally good.
+S: In class A most students are close to 70 points.
+S: In class B the points are spread out much more: some are far above 70, and some are far below.
 :::

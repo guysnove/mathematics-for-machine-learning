@@ -35,9 +35,11 @@ So 27 is odd, because $27=2\times 13+1$.
 
 $$a+b=2m+2n=2(m+n)$$
 
+::: why letters cover all numbers at once
 $m+n$ is an integer, so $a+b$ is 2 times an integer. That is the definition of even. ∎
 
 The small box ∎ means "the proof is complete". See what the letters did: $m$ and $n$ stand for any integers. In three lines we checked endlessly many cases.
+:::
 
 ::: rule How to start a proof
 Write down what you know, in signs. Write down what you want, in signs. Then build the bridge.
@@ -51,9 +53,7 @@ A: [ ] The letter $m$ may be used only once. :: You can use it as often as you l
 S: $a=2m$ and $b=2m$ would mean $a=b$. The proof must work for any two even numbers.
 :::
 
-::: note Where this leads
-Nobody can test a self-driving car on every street of the world. Engineers combine two things: many examples, and proofs for the small parts where a proof is possible. In this book, proofs also show you why the rules are true, so you don't have to learn them by heart.
-:::
+## Worked examples
 
 ::: example Odd plus odd
 Q: Prove that odd plus odd is even.
@@ -70,9 +70,24 @@ S: Put the first into the second: $c=(ak)j=a(kj)$.
 A: $kj$ is an integer, so $a$ divides $c$. ∎
 :::
 
+::: example Three in a row
+Q: Prove that the sum of three integers in a row, such as 4, 5 and 6, is always divisible by 3.
+S: What we know: three integers in a row are $n$, $n+1$ and $n+2$.
+S: What we want: the sum is 3 times an integer.
+S: Add: $n+(n+1)+(n+2)=3n+3$.
+S: $3n+3=3(n+1)$, and $n+1$ is an integer.
+A: So the sum is divisible by 3. ∎ It is always 3 times the middle number.
+:::
+
 %% 40**2+40+41 == 41*41
 %% expand((2*m+1)+(2*n+1)) == expand(2*(m+n+1))
 %% expand((2*k+1)**2) == expand(2*(2*k**2+2*k)+1)
+
+## In machine learning
+
+::: note
+Nobody can test a self-driving car on every street of the world. Engineers combine two things: many examples, and proofs for the small parts where a proof is possible. In this book, proofs also show you why the rules are true, so you don't have to learn them by heart.
+:::
 
 ## Practice
 
@@ -115,4 +130,22 @@ S: Then $3b=3ak=a(3k)$, and $3k$ is an integer. So $a$ divides $3b$. ∎
 ::: mistakes
 "It worked for 40 numbers, so it is always true." => $n^2+n+41$ works 40 times and then fails.
 Stopping at $a+b=2m+2n$. => Finish it: $2(m+n)$ shows that the sum is even.
+:::
+
+## On your own
+
+::: own
+Q: Is the sum of **four** integers in a row always divisible by 4? Prove it, or find a counterexample.
+S: Try the smallest natural numbers: $1+2+3+4=10$, and 4 does not divide 10. So the answer is no. One counterexample is enough.
+S: You can even prove that it never works: $n+(n+1)+(n+2)+(n+3)=4n+6$.
+S: $4n+6=4(n+1)+2$. So the remainder is always 2.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A friend checks a rule for the numbers from 1 to 1,000 and says: "So it is proved." What do you answer? Use the example $n^2+n+41$.
+S: Examples can show that a rule is false, but they can't show that it is true for all numbers.
+S: For $n^2+n+41$ the first 40 values, from $n=0$ to $n=39$, are prime. For $n=40$ it fails.
+S: A proof uses letters that stand for any number. So it covers endlessly many cases at once.
 :::

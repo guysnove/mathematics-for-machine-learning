@@ -24,6 +24,12 @@ $$\int 2x\,dx=x^2+C$$
 
 An integral without ends is an **indefinite integral**. The letter $C$ is the **constant of integration**.
 
+::: why why there is nothing but a constant
+Could $2x$ have another antiderivative that looks completely different from $x^2+C$? Suppose $F$ and $G$ both have the derivative $2x$. Then their difference $F-G$ has the derivative $2x-2x=0$ everywhere. A function whose slope is 0 everywhere never goes up and never goes down. On an interval without gaps, it must be a constant. So $F$ and $G$ differ only by a constant.
+
+The rules in the next box are easy to check. For example, the derivative of $\frac{x^{n+1}}{n+1}$ is $\frac{(n+1)x^n}{n+1}=x^n$.
+:::
+
 ::: rule Antiderivatives
 $\displaystyle\int x^n\,dx=\frac{x^{n+1}}{n+1}+C$, if $n$ is not $-1$
 
@@ -59,9 +65,7 @@ Below 0 both are 0, because you can't wait a negative time. $F$ comes from $f$ b
 
 $$F(x)=-e^{-\lambda x}-(-e^{0})=1-e^{-\lambda x}$$
 
-::: note Where this leads
-You will often see a formula with a strange number in front, such as $\frac{1}{\sqrt{2\pi}}$. Its only job is to make the whole area 1. It is called a normalizing constant.
-:::
+## Worked examples
 
 ::: example Check by going forward
 Q: Find $\int(4x^3-6x+7)\,dx$.
@@ -78,11 +82,26 @@ S: $s(5)=50-25=25$
 A: At 25 meters.
 :::
 
+::: example Brake in time
+Q: A car drives at 20 meters in a second. Then it brakes, and every second it gets 5 meters a second slower. How many seconds does it need to stop? How far does it still go?
+S: Speed after $t$ seconds: $v(t)=20-5t$.
+S: It stops when $20-5t=0$, so at $t=4$.
+S: The place is an antiderivative of the speed: $s(t)=20t-\frac{5t^2}{2}+C$. With $s(0)=0$ we get $C=0$.
+S: $s(4)=80-40=40$
+A: 4 seconds and 40 meters. At double the speed it would be 8 seconds and 160 meters, four times as far.
+:::
+
 %% integrate(4*x**3-6*x+7,x) == x**4-3*x**2+7*x
 %% diff(exp(-2*x)*(-1/2),x) == exp(-2*x)
 %% integrate(2*t+3,(t,0,4)) == 28
 %% integrate(c*(2-x),(x,0,2)) == 2*c
 %% diff(1-exp(-lam*x),x) == lam*exp(-lam*x)
+
+## In machine learning
+
+::: note
+You will often see a formula with a strange number in front, such as $\frac{1}{\sqrt{2\pi}}$. Its only job is to make the whole area 1. It is called a normalizing constant.
+:::
 
 ## Practice
 
@@ -124,4 +143,23 @@ S: $\frac{1}{x}=x^{-1}$, and $-1+1=0$. The antiderivative is $\ln|x|$.
 ::: mistakes
 Forgetting $+C$. => Without it, you name only one of endlessly many answers.
 An antiderivative of $e^{2x}$ is $2e^{2x}$. => That is the derivative. The antiderivative is $\frac{1}{2}e^{2x}$.
+:::
+
+## On your own
+
+::: own
+Q: A curve goes through the point $(1,5)$. At every place its slope is $6x^2-4$. At which height does it cross the $y$-axis?
+A: 7 := 5-(2-4)
+S: Antiderivative of the slope: $F(x)=2x^3-4x+C$.
+S: At $x=1$ the height is 5: $2-4+C=5$, so $C=7$.
+S: The $y$-axis is at $x=0$: $F(0)=7$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why do you write $+C$ when you look for an antiderivative? And why can you leave it out when you work out $\int_1^3 2x\,dx$?
+S: The derivative of a constant is 0. So $x^2$, $x^2+5$ and $x^2-3$ all have the derivative $2x$.
+S: If you go backwards, you can't know which constant was there.
+S: With ends you subtract two values of the same function: $(9+C)-(1+C)=8$. The $C$ cancels.
 :::

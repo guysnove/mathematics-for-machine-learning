@@ -48,11 +48,13 @@ Turn the line. The points fall onto it at a right angle. Look for the angle with
 
 ## Two goals, one answer
 
+::: why the shadow and the lost part share one budget
 You can ask for two things. The shadow should be **spread out** as much as possible. Or the points should be **moved** as little as possible when they fall onto the line. Both give the same line. Why? Look at one centered point. Its distance from the middle, its shadow and the lost part make a triangle with a right angle:
 
 $$\text{distance}^2=\text{shadow}^2+\text{lost}^2$$
 
 The distance does not change when you turn the line. So when the shadow grows, the lost part must shrink.
+:::
 
 And why is the best direction an eigenvector? For a direction $\mathbf{u}$ of length 1, the variance of the shadow is $\mathbf{u}^T\Sigma\,\mathbf{u}$. The largest value it can have is the largest eigenvalue, in the direction of its eigenvector. You will find the proof in [[6.9]].
 
@@ -86,9 +88,7 @@ Common choices are: enough to keep 90% or 95% of the variance, or exactly two, b
 
 **The sign is free.** $(2,1)$ and $(-2,-1)$ lie on the same line. Two programs may give you opposite signs, and both are right.
 
-::: note Where this leads
-Programs do not build the covariance matrix for large data. They use the SVD of the centered table $X$ ([[5.17]]). The columns of $V$ are the principal components, and each eigenvalue is $\frac{\sigma^2}{n}$. Many programs divide by $n-1$ instead of $n$. This changes the eigenvalues a little, but not the directions and not the percentages.
-:::
+## Worked examples
 
 ::: example From the covariance matrix to the share
 Q: $\Sigma=\begin{pmatrix}5&2\\2&2\end{pmatrix}$. Find the first principal component and the share of the variance it keeps.
@@ -106,6 +106,17 @@ S: Lost: $(4,3)-(2.88,3.84)=(1.12,-0.84)$, with the length $\sqrt{1.2544+0.7056}
 A: The score is 4.8. You get back $(2.88,3.84)$, which is 1.4 away from the real point.
 :::
 
+::: example PCA from the raw data
+Q: Three points are $(1,2)$, $(3,3)$ and $(5,7)$. Find the covariance matrix, the first principal component and the share of the variance that it keeps.
+S: Means: 3 and 4. Centered: $(-2,-2)$, $(0,-1)$, $(2,3)$.
+S: Variances: $\frac{4+0+4}{3}=\frac{8}{3}$ and $\frac{4+1+9}{3}=\frac{14}{3}$. Covariance: $\frac{4+0+6}{3}=\frac{10}{3}$.
+S: Leave out the factor $\frac{1}{3}$ for a moment, and use $\begin{pmatrix}8&10\\10&14\end{pmatrix}$. This changes no direction and no share.
+S: Trace 22, determinant $112-100=12$: $\lambda=11\pm\sqrt{109}$, so about 21.44 and 0.56.
+S: Eigenvector: $(8-21.44)x+10y=0$, so $y\approx 1.344x$. Direction $(1,1.344)$, with length 1 about $(0.60,0.80)$.
+S: Share: $\frac{21.44}{22}\approx 0.975$.
+A: The direction is about $(0.60,0.80)$, and it keeps about 97% of the variance.
+:::
+
 %% M([17/2,3],[3,4]).eigenvals() == {10:1,5/2:1}
 %% M([17/2,3],[3,4])*V(2,1) == 10*V(2,1)
 %% M([17/2,3],[3,4])*V(-1,2) == 5/2*V(-1,2)
@@ -113,6 +124,12 @@ A: The score is 4.8. You get back $(2.88,3.84)$, which is 1.4 away from the real
 %% 10/sqrt(5) ~ 4.47
 %% M([5,2],[2,2])*V(2,1) == 6*V(2,1)
 %% 4.8**2+1.4**2 == 25
+
+## In machine learning
+
+::: note
+Programs do not build the covariance matrix for large data. They use the SVD of the centered table $X$ ([[5.17]]). The columns of $V$ are the principal components, and each eigenvalue is $\frac{\sigma^2}{n}$. Many programs divide by $n-1$ instead of $n$. This changes the eigenvalues a little, but not the directions and not the percentages.
+:::
 
 ## Practice
 
@@ -159,4 +176,25 @@ S: The covariance matrix is symmetric, so its eigenvectors can be chosen at righ
 ::: mistakes
 Forgetting to center the data. => Then the first direction may simply point from zero to the middle of the cloud.
 A small variance means that a direction is useless. => Usually, but not always. Sometimes the small difference is exactly what you are looking for.
+:::
+
+## On your own
+
+::: own
+Q: A data set has 10 columns. All of them are z-scores, so each one has the variance 1. The largest eigenvalue of the covariance matrix is 4. What percentage of the variance does the first component keep? What percentage would it keep if no two columns had anything in common (all covariances 0)?
+A: with eigenvalue 4 || 40 := 4/10*100 !u%
+A: covariances 0 || 10 := 1/10*100 !u%
+S: The whole variance is the trace: 10 columns with the variance 1 make 10.
+S: $\frac{4}{10}=40\%$.
+S: If all covariances are 0, the matrix is the identity. Every eigenvalue is 1: $\frac{1}{10}=10\%$.
+S: So PCA helps only if the columns have something in common.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain PCA to somebody who knows no mathematics. Use the shadow of a hand. What is won, and what is lost?
+S: The data are a cloud of points with many numbers each. PCA looks for the position of the lamp where the shadow is spread out most.
+S: In the shadow each point has fewer numbers, but you can still see most of the differences.
+S: What is lost is everything that points straight toward the lamp. Two different points can fall on the same place.
 :::

@@ -47,6 +47,16 @@ Now find $U$ and $V$ for the same matrix.
 3. For each $\sigma_i>0$, the column of $U$ is $\mathbf{u}_i=\frac{1}{\sigma_i}A\mathbf{v}_i$.
 :::
 
+::: why why the eigenvalues of AᵀA appear
+Suppose $A=U\Sigma V^T$ is true, and look at $A^TA$. The transpose turns the order around:
+
+$$A^TA=V\,\Sigma^TU^T\,U\,\Sigma\,V^T=V\,\Sigma^T\Sigma\,V^T$$
+
+$U^TU=I$ cancels in the middle. What is left is a diagonalization with orthonormal columns, as for every symmetric matrix in [[5.15]]. So the columns of $V$ are the eigenvectors of $A^TA$, and the squares $\sigma_i^2$ are its eigenvalues.
+
+From $A=U\Sigma V^T$ also follows $AV=U\Sigma$. Column by column this says $A\mathbf{v}_i=\sigma_i\mathbf{u}_i$. Divide by $\sigma_i$, and you have step 3.
+:::
+
 **Step 2.** $\begin{pmatrix}25&20\\20&25\end{pmatrix}$ has the eigenvector $(1,1)$ for 45 and $(1,-1)$ for 5. Both have the length $\sqrt{2}$. So $\mathbf{v}_1=\frac{1}{\sqrt{2}}(1,1)$ and $\mathbf{v}_2=\frac{1}{\sqrt{2}}(1,-1)$.
 
 **Step 3.** $A(1,1)=(3,9)$, which points in the direction $(1,3)$. And $A(1,-1)=(3,-1)$. Both $(1,3)$ and $(3,-1)$ have the length $\sqrt{10}$. So $\mathbf{u}_1=\frac{1}{\sqrt{10}}(1,3)$ and $\mathbf{u}_2=\frac{1}{\sqrt{10}}(3,-1)$. They stand at a right angle, as promised: $1\times 3+3\times(-1)=0$.
@@ -85,9 +95,7 @@ For an $m\times n$ matrix, a layer needs only $m+n+1$ numbers.
 - The number of singular values above 0 is the **rank**.
 - The largest divided by the smallest is the **condition number**. If it is huge, the matrix almost squashes some direction, and small errors in the data can become large errors in the answer. If the smallest one is 0, the condition number is infinite.
 
-::: note Where this leads
-Take a data matrix, center its columns, and find its SVD. The directions in $V$ are the main directions of the data. This is how computers do PCA, which comes next in [[5.18]]. Shops use the same idea: a huge table of people and products becomes a few hidden "tastes", and with these you can guess what somebody will like.
-:::
+## Worked examples
 
 ::: example Storage
 Q: An image has $300\times 200$ numbers. You keep 20 layers. How many numbers is that, and what share of the original?
@@ -104,6 +112,16 @@ S: $\frac{36}{46}\approx 0.78$
 A: About 78%.
 :::
 
+::: example The whole SVD of a small matrix
+Q: Find the SVD of $A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$, and write $A$ as one layer.
+S: $A^TA=\begin{pmatrix}1&1\\1&1\end{pmatrix}$. Trace 2, determinant 0: the eigenvalues are 2 and 0. So $\sigma_1=\sqrt{2}$ and $\sigma_2=0$.
+S: Eigenvectors: $\mathbf{v}_1=\frac{1}{\sqrt{2}}(1,1)$ and $\mathbf{v}_2=\frac{1}{\sqrt{2}}(1,-1)$.
+S: $A\mathbf{v}_1=\frac{1}{\sqrt{2}}(2,0)=(\sqrt{2},0)$. Divide by $\sigma_1$: $\mathbf{u}_1=(1,0)$.
+S: $\sigma_2=0$, so choose $\mathbf{u}_2$ at a right angle: $(0,1)$.
+S: The only layer: $\sqrt{2}\,\mathbf{u}_1\mathbf{v}_1^T=\sqrt{2}\cdot\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\0&0\end{pmatrix}$. This is $A$.
+A: $\sigma_1=\sqrt{2}$, $\sigma_2=0$, and $A$ is one single layer. Its rank is 1.
+:::
+
 %% M([1,3],[3,-1])/sqrt(10)*M([sqrt(45),0],[0,sqrt(5)])*M([1,1],[1,-1])/sqrt(2) == M([3,0],[4,5])
 %% sqrt(45)*V(1,3)/sqrt(10)*V(1,1).T/sqrt(2) == M([3/2,3/2],[9/2,9/2])
 %% sqrt(5)*V(3,-1)/sqrt(10)*V(1,-1).T/sqrt(2) == M([3/2,-3/2],[-1/2,1/2])
@@ -112,6 +130,12 @@ A: About 78%.
 %% sqrt(5) ~ 2.24
 %% 36/46 ~ 0.78
 %% (M([1,2],[2,1]).T*M([1,2],[2,1])).eigenvals() == {9:1,1:1}
+
+## In machine learning
+
+::: note
+Take a data matrix, center its columns, and find its SVD. The directions in $V$ are the main directions of the data. This is how computers do PCA, which comes next in [[5.18]]. Shops use the same idea: a huge table of people and products becomes a few hidden "tastes", and with these you can guess what somebody will like.
+:::
 
 ## Practice
 
@@ -159,4 +183,24 @@ S: Divide by 3: $(0,1)$.
 ::: mistakes
 Singular values and eigenvalues are the same. => Only for symmetric matrices without negative eigenvalues.
 The SVD exists only for square matrices. => It exists for every matrix.
+:::
+
+## On your own
+
+::: own
+Q: A $100\times 100$ image has singular values that fall by half each time: 64, 32, 16, 8 and so on. How many layers do you need to keep at least 99% of the size? (Use the squares. Treat the list as endless.)
+A: 4 := ceiling(log(100)/log(4))
+S: The squares fall by the factor $\frac{1}{4}$ each time. So their sum is a geometric series.
+S: After $k$ layers, the share $\left(\frac{1}{4}\right)^k$ is still missing.
+S: $\left(\frac{1}{4}\right)^3=\frac{1}{64}\approx 1.6\%$ is still too much. $\left(\frac{1}{4}\right)^4=\frac{1}{256}\approx 0.4\%$ is less than 1%.
+S: So 4 layers are enough, instead of 100.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain how the SVD helps to make a photo smaller. Why can you leave out many layers?
+S: The SVD writes the photo as a sum of simple layers, sorted by importance.
+S: Most photos have large areas and lines that repeat. So the first layers already hold nearly everything.
+S: Each layer needs only few numbers. If you keep the first ones and forget the rest, you save space and lose little.
 :::

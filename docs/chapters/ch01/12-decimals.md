@@ -43,9 +43,11 @@ Multiply the digits. Then give the answer as many digits after the point as both
 
 **Divide by a whole number** as usual. When you pass the point, write the point in the answer too: $7.2\div 3=2.4$.
 
+::: why the same question in tenths
 **Divide by a decimal number** with a trick. How many times do 0.3 dollars fit into 12 dollars? Count in tenths of a dollar instead. Then the question is: how many times do 3 tenths fit into 120 tenths? So
 
 $$12\div 0.3=120\div 3=40$$
+:::
 
 ::: rule Divide by a decimal number
 Multiply **both** numbers by 10, 100 or 1,000, until the second one is a whole number. Then divide. The answer stays the same.
@@ -65,9 +67,7 @@ We write $3.476\approx 3.48$. The wavy sign means "is about".
 
 Round only at the end of a calculation. If you round in the middle, small errors add up.
 
-::: note Where this leads
-The numbers inside a trained model are decimal numbers such as 0.0137 or $-1.204$. A large model has billions of them. To save memory, engineers often store them with fewer digits. This is rounding, on a huge scale.
-:::
+## Worked examples
 
 ::: example Three notebooks
 Q: One notebook costs \$2.40. How much do three cost?
@@ -88,6 +88,21 @@ Q: A bottle holds 1.5 liters. A glass holds 0.25 liters. How many glasses can yo
 S: The question is $1.5\div 0.25$. Two digits after the point, so multiply both numbers by 100.
 S: $150\div 25=6$
 A: 6 glasses.
+:::
+
+::: example The best rounding
+Q: You want to work out $2.6\times 3.4$, rounded to a whole number. One friend rounds first, and another friend rounds at the end. Who is closer to the exact answer?
+S: Exact: $26\times 34=884$. Two digits after the points, so $2.6\times 3.4=8.84$.
+S: Rounding at the end: 8.84 becomes 9.
+S: Rounding first: $3\times 3=9$. Here it gives the same by luck.
+S: Try $2.4\times 3.4$: exact $8.16$, which rounds to 8. Rounding first gives $2\times 3=6$. That is far away.
+A: The friend who rounds at the end. Rounding first can be right by luck, but it can also be wrong by a lot.
+:::
+
+## In machine learning
+
+::: note
+The numbers inside a trained model are decimal numbers such as 0.0137 or $-1.204$. A large model has billions of them. To save memory, engineers often store them with fewer digits. This is rounding, on a huge scale.
 :::
 
 ## Practice
@@ -145,4 +160,23 @@ W: 6 :: 4.2 times 100 is 420, not 42.
 $12\div 0.3=4$ => $12\div 0.3=120\div 3=40$. Multiply both numbers by 10.
 $0.45>0.5$, because 45 is greater than 5. => $0.45<0.50$. Compare digits in the same place.
 $0.3\times 0.2=0.6$ => $0.3\times 0.2=0.06$. Two digits after the points.
+:::
+
+## On your own
+
+::: own
+Q: A stack of 500 equal sheets of paper is 5.2 centimeters high. How thick is one sheet, in millimeters? (1 centimeter is 10 millimeters.)
+A: 0.104 := 52/500
+S: 5.2 centimeters are 52 millimeters.
+S: $52\div 500=0.104$. For example: $52\div 5=10.4$, and then divide by 100.
+S: Does it make sense? About a tenth of a millimeter for a sheet of paper. Yes.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A friend says: "0.125 is larger than 0.4, because 125 is larger than 4." Explain with tenths and hundredths what is wrong.
+S: The first place after the point is tenths. 0.4 has 4 tenths, and 0.125 has only 1 tenth.
+S: With the same number of digits you see it: $0.4=0.400$, and 400 thousandths are more than 125 thousandths.
+S: More digits do not make a decimal number larger. They only make it more exact.
 :::

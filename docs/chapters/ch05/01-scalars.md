@@ -33,6 +33,14 @@ Multiply every value by $c$: the mean is multiplied by $c$, the standard deviati
 Add $d$ to every value: the mean grows by $d$. The standard deviation and the variance stay the same.
 :::
 
+::: why why the variance grows with the square
+Let the values be $x_1,\dots,x_n$ with the mean $\bar{x}$. Multiply each one by $c$ and add $d$. The new mean is $c\,\bar{x}+d$. Now look at the distance of one value from the mean:
+
+$$(c\,x_i+d)-(c\,\bar{x}+d)=c\,(x_i-\bar{x})$$
+
+The $d$ cancels, so moving the data changes no distance. Every distance is multiplied by $c$. The variance is the mean of the squared distances, so it is multiplied by $c^2$. The standard deviation is the root of the variance, and $\sqrt{c^2}=|c|$.
+:::
+
 Why $|c|$? A spread is a kind of distance, and a distance is never negative.
 
 ::: ask
@@ -48,9 +56,7 @@ W: 45 :: The old variance is 9. It grows by the factor $5^2$, not by 5.
 
 In [[4.15]] you met the z-score $z=\frac{x-\mu}{\sigma}$. Here $\mu$ is the mean and $\sigma$ is the standard deviation. Now you can see what it does. First it shifts the data, so that the mean is 0. Then it scales them, so that the standard deviation is 1. The units disappear, because you divide centimeters by centimeters. (This needs $\sigma>0$. If all values are the same, there is no spread and no z-score.)
 
-::: note Where this leads
-In machine learning code, shapes are everything. "Shapes do not match" is probably the most common error message. Get used to asking of every object: is this a number, a list or a table, and how large is it?
-:::
+## Worked examples
 
 ::: example From meters to centimeters
 Q: Heights have the mean 1.7 meters and the standard deviation 0.1 meters. What are they in centimeters?
@@ -66,9 +72,24 @@ S: Standard deviation: only the factor counts. $1.8\times 4=7.2$.
 A: Mean 77 °F, standard deviation 7.2 °F.
 :::
 
+::: example Give a test a new scale
+Q: A test has the mean 54 and the standard deviation 6. A teacher wants to change the points with the rule $y=cx+d$, so that the new mean is 70 and the new standard deviation is 9. Find $c$ and $d$, with a positive $c$. What does a student with 60 points get?
+S: Only $c$ changes the spread: $6c=9$, so $c=1.5$.
+S: The mean: $1.5\times 54+d=70$, so $81+d=70$ and $d=-11$.
+S: 60 points become $1.5\times 60-11=79$.
+S: Check with z-scores: $\frac{60-54}{6}=1$ and $\frac{79-70}{9}=1$. The student is still 1 standard deviation above the mean.
+A: $c=1.5$, $d=-11$, and the student gets 79 points.
+:::
+
 %% 1.8*25+32 == 77
 %% (-3)**2*16 == 144
 %% (42-50)/4 == -2
+
+## In machine learning
+
+::: note
+In machine learning code, shapes are everything. "Shapes do not match" is probably the most common error message. Get used to asking of every object: is this a number, a list or a table, and how large is it?
+:::
 
 ## Practice
 
@@ -108,4 +129,23 @@ S: The top and the bottom have the same unit. In a fraction it cancels.
 ::: mistakes
 Adding 10 to all values makes the standard deviation larger. => It stays the same. All distances stay the same.
 The variance grows by the factor $c$. => It grows by $c^2$.
+:::
+
+## On your own
+
+::: own
+Q: The values of a data set are $x_1,\dots,x_n$ with the mean 10 and the variance 4. What is the mean of the squares, $\frac{1}{n}\sum x_i^2$?
+A: 104 := 4+10^2
+S: The variance is the mean of $(x_i-10)^2=x_i^2-20x_i+100$.
+S: Take the mean of each part, and call the mean of the squares $m$: $m-20\times 10+100=4$.
+S: So the mean of the squares is $4+200-100=104$. In general it is the variance plus the square of the mean.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A company raises every salary by 100 dollars. Another one raises every salary by 5%. What happens to the mean and to the standard deviation in each company?
+S: 100 dollars for everybody moves all values. The mean grows by 100, and the spread stays the same.
+S: 5% for everybody multiplies all values by 1.05. The mean and the standard deviation are both multiplied by 1.05.
+S: So with percent, the distance between low and high salaries grows.
 :::

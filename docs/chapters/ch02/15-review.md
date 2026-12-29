@@ -41,6 +41,8 @@ So $0.05m=15$ and $m=300$. Below 300 minutes take plan A, above it take plan B. 
 Give the unknown a name. Write down what you know as an equation. Solve it. Then ask: does the answer make sense?
 :::
 
+## Worked examples
+
 ::: example How many tosses?
 Q: How many times must you toss a fair coin so that the chance of "always heads" is at most 1%?
 S: The chance is $0.5^n$. So $0.5^n\le 0.01$.
@@ -54,6 +56,16 @@ Q: A town has 8,000 people and grows by 3% a year. When does it have 12,000?
 S: $8000\cdot 1.03^t=12000$, so $1.03^t=1.5$.
 S: $t=\frac{\log 1.5}{\log 1.03}\approx 13.7$
 A: After about 13.7 years, so during the 14th year.
+:::
+
+::: example When does the second plan win?
+Q: You have 1,000 dollars. The first bank adds 60 dollars every year. The second bank adds 5% every year. After how many full years does the second bank have more?
+S: As functions: $A(t)=1000+60t$ and $B(t)=1000\cdot 1.05^t$.
+S: After 5 years: $1000+60\times 5=1300$ and $1000\times 1.05^5\approx 1276.28$. The first bank is ahead.
+S: After 7 years: $1000+60\times 7=1420$ and $1000\times 1.05^7\approx 1407.10$. The first bank is still ahead.
+S: After 8 years: $1000+60\times 8=1480$ and $1000\times 1.05^8\approx 1477.46$. Very close.
+S: After 9 years: $1000+60\times 9=1540$ and $1000\times 1.05^9\approx 1551.33$. Now the second bank has more.
+A: After 9 years. A straight line can lead for a long time, but multiplying wins in the end.
 :::
 
 %% solve(20+m/10-35-m/20,m) == [300]
@@ -115,4 +127,25 @@ S: $(9+1+1+9)\div 4=5$
 ::: mistakes
 Dividing an inequality by $\log 0.5$ and keeping the sign. => $\log 0.5$ is negative, so turn the sign around.
 $-3(x-4)=-3x-12$ => $-3(x-4)=-3x+12$.
+:::
+
+## On your own
+
+::: own
+Q: A model makes the guess $wx$. The data have three points: for $x=1$ the real value is 3, for $x=2$ it is 5, and for $x=3$ it is 7. Write the sum of the squared errors as a function of $w$, without brackets. For which $w$ is it smallest? (The lowest point of $aw^2+bw+c$ lies at $w=-\frac{b}{2a}$, if $a$ is positive.)
+A: sum || 14w^2-68w+83 := (w-3)^2+(2*w-5)^2+(3*w-7)^2 !expr !expanded
+A: w || 17/7 := 68/28
+S: The errors are $w-3$, $2w-5$ and $3w-7$.
+S: The squares: $w^2-6w+9$, then $4w^2-20w+25$, and $9w^2-42w+49$.
+S: Add like terms: $14w^2-68w+83$.
+S: The lowest point: $w=\frac{68}{2\times 14}=\frac{17}{7}\approx 2.43$. You have just trained a small model with algebra alone.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A friend asks: "What is algebra good for?" Answer with one example from this chapter, and show how a letter helps.
+S: I named a question that numbers alone don't answer quickly.
+S: I said what my letter stands for.
+S: I wrote an equation, an inequality or a function with it, and I checked the answer.
 :::

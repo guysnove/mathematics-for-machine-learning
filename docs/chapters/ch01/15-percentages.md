@@ -30,6 +30,12 @@ Set the whole and the percent. Compare 50% of 80 with 20% of 200. Then go above 
 Part = percent (as a decimal number) times the whole.
 :::
 
+::: why one rule for three questions
+35% means 35 for each 100. So 35% of 80 is $\frac{35}{100}$ of 80, and "of" means times: $0.35\times 80=28$.
+
+The other two questions only go backwards. If the part is 28 and the whole is 80, then the percent is the number that you multiply 80 by to get 28. That is $28\div 80=0.35$. If the whole is missing, ask: which number times 0.35 gives 28? That is $28\div 0.35=80$.
+:::
+
 **Find the part.** What is 35% of 80? $0.35\times 80=28$.
 
 In your head, use easy blocks. 10% of 80 is 8. So 30% is 24. And 5% is 4. Together $24+4=28$.
@@ -51,9 +57,7 @@ W: 7.2 :: This is 40% of 18. Here 18 is the part, not the whole.
 
 A shop offers "40% off". Another shop offers "30 dollars off". Which one is better? For a coat of 80 dollars, 40% is 32 dollars, so the first offer wins. For a coat of 60 dollars, 40% is only 24 dollars, so the second offer wins. A percentage alone does not tell you the amount.
 
-::: note Where this leads
-"Our model is 95% correct." Ask: 95% of what? Of all emails? Of the spam only? The same model can have 95% in one place and 20% in the other. The first number is called **accuracy**: the share of all emails that the model sorts correctly. The second one is called **recall**: the share of the real spam that the model finds.
-:::
+## Worked examples
 
 ::: example A tip
 Q: How much is a 15% tip on a bill of \$60?
@@ -68,6 +72,21 @@ Q: You pay \$45 now. That is 15% of the price. What is the full price?
 S: 5% is $45\div 3=15$ dollars.
 S: 100% is 20 times 5%: $20\times 15=300$.
 A: \$300.
+:::
+
+::: example Two classes together
+Q: In class A, 80% of 20 students passed. In class B, 50% of 40 students passed. What percentage passed in both classes together?
+S: Don't take the middle of 80% and 50%. The classes have different sizes, so go back to the students.
+S: Class A: $0.8\times 20=16$. Class B: $0.5\times 40=20$.
+S: Together $16+20=36$ of $20+40=60$ students.
+S: $36\div 60=0.6=60\%$
+A: 60%. The larger class pulls the result toward its 50%.
+:::
+
+## In machine learning
+
+::: note
+"Our model is 95% correct." Ask: 95% of what? Of all emails? Of the spam only? The same model can have 95% in one place and 20% in the other. The first number is called **accuracy**: the share of all emails that the model sorts correctly. The second one is called **recall**: the share of the real spam that the model finds.
 :::
 
 ## Practice
@@ -111,4 +130,23 @@ S: 10% of 500 people is 50 people. 10% of 20,000 people is 2,000 people.
 $0.6=0.6\%$ => Times 100: $0.6=60\%$.
 18 of 24 is $24\div 18$. => Part divided by whole: $18\div 24=0.75$.
 "40% off is always better than 30 dollars off." => It depends on the price.
+:::
+
+## On your own
+
+::: own
+Q: A fresh melon weighs 10 kilograms, and 90% of it is water. In the sun it loses only water. After some days, water is only 80% of it. How many kilograms does it weigh now?
+A: 5 := (10*(1-0.9))/(1-0.8)
+S: The part that is not water does not change. At the start it is 10% of 10 kilograms, so 1 kilogram.
+S: Later water is 80%, so this same 1 kilogram is now 20% of the melon.
+S: 20% are 1 kilogram, so 100% are 5 times as much: 5 kilograms. Half of the weight is gone, although 90% and 80% look close.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A shop says "50% off". Another shop says "50 dollars off". Your friend wants to know which one is better. What do you explain?
+S: A percentage is a part of something. You must ask "percent of what?"
+S: At a price of 100 dollars both are the same.
+S: Above 100 dollars, 50% is more than 50 dollars. Below 100 dollars, the 50 dollars are more.
 :::

@@ -16,6 +16,14 @@ The product rule says $(uv)'=u'v+uv'$. Integrate both sides and rearrange:
 $$\int u\,dv=uv-\int v\,du$$
 :::
 
+::: why the product rule, backwards
+Integrate every part of $(uv)'=u'v+uv'$. On the left side, the integral undoes the derivative, and $uv$ is left:
+
+$$uv=\int u'v\,dx+\int uv'\,dx$$
+
+Write $du$ for $u'\,dx$ and $dv$ for $v'\,dx$. Then $uv=\int v\,du+\int u\,dv$. Take $\int v\,du$ away on both sides, and you have the rule. So nothing disappears: one integral is exchanged for another one.
+:::
+
 You split the integral into two pieces, $u$ and $dv$. Then you differentiate $u$ and integrate $dv$. The new integral should be easier than the old one.
 
 There is a picture behind it.
@@ -55,9 +63,7 @@ $$\int_0^{\infty}x\,\lambda e^{-\lambda x}\,dx=\frac{1}{\lambda}$$
 
 Why? Take $u=x$ and $dv=\lambda e^{-\lambda x}\,dx$, so $v=-e^{-\lambda x}$. The part $uv=-x\,e^{-\lambda x}$ is 0 at the start, and far away it goes to 0 again, because $e^{-\lambda x}$ shrinks much faster than $x$ grows. What is left is $\int_0^{\infty}e^{-\lambda x}\,dx=\frac{1}{\lambda}$. If waiting times are exponential and 4 calls come in an hour on average, you wait $\frac{1}{4}$ of an hour on average: 15 minutes. That is what common sense says, and now it is proved.
 
-::: note Where this leads
-Integrals of this kind appear whenever you want the mean of something random. In real models they are often too hard to solve by hand. Then the computer draws many random examples and takes their mean. This is called the Monte Carlo method.
-:::
+## Worked examples
 
 ::: example A logarithm alone
 Q: Work out $\int_1^e\ln x\,dx$.
@@ -74,11 +80,26 @@ S: $\frac{1}{2}x\,e^{2x}-\int\frac{1}{2}e^{2x}\,dx$
 A: $\frac{1}{2}x\,e^{2x}-\frac{1}{4}e^{2x}+C$.
 :::
 
+::: example Do it two times
+Q: Find $\int x^2e^x\,dx$.
+S: $u=x^2$ and $dv=e^x\,dx$. So $du=2x\,dx$ and $v=e^x$.
+S: $x^2e^x-\int 2x\,e^x\,dx$. The new integral is easier: $x$ instead of $x^2$. But it still needs the same tool.
+S: You know $\int x\,e^x\,dx=x\,e^x-e^x$ from above.
+S: Put it in: $x^2e^x-2(x\,e^x-e^x)+C$.
+A: $e^x(x^2-2x+2)+C$. Each time you use it, the power of $x$ falls by 1.
+:::
+
 %% integrate(log(x),(x,1,E)) == 1
 %% diff(x*exp(2*x)/2-exp(2*x)/4,x) == x*exp(2*x)
 %% integrate(x*4*exp(-4*x),(x,0,oo)) == 1/4
 %% diff(x**3*log(x)/3-x**3/9,x) == x**2*log(x)
 %% integrate(1/x**2,(x,1,oo)) == 1
+
+## In machine learning
+
+::: note
+Integrals of this kind appear whenever you want the mean of something random. In real models they are often too hard to solve by hand. Then the computer draws many random examples and takes their mean. This is called the Monte Carlo method.
+:::
 
 ## Practice
 
@@ -120,4 +141,24 @@ S: $\int_0^b e^{-x}\,dx=1-e^{-b}$ goes to 1.
 ::: mistakes
 Choosing $u=e^x$ in $\int x\,e^x\,dx$. => The new integral has $x^2$ and is harder. Take $u=x$.
 Losing the minus sign in $uv-\int v\,du$. => Write the formula down first. Then fill it in.
+:::
+
+## On your own
+
+::: own
+Q: For the exponential distribution with $\lambda=1$ the mean is 1. Find the mean of the squares, $\int_0^{\infty}x^2e^{-x}\,dx$. Then find the variance. (The variance is the mean of the squares minus the square of the mean.)
+A: mean of the squares || 2 := 2*1
+A: variance || 1 := 2-1^2
+S: $u=x^2$ and $v=-e^{-x}$. The part $uv$ is 0 at the start and goes to 0 far away.
+S: What is left is $\int_0^{\infty}2x\,e^{-x}\,dx=2\times 1=2$, because $\int_0^{\infty}x\,e^{-x}\,dx$ is the mean, 1.
+S: Variance: $2-1^2=1$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Can an area that never ends have a finite size? Explain it with $\frac{1}{x^2}$ and $\frac{1}{x}$.
+S: You stop at a large $b$, work out the area up to there, and let $b$ grow.
+S: For $\frac{1}{x^2}$ from 1 on, the area is $1-\frac{1}{b}$, and this goes to 1. So it is finite.
+S: For $\frac{1}{x}$ it is $\ln b$, and this grows without end. The curve must fall fast enough.
 :::

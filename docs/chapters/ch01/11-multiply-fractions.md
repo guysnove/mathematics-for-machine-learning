@@ -52,6 +52,14 @@ Keep the first number. Turn the second fraction over. Multiply.
 $$\frac{3}{4}\div\frac{1}{8}=\frac{3}{4}\times\frac{8}{1}=\frac{24}{4}=6$$
 :::
 
+::: why why dividing turns the fraction over
+Take $6\div\frac{2}{3}$. The question is: how many times do 2 thirds fit into 6?
+
+First count single thirds. Each whole holds 3 of them, so 6 wholes hold $6\times 3=18$ thirds. But you need 2 thirds for each group. So divide by 2: $18\div 2=9$ groups.
+
+You have multiplied by 3 and divided by 2. That is the same as multiplying by $\frac{3}{2}$, the fraction turned over.
+:::
+
 ::: ask
 Q: Without a calculation: is $6\div\frac{3}{5}$ larger or smaller than 6?
 A: [x] Larger :: Yes. A piece of three fifths is smaller than 1, so more than 6 pieces fit into 6.
@@ -66,9 +74,7 @@ Turn mixed numbers into single fractions first:
 
 $$1\frac{1}{2}\times 2\frac{2}{3}=\frac{3}{2}\times\frac{8}{3}=\frac{24}{6}=4$$
 
-::: note Where this leads
-The chance of heads on a fair coin is $\frac{1}{2}$. The second throw knows nothing about the first one, so the chances are multiplied. The chance of heads two times in a row is $\frac{1}{2}\times\frac{1}{2}=\frac{1}{4}$. Multiplied chances get small very fast. A language model that works with long sentences meets this problem, and logarithms solve it.
-:::
+## Worked examples
 
 ::: example Make it simpler first
 Q: Work out $\frac{5}{6}\times\frac{3}{10}$.
@@ -83,6 +89,21 @@ Q: A ribbon is $3\frac{3}{4}$ meters long. Each piece should be $\frac{3}{4}$ of
 S: How many times does $\frac{3}{4}$ fit? That is a division. As a single fraction, $3\frac{3}{4}=\frac{15}{4}$.
 S: $\frac{15}{4}\div\frac{3}{4}=\frac{15}{4}\times\frac{4}{3}=\frac{60}{12}=5$
 A: 5 pieces.
+:::
+
+::: example The rest of the rest
+Q: Lena spends $\frac{1}{3}$ of her money on a book. Then she spends $\frac{3}{4}$ of the rest on a ticket. She has \$5 left. How much money did she have at the start?
+S: After the book, $\frac{2}{3}$ of the money is left.
+S: After the ticket, $\frac{1}{4}$ of this rest is left: $\frac{1}{4}\times\frac{2}{3}=\frac{2}{12}=\frac{1}{6}$ of all the money.
+S: $\frac{1}{6}$ of the money is \$5. So all of it is $6\times 5=30$ dollars.
+S: Check: 10 dollars for the book, 20 are left, 15 for the ticket, and 5 are left.
+A: \$30.
+:::
+
+## In machine learning
+
+::: note
+The chance of heads on a fair coin is $\frac{1}{2}$. The second throw knows nothing about the first one, so the chances are multiplied. The chance of heads two times in a row is $\frac{1}{2}\times\frac{1}{2}=\frac{1}{4}$. Multiplied chances get small very fast. A language model that works with long sentences meets this problem, and logarithms solve it.
 :::
 
 ## Practice
@@ -127,4 +148,23 @@ S: $\frac{2}{3}\times\frac{3}{5}=\frac{6}{15}=\frac{2}{5}$
 ::: mistakes
 Turning over the first fraction when you divide. => Turn over only the second one: $\frac{3}{4}\div\frac{1}{8}=\frac{3}{4}\times 8$.
 $1\frac{1}{2}\times 2\frac{2}{3}=2\frac{1}{3}$ => Write single fractions first: $\frac{3}{2}\times\frac{8}{3}=4$.
+:::
+
+## On your own
+
+::: own
+Q: A ball drops from a height of 4 meters. After every bounce it reaches $\frac{3}{4}$ of the height before. How high does it come after the third bounce, as a fraction of a meter?
+A: 27/16 := 4*(3/4)^3
+S: First bounce: $\frac{3}{4}\times 4=3$ meters.
+S: Second bounce: $\frac{3}{4}\times 3=\frac{9}{4}$ meters.
+S: Third bounce: $\frac{3}{4}\times\frac{9}{4}=\frac{27}{16}$ meters. That is a bit less than 2.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: $8\div\frac{1}{4}$ is 32. A friend finds this strange: "I divide, and the number gets larger?" Explain it.
+S: Dividing asks how many times the second number fits into the first one.
+S: A quarter is small, so many quarters fit into 8. Four of them fit into each whole.
+S: So $8\times 4=32$. That is times the fraction turned over.
 :::

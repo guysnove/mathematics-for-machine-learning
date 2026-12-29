@@ -30,7 +30,9 @@ One height, two parts
 The rectangle has the height a and two parts. Change the numbers. Why does the height belong to both parts?
 :::
 
+::: why one area, counted in two ways
 The whole area is $a$ times the whole width. It is also the sum of the two parts. This is the **distributive law**.
+:::
 
 ::: rule Distributive law
 $a(b+c)=ab+ac$
@@ -87,9 +89,7 @@ $$6x+9=3(2x+3)$$
 
 Did you simplify correctly? Put the same number into both forms. For $3(x+2)+4(x-1)$ we get $3x+6+4x-4=7x+2$. Try $x=1$. The long form gives $3\times 3+4\times 0=9$. The short form gives $7+2=9$. Both agree. If they don't, you know that there is a mistake. If they do, it is a good sign, but not a proof: $x^2$ and $x$ also agree at $x=1$. Don't use 0 for the test, because 0 hides many mistakes.
 
-::: note Where this leads
-Simplifying is not only about beauty. A computer may work out the same formula billions of times during training. If a formula needs half as many steps, this part of the work costs about half as much.
-:::
+## Worked examples
 
 ::: example Expand and collect
 Q: Simplify $2(x+5)-3(x-2)$.
@@ -116,6 +116,14 @@ S: Together: $2x^2+8x-x-4$.
 A: $2x^2+7x-4$.
 :::
 
+::: example A trick for your head
+Q: Work out $52\times 48$ in your head. Use one of the three special cases.
+S: Both numbers are 2 away from 50: $52=50+2$ and $48=50-2$.
+S: So it is $(a+b)(a-b)$ with $a=50$ and $b=2$, and that is $a^2-b^2$.
+S: $50^2-2^2=2500-4=2496$
+A: $52\times 48=2{,}496$.
+:::
+
 %% expand((x+2)*(x+3)) == x**2+5*x+6
 %% expand((x-4)*(x+1)) == x**2-3*x-4
 %% expand((2*x-1)*(x+4)) == 2*x**2+7*x-4
@@ -126,6 +134,12 @@ A: $2x^2+7x-4$.
 %% 6*x+9 == 3*(2*x+3)
 %% 4*(3*y-5) == 12*y-20
 %% x**2+4*x-3*x**2+x == -2*x**2+5*x
+
+## In machine learning
+
+::: note
+Simplifying is not only about beauty. A computer may work out the same formula billions of times during training. If a formula needs half as many steps, this part of the work costs about half as much.
+:::
 
 ## Practice
 
@@ -183,4 +197,23 @@ $(x+3)^2=x^2+9$ => $(x+3)^2=x^2+6x+9$. Don't forget the two middle pieces.
 $x+x=x^2$ => $x+x=2x$, and $x\times x=x^2$.
 $2(x+3)=2x+3$ => The 2 multiplies both terms: $2(x+3)=2x+6$.
 $-3(x-4)=-3x-12$ => $-3\times(-4)$ is positive: $-3x+12$.
+:::
+
+## On your own
+
+::: own
+Q: The sum of two numbers is 10, and their product is 21. What is the sum of their squares? You don't need to find the numbers.
+A: 58 := 10^2-2*21
+S: $(a+b)^2=a^2+2ab+b^2$, so $a^2+b^2=(a+b)^2-2ab$.
+S: Put in what you know: $10^2-2\times 21=100-42=58$.
+S: Check: the numbers are 3 and 7, and $9+49=58$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Your friend says that $(x+3)^2$ is the same as $x^2+9$. Explain with a picture or with a number why this is wrong.
+S: Draw a square with the side $x+3$. It has four pieces: $x^2$, 9, and two rectangles with the area $3x$.
+S: Your friend forgot the two rectangles. The right answer is $x^2+6x+9$.
+S: With $x=1$: $(1+3)^2=16$, but $1^2+9=10$.
 :::

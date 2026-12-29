@@ -26,7 +26,9 @@ $$\frac{2}{3}=\frac{2\times 2}{3\times 2}=\frac{4}{6}$$
 Multiply the top and the bottom by the same number (not 0), and the value stays the same. Dividing both by the same number works too.
 :::
 
+::: why times 1 changes nothing
 Why does it work? Because $\frac{2}{2}=1$, and multiplying by 1 changes nothing.
+:::
 
 Adding the same number to both does not work. From $\frac{1}{2}$ you would get $\frac{2}{3}$, which is larger.
 
@@ -61,9 +63,7 @@ $$\frac{2}{3}=\frac{8}{12}\qquad\frac{3}{4}=\frac{9}{12}$$
 
 Nine parts are more than eight, so $\frac{3}{4}>\frac{2}{3}$.
 
-::: note Where this leads
-In one survey, 12 of 30 people say yes. In another one, 10 of 25 say yes. In simplest form both are $\frac{2}{5}$. The groups differ in size, but the proportion is the same. Models compare groups in exactly this way.
-:::
+## Worked examples
 
 ::: example Find the missing number
 Q: Which number is missing in $\frac{3}{4}=\frac{?}{20}$?
@@ -77,6 +77,20 @@ Q: 45 of 60 customers are happy. Write this fraction in simplest form.
 S: Both numbers end in 0 or 5, so divide by 5: $\frac{45}{60}=\frac{9}{12}$.
 S: 3 divides 9 and 12: $\frac{9}{12}=\frac{3}{4}$.
 A: $\frac{3}{4}$ of the customers are happy.
+:::
+
+::: example A fraction between two fractions
+Q: Find a fraction that lies between $\frac{2}{5}$ and $\frac{3}{7}$.
+S: Give both the same bottom number, 35: $\frac{2}{5}=\frac{14}{35}$ and $\frac{3}{7}=\frac{15}{35}$.
+S: There is no whole number between 14 and 15. So cut every part into 2 again: $\frac{28}{70}$ and $\frac{30}{70}$.
+S: Now $\frac{29}{70}$ lies between them.
+A: $\frac{29}{70}$ is one of endlessly many answers.
+:::
+
+## In machine learning
+
+::: note
+In one survey, 12 of 30 people say yes. In another one, 10 of 25 say yes. In simplest form both are $\frac{2}{5}$. The groups differ in size, but the proportion is the same. Models compare groups in exactly this way.
 :::
 
 ## Practice
@@ -124,4 +138,24 @@ S: $\frac{18}{24}=\frac{3}{4}$ (divide both by 6).
 $\frac{1}{2}=\frac{1+1}{2+1}$ => Multiply, don't add: $\frac{1}{2}=\frac{2}{4}$.
 $\frac{6}{8}=\frac{3}{8}$ => Divide both numbers: $\frac{6}{8}=\frac{3}{4}$.
 Stopping at $\frac{6}{9}$. => 3 still divides both: $\frac{6}{9}=\frac{2}{3}$.
+:::
+
+## On your own
+
+::: own
+Q: The top and the bottom of a fraction add up to 40. In simplest form, the fraction is $\frac{3}{5}$. What are the top and the bottom?
+A: top || 15 := 40*3/8
+A: bottom || 25 := 40*5/8
+S: The fraction was made from $\frac{3}{5}$ by multiplying the top and the bottom by the same number.
+S: $3+5=8$, and 8 must become 40. So multiply by 5.
+S: $3\times 5=15$ and $5\times 5=25$. Check: $15+25=40$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why may you multiply the top and the bottom of a fraction by 4, but not add 4 to both? Use a picture or an example.
+S: Multiplying both by 4 cuts every part into 4 smaller ones. You have 4 times as many parts, and each is 4 times smaller. The amount stays the same.
+S: Adding the same number changes the amount. For example, $\frac{1}{2}$ would become $\frac{5}{6}$.
+S: $\frac{4}{4}$ is 1, and times 1 changes nothing.
 :::

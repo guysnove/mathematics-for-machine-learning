@@ -46,6 +46,14 @@ A bar over the digits also says that they repeat: $\frac{1}{3}=0.\overline{3}$.
 Write the fraction in simplest form. Split the bottom number into prime numbers. If there are only 2s and 5s, the decimal number ends. If there is any other prime number, it repeats.
 :::
 
+::: why why 2 and 5 are special
+A decimal number that ends is a fraction with 10, 100 or 1,000 at the bottom. And $10=2\times 5$. So $100=2\times 2\times 5\times 5$, and so on. In these numbers there are only 2s and 5s.
+
+If the bottom number has only 2s and 5s, you can always add the missing ones. For $\frac{3}{20}$, $20=2\times 2\times 5$ needs one more 5: $\frac{3\times 5}{20\times 5}=\frac{15}{100}=0.15$.
+
+But a 3 at the bottom never goes away. No power of 10 can be divided by 3, because its digits add up to 1. So $\frac{1}{6}$ can never get a bottom number such as 10, 100 or 1,000.
+:::
+
 For example, $20=2\times 2\times 5$, so $\frac{3}{20}$ ends. But $6=2\times 3$, and because of the 3, $\frac{1}{6}$ repeats. (A prime number is a whole number greater than 1 that can only be divided by 1 and by itself, such as 2, 3, 5 or 7.)
 
 ## Good to know by heart
@@ -59,9 +67,7 @@ For example, $20=2\times 2\times 5$, so $\frac{3}{20}$ ends. But $6=2\times 3$, 
 | $\frac{1}{8}$ | 0.125 |
 | $\frac{1}{3}$ | about 0.333 |
 
-::: note Where this leads
-Computers use the number 2 as their base, not 10. For them, even $\frac{1}{10}$ never ends. This is why a computer may show 0.30000000000000004 when you add 0.1 and 0.2. The computer is not broken. It only ran out of digits.
-:::
+## Worked examples
 
 ::: example A repeating one
 Q: Write $\frac{5}{6}$ as a decimal number, rounded to three digits after the point.
@@ -76,6 +82,21 @@ Q: One player hits $\frac{9}{16}$ of her shots. Another player hits 0.55 of his 
 S: $9\div 16=0.5625$
 S: $0.5625>0.55$
 A: The first player.
+:::
+
+::: example Predict before you divide
+Q: Which of these decimal numbers end: $\frac{7}{40}$, $\frac{9}{60}$, $\frac{5}{12}$? Decide without dividing.
+S: $40=2\times 2\times 2\times 5$. Only 2s and 5s, so $\frac{7}{40}$ ends.
+S: $\frac{9}{60}$ is not in simplest form: $\frac{9}{60}=\frac{3}{20}$. And $20=2\times 2\times 5$, so it ends too.
+S: $12=2\times 2\times 3$. There is a 3, and 5 and 12 have no common factor. So $\frac{5}{12}$ repeats.
+S: Check: $\frac{7}{40}=0.175$ and $\frac{3}{20}=0.15$.
+A: The first two end. The third one repeats.
+:::
+
+## In machine learning
+
+::: note
+Computers use the number 2 as their base, not 10. For them, even $\frac{1}{10}$ never ends. This is why a computer may show 0.30000000000000004 when you add 0.1 and 0.2. The computer is not broken. It only ran out of digits.
 :::
 
 ## Practice
@@ -122,4 +143,23 @@ S: $\frac{11}{20}=\frac{55}{100}=0.55$, and $0.55>0.53$.
 $\frac{3}{4}=4\div 3$ => Top divided by bottom: $\frac{3}{4}=3\div 4=0.75$.
 $\frac{1}{3}=0.3$ => $\frac{1}{3}\approx 0.333$. The digits never end.
 $0.05=\frac{5}{10}$ => The 5 is in the hundredths place: $0.05=\frac{5}{100}=\frac{1}{20}$.
+:::
+
+## On your own
+
+::: own
+Q: What is the digit number 50 after the point in $\frac{1}{7}=0.142857142857\dots$?
+A: 4 := Mod(floor(10^50/7),10)
+S: The group 142857 has 6 digits, and it repeats.
+S: $6\times 8=48$, so after 48 digits a group has just ended.
+S: Digit 49 is 1, and digit 50 is 4.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why must the decimal number of a fraction such as $\frac{3}{11}$ either end or repeat? Think about the remainders.
+S: When you divide by 11, only the remainders from 0 to 10 are possible.
+S: If the remainder is 0, the number ends.
+S: If not, a remainder must come back after some steps, because there are only so many. From there the digits repeat.
 :::

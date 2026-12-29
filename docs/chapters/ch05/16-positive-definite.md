@@ -31,6 +31,16 @@ $2\times 2$: positive definite exactly when $a>0$ and $ac-b^2>0$.
 Any size: positive definite exactly when all eigenvalues are positive.
 :::
 
+::: why why the eigenvalues decide
+A symmetric matrix has eigenvectors at right angles. Take them with length 1, $\mathbf{q}_1$ and $\mathbf{q}_2$, and write any point as a mix: $\mathbf{x}=s\,\mathbf{q}_1+t\,\mathbf{q}_2$. Then $A\mathbf{x}=\lambda_1s\,\mathbf{q}_1+\lambda_2t\,\mathbf{q}_2$. In the dot product, the mixed parts are 0 because of the right angle, and
+
+$$\mathbf{x}^TA\mathbf{x}=\lambda_1s^2+\lambda_2t^2$$
+
+The squares are never negative. So if both eigenvalues are positive, the height is positive everywhere except at the origin. If one is negative, go in its direction, and the height is negative.
+
+The test with two numbers follows from this. $ac-b^2$ is the determinant, so it is $\lambda_1\lambda_2$. If it is positive, both eigenvalues have the same sign. And $a>0$ is the height at $(1,0)$, so this sign must be plus.
+:::
+
 If some eigenvalues are positive and others negative, it is a saddle. If no eigenvalue is negative, we call the matrix positive **semidefinite**. If one of them is 0, the landscape has a flat direction, like a valley with a flat bottom.
 
 ::: ask
@@ -82,9 +92,7 @@ $$\text{Var}(X+Y)=\text{Var}(X)+\text{Var}(Y)+2\,\text{Cov}(X,Y)$$
 
 A variance is never negative. So every covariance matrix is positive semidefinite.
 
-::: note Where this leads
-For the error of a model, the matrix of second derivatives (the Hessian) plays the part of $A$. If it is positive definite at a flat point, you stand at the bottom of a bowl. This is the second derivative test of [[4.9]] for many variables. More about it in [[6.2]].
-:::
+## Worked examples
 
 ::: example Test a matrix
 Q: Is $\begin{pmatrix}3&2\\2&5\end{pmatrix}$ positive definite? Write its quadratic form.
@@ -100,6 +108,15 @@ S: $\mathbf{w}\cdot(15,11)=15+22=37$
 A: 37.
 :::
 
+::: example Mix two investments
+Q: Investment X has the variance 4 and investment Y has the variance 9. Their covariance is $-2$. You put the share $w$ into X and the share $1-w$ into Y. For which $w$ is the variance of the mix smallest, and how small is it?
+S: The variance is $\mathbf{w}^T\Sigma\,\mathbf{w}=4w^2+2\cdot(-2)\,w(1-w)+9(1-w)^2$.
+S: Multiply out: $4w^2-4w+4w^2+9-18w+9w^2=17w^2-22w+9$.
+S: Derivative: $34w-22=0$ gives $w=\frac{11}{17}\approx 0.65$.
+S: The variance there: $9-\frac{22^2}{4\times 17}=9-\frac{484}{68}\approx 1.88$.
+A: About 65% in X. The variance is then about 1.88, less than for each one alone. (This only shows the mathematics. It is not financial advice.)
+:::
+
 %% V(-1,-1,1,1).dot(V(-2,0,0,2))/4 == 1
 %% V(-2,0,0,2).dot(V(-2,0,0,2))/4 == 2
 %% 1/sqrt(2) ~ 0.71
@@ -108,6 +125,12 @@ A: 37.
 %% M([3,2],[2,5]).is_positive_definite == True
 %% V(1,1).dot(M([5,-1],[-1,2])*V(1,1)) == 5
 %% V(1,-1).dot(M([5,-1],[-1,2])*V(1,-1)) == 9
+
+## In machine learning
+
+::: note
+For the error of a model, the matrix of second derivatives (the Hessian) plays the part of $A$. If it is positive definite at a flat point, you stand at the bottom of a bowl. This is the second derivative test of [[4.9]] for many variables. More about it in [[6.2]].
+:::
 
 ## Practice
 
@@ -162,4 +185,25 @@ S: The standard deviations are 2 and 3, so $r=\frac{3}{2\times 3}=0.5$.
 ::: mistakes
 A matrix with only positive entries is positive definite. => $\begin{pmatrix}2&3\\3&4\end{pmatrix}$ is a saddle.
 Using $b$ instead of $2b$ in the quadratic form. => The entry $b$ appears two times in the matrix.
+:::
+
+## On your own
+
+::: own
+Q: Look at $f(x,y)=x^2+4xy+ky^2$. For which numbers $k$ is it a bowl? Type the number that $k$ must be larger than. What is the lowest value of $x^2+4xy+5y^2$?
+A: k is larger than || 4 := (4/2)^2/1
+A: lowest value || 0 := 0^2+0^2
+S: The matrix is $\begin{pmatrix}1&2\\2&k\end{pmatrix}$. The 4 is $2b$, so $b=2$.
+S: $a=1>0$ and $ac-b^2=k-4>0$. So $k>4$.
+S: For $k=5$ it is a bowl, and its lowest point is the origin, with the value 0.
+S: You can also see it: $x^2+4xy+5y^2=(x+2y)^2+y^2$. A sum of squares is never negative.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: What does a positive covariance tell you about two quantities? What does a negative one tell you? Give an example for each, and explain why the number itself is hard to read.
+S: Positive: if one is above its mean, the other one usually is too. For example, height and weight.
+S: Negative: if one is above its mean, the other one is usually below. For example, outside temperature and heating costs.
+S: The number depends on the units. The correlation removes the units and always lies between $-1$ and 1.
 :::

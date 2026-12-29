@@ -43,6 +43,14 @@ $\sqrt{a\times b}=\sqrt{a}\times\sqrt{b}$ when $a$ and $b$ are not negative.
 There is no such rule for $\sqrt{a+b}$. Add first, then take the root.
 :::
 
+::: why why roots split over times
+Is $2\times 3$ really the root of $4\times 9$? Square it and see:
+
+$$(2\times 3)^2=2\times 3\times 2\times 3=(2\times 2)\times(3\times 3)=4\times 9$$
+
+You may change the order of the factors, so it always works. With adding it does not work, because $(3+4)^2=49$, but $9+16=25$. A square with the side $3+4$ is larger than the two small squares together.
+:::
+
 ::: ask
 Q: What is $\sqrt{25+144}$?
 A: 13 := sqrt(25+144)
@@ -57,9 +65,7 @@ The **cube root** undoes the third power: $\sqrt[3]{8}=2$, because $2^3=8$. A ne
 
 A root can also be written as a power. $9^{1/2}$ is another way to write $\sqrt{9}$, so $9^{1/2}=3$. It fits the rules: $9^{1/2}\times 9^{1/2}=9^1$.
 
-::: note Where this leads
-Spread in data is measured in two steps. First you square, and then you take the root at the end to get back to the normal units. If heights are in centimeters, the squares are in square centimeters, and the root brings you back to centimeters. You will do this in [[1.23]].
-:::
+## Worked examples
 
 ::: example A longer calculation
 Q: Work out $3\sqrt{64}-\sqrt{81}$.
@@ -74,6 +80,20 @@ S: $9^2=81$ and $10^2=100$, so it is between 9 and 10.
 S: $9.4^2=88.36$ and $9.5^2=90.25$.
 S: So it is between 9.4 and 9.5. To round, test the middle: $9.45^2=89.3025$. This is less than 90, so $\sqrt{90}$ is more than 9.45.
 A: About 9.5.
+:::
+
+::: example Make the root simpler
+Q: Write $\sqrt{72}$ with a smaller number under the root. Then use $\sqrt{2}\approx 1.414$ to find its value.
+S: Look for a square number that divides 72: $72=36\times 2$.
+S: $\sqrt{72}=\sqrt{36}\times\sqrt{2}=6\sqrt{2}$
+S: $6\times 1.414=8.484$. Check: $8^2=64$ and $9^2=81$, so a value between 8 and 9 fits.
+A: $\sqrt{72}=6\sqrt{2}$, about 8.48.
+:::
+
+## In machine learning
+
+::: note
+Spread in data is measured in two steps. First you square, and then you take the root at the end to get back to the normal units. If heights are in centimeters, the squares are in square centimeters, and the root brings you back to centimeters. You will do this in [[1.23]].
 :::
 
 ## Practice
@@ -117,4 +137,23 @@ S: A square is never negative, so $\sqrt{-9}$ is not a real number.
 ::: mistakes
 $\sqrt{16}=8$ => $\sqrt{16}=4$, because $4\times 4=16$. A root is not a half.
 $\sqrt{9+16}=3+4$ => Add first: $\sqrt{25}=5$.
+:::
+
+## On your own
+
+::: own
+Q: A square field has an area of 200 square meters. A path goes straight from one corner to the opposite corner. How long is the path, in meters? (In a square with side 1, this line is $\sqrt{2}$ long. You saw this in [[1.4]].)
+A: 20 := sqrt(200)*sqrt(2)
+S: The side is $\sqrt{200}$ meters.
+S: In a larger square everything grows in the same way. So the path is $\sqrt{200}\times\sqrt{2}$.
+S: $\sqrt{200\times 2}=\sqrt{400}=20$ meters.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A friend works out $\sqrt{36+64}$ as $6+8$ and gets 14. Show the mistake, and say what is right.
+S: A root does not split over adding. Add first: $36+64=100$.
+S: The right answer is 10, because $10^2=100$.
+S: You can check it: $14^2=196$, and that is not 100.
 :::

@@ -9,7 +9,9 @@ Ask two friends to work out $2+3\times 4$. One says 20, the other says 14. Who i
 
 ## The agreement
 
+::: why why times comes first
 $3\times 4$ means three groups of four. It is one amount, 12. You must finish that amount before you can add the 2: $2+12=14$.
+:::
 
 ::: rule Order of operations
 1. Brackets, from the inside out.
@@ -52,9 +54,7 @@ S: Without brackets, the division comes first: $5+7\div 2=5+3.5=8.5$.
 S: With brackets: $(5+7)\div 2=12\div 2=6$.
 :::
 
-::: note Where this leads
-Python, spreadsheets and most calculators follow this order. (Not all of them do in every case, so brackets are always the safe way.) A missing pair of brackets gives no error message. It just gives a wrong number. This is one of the most common bugs in data work.
-:::
+## Worked examples
 
 ::: example One step on each line
 Q: Work out $20-3\times(4-1)^2\div 9$.
@@ -71,6 +71,20 @@ S: Brackets: $5\times 4^2$.
 S: Power: $5\times 16$.
 S: $5\times 16=80$
 A: 80.
+:::
+
+::: example Put in the brackets
+Q: Put brackets into $8-2\times 3+1$ so that the result is 24.
+S: Without brackets: $8-6+1=3$.
+S: Try $(8-2)$ first: $(8-2)\times 3+1=18+1=19$. Not yet.
+S: Put the end into brackets too: $(8-2)\times(3+1)=6\times 4=24$.
+A: $(8-2)\times(3+1)$.
+:::
+
+## In machine learning
+
+::: note
+Python, spreadsheets and most calculators follow this order. (Not all of them do in every case, so brackets are always the safe way.) A missing pair of brackets gives no error message. It just gives a wrong number. This is one of the most common bugs in data work.
 :::
 
 ## Practice
@@ -117,4 +131,23 @@ S: $\frac{20}{5}=4$
 $2+3\times 4=20$ => Multiply first: $2+12=14$.
 $12\div 3\times 2=2$ => From left to right: $4\times 2=8$.
 $2\times 3^2=36$ => Power first: $2\times 9=18$.
+:::
+
+## On your own
+
+::: own
+Q: Use each of the numbers 2, 3 and 4 once, with the signs you like and with brackets. What is the largest number that you can make with one + and one ×?
+A: 20 := (2+3)*4
+S: Without brackets, multiply the two largest: $3\times 4+2=14$.
+S: With brackets, the sum is multiplied. $(2+3)\times 4=20$, $(2+4)\times 3=18$ and $(3+4)\times 2=14$.
+S: The largest is 20.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Your friend says: "Multiply comes before divide, so $24\div 4\times 2$ is $24\div 8$, and that is 3." What is right, and why?
+S: Multiplying and dividing have the same rank. You go from left to right.
+S: So $24\div 4\times 2=6\times 2=12$.
+S: If you want 3, you need brackets: $24\div(4\times 2)=3$.
 :::

@@ -29,6 +29,14 @@ $$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\
 If $ad-bc=0$, there is no inverse.
 :::
 
+::: why where the formula comes from
+Multiply the matrix by the one with swapped places and turned signs, and see what happens:
+
+$$\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}ad-bc&0\\0&ad-bc\end{pmatrix}$$
+
+In the corners, everything cancels: $db-bd=0$ and $-ca+ac=0$. What is left is the identity, multiplied by the number $ad-bc$. Divide by this number, and you have exactly $I$. If the number is 0, you can't divide.
+:::
+
 Swap $a$ and $d$. Turn the signs of $b$ and $c$. Divide by $ad-bc$.
 
 For $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$ we have $ad-bc=6-5=1$. So $A^{-1}=\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$.
@@ -78,9 +86,7 @@ $$\mathbf{b}=(X^TX)^{-1}X^T\mathbf{y}$$
 
 This is one of the most famous formulas in statistics. It works if $X^TX$ has an inverse.
 
-::: note Where this leads
-Computers rarely work out an inverse. They solve $A\mathbf{x}=\mathbf{b}$ directly, which is faster and more exact. They use the staircase from [[5.6]]. If you see `inv(A) @ b` in Python code, `solve(A, b)` is usually the better choice.
-:::
+## Worked examples
 
 ::: example Find an inverse
 Q: Find the inverse of $\begin{pmatrix}4&2\\3&2\end{pmatrix}$.
@@ -97,11 +103,26 @@ S: $\frac{1}{6}(35-30,\ -21+30)=\frac{1}{6}(5,9)$
 A: $\mathbf{b}=\left(\frac{5}{6},\frac{3}{2}\right)$. It is the line that you found by hand in [[4.7]].
 :::
 
+::: example Find the matrix in the middle
+Q: Let $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$ and $C=\begin{pmatrix}4&1\\11&2\end{pmatrix}$. For which matrix $X$ is $AX=C$?
+S: For numbers you would divide. Here you multiply by the inverse, and from the left, because $A$ stands on the left: $X=A^{-1}C$.
+S: From above: $A^{-1}=\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$.
+S: Row 1: $3\times 4-11=1$ and $3\times 1-2=1$. Row 2: $-20+22=2$ and $-5+4=-1$.
+S: Check: $\begin{pmatrix}2&1\\5&3\end{pmatrix}\begin{pmatrix}1&1\\2&-1\end{pmatrix}=\begin{pmatrix}4&1\\11&2\end{pmatrix}$.
+A: $X=\begin{pmatrix}1&1\\2&-1\end{pmatrix}$.
+:::
+
 %% M([1,0,1],[1,1,1],[0,1,1]).inv() == M([0,1,-1],[-1,1,0],[1,-1,1])
 %% M([2,1],[5,3]).inv() == M([3,-1],[-5,2])
 %% M([4,2],[3,2]).inv() == M([1,-1],[-3/2,2])
 %% M([3,3],[3,5]).inv()*V(7,10) == V(5/6,3/2)
 %% M([2,1],[5,3])*V(2,1) == V(5,13)
+
+## In machine learning
+
+::: note
+Computers rarely work out an inverse. They solve $A\mathbf{x}=\mathbf{b}$ directly, which is faster and more exact. They use the staircase from [[5.6]]. If you see `inv(A) @ b` in Python code, `solve(A, b)` is usually the better choice.
+:::
 
 ## Practice
 
@@ -146,4 +167,25 @@ S: Row 2 minus 2 times row 1. On the right: $(0,1,0)-2\,(1,0,0)=(-2,1,0)$.
 ::: mistakes
 The inverse has the entries $\frac{1}{a},\frac{1}{b}$ and so on. => Use the rule: swap, turn two signs, divide by $ad-bc$.
 Every square matrix has an inverse. => Not if $ad-bc=0$.
+:::
+
+## On your own
+
+::: own
+Q: A matrix $A$ satisfies $A^2=3A-2I$. It has an inverse, and you can write it as $A^{-1}=pI+qA$. Find $p$ and $q$ as decimal numbers, without knowing $A$.
+A: p || 1.5 := 3/2
+A: q || -0.5 := -1/2
+S: Bring the terms with $A$ to one side: $3A-A^2=2I$.
+S: Take out $A$: $A(3I-A)=2I$.
+S: Divide by 2: $A\cdot\frac{1}{2}(3I-A)=I$. So the second factor is the inverse.
+S: $A^{-1}=1.5I-0.5A$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why can't you undo a matrix that squashes the whole plane onto a line? Explain it without a formula.
+S: Many different points land on the same point of the line.
+S: If you only see the result, you can't know which of them it was.
+S: To undo means that every output leads back to exactly one input. That is not possible here.
 :::

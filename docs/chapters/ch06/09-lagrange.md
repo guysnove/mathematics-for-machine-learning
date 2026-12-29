@@ -25,6 +25,14 @@ For smooth functions, at the best point of $f$ under the condition $g=c$ (where 
 $$\nabla f=\lambda\,\nabla g\qquad\text{and}\qquad g=c$$
 :::
 
+::: why why both gradients lie on one line
+You may move only along the curve $g=c$. Let $\mathbf{t}$ be the direction of this curve at your point. Along the curve, $g$ does not change, so its slope in this direction is 0: $\nabla g\cdot\mathbf{t}=0$.
+
+At the best point, the slope of $f$ along the curve must be 0 too. Otherwise you could take a small step forward or back and improve. So $\nabla f\cdot\mathbf{t}=0$.
+
+Both gradients stand at a right angle to the same direction $\mathbf{t}$. In the plane there is only one such line. So $\nabla f$ is a multiple of $\nabla g$, and we call the factor $\lambda$.
+:::
+
 The condition is called a **constraint**. The number $\lambda$ is the **Lagrange multiplier**.
 
 For the garden: $\nabla f=(y,x)$ and $\nabla g=(1,1)$. So $y=\lambda$ and $x=\lambda$. Both sides are equal, and with $x+y=20$ you get $x=y=10$. The area is 100.
@@ -54,9 +62,7 @@ $$2\Sigma\mathbf{w}=\lambda\cdot 2\mathbf{w}\qquad\text{so}\qquad\Sigma\mathbf{w
 
 This is the equation for eigenvectors, so the best direction is one of them. Which one? Multiply both sides by $\mathbf{w}^T$ from the left. Because $\mathbf{w}^T\mathbf{w}=1$, you get $\mathbf{w}^T\Sigma\mathbf{w}=\lambda$. So the variance in this direction is the eigenvalue itself. Take the eigenvector with the largest eigenvalue. In [[5.14]] and [[5.18]] this was a claim. Now it is proved.
 
-::: note Where this leads
-"Make the error small, but keep the weights small too." This is a constrained problem. With a Lagrange multiplier it becomes "error plus $\lambda$ times the size of the weights". (Here $\lambda$ is not negative. We make the error small and allow the size to be at most some limit, so the penalty must push the size down.) That is regularization, the topic of the next lesson. The $\lambda$ there plays the same role: it is the price for large weights.
-:::
+## Worked examples
 
 ::: example The closest point of a line
 Q: Which point on the line $x+y=2$ is closest to the origin?
@@ -72,10 +78,26 @@ S: $2x^2=2$ gives $x=1$ or $x=-1$.
 A: The largest value is 2, at $(1,1)$. The smallest is $-2$, at $(-1,-1)$.
 :::
 
+::: example The most uncertain guess
+Q: Three probabilities add up to 1. For which ones is the **entropy** $f=-(p_1\ln p_1+p_2\ln p_2+p_3\ln p_3)$ largest? (The entropy measures how uncertain you are.)
+S: The condition is $g=p_1+p_2+p_3=1$, so $\nabla g=(1,1,1)$.
+S: The derivative of $-p\ln p$ is $-\ln p-1$.
+S: Lagrange: $-\ln p_1-1=\lambda$, and the same for $p_2$ and $p_3$. So all three logarithms are equal, and all three probabilities are equal.
+S: With the condition: $3p=1$, so $p=\frac{1}{3}$.
+S: The entropy there is $-3\cdot\frac{1}{3}\ln\frac{1}{3}=\ln 3\approx 1.10$. If one of them is 1 and the others are 0, it is 0.
+A: $p_1=p_2=p_3=\frac{1}{3}$. You are most uncertain when all answers are equally likely.
+:::
+
 %% 10.5**2 == 110.25
 %% solve([2*x-lam,2*y-lam,x+y-2],[x,y,lam]) == {x:1,y:1,lam:2}
 %% solve([y-2*lam,x-lam,2*x+y-12],[x,y,lam]) == {x:3,y:6,lam:3}
 %% solve([2*x-lam,2*y-2*lam,x+2*y-5],[x,y,lam]) == {x:1,y:2,lam:2}
+
+## In machine learning
+
+::: note
+"Make the error small, but keep the weights small too." This is a constrained problem. With a Lagrange multiplier it becomes "error plus $\lambda$ times the size of the weights". (Here $\lambda$ is not negative. We make the error small and allow the size to be at most some limit, so the penalty must push the size down.) That is regularization, the topic of the next lesson. The $\lambda$ there plays the same role: it is the price for large weights.
+:::
 
 ## Practice
 
@@ -119,4 +141,25 @@ S: Each gradient is at a right angle to its own contour. Where the contours touc
 ::: mistakes
 Setting $\nabla f=\mathbf{0}$ and forgetting the condition. => With a condition, use $\nabla f=\lambda\nabla g$ together with $g=c$.
 Stopping after one solution. => On a circle there are often two: one largest and one smallest.
+:::
+
+## On your own
+
+::: own
+Q: Find the smallest value of $x^2+2y^2$ if $x+y=6$. At which point is it? How large is $\lambda$?
+A: x || 4 := 6*2/3
+A: y || 2 := 6/3
+A: lambda || 8 := 2*4
+S: $\nabla f=(2x,4y)$ and $\nabla g=(1,1)$. So $2x=\lambda$ and $4y=\lambda$, which gives $x=2y$.
+S: With the condition: $3y=6$, so $y=2$ and $x=4$. The value is $16+8=24$.
+S: $\lambda=2\times 4=8$. If the 6 becomes 6.1, the smallest value grows by about $0.1\times 8=0.8$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain with a hiking map why the best point on a path is where a contour line touches the path, and not where it crosses it.
+S: A contour line joins places with the same height.
+S: If the path crosses the contour line, it goes from lower to higher ground there. So you can get higher by walking on.
+S: At the highest point of the path you can't get higher in either direction. There the path only touches the contour line.
 :::

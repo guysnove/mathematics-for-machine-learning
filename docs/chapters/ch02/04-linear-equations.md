@@ -29,6 +29,12 @@ Each yellow block is x. Each blue ball weighs 1. Take away the same on both side
 Do the same on both sides. You may add, subtract, multiply, or divide by a number that is not 0. Your goal is: $x$ = a number.
 :::
 
+::: why why the solution stays the same
+Suppose $x=5$ makes $3x+5=20$ true. Then both sides are the same number, 20. If you take 5 away from the same number twice, you get the same number twice. So $x=5$ also makes $3x=15$ true.
+
+It also works backwards. You can add the 5 again and return to the first equation. So no solution is lost, and no new one appears. This is why you may not multiply both sides by 0. Then you get $0=0$, and there is no way back.
+:::
+
 With $3x+5=20$ you go backwards. The 5 was added last, so remove it first:
 
 $$3x=15\quad\text{and then}\quad x=5$$
@@ -55,9 +61,7 @@ Sometimes $x$ disappears.
 - Take away $x$ on both sides of $x+3=x+5$. Now 3 stands on the left and 5 on the right. This is never true, so there is **no solution**.
 - $2(x+1)=2x+2$ becomes $2=2$. This is always true, so **every number** is a solution.
 
-::: note Where this leads
-In this lesson you find the exact answer in a few steps. A model with millions of unknowns can't be solved like this. It starts with a guess and improves it, again and again. But the question is the same: which numbers make this fit?
-:::
+## Worked examples
 
 ::: example Brackets on one side
 Q: Solve $3(2x+1)=4x+13$.
@@ -76,10 +80,25 @@ S: Take away 11: $x=7$. Check: $(4+7+7)\div 3=6$.
 A: $x=7$.
 :::
 
+::: example Two trains
+Q: Two towns are 300 kilometers apart. At the same moment, a train leaves each town toward the other one. One drives 70 kilometers in an hour, and the other one 80. After how many hours do they meet? How far has the first train gone?
+S: Give the unknown a name: they meet after $t$ hours.
+S: The first train has gone $70t$ kilometers and the second one $80t$. Together they have covered the whole way: $70t+80t=300$.
+S: $150t=300$, so $t=2$.
+S: The first train has gone $70\times 2=140$ kilometers. Check: $140+160=300$.
+A: After 2 hours. The first train has gone 140 kilometers.
+:::
+
 %% solve(3*(2*x+1)-(4*x+13),x) == [5]
 %% solve(5*x-3-(2*x+9),x) == [4]
 %% solve(3*x+5-20,x) == [5]
 %% solve((4+7+x)/3-6,x) == [7]
+
+## In machine learning
+
+::: note
+In this lesson you find the exact answer in a few steps. A model with millions of unknowns can't be solved like this. It starts with a guess and improves it, again and again. But the question is the same: which numbers make this fit?
+:::
 
 ## Practice
 
@@ -124,4 +143,24 @@ W: 5 :: You forgot the 2. First add 2 on both sides.
 From $x+7=12$ follows $x=19$. => Undo the plus with a minus: $x=12-7=5$.
 From $2x+6=10$ follows $x+6=5$. => Divide every term by 2: $x+3=5$.
 Stopping without a check. => Put the solution into the first equation. It takes ten seconds.
+:::
+
+## On your own
+
+::: own
+Q: A father is 36 years old and his daughter is 8. In how many years will he be exactly three times as old as she is?
+A: 6 := (36-24)/2
+S: In $x$ years he is $36+x$ and she is $8+x$. So $36+x=3(8+x)$.
+S: Open the bracket: $36+x=24+3x$.
+S: Take away $x$ and 24: $12=2x$, so $x=6$.
+S: Check: he is 42 and she is 14, and $3\times 14=42$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: One equation ends with "0 equals 5", and another one with "5 equals 5". What does each ending tell you about the solutions, and why?
+S: "0 equals 5" is never true. No value of $x$ can change that, so there is no solution.
+S: "5 equals 5" is always true. It does not depend on $x$, so every number is a solution.
+S: In both cases $x$ has disappeared, because both sides had the same amount of $x$.
 :::

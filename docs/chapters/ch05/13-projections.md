@@ -24,6 +24,14 @@ $$\text{proj}=\frac{\mathbf{v}\cdot\mathbf{u}}{\mathbf{u}\cdot\mathbf{u}}\,\math
 What is left, $\mathbf{v}-\text{proj}$, is orthogonal to $\mathbf{u}$.
 :::
 
+::: why where the formula comes from
+The shadow lies on the line, so it is $c\,\mathbf{u}$ for some number $c$. The way from the shadow to $\mathbf{v}$ must stand at a right angle to the line. If it did not, you could move along the line a little and come closer. So the dot product with $\mathbf{u}$ is 0:
+
+$$(\mathbf{v}-c\,\mathbf{u})\cdot\mathbf{u}=0$$
+
+Multiply out: $\mathbf{v}\cdot\mathbf{u}-c\,(\mathbf{u}\cdot\mathbf{u})=0$. So $c=\frac{\mathbf{v}\cdot\mathbf{u}}{\mathbf{u}\cdot\mathbf{u}}$, and this is the number in the rule.
+:::
+
 For $\mathbf{v}=(1,3)$ and $\mathbf{u}=(2,1)$: the dot products are 5 and 5. So the projection is $1\cdot(2,1)=(2,1)$. What is left is $(-1,2)$, with the length $\sqrt{5}$. That is the distance from the point to the line.
 
 ::: ask
@@ -48,9 +56,7 @@ Pull on the data
 Drag the points. The line follows. The errors always add up to zero, because the line may move up and down freely. Pull one point far away: what does it do to the line?
 :::
 
-::: note Where this leads
-One point far away pulls the whole line towards it, because its error is squared. This is a real danger with real data. Look at your data before you fit a model.
-:::
+## Worked examples
 
 ::: example The simplest model
 Q: The data are 4, 7, 7, 10. The model may only use one constant for all of them. What are the fitted values and the residuals?
@@ -67,10 +73,26 @@ S: $\sqrt{10.24+5.76}=\sqrt{16}=4$
 A: 4.
 :::
 
+::: example The shadow on a plane
+Q: Project $\mathbf{y}=(1,2,6)$ onto the plane that is spanned by $(1,1,0)$ and $(0,0,1)$. How far is $\mathbf{y}$ from this plane?
+S: The two vectors are orthogonal: $1\times 0+1\times 0+0\times 1=0$. So you may project onto each one alone, and add.
+S: Onto $(1,1,0)$: $\frac{1+2}{2}(1,1,0)=(1.5,1.5,0)$.
+S: Onto $(0,0,1)$: $\frac{6}{1}(0,0,1)=(0,0,6)$.
+S: The shadow is $(1.5,1.5,6)$. What is left is $(-0.5,0.5,0)$.
+S: Its length is $\sqrt{0.25+0.25}=\sqrt{0.5}\approx 0.71$.
+A: The projection is $(1.5,1.5,6)$, and the distance is about 0.71.
+:::
+
 %% V(1,3).dot(V(2,1))/5*V(2,1) == V(2,1)
 %% V(5,0)-V(5,0).dot(V(3,4))/25*V(3,4) == V(16/5,-12/5)
 %% (M([1,1],[1,2],[1,3],[1,4]).T*M([1,1],[1,2],[1,3],[1,4])).inv()*M([1,1],[1,2],[1,3],[1,4]).T*V(2,3,5,6) == V(1/2,7/5)
 %% V(2,1,2).dot(V(1,0,1))/2*V(1,0,1) == V(2,0,2)
+
+## In machine learning
+
+::: note
+One point far away pulls the whole line towards it, because its error is squared. This is a real danger with real data. Look at your data before you fit a model.
+:::
 
 ## Practice
 
@@ -115,4 +137,25 @@ S: The shortest way from a point to a flat space meets it at a right angle.
 ::: mistakes
 Dividing by the length of $\mathbf{u}$ instead of $\mathbf{u}\cdot\mathbf{u}$. => Use the squared length, unless $\mathbf{u}$ is a unit vector.
 The residuals are zero if the model is the best one. => They are as small as possible, together. They are all zero only if every point lies exactly on the line.
+:::
+
+## On your own
+
+::: own
+Q: A model without an intercept says $\hat{y}=bx$. The data are $\mathbf{x}=(1,2,2)$ and $\mathbf{y}=(2,3,5)$. Find $b$ with a projection. What is the sum of the residuals?
+A: b || 2 := (2+6+10)/(1+4+4)
+A: sum of the residuals || 0 := (2-2)+(3-4)+(5-4)
+S: The predictions $b\,\mathbf{x}$ are the points of a line through the origin. So project $\mathbf{y}$ onto $\mathbf{x}$.
+S: $b=\frac{2+6+10}{1+4+4}=\frac{18}{9}=2$.
+S: Fitted values: 2, 4, 4. Residuals: 0, $-1$ and 1. Their sum is 0 here, but this is luck. Without a column of ones it does not have to be 0.
+S: What must be 0 is the dot product with $\mathbf{x}$: $0-2+2=0$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain with a shadow what a least squares model does with the real values $\mathbf{y}$.
+S: All possible predictions of the model form a flat space, like the ground.
+S: The real values $\mathbf{y}$ usually lie outside of it, above the ground.
+S: The model takes the point of the ground that is closest to $\mathbf{y}$: its shadow. What is left stands at a right angle to the ground. These are the residuals.
 :::

@@ -40,7 +40,9 @@ This makes changes one after another easy. Multiply the numbers:
 
 $$1.2\times 0.8=0.96$$
 
+::: why why up 20% and down 20% is not zero
 So +20% and then −20% leaves 96% of the price, a loss of 4%. The second change takes 20% of a larger number, so it takes away more than the first one added.
+:::
 
 To go back from a new price to the old one, divide. A price after +20% is \$60. The old price was $60\div 1.2=50$ dollars.
 
@@ -61,9 +63,7 @@ A: [ ] It went up by 6 percentage points. :: 6% is the new value, not the change
 S: Plain difference: 2 percentage points. Percentage change: $2\div 4=0.5=50\%$.
 :::
 
-::: note Where this leads
-"The new model makes 50% fewer mistakes." Maybe the error went from 40% to 20%. Maybe it went from 0.2% to 0.1%. Both are −50%, but one is a very different story from the other. Always ask for the starting value.
-:::
+## Worked examples
 
 ::: example Original price
 Q: After 15% off, a bag costs \$51. What did it cost before?
@@ -78,6 +78,21 @@ Q: \$100 grows by 5% every year. How much is it after 3 years?
 S: Every year multiplies by 1.05.
 S: $100\times 1.05\times 1.05\times 1.05\approx 115.76$
 A: About \$115.76. That is a little more than +15%, because each year also grows what was added before.
+:::
+
+::: example The hidden second change
+Q: A price rises by 25%. Later it is back at the old value. By how many percent did it fall?
+S: Take an easy start, 100. After +25% it is $100\times 1.25=125$.
+S: To get back, it falls by 25. But now the old value is 125.
+S: $25\div 125=0.2=20\%$
+S: Check with the numbers for each change: $1.25\times 0.8=1$.
+A: It fell by 20%.
+:::
+
+## In machine learning
+
+::: note
+"The new model makes 50% fewer mistakes." Maybe the error went from 40% to 20%. Maybe it went from 0.2% to 0.1%. Both are −50%, but one is a very different story from the other. Always ask for the starting value.
 :::
 
 ## Practice
@@ -126,4 +141,22 @@ S: $-1\div 4=-0.25=-25\%$
 ::: mistakes
 From 40 to 50 the change is 20%, because you divide by 50. => Divide by the old value: $10\div 40=25\%$.
 +20% and then −20% brings you back to the start. => $1.2\times 0.8=0.96$. You lose 4%.
+:::
+
+## On your own
+
+::: own
+Q: A shop first raises all prices by 10%. Then it offers "20% off everything". What is the change from the first price to the last one, in percent? (Write a minus sign if it fell.)
+A: -12 := (1.1*0.8-1)*100 !u%
+S: The two changes multiply: $1.1\times 0.8=0.88$.
+S: 88% of the first price is left, so the change is −12%. It is not −10%.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Something falls by 50%, and then it rises by 50%. Your friend says: "Then it is back." Explain why this is wrong.
+S: The two percentages have a different "old value".
+S: Start with 100. After −50% you have 50. And +50% of 50 is only 25, so you end at 75.
+S: Or with the multipliers: $0.5\times 1.5=0.75$. To get back you need +100%.
 :::

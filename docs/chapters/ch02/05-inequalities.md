@@ -25,7 +25,9 @@ You may add and subtract the same on both sides, and you may multiply or divide 
 
 $$3x\le 12\quad\text{gives}\quad x\le 4$$
 
+::: why why the sign turns around
 Now the surprise. $2<5$ is true. Multiply both sides by $-1$: $-2$ and $-5$. Now $-2>-5$. The order turned around, because $-5$ lies further left.
+:::
 
 ::: rule Turn the sign around
 When you multiply or divide both sides by a negative number, turn the sign around.
@@ -50,9 +52,7 @@ $-2\le x<3$ says two things at once: $x$ is at least $-2$, and $x$ is less than 
 
 You can also describe an interval by its middle. "At most 4 away from 10" is $|x-10|\le 4$, and that is the same as $6\le x\le 14$.
 
-::: note Where this leads
-Every probability $p$ satisfies $0\le p\le 1$. And when a program decides "this email is spam", it often checks an inequality such as $p>0.5$. Moving that limit changes which mistakes it makes.
-:::
+## Worked examples
 
 ::: example The phone plan
 Q: $24+0.05t\le 30$. How many messages $t$ can you send?
@@ -68,10 +68,25 @@ S: Divide by 2: $-1\le x\le 3$.
 A: $-1\le x\le 3$, or $[-1,3]$.
 :::
 
+::: example When is it worth it?
+Q: A swimming pool costs 6 dollars for each visit. With a card for 45 dollars, a visit costs only 3.50 dollars. From how many visits on is the card cheaper?
+S: Without the card, $n$ visits cost $6n$. With the card: $45+3.5n$.
+S: The card is cheaper if $45+3.5n<6n$.
+S: Take away $3.5n$ on both sides: $45<2.5n$. Divide by 2.5: $18<n$.
+S: At 18 visits both cost the same: $6\times 18=108$ and $45+3.5\times 18=108$.
+A: From 19 visits on.
+:::
+
 %% solveset(24+x/20<=30,x,S.Reals) == Interval(-oo,120)
 %% solveset(-4*x>12,x,S.Reals) == Interval.open(-oo,-3)
 %% solveset(And(-3<=2*x-1,2*x-1<=5).args[0],x,S.Reals).intersect(solveset(And(-3<=2*x-1,2*x-1<=5).args[1],x,S.Reals)) == Interval(-1,3)
 %% solveset(-2*x+1<7,x,S.Reals) == Interval.open(-3,oo)
+
+## In machine learning
+
+::: note
+Every probability $p$ satisfies $0\le p\le 1$. And when a program decides "this email is spam", it often checks an inequality such as $p>0.5$. Moving that limit changes which mistakes it makes.
+:::
 
 ## Practice
 
@@ -116,4 +131,24 @@ S: At most 20 below 70 is 50, and at most 20 above is 90.
 ::: mistakes
 From $-2x<6$ follows $x<-3$. => Divide by $-2$ and turn the sign around: $x>-3$.
 "At least 3" is $x\le 3$. => At least means 3 or more: $x\ge 3$.
+:::
+
+## On your own
+
+::: own
+Q: A number is multiplied by $-2$, and then 7 is added. The result must be at least 1 and less than 13. Which numbers are possible? Type the two ends, the smaller one first.
+A: -3, 3 := (13-7)/(-2),(1-7)/(-2) !list
+S: Write it down: $1\le -2x+7<13$.
+S: Take 7 away from all three parts: $-6\le -2x<6$.
+S: Divide by $-2$ and turn both signs around: $3\ge x>-3$.
+S: From small to large: $-3<x\le 3$. The end 3 belongs to it, and $-3$ does not.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why must you turn the sign around when you multiply both sides by $-1$? Explain it with a number line.
+S: Multiplying by $-1$ moves every number to its mirror image on the other side of 0.
+S: What was further right is now further left. So the order is turned around.
+S: An example: $2<5$, but $-2>-5$.
 :::

@@ -16,7 +16,7 @@
 .md-typeset h2{font-weight:800;font-size:1.22rem;line-height:1.25;margin:2.6rem 0 .6rem}
 .md-typeset h3{font-weight:700;font-size:1rem;margin:1.2rem 0 .4rem}
 .where{margin:0 0 .3rem!important;font-size:.74rem}.where a{color:var(--soft)}
-.need{font-size:.74rem;color:var(--soft);margin-top:-.2rem!important}
+.md-typeset .need{font-size:.78rem;margin:0 0 1.4rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.6rem 0}.md-typeset .need ul{list-style:none;margin:0}.md-typeset .need li{margin:.25rem 0 0;color:var(--soft);line-height:1.4}.need a{font-weight:700}.md-typeset .need p{margin:0}
 .lead{font-size:1rem;line-height:1.5}
 .small{font-size:.74rem;color:var(--soft)}
 .md-typeset table:not([class]){font-size:.8rem;border:0;box-shadow:none;border-collapse:collapse}
@@ -98,3 +98,8 @@
 .page.mid{margin-inline:auto}
 .md-typeset ul.simlist{list-style:none;margin:.4rem 0 0;padding:0}.md-typeset .simlist li{margin:0;border-top:1px solid var(--rule);padding:.45rem 0}.simlist a{font-weight:700}.simlist span{color:var(--soft);font-size:.78rem;margin-left:.4rem}
 #graph .info{position:sticky;top:5.2rem;z-index:2;border-bottom:2px solid var(--ok)}@media(max-width:76em){#graph .info{top:3rem}}
+.md-typeset .why{border-left:.28rem solid var(--rule);padding:.15rem 0 .15rem 1rem;margin:1.4rem 0}.md-typeset .why h4{margin:0 0 .3rem;font-size:.92rem}.why>:last-child{margin-bottom:0}
+.md-typeset .own{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:1rem 0 1.6rem;padding:.6rem 0}.own>p{color:var(--soft);font-size:.8rem;margin:.2rem 0}.own .ex{border:0;padding:.4rem 0 0}
+.tell{border-bottom:1px solid var(--rule);padding-bottom:1rem;margin:1rem 0 1.6rem}.tell textarea{font:inherit;box-sizing:border-box;width:100%;padding:.5rem .7rem;border:1.5px solid var(--soft);border-radius:.2rem;background:var(--md-default-bg-color);color:var(--ink);resize:vertical}.tell textarea:focus-visible{outline:3px solid #2f7de1;outline-offset:1px}
+.pts label{display:flex;gap:.6rem;padding:.35rem 0;align-items:baseline;cursor:pointer}.pts input{accent-color:var(--ok);transform:translateY(.1em)}.md-typeset .pts p{margin:.5rem 0 .2rem}
+.tell .res.no{color:var(--ink)}.md-typeset .need ul li{margin-left:0}

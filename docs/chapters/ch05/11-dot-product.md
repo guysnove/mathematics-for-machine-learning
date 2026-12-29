@@ -35,6 +35,14 @@ $$\cos\theta=\frac{\mathbf{x}\cdot\mathbf{y}}{\|\mathbf{x}\|\,\|\mathbf{y}\|}$$
 Positive: less than 90°. Zero: exactly 90°. Negative: more than 90°.
 :::
 
+::: why where the angle comes from
+In the plane, let $\mathbf{x}$ have the length $r$ and the turn $\alpha$, and let $\mathbf{y}$ have the length $s$ and the turn $\beta$. From [[4.6]] you know the components: $\mathbf{x}=(r\cos\alpha,\ r\sin\alpha)$ and $\mathbf{y}=(s\cos\beta,\ s\sin\beta)$. So
+
+$$\mathbf{x}\cdot\mathbf{y}=rs\,(\cos\alpha\cos\beta+\sin\alpha\sin\beta)$$
+
+Now turn the whole picture so that $\mathbf{x}$ lies on the axis to the right. Turning changes no length and no angle, and also not the dot product, as you will see in the next lesson. Then $\mathbf{x}=(r,0)$ and $\mathbf{y}=(s\cos\theta,\ s\sin\theta)$, where $\theta$ is the angle between them. The dot product is $rs\cos\theta$. Divide by the lengths $r$ and $s$, and you have the rule.
+:::
+
 For two vectors that are not zero: if the dot product is 0, they are **orthogonal**: they stand at a right angle.
 
 The cosine alone, without the lengths, is the **cosine similarity**. It lies between $-1$ and 1. (The zero vector has no direction, so it has no cosine similarity.) It asks only for the direction. If a long text uses the same words in the same proportions as a short one, both vectors point in the same direction. $(1,2)$ and $(2,4)$ have the similarity 1. For $(1,2)$ and $(2,3)$ it is a little smaller, about 0.99.
@@ -54,9 +62,7 @@ Many formulas are dot products. A bill: amounts · prices. An expected value: va
 
 Take two columns of data. In each one, the values must not all be the same. Subtract the mean from each column. Now take the cosine of the angle between them. This is the **correlation** $r$. It is 1 if the points lie exactly on a rising line, $-1$ on a falling line, and near 0 if there is no linear trend.
 
-::: note Where this leads
-This is how search by meaning works: turn the question into a vector, turn every document into a vector, and show the documents with the largest cosine similarity. And inside a language model, the "attention" mechanism decides with dot products which words should look at each other.
-:::
+## Worked examples
 
 ::: example How similar are two texts?
 Q: Three words are counted. Text A has $(1,2,0)$ and text B has $(2,1,2)$. Find the cosine similarity.
@@ -74,10 +80,25 @@ S: $r=\frac{1}{\sqrt{2}\times\sqrt{2}}=\frac{1}{2}$
 A: $r=0.5$.
 :::
 
+::: example The third side of a triangle
+Q: Two vectors have the lengths 5 and 8, and the angle between them is 60°. How long is their difference $\mathbf{x}-\mathbf{y}$?
+S: The squared length is a dot product: $(\mathbf{x}-\mathbf{y})\cdot(\mathbf{x}-\mathbf{y})$.
+S: Multiply out as with brackets: $\|\mathbf{x}\|^2-2\,\mathbf{x}\cdot\mathbf{y}+\|\mathbf{y}\|^2$.
+S: The dot product: $\mathbf{x}\cdot\mathbf{y}=5\times 8\times 0.5=20$, because the cosine of 60° is 0.5.
+S: $25-2\times 20+64=49$
+A: 7.
+:::
+
 %% V(2,3).dot(V(4,-1)) == 5
 %% V(1,2,0).dot(V(2,1,2))/(norm(V(1,2,0))*norm(V(2,1,2))) ~ 0.60
 %% V(-1,0,1).dot(V(-1,1,0))/(norm(V(-1,0,1))*norm(V(-1,1,0))) == 1/2
 %% V(-3,-1,1,3).dot(V(-1,-3,3,1))/20 == 3/5
+
+## In machine learning
+
+::: note
+This is how search by meaning works: turn the question into a vector, turn every document into a vector, and show the documents with the largest cosine similarity. And inside a language model, the "attention" mechanism decides with dot products which words should look at each other.
+:::
 
 ## Practice
 
@@ -121,4 +142,25 @@ S: The points lie exactly on a falling line.
 ::: mistakes
 The dot product is a vector. => It is one single number.
 A correlation of 0 means that there is no connection at all. => There is no **linear** trend. The points may still lie on a curve.
+:::
+
+## On your own
+
+::: own
+Q: Three documents are the vectors $A=(3,0,4)$, $B=(1,2,2)$ and $C=(0,5,0)$. Which one is most similar to the question $(1,1,2)$? Give its cosine similarity with two digits after the point.
+A: 0.95 := (1+2+4)/(3*sqrt(6)) !~0.0051
+S: The question has the length $\sqrt{1+1+4}=\sqrt{6}\approx 2.449$.
+S: $A$: $\frac{3+0+8}{5\sqrt{6}}\approx 0.90$.
+S: $B$: $\frac{1+2+4}{3\sqrt{6}}\approx 0.95$.
+S: $C$: $\frac{5}{5\sqrt{6}}\approx 0.41$.
+S: Document $B$ is the most similar one, although the dot product of $A$ is larger (11 against 7). $A$ is only longer.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Two people rate films. Explain what it means if the dot product of their ratings is large and positive, near 0, or negative.
+S: Large and positive: they often like and dislike the same films. The vectors point in similar directions.
+S: Near 0: there is no common pattern. Agreement and disagreement cancel.
+S: Negative: what one person likes, the other one often dislikes. The angle is more than 90°.
 :::

@@ -95,7 +95,7 @@ SECRET = r"[\w.+-]+@[\w-]+\.\w+|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4
 OPP = {"\\ne", "\\neq"}
 def prose(t):
     """The words a reader sees, without formulas, marks and links."""
-    t = re.sub(r"^%% .*$", "", re.sub(r"^---\n.*?\n---\n", "", t, flags=re.S), flags=re.M); t = t.replace(r"\$", "")
+    t = re.sub(r"^%% .*$", "", re.sub(r"^---\n.*?\n---\n", "", t, flags=re.S), flags=re.M); t = t.replace(r"\$", ""); t = re.sub(r"^::: why ", "", t, flags=re.M)
     t = re.sub(r"\$\$.+?\$\$|\$[^$\n]+?\$", "¤", t, flags=re.S); t = re.sub(r"^::: ?(sim|fig) \S+ ?(\{.*\})?", "", t, flags=re.M)
     t = re.sub(r"^:::.*?( |$)", " ", t, flags=re.M); t = re.sub(r"^A: (?!\[).*$", " ", t, flags=re.M); t = re.sub(r"^W: .*? :: ", "", t, flags=re.M)
     t = re.sub(r"^[QAHSP]: (\[[x ]\])?", "", t, flags=re.M); t = re.sub(r"\]\([^)]*\)", "] ", t); t = re.sub(r"\[\[[\d.]+\]\]", "¤", t)
@@ -155,6 +155,23 @@ for p in src:
         if int(m[1]) in (2, 4, 5, 6) and not exam and len(re.findall(r"^%% ", t, re.M)) < 3: bad(n, "needs at least 3 second calculations (%%)")
         for k, low in ({"exam": 1} if exam else {"sim": 1, "example": 2, "practice": 1, "mistakes": 1, "rule": 1}).items():
             if have(k) < low: bad(n, f"needs at least {low} x {k}")
+        # The ten steps of a lesson, always in the same order (a review has no new ideas, so it needs only the last ones)
+        if not exam:
+            review = "review" in n; body = t.split("\n---\n", 1)[1]
+            if not review and len(re.split(r"^(?:## |::: )", body, flags=re.M)[0].split()) < 12: bad(n, "step 1: no motivation before the first heading")
+            if not review and not meta.get("needs") and key != "1.1": bad(n, "step 2: does not say what comes before it")
+            order = [("4: experiment", r"^::: sim "), ("5: definition or rule", r"^::: rule "), ("7: worked examples", r"^## Worked examples$"), ("8: machine learning", r"^## In machine learning$"), ("9: practice", r"^## (Mixed p|P)ractice$"), ("9: on your own", r"^## On your own\n\n::: own$"), ("10: explain it yourself", r"^## Explain it yourself\n\n::: tell$")]
+            if not review: order.append(("6: derivation", r"^::: why \S"))
+            else: order = [o for o in order if o[0][0] != "8"]
+            pos = [(o, [x.start() for x in re.finditer(r, body, re.M)]) for o, r in order]
+            for o, x in pos:
+                if not x: bad(n, f"step {o} is missing")
+            late = [x[0] for o, x in pos if o[0] in "789" or o.startswith("10") if x]
+            if late != sorted(late): bad(n, "the steps are not in the usual order")
+            if late and any(x and x[0] > late[0] for o, x in pos if o[0] in "456"): bad(n, "an experiment, rule or reason comes only after the examples")
+            if have("example") < 3: bad(n, "step 7: needs an easy, a medium and a challenging example")
+            for b in re.findall(r"^::: tell\n(.*?)^:::", body, re.S | re.M):
+                if len(re.findall(r"^S: ", b, re.M)) < 2: bad(n, "step 10: needs at least two points to compare with")
         for w_ in (meta.get("terms") or {}):
             if not re.search(rf"\*\*{re.escape(w_)}", t, re.I): bad(n, f"the word “{w_}” is not explained in bold in the text")
 for c in chapters:
@@ -219,7 +236,7 @@ for e in ex:
             good = len(a) == len(b) and all(abs(sp.N(x - y, 20)) <= (float(tol) if tol else 1e-15) if not (x - y).free_symbols else sp.simplify(x - y) == 0 for x, y in zip(a, b))
         except Exception as q: good = False; print(i, q)
         if not good: bad(i, f"answer {p['answer']} is not equal to {p['check']}")
-    if pa and not e["hint"] and not i.startswith("exam") and not re.search(r"-25-", i) and not any("P" == x for x in e): 
+    if pa and not e["hint"] and not e["own"] and not i.startswith("exam") and not re.search(r"-25-", i) and not any("P" == x for x in e): 
         l = next((x for x in lessons if re.search(rf"ch0?{i.split('-')[0]}/0?{int(i.split('-')[1])}-", x)), "") if i[0] != "p" else ""
         if l and "exam: true" not in read(l): bad(i, "no hint")
     for w in e["wrong"]:

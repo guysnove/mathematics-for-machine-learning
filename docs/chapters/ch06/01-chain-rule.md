@@ -28,6 +28,14 @@ $$\frac{dz}{dt}=\frac{\partial z}{\partial x}\cdot\frac{dx}{dt}+\frac{\partial z
 Multiply along each route. Add the routes.
 :::
 
+::: why why the routes are added
+Let a short time $\Delta t$ pass. Then $x$ changes by about $\frac{dx}{dt}\,\Delta t$, and $y$ changes by about $\frac{dy}{dt}\,\Delta t$. You know from [[4.8]] that for a small step each part adds its own rise:
+
+$$\Delta z\approx\frac{\partial z}{\partial x}\cdot\frac{dx}{dt}\,\Delta t+\frac{\partial z}{\partial y}\cdot\frac{dy}{dt}\,\Delta t$$
+
+Divide by $\Delta t$ and let it shrink. What is left is the rule. Both changes happen at the same time, and each one moves $z$. So you must add them.
+:::
+
 This is the **multivariable chain rule**. With vectors it is a dot product: the gradient of $z$ times the velocity $(\frac{dx}{dt},\frac{dy}{dt})$. A velocity says how fast you move, and also in which direction.
 
 Take $z=x^2y$ with $x=t$ and $y=t^2$. Then
@@ -65,9 +73,7 @@ $$\sigma'(z)=\frac{e^{-z}}{(1+e^{-z})^2}=\frac{1}{1+e^{-z}}\cdot\frac{e^{-z}}{1+
 
 The first factor is $\sigma(z)$. The second one is $1-\sigma(z)$, because both fractions together make $\frac{1+e^{-z}}{1+e^{-z}}=1$.
 
-::: note Where this leads
-In a network, one weight can reach the loss over thousands of routes. The rule stays the same: multiply along each route, add all routes. The next step is to organize this work in a clever way. This is backpropagation, in [[6.3]].
-:::
+## Worked examples
 
 ::: example Two inputs
 Q: Let $z=x^2+y^2$ with $x=s+t$ and $y=s-t$. Find $\frac{\partial z}{\partial s}$.
@@ -84,12 +90,27 @@ S: $2\times(-0.5)\times 0.25\times 1=-0.25$
 A: $-0.25$. Make $w$ larger to reduce the loss.
 :::
 
+::: example A long balloon
+Q: A long balloon has the shape of a cylinder, with the radius 5 centimeters and the height 10 centimeters. You blow air into it. The radius grows by 1 centimeter a second, and the height falls by 2 centimeters a second. How fast does the volume $V=\pi r^2h$ change at this moment?
+S: Two routes lead from the time to the volume: over $r$ and over $h$.
+S: $\frac{\partial V}{\partial r}=2\pi rh=100\pi$ and $\frac{\partial V}{\partial h}=\pi r^2=25\pi$.
+S: Multiply along each route: $100\pi\times 1=100\pi$ and $25\pi\times(-2)=-50\pi$.
+S: Add: $100\pi-50\pi=50\pi\approx 157.1$.
+A: The volume grows by about 157 cubic centimeters a second, although the balloon gets shorter.
+:::
+
 %% simplify(1/(1+exp(-z))+exp(-z)/(1+exp(-z))) == 1
 %% diff(t**2*t**2,t) == 4*t**3
 %% diff((w*3-2)**2,w).subs(w,1) == 6
 %% simplify(diff(1/(1+exp(-z)),z)-(1/(1+exp(-z)))*(1-1/(1+exp(-z)))) == 0
 %% diff((1/(1+exp(-w))-1)**2,w).subs(w,0) == -1/4
 %% expand(diff((a+t)**2+(a-t)**2,a)) == 4*a
+
+## In machine learning
+
+::: note
+In a network, one weight can reach the loss over thousands of routes. The rule stays the same: multiply along each route, add all routes. The next step is to organize this work in a clever way. This is backpropagation, in [[6.3]].
+:::
 
 ## Practice
 
@@ -133,4 +154,23 @@ S: A small change of $t$ moves $x$ and $y$ at the same time. Each of them moves 
 ::: mistakes
 Using only one route. => Look for every way from the input to the output.
 Multiplying the routes. => Multiply along a route, add between routes.
+:::
+
+## On your own
+
+::: own
+Q: At your place the temperature has the gradient $(3,4)$. You walk with the velocity $(v,3)$. For which $v$ does the temperature not change at this moment?
+A: -4 := -4*3/3
+S: Two routes: the change is $3v+4\times 3$.
+S: It must be 0: $3v+12=0$, so $v=-4$.
+S: The velocity $(-4,3)$ stands at a right angle to the gradient $(3,4)$. You walk along a contour line.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: More hours in a bakery bring more money, and they also cost more wages. Explain the multivariable chain rule with this example.
+S: The hours reach the profit over two routes: over the sales and over the wages.
+S: Along each route you multiply: how fast the middle part changes, times how strongly it moves the profit.
+S: At the end you add the routes, with their signs. The wages count as negative.
 :::

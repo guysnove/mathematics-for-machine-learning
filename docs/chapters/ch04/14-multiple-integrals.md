@@ -30,6 +30,12 @@ $$\int_0^2\left(x+\frac{1}{2}\right)dx=2+1=3$$
 Integrate for the inner variable while the other one stands still. Then integrate the result for the outer variable. Over a rectangle, both orders give the same answer (for all functions in this book).
 :::
 
+::: why why the order does not matter
+Think of the columns that stand on the squares of the ground. You want the volume of all columns together. You can first add the columns of each row, and then add the rows. Or you first add the columns of each line from front to back, and then add these. It is the same set of columns, only in another order. A sum does not change when you change the order.
+
+The inner integral adds up one row. That gives the area of one thin slice. The outer integral adds up the slices.
+:::
+
 ::: ask
 Q: Work out $\displaystyle\int_0^2\int_0^3 x^2y\,dx\,dy$. The inner integral is for $x$, from 0 to 3.
 A: 18 := integrate(x^2*y,(x,0,3),(y,0,2))
@@ -57,9 +63,7 @@ $$1-\frac{40\times 40}{60\times 60}=1-\frac{4}{9}=\frac{5}{9}$$
 
 For a chance of exactly 50%, the two white corners must fill half of the square. This happens for a waiting time of $60\times(1-\frac{1}{\sqrt{2}})\approx 17.6$ minutes.
 
-::: note Where this leads
-A picture with a million dots has a joint density in a million dimensions. Nobody can work out such an integral directly. Finding good shortcuts is a large part of modern machine learning.
-:::
+## Worked examples
 
 ::: example Find the missing constant
 Q: For which $c$ is $f(x,y)=c\,x\,y$ a density on the square from 0 to 1?
@@ -75,10 +79,25 @@ S: $\int_0^2\frac{x^2}{2}\,dx=\frac{8}{6}=\frac{4}{3}$
 A: $\frac{4}{3}$.
 :::
 
+::: example Which one comes first?
+Q: Two buses arrive independently. $X$ is spread evenly over 0 to 10 minutes, and $Y$ over 0 to 20 minutes. What is the probability that bus $X$ comes before bus $Y$?
+S: The point $(X,Y)$ is spread evenly over a rectangle with the area $10\times 20=200$. So a probability is a share of this area.
+S: "X comes before Y" means $x<y$. This is everything above the line $y=x$.
+S: Below the line is a triangle with two sides of length 10. Its area is $10\times 10\div 2=50$.
+S: Above the line: $200-50=150$. So the probability is $\frac{150}{200}=\frac{3}{4}$.
+A: $\frac{3}{4}$.
+:::
+
 %% integrate(x+y,(y,0,1),(x,0,2)) == 3
 %% integrate(y,(y,0,x),(x,0,2)) == 4/3
 %% integrate(x*y,(x,0,1),(y,0,1)) == 1/4
 %% 1-(40/60)**2 == 5/9
+
+## In machine learning
+
+::: note
+A picture with a million dots has a joint density in a million dimensions. Nobody can work out such an integral directly. Finding good shortcuts is a large part of modern machine learning.
+:::
 
 ## Practice
 
@@ -119,4 +138,24 @@ S: $1-\frac{30\times 30}{60\times 60}=1-\frac{1}{4}=\frac{3}{4}$
 ::: mistakes
 Changing $x$ and $y$ at the same time in the inner integral. => One of them stands still.
 Putting $x$ into the outer ends. => The outer ends must be numbers. Only the inner ends may depend on the other variable.
+:::
+
+## On your own
+
+::: own
+Q: The joint density is $f(x,y)=c$, the same everywhere on the triangle with $0\le y\le x\le 2$. Outside of it, the density is 0. Find $c$. Then find the marginal density of $X$ at $x=1$.
+A: c || 1/2 := 1/2
+A: at x = 1 || 1/2 := 1/2*1
+S: The triangle has the area $2\times 2\div 2=2$. The volume must be 1, so $c=\frac{1}{2}$.
+S: Integrate $y$ away: for a fixed $x$, $y$ goes from 0 to $x$. So $\int_0^x\frac{1}{2}\,dy=\frac{x}{2}$.
+S: At $x=1$ this is $\frac{1}{2}$. Check: $\int_0^2\frac{x}{2}\,dx=1$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: What does it mean to "integrate $y$ away"? Explain it with a joint density of height and weight.
+S: The joint density says how common each pair of height and weight is.
+S: If you only want to know about the height, you add up all possible weights for this height.
+S: What is left depends only on the height. This is the marginal density.
 :::

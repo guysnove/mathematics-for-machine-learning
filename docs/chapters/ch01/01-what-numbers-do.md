@@ -12,7 +12,9 @@ Imagine you own a small fruit shop. How many apples are left on the shelf? How m
 
 Count the apples on a shelf: one, two, three, and so on, up to seven. The apples are real things. You can eat them. The mark 7 is not an apple. It is a record of how many there are.
 
+::: why the same number
 Seven apples, seven cars and seven students look very different. But you can put them in pairs, one apple with one car, and nothing is left over. That shared amount is what the **number** 7 means. A number tells you how many. It does not tell you what.
+:::
 
 ::: sim shop
 Sell some apples
@@ -56,9 +58,7 @@ This is **data**: numbers that somebody recorded. Now you can answer questions. 
 
 Data also helps you decide. If you sell about 5 apples a day, and new apples come every 7 days, you need about $5\times 7=35$ apples each time. Without numbers, your order is a guess. With numbers, it is a plan.
 
-::: note Where this leads
-A machine learning model learns from data. It never sees your apples or your customers. It only sees the numbers you recorded. So the first skill is simple and important: know what each number stands for.
-:::
+## Worked examples
 
 ::: example Dry days
 Q: June has 30 days. A calendar shows 9 rainy days. How many days were dry?
@@ -75,6 +75,21 @@ Q: An account starts with \$250. On Tuesday \$80 comes in. On Thursday a bill of
 S: After Tuesday: $250+80=330$.
 S: After Thursday: $330-45=285$.
 A: \$285.
+:::
+
+::: example Which number is missing?
+Q: On Monday morning a shop has 40 apples. On Monday it sells 12. On Tuesday a box with 25 new apples comes in, and some apples are sold. On Tuesday evening 38 apples are left. How many were sold on Tuesday?
+S: Monday evening: $40-12=28$.
+S: With the new box: $28+25=53$. So many could be sold on Tuesday.
+S: 38 are left, so $53-38=15$ were sold.
+S: Check with the whole story: $40-12+25-15=38$.
+A: 15 apples.
+:::
+
+## In machine learning
+
+::: note
+A machine learning model learns from data. It never sees your apples or your customers. It only sees the numbers you recorded. So the first skill is simple and important: know what each number stands for.
 :::
 
 ## Practice
@@ -120,4 +135,22 @@ S: You can hold and eat apples. The mark 7 only records how many there are. The 
 ::: mistakes
 Thinking that every number counts something. => Some numbers are only names. The number 23 on a football shirt does not count anything.
 Giving a number alone, such as "285". => Say what it stands for: "285 dollars".
+:::
+
+## On your own
+
+::: own
+Q: A bus starts empty. At the first stop 14 people get on. At the second stop 6 get off and 9 get on. At the third stop some people get off, nobody gets on, and 11 people are on the bus. How many got off at the third stop?
+A: 6 := 14-6+9-11
+S: After the second stop: $14-6+9=17$ people.
+S: At the end there are 11, so $17-11=6$ people got off.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Your friend says: "The number of customers and the temperature are both just numbers. There is no difference." What do you answer?
+S: Customers are counted. Only whole numbers make sense.
+S: A temperature is measured. Any value between two numbers is possible.
+S: An example, such as: a day can have 72.5 degrees, but a shop can't have 3 and a half customers.
 :::

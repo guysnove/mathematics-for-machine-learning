@@ -49,15 +49,21 @@ The theorem of Pythagoras says: in a triangle with a right angle, square the two
 $$\|\mathbf{v}\|=\sqrt{v_1^2+v_2^2+\dots+v_n^2}$$
 :::
 
+::: why why this is the length, also in space
+In the plane it is the theorem of Pythagoras. For three components, use it two times. Take $(2,3,6)$. On the floor you go 2 and 3, so you are $\sqrt{2^2+3^2}=\sqrt{13}$ away. Then you go 6 up. This is again at a right angle to the floor:
+
+$$\sqrt{(\sqrt{13})^2+6^2}=\sqrt{4+9+36}=7$$
+
+Each new component stands at a right angle to all the others, so it adds its square. For more than three components, we use the same formula to say what "length" means.
+:::
+
 A **unit vector** has the length 1. To get one, divide a vector by its own length: $(3,4)$ becomes $\left(\frac{3}{5},\frac{4}{5}\right)$. The direction stays. (The zero vector has no direction, so it can't become a unit vector.)
 
 ## Data are vectors
 
 The quiz points 2, 4, 9 are the vector $(2,4,9)$. Subtract the mean, 5: $(-3,-1,4)$. This is the centered vector. Its squared length is $9+1+16=26$. Divide it by 3, and you have the variance. So the standard deviation is a kind of length. Spread is distance.
 
-::: note Where this leads
-A language model turns every word, or piece of a word, into a vector with hundreds or thousands of components. Words with a similar meaning get similar vectors. "Cat" lies near "kitten" and far from "tax".
-:::
+## Worked examples
 
 ::: example A unit vector
 Q: Find the unit vector in the direction of $(5,12)$.
@@ -73,10 +79,25 @@ S: $\sqrt{49}=7$
 A: 7.
 :::
 
+::: example Which mix do you need?
+Q: Write $(7,1)$ as a linear combination of $(2,1)$ and $(1,-1)$.
+S: You look for two numbers with $a(2,1)+b(1,-1)=(7,1)$.
+S: Component by component: $2a+b=7$ and $a-b=1$.
+S: Add the equations: $3a=8$, so $a=\frac{8}{3}$. Then $b=\frac{8}{3}-1=\frac{5}{3}$.
+S: Check: $2\times\frac{8}{3}+\frac{5}{3}=\frac{21}{3}=7$ and $\frac{8}{3}-\frac{5}{3}=1$.
+A: $(7,1)=\frac{8}{3}(2,1)+\frac{5}{3}(1,-1)$.
+:::
+
 %% 3*V(1,-2)+2*V(4,1) == V(11,-4)
 %% norm(V(2,-3,6)) == 7
 %% norm(V(5,12)) == 13
 %% (-3)**2+(-1)**2+4**2 == 26
+
+## In machine learning
+
+::: note
+A language model turns every word, or piece of a word, into a vector with hundreds or thousands of components. Words with a similar meaning get similar vectors. "Cat" lies near "kitten" and far from "tax".
+:::
 
 ## Practice
 
@@ -119,4 +140,24 @@ S: $(-3,-1,1,3)$, and $9+1+1+9=20$.
 ::: mistakes
 The length of $(3,4)$ is $3+4$. => It is $\sqrt{3^2+4^2}=5$. You walk straight, not around the corner.
 Adding $(1,2)$ and $(1,2,3)$. => You can add only vectors of the same size.
+:::
+
+## On your own
+
+::: own
+Q: A boat drives with 8 kilometers an hour straight across a river. The water pushes it sideways with 6 kilometers an hour. How fast does the boat really move? The river is 2 kilometers wide. How many kilometers sideways does the boat arrive?
+A: speed || 10 := sqrt(8^2+6^2)
+A: sideways || 1.5 := 2/8*6
+S: The two movements are vectors, $(0,8)$ and $(6,0)$. Their sum is $(6,8)$.
+S: Its length is $\sqrt{36+64}=10$ kilometers an hour.
+S: Only the 8 brings the boat across: $2\div 8=0.25$ hours. In this time the water pushes it $6\times 0.25=1.5$ kilometers.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain why "Spread is distance": how does the length of the centered vector fit together with the standard deviation?
+S: The centered vector holds the distance of every value from the mean.
+S: Its squared length is the sum of the squared distances. Divided by the number of values, this is the variance.
+S: So the more the values are spread out, the longer this vector is.
 :::

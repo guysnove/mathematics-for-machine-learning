@@ -54,9 +54,11 @@ From 3 to 12 is times 4. So the missing number is $2\times 4=8$.
 
 If the step is not a whole number, multiply across. When two fractions are equal, the top of each one times the bottom of the other gives the same product. In $\frac{5}{8}=\frac{?}{20}$, the missing number times 8 must be $5\times 20=100$. So it is $100\div 8=12.5$.
 
-::: note Where this leads
-In a data set of emails, the ratio of normal mail to spam may be $99:1$. A lazy model that always says "normal" is right for 99 of 100 emails, and it is useless. Whoever works with data checks this ratio first.
+::: why why you may multiply across
+Take two equal fractions, $\frac{3}{4}$ and $\frac{15}{20}$. Give both the bottom number $4\times 20=80$. The first top becomes $3\times 20$, and the second top becomes $15\times 4$. The fractions are equal and the bottoms are equal, so the tops must be equal as well: $3\times 20=15\times 4$. That is 60 on both sides.
 :::
+
+## Worked examples
 
 ::: example Better price
 Q: 500 grams of coffee cost \$3.00. 750 grams cost \$4.20. Which pack is cheaper for the same amount?
@@ -70,6 +72,21 @@ Q: You ask 200 people, and 30 of them ride a bicycle to work. The town has 10,00
 S: From 200 to 10,000 is times 50.
 S: $30\times 50=1{,}500$
 A: About 1,500 people, if your 200 people are typical for the town.
+:::
+
+::: example Three friends share
+Q: Three friends share a prize in the ratio $2:3:5$. The one with the largest share gets \$90 more than the one with the smallest share. How large is the prize?
+S: The largest share has 5 parts and the smallest has 2 parts. The difference is 3 parts.
+S: 3 parts are \$90, so one part is $90\div 3=30$ dollars.
+S: All together there are $2+3+5=10$ parts: $10\times 30=300$.
+S: Check: 60, 90 and 150 dollars. $150-60=90$.
+A: \$300.
+:::
+
+## In machine learning
+
+::: note
+In a data set of emails, the ratio of normal mail to spam may be $99:1$. A lazy model that always says "normal" is right for 99 of 100 emails, and it is useless. Whoever works with data checks this ratio first.
 :::
 
 ## Practice
@@ -114,4 +131,23 @@ S: $\frac{6}{150}=\frac{1}{25}$, and $5{,}000\div 25=200$.
 ::: mistakes
 With $2:3$, the first part is $\frac{2}{3}$ of everything. => There are 5 parts, so it is $\frac{2}{5}$ of everything.
 Comparing 50 centimeters with 2 meters as $50:2$. => Use one unit: $50:200=1:4$.
+:::
+
+## On your own
+
+::: own
+Q: A mixture has water and juice in the ratio $3:1$, and it is 2 liters all together. How many liters of juice must you add, so that the ratio becomes $1:1$?
+A: 1 := 3/2-1/2
+S: There are 4 parts in 2 liters, so one part is 0.5 liters. Water: 1.5 liters. Juice: 0.5 liters.
+S: For $1:1$ there must be as much juice as water, 1.5 liters. So add $1.5-0.5=1$ liter.
+S: Note that the water does not change. Only the juice does.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: In a class the ratio of girls to boys is $3:4$. A friend says: "So $\frac{3}{4}$ of the class are girls." What is wrong?
+S: The ratio compares girls with boys, not girls with the whole class.
+S: There are $3+4=7$ parts in the class.
+S: So $\frac{3}{7}$ of the class are girls. $\frac{3}{4}$ is the number of girls compared with the number of boys.
 :::

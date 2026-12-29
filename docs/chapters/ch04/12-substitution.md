@@ -9,7 +9,9 @@ Some integrals look terrible, such as $\int 2x(x^2+1)^5\,dx$. You could multiply
 
 ## The chain rule, backwards
 
+::: why undo the chain rule
 The chain rule says: the derivative of $F(g(x))$ is $F'(g(x))\cdot g'(x)$. So when you see a function of an inside **times the derivative of that inside**, you can go back.
+:::
 
 Give the inside a new name:
 
@@ -57,9 +59,7 @@ If the top is the derivative of the bottom, the answer is $\ln|\text{bottom}|+C$
 
 $$\int\frac{2x}{x^2+1}\,dx=\ln(x^2+1)+C$$
 
-::: note Where this leads
-In the next lessons you will change variables in probabilities. Some models that create pictures work by stretching and bending a simple cloud of random points until it has the right shape. Substitution tells them how the density changes. They are called normalizing flows.
-:::
+## Worked examples
 
 ::: example With ends
 Q: Work out $\int_0^2 x\,e^{x^2}\,dx$.
@@ -76,11 +76,26 @@ S: The end $\infty$ means: stop at some large $b$, and let $b$ grow. $\int_2^b e
 A: $e^{-2}\approx 0.135$, about 14%.
 :::
 
+::: example Something is left over
+Q: Find $\int x\sqrt{x+1}\,dx$.
+S: Take $u=x+1$, so $du=dx$. The root becomes $\sqrt{u}$. But an $x$ is left over.
+S: No $x$ may be left. Go back: $x=u-1$.
+S: $\int(u-1)\sqrt{u}\,du=\int\left(u^{3/2}-u^{1/2}\right)du$
+S: Power rule: $\frac{2}{5}u^{5/2}-\frac{2}{3}u^{3/2}+C$. Put $x+1$ back in.
+A: $\frac{2}{5}(x+1)^{5/2}-\frac{2}{3}(x+1)^{3/2}+C$.
+:::
+
 %% integrate(2*x*(x**2+1)**3,(x,0,1)) == 15/4
 %% integrate(x*exp(x**2),(x,0,2)) == (exp(4)-1)/2
 %% (exp(4)-1)/2 ~ 26.80
 %% exp(-2) ~ 0.135
 %% diff((x**2+1)**6/6,x) == 2*x*(x**2+1)**5
+
+## In machine learning
+
+::: note
+In the next lessons you will change variables in probabilities. Some models that create pictures work by stretching and bending a simple cloud of random points until it has the right shape. Substitution tells them how the density changes. They are called normalizing flows.
+:::
 
 ## Practice
 
@@ -122,4 +137,24 @@ S: You need the derivative of the inside as a factor. For $x^2$ that is $2x$, up
 ::: mistakes
 Leaving an $x$ next to a $u$. => Replace everything, or choose another $u$.
 Keeping the old ends after the change. => The ends must be values of $u$.
+:::
+
+## On your own
+
+::: own
+Q: You know that $\int_0^4 f(x)\,dx=10$. What is $\int_0^2 f(2x)\,dx$?
+A: 5 := 10/2
+S: Take $u=2x$. Then $du=2\,dx$, so $dx=\frac{1}{2}du$.
+S: The ends 0 and 2 become 0 and 4.
+S: $\frac{1}{2}\int_0^4 f(u)\,du=\frac{1}{2}\times 10=5$.
+S: As a picture: $f(2x)$ is the same curve, pressed together to half of the width. So the area is half as large.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: How do you see that substitution will help with an integral? And why must you change the ends as well?
+S: You look for an inside part whose derivative also stands there, up to a constant factor.
+S: Then the integral is a chain rule read backwards.
+S: The old ends are values of $x$. After the change you integrate over $u$, so you need the values of $u$ that belong to them.
 :::

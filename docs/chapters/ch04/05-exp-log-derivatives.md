@@ -31,6 +31,16 @@ So the derivative of $e^{3x}$ is $3e^{3x}$. The derivative of $\ln(x^2+1)$ is $\
 
 For another base $b$, an extra factor appears: the derivative of $b^x$ is $b^x\ln b$. With $b=e$ this factor is $\ln e=1$. That is why everybody likes $e$.
 
+::: why where these two rules come from
+**The exponential.** Take the slope of $b^x$ over a small gap $h$. By the rules for powers, $b^{x+h}=b^x\cdot b^h$:
+
+$$\frac{b^{x+h}-b^x}{h}=b^x\cdot\frac{b^h-1}{h}$$
+
+The second factor does not depend on $x$. When $h$ goes to 0, it goes to a fixed number, the slope at 0. So the slope is always the height times this number. The number $e$ is chosen so that it is exactly 1.
+
+**The logarithm.** You know from [[2.12]] that $e^{\ln x}=x$. Take the derivative of both sides. With the chain rule, the left side gives $e^{\ln x}\cdot(\ln x)'=x\cdot(\ln x)'$. The right side gives 1. So $(\ln x)'=\frac{1}{x}$.
+:::
+
 ::: ask
 Q: What is the derivative of $e^{2x}$? (Type e^(2x) with brackets.)
 A: 2e^(2x) := diff(exp(2*x),x) !expr
@@ -54,9 +64,7 @@ $$\frac{4}{p}-\frac{8}{1-p}=0$$
 
 This gives $4(1-p)=8p$, so $p=\frac{4}{12}=\frac{1}{3}$. The best guess is simply the share of heads. Now you know why.
 
-::: note Where this leads
-Models that sort things into classes are trained with exactly this function, only with a minus sign, so that smaller is better. It is called cross-entropy or log loss. The simple derivative $\frac{1}{x}$ makes it easy for a computer.
-:::
+## Worked examples
 
 ::: example Product with an exponential
 Q: Find the derivative of $x^2e^x$.
@@ -72,11 +80,26 @@ S: At $t=0$: $e^0=1$, so $y'=-6$.
 A: By 6 degrees a minute.
 :::
 
+::: example A variable at the bottom and at the top
+Q: Find the derivative of $x^x$ for $x>0$.
+S: The power rule does not fit, because the exponent changes. The rule for $b^x$ does not fit either, because the base changes.
+S: Write the base as a power of $e$: $x=e^{\ln x}$. So $x^x=e^{x\ln x}$.
+S: Chain rule: $e^{x\ln x}$ times the derivative of $x\ln x$.
+S: Product rule: $(x\ln x)'=1\cdot\ln x+x\cdot\frac{1}{x}=\ln x+1$.
+A: $x^x(\ln x+1)$.
+:::
+
 %% diff(x**2*exp(x),x) == x*exp(x)*(2+x)
 %% diff(log(x**2+1),x) == 2*x/(x**2+1)
 %% solve(4/p-8/(1-p),p) == [1/3]
 %% diff(60*exp(-t/10),t).subs(t,0) == -6
 %% diff(3**x,x) == 3**x*log(3)
+
+## In machine learning
+
+::: note
+Models that sort things into classes are trained with exactly this function, only with a minus sign, so that smaller is better. It is called cross-entropy or log loss. The simple derivative $\frac{1}{x}$ makes it easy for a computer.
+:::
 
 ## Practice
 
@@ -118,4 +141,24 @@ S: $\frac{7}{p}-\frac{3}{1-p}=0$ gives $p=0.7$.
 ::: mistakes
 The derivative of $e^x$ is $x\,e^{x-1}$. => The power rule is for $x^n$. Here $x$ is in the exponent, and the derivative is $e^x$.
 The derivative of $\ln(5x)$ is $\frac{1}{5x}$. => The inside has the derivative 5: $\frac{5}{5x}=\frac{1}{x}$.
+:::
+
+## On your own
+
+::: own
+Q: The curve $y=xe^{-x}$ rises at first and falls later. At which $x$ is its slope 0? How high is it there? Give two digits after the point for the height.
+A: x || 1 := 1
+A: height || 0.37 := exp(-1) !~0.0051
+S: Product rule: $1\cdot e^{-x}+x\cdot(-e^{-x})=e^{-x}(1-x)$.
+S: $e^{-x}$ is never 0. So the slope is 0 only for $1-x=0$, at $x=1$.
+S: The height there is $1\cdot e^{-1}\approx 0.37$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: What is special about the number $e$? Explain it with rabbits or with money, and with the slope of a curve.
+S: For $e^x$, the slope is at every place exactly as large as the height.
+S: This means: how fast it grows is always equal to how much is there.
+S: For another base there is an extra factor. Rabbits and money grow in proportion to their amount, so $e$ fits them well.
 :::

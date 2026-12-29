@@ -37,6 +37,14 @@ From $(1,3)$ to $(4,9)$ we go 6 up and 3 across, so the slope is $\frac{9-3}{4-1
 
 In $y=mx+b$ you can read both: $m$ is the slope, and $b$ is the height where the line meets the $y$-axis. Such a point on an axis is an **intercept**. To find where a graph crosses the $x$-axis, set $y=0$.
 
+::: why why any two points give the same slope
+On the line $y=mx+b$ take two points, at $x_1$ and at $x_2$. The heights are $mx_1+b$ and $mx_2+b$. Subtract them, and the $b$ cancels:
+
+$$y_2-y_1=mx_2-mx_1=m(x_2-x_1)$$
+
+Divide by $x_2-x_1$, and $m$ is left. So it does not matter which two points you take. The slope is always the number in front of $x$.
+:::
+
 ::: ask
 Q: What is the slope of the line through $(-1,4)$ and $(3,-4)$?
 A: -2 := (-4-4)/(3-(-1))
@@ -61,9 +69,7 @@ Look closely at the minus sign. $(x-2)^2$ moves the curve 2 to the **right**, be
 
 To find $f(2)$, go to 2 on the $x$-axis and look up. To solve $f(x)=5$, go to 5 on the $y$-axis and look across. So the solutions of $x^2-4=0$ are the places where the graph of $x^2-4$ crosses the $x$-axis: $-2$ and 2.
 
-::: note Where this leads
-The slope is the most important idea on the way to machine learning. It answers the question "if I increase this number a little, what happens to the result?" A model that learns asks this question for every one of its numbers.
-:::
+## Worked examples
 
 ::: example Find the line
 Q: Find the line through $(1,-2)$ and $(4,7)$.
@@ -80,11 +86,26 @@ S: $x$-axis: set $y=0$. Then $2x=6$ and $x=3$.
 A: At $(0,-6)$ and $(3,0)$.
 :::
 
+::: example Two lines and a triangle
+Q: The line $y=2x+4$ and the two axes make a triangle. What is its area? Where does this line meet the line $y=-x+7$?
+S: $y$-axis: $x=0$ gives $y=4$. $x$-axis: $2x+4=0$ gives $x=-2$.
+S: The triangle has the sides 2 and 4 at a right angle. It is half of a rectangle: $2\times 4\div 2=4$.
+S: At the meeting point both heights are equal: $2x+4=-x+7$, so $3x=3$ and $x=1$.
+S: The height there is $2\times 1+4=6$. Check: $-1+7=6$.
+A: The area is 4, and the lines meet at $(1,6)$.
+:::
+
 %% (7-(-2))/(4-1) == 3
 %% 3*1-5 == -2
 %% 3*4-5 == 7
 %% solve(2*x-6,x) == [3]
 %% solve(x**2-4,x) == [-2,2]
+
+## In machine learning
+
+::: note
+The slope is the most important idea on the way to machine learning. It answers the question "if I increase this number a little, what happens to the result?" A model that learns asks this question for every one of its numbers.
+:::
 
 ## Practice
 
@@ -130,4 +151,24 @@ S: The slope is the change of the output when the input grows by 1. Here that is
 Slope is across divided by up. => It is up divided by across: $\frac{y_2-y_1}{x_2-x_1}$.
 Using the points in different orders above and below, as in $\frac{9-3}{1-4}$. => Start with the same point: $\frac{9-3}{4-1}=2$.
 $(x-2)^2$ moves the curve to the left. => It moves 2 to the right.
+:::
+
+## On your own
+
+::: own
+Q: A candle is 20 centimeters long. After 2 hours it is 17 centimeters long. The length falls along a straight line. What is the slope, in centimeters for each hour? After how many hours is the candle burned down?
+A: slope || -1.5 := (17-20)/(2-0)
+A: hours || 40/3 := 20/1.5
+S: The points are $(0,20)$ and $(2,17)$. Slope: $\frac{17-20}{2-0}=-1.5$.
+S: The length after $t$ hours is $20-1.5t$. It is 0 when $1.5t=20$.
+S: $t=20\div 1.5\approx 13.3$ hours, exactly $\frac{40}{3}$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why does the graph of $(x-2)^2$ lie further right than the graph of $x^2$, and not further left? Explain it to a friend.
+S: The curve $x^2$ has its lowest point where the input of the square is 0.
+S: For $(x-2)^2$ the part in the brackets is 0 when $x=2$. So the lowest point is now at 2.
+S: Every point has to wait until $x$ is 2 larger. So the whole curve moves 2 to the right.
 :::

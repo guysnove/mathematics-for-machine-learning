@@ -53,15 +53,17 @@ The easy way to find a number between two numbers is to go halfway. Between 0.5 
 
 $$(0.5+0.6)\div 2=0.55$$
 
+::: why halfway is always between
+Take two different numbers. Walk from the smaller one toward the larger one, and stop after half of the way. You have moved, so you are past the first number. You have not arrived, so you are before the second one. So you stand on a new number between the two. Now do the same with the first number and the new one. You can always do it again, because half of a way is never zero.
+:::
+
 All rational and irrational numbers together are the **real numbers**. Every point on the number line is a real number.
 
 ::: rule Families of numbers
 Every natural number is a whole number. Every whole number is an integer. Every integer is a rational number. Every rational number is a real number. The irrational numbers are the real numbers that are left.
 :::
 
-::: note Where this leads
-A computer stores most numbers with a limited number of digits. It can't store $\sqrt{2}$ exactly, only something very close. This is good enough for machine learning, but it explains small surprises, such as a result of 0.30000000000000004 where you expected 0.3.
-:::
+## Worked examples
 
 ::: example Which family?
 Q: Are 0.6, $-4$ and $\pi$ rational or irrational?
@@ -76,6 +78,21 @@ Q: Order $-1.5$, $\sqrt{2}$, $\frac{3}{4}$ and $\pi$ from small to large.
 S: $-1.5$ is the only negative number, so it comes first.
 S: $\frac{3}{4}=0.75$. Then $\sqrt{2}\approx 1.41$ and $\pi\approx 3.14$.
 A: $-1.5$, $\frac{3}{4}$, $\sqrt{2}$, $\pi$.
+:::
+
+::: example Which fraction hides behind it?
+Q: The decimal number 0.272727… never ends, but the group 27 repeats. Is it rational? If yes, which fraction is it?
+S: A group that repeats forever means that the number is rational. So there must be a fraction.
+S: Take 100 times the number. That moves the point two places: 27.272727…
+S: Now take the number itself away once. The tails after the point are the same, so they cancel, and 27 is left. So 99 times the number is 27.
+S: The number is $\frac{27}{99}=\frac{3}{11}$. Check by dividing 3 by 11: you get 0.2727…
+A: Yes, it is $\frac{3}{11}$.
+:::
+
+## In machine learning
+
+::: note
+A computer stores most numbers with a limited number of digits. It can't store $\sqrt{2}$ exactly, only something very close. This is good enough for machine learning, but it explains small surprises, such as a result of 0.30000000000000004 where you expected 0.3.
 :::
 
 ## Practice
@@ -123,4 +140,23 @@ S: 1 of 8 equal parts is red: $\frac{1}{8}$.
 ::: mistakes
 Writing $\frac{5}{0}$. => You can't divide by 0. This has no answer.
 Thinking that every long decimal number is irrational. => If the digits repeat, it is rational: $\frac{1}{3}=0.333\dots$
+:::
+
+## On your own
+
+::: own
+Q: Find a number between 0.31 and 0.32 that is three times as close to 0.31 as to 0.32.
+A: 0.3125 := 0.31+0.01/4
+S: The gap is 0.01. Cut it into 4 equal parts. One part to the left and three parts to the right means: three times as close to 0.31.
+S: One part is half of a half of 0.01. Half of 0.01 is 0.005, and half of this is 0.0025.
+S: So the number is $0.31+0.0025=0.3125$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A friend says: "A calculator shows 0.33333333 for $\frac{1}{3}$, so $\frac{1}{3}$ is 0.33333333." What do you answer? And how can you tell a rational number from an irrational one?
+S: The calculator stops after some digits. The real decimal goes on forever, so the two are close, but not equal.
+S: A rational number can be written as an integer over an integer. Its decimal ends or repeats.
+S: The decimal of an irrational number never ends and never repeats, like $\sqrt{2}$.
 :::

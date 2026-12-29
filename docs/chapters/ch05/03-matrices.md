@@ -39,6 +39,12 @@ In a data table, each row is one case and each column is one kind of fact. For 2
 Rows are cases. Columns are features.
 :::
 
+::: why why one address can only fit one way
+Why always rows first? It is only an agreement, but everybody must follow it. In a $200\times 5$ table, $x_{34}$ is fact 4 of person 3. If somebody reads the address the other way around, he takes fact 3 of person 4. Both numbers exist, so no error appears. You would simply calculate with a wrong number.
+
+A symmetric matrix is the only case where it does not matter, because there $a_{ij}=a_{ji}$. This also tells you why a symmetric matrix must be square: if $a_{13}$ exists, then $a_{31}$ must exist too.
+:::
+
 ## Matrices with special names
 
 - **Square matrix:** as many rows as columns. The entries $a_{11},a_{22},\dots$ are its **diagonal**.
@@ -51,9 +57,7 @@ $$I=\begin{pmatrix}1&0\\0&1\end{pmatrix}\qquad S=\begin{pmatrix}2&-1\\-1&3\end{p
 
 $S$ is symmetric. A table of distances between cities is symmetric too: from Rome to Paris is as far as from Paris to Rome.
 
-::: note Where this leads
-A color photo has three such matrices: one each for red, green and blue. A model that reads images receives nothing else. No cat, no tree, only three tables of numbers.
-:::
+## Worked examples
 
 ::: example Fill in a rule
 Q: Write the $2\times 3$ matrix with $a_{ij}=i\times j$.
@@ -70,9 +74,23 @@ S: And $a_{13}=a_{31}=4$ already fits.
 A: $x=7$ and $y=-1$.
 :::
 
+::: example How many different numbers?
+Q: A table holds the distances between 6 cities. How many entries does it have? How many of them must you really measure?
+S: The matrix is $6\times 6$, so it has 36 entries.
+S: On the diagonal is the distance from a city to itself: 6 zeros. So $36-6=30$ entries are left.
+S: The table is symmetric. Each distance appears twice, once on each side of the diagonal. So $30\div 2=15$.
+A: 36 entries, but only 15 distances to measure. In general it is $\frac{n(n-1)}{2}$.
+:::
+
 %% M([1,2,3],[2,4,6])[1,2] == 6
 %% M([1,7,4],[7,5,-1],[4,-1,6]) == M([1,7,4],[7,5,-1],[4,-1,6]).T
 %% eye(2)*V(3,5) == V(3,5)
+
+## In machine learning
+
+::: note
+A color photo has three such matrices: one each for red, green and blue. A model that reads images receives nothing else. No cat, no tree, only three tables of numbers.
+:::
 
 ## Practice
 
@@ -112,4 +130,23 @@ W: 25 :: All entries off the diagonal are 0.
 ::: mistakes
 Reading $a_{23}$ as row 3, column 2. => Rows come first: row 2, column 3.
 Calling a matrix with 5 rows and 2 columns $2\times 5$. => It is $5\times 2$.
+:::
+
+## On your own
+
+::: own
+Q: A photo is a matrix with 3 rows and 4 columns. Its entries follow the rule $a_{ij}=10i-j$. Which number is in row 3, column 2? What is the sum of all entries in row 1?
+A: row 3, column 2 || 28 := 10*3-2
+A: sum of row 1 || 30 := 4*10-(1+2+3+4)
+S: Row 3 means $i=3$, and column 2 means $j=2$: $30-2=28$.
+S: Row 1: $9+8+7+6=30$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain to a friend how a photo becomes a matrix. What do the rows, the columns and the entries mean? And what changes with a color photo?
+S: The photo is a grid of tiny squares. Each square is one place in the table.
+S: The row and the column say where the square is. The entry says how bright it is.
+S: A color photo needs three such tables, for red, green and blue.
 :::

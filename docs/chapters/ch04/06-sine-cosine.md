@@ -63,7 +63,9 @@ After a full turn everything repeats. We say that $\sin x$ has the **period** $2
 
 ## The slope of a wave
 
+::: why the direction of your walk
 You walk around the circle with speed 1. In which direction do you move? Always at a right angle to the radius. If the radius points to $(\cos t,\sin t)$, you move in the direction $(-\sin t,\cos t)$. The second number is how fast your **height** grows, and the first is how fast you move **across**.
+:::
 
 ::: rule Derivatives of sine and cosine
 The derivative of $\sin x$ is $\cos x$.
@@ -80,9 +82,7 @@ Ride on the wave
 The yellow wave is A sin(kx). The pink line shows its slope. Where is the slope 0, and where is it largest? Make the wave faster: what happens to the slope?
 :::
 
-::: note Where this leads
-Many language models look at all the words of your question at the same time. How do they know the order of the words? One famous method, among several others, gives each place in the sentence a list of sine and cosine values, from fast waves and slow waves. Together they work like the hands of a clock. Waves also help a model with everything that repeats: days, weeks and seasons.
-:::
+## Worked examples
 
 ::: example A slope with the chain rule
 Q: Find the derivative of $3\sin(2x)$ and its value at $x=0$.
@@ -100,12 +100,28 @@ S: The derivative is $5\cdot\frac{2\pi}{24}\cos\left(\frac{2\pi h}{24}\right)$. 
 A: 20 degrees, at 3 in the afternoon. At 9 it rises by about 1.31 degrees an hour.
 :::
 
+::: example The highest point of a mix of two waves
+Q: Where does $f(x)=3\sin x+4\cos x$ have its highest value for $0\le x\le\frac{\pi}{2}$, and how high is it?
+S: At the top the slope is 0: $f'(x)=3\cos x-4\sin x=0$.
+S: So $3\cos x=4\sin x$. In words: sine and cosine have the ratio $3:4$.
+S: The squares must add up to 1, and $\left(\frac{3}{5}\right)^2+\left(\frac{4}{5}\right)^2=1$. So $\sin x=\frac{3}{5}$ and $\cos x=\frac{4}{5}$.
+S: The height: $3\times\frac{3}{5}+4\times\frac{4}{5}=\frac{9}{5}+\frac{16}{5}=5$.
+S: The ends are lower: $f(0)=4$ and $f\left(\frac{\pi}{2}\right)=3$.
+A: The highest value is 5, where $\sin x=0.6$ and $\cos x=0.8$.
+:::
+
 %% diff(3*sin(2*x),x) == 6*cos(2*x)
 %% diff(cos(x),x) == -sin(x)
 %% diff(15+5*sin(2*pi*h/24),h).subs(h,0) ~ 1.31
 %% sin(x)**2+cos(x)**2 == 1
 %% sin(90) ~ 0.894
 %% 15+5*sin(2*pi*6/24) == 20
+
+## In machine learning
+
+::: note
+Many language models look at all the words of your question at the same time. How do they know the order of the words? One famous method, among several others, gives each place in the sentence a list of sine and cosine values, from fast waves and slow waves. Together they work like the hands of a clock. Waves also help a model with everything that repeats: days, weeks and seasons.
+:::
 
 ## Practice
 
@@ -153,4 +169,25 @@ S: The slope of $\sin x$ is $\cos x$. It is 0 after a quarter turn and after thr
 The derivative of $\cos x$ is $\sin x$. => It is $-\sin x$. At the start the cosine is at its top, and then it falls.
 Typing sin 90 and expecting 1. => If the calculator uses radians, you get about 0.894. Choose degrees, or type $\frac{\pi}{2}$.
 The derivative of $\sin(2x)$ is $\cos(2x)$. => The inside has the derivative 2: $2\cos(2x)$.
+:::
+
+## On your own
+
+::: own
+Q: A big wheel has a radius of 20 meters. Its middle is 22 meters above the ground, and one full turn takes 8 minutes. You get in at the lowest point. How high are you after 2 minutes, and how high after 4 minutes?
+A: after 2 minutes || 22 := 22-20*cos(2*pi*2/8)
+A: after 4 minutes || 42 := 22-20*cos(2*pi*4/8)
+S: At the start you are at the bottom: $22-20=2$ meters.
+S: After 2 minutes the wheel has made a quarter of a turn. You are as high as the middle: 22 meters.
+S: After 4 minutes it has made half a turn. You are at the top: $22+20=42$ meters.
+S: As a formula: $22-20\cos\left(\frac{2\pi t}{8}\right)$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain without a formula why the slope of $\sin x$ is 0 when the cosine is 0, and why it is largest at $x=0$. Think of the point that walks around the circle.
+S: The sine is your height on the circle. Its slope says how fast you gain height.
+S: At the top you move only sideways, so your height does not change. There the cosine is 0.
+S: At the start, on the right side, you move straight up. So the height grows fastest there, and the cosine is 1.
 :::

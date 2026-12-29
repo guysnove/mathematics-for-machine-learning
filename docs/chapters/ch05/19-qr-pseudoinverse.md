@@ -40,6 +40,14 @@ $$R\,\mathbf{b}=Q^T\mathbf{y}$$
 $R$ is a staircase, so you only climb from the bottom up, as in [[5.6]]. There is no inverse to work out.
 :::
 
+::: why why the formula gets so short
+Put $X=QR$ into both sides of $X^TX\,\mathbf{b}=X^T\mathbf{y}$. The transpose turns the order around, so $X^T=R^TQ^T$:
+
+$$R^TQ^TQR\,\mathbf{b}=R^TQ^T\mathbf{y}$$
+
+In the middle, $Q^TQ=I$ cancels, and $R^TR\,\mathbf{b}=R^TQ^T\mathbf{y}$ is left. The columns of $X$ are independent, so $R$ has no 0 on its diagonal. Then $R^T$ has an inverse, and you may remove it from both sides. What stays is $R\,\mathbf{b}=Q^T\mathbf{y}$.
+:::
+
 Why is it safer? The condition number from [[5.17]] says how much small errors can grow. If it is 1,000 for $X$, it is $1000^2=1{,}000{,}000$ for $X^TX$. The QR way never builds $X^TX$.
 
 ::: ask
@@ -73,9 +81,7 @@ Dividing by 0 is not possible, so a direction that $A$ has squashed is simply le
 
 If $A$ has an inverse, then $A^+=A^{-1}$. If the columns of $A$ are independent, then $A^+=(A^TA)^{-1}A^T$. So the pseudo-inverse does not replace the old formulas. It contains them.
 
-::: note Where this leads
-In Python, `lstsq(A, b)` from NumPy gives you the best answer, and it works with the SVD. Many large neural networks have more weights than data points. Then there are often endlessly many settings that fit the data equally well. Which one you get matters a lot. "Prefer the small one" is the same idea as regularization in [[6.10]].
-:::
+## Worked examples
 
 ::: example A best line with QR
 Q: The columns of $X$ are $(1,2,2)$ and $(3,3,0)$, and $\mathbf{y}=(9,0,0)$. Find the best $\mathbf{b}$.
@@ -94,12 +100,28 @@ S: Check: $A(3,0)=(6,0)$. The 1 can't be reached, because the second row of $A$ 
 A: $\mathbf{x}=(3,0)$. It is the shortest vector that comes as close to $\mathbf{b}$ as possible.
 :::
 
+::: example A pseudo-inverse with the formula
+Q: Find $A^+$ for $A=\begin{pmatrix}1\\2\\2\end{pmatrix}$. Which number $x$ does it give for $\mathbf{b}=(3,3,0)$? What does it mean?
+S: The only column is not zero, so it is independent: $A^+=(A^TA)^{-1}A^T$.
+S: $A^TA=1+4+4=9$, so $A^+=\frac{1}{9}\begin{pmatrix}1&2&2\end{pmatrix}$.
+S: $x=\frac{1}{9}(3+6+0)=1$.
+S: $A\cdot 1=(1,2,2)$ is the point of the line that is closest to $(3,3,0)$. It is the projection from [[5.13]].
+S: Check: what is left is $(2,1,-2)$, and $2+2-4=0$.
+A: $A^+=\frac{1}{9}\begin{pmatrix}1&2&2\end{pmatrix}$ and $x=1$.
+:::
+
 %% M([3/5,-4/5],[4/5,3/5])*M([5,3],[0,1]) == M([3,1],[4,3])
 %% M([1,3],[2,3],[2,0]).pinv()*V(9,0,0) == V(-1,2)
 %% M([1/3,2/3],[2/3,1/3],[2/3,-2/3])*M([3,3],[0,3]) == M([1,3],[2,3],[2,0])
 %% M([2,0],[0,0]).pinv() == M([1/2,0],[0,0])
 %% M([1,1]).pinv()*4 == V(2,2)
 %% M([3,4]).pinv()*25 == V(3,4)
+
+## In machine learning
+
+::: note
+In Python, `lstsq(A, b)` from NumPy gives you the best answer, and it works with the SVD. Many large neural networks have more weights than data points. Then there are often endlessly many settings that fit the data equally well. Which one you get matters a lot. "Prefer the small one" is the same idea as regularization in [[6.10]].
+:::
 
 ## Practice
 
@@ -145,4 +167,25 @@ S: No singular value is 0, so $V\Sigma^{-1}U^T$ is exactly the inverse.
 ::: mistakes
 $\Sigma^+$ has $\frac{1}{0}$ for a singular value 0. => A 0 stays 0. This is the whole trick.
 If $A^+$ exists, the equation $A\mathbf{x}=\mathbf{b}$ has a solution. => $A^+$ always exists. It gives the best answer, which may still miss $\mathbf{b}$.
+:::
+
+## On your own
+
+::: own
+Q: A model has two weights and only one data point: $3w_1+4w_2=10$. Many settings fit exactly. Which one does the pseudo-inverse choose? How long is this vector?
+A: w1 || 1.2 := 3*10/25
+A: w2 || 1.6 := 4*10/25
+A: length || 2 := 10/5
+S: The shortest solution stands at a right angle to the line of all solutions. So it is a multiple of $(3,4)$: $(3t,4t)$.
+S: Put it in: $9t+16t=10$, so $t=0.4$.
+S: $(1.2,1.6)$, and its length is $\sqrt{1.44+2.56}=2$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: An equation has endlessly many solutions, and your program still returns one. Which one is it, and why is this a fair choice?
+S: The pseudo-inverse returns the shortest solution.
+S: Longer solutions contain an extra part from the null space. This part changes nothing in the result.
+S: So the shortest one uses nothing that the data did not ask for.
 :::

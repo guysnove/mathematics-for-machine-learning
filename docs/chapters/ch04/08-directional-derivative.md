@@ -49,6 +49,7 @@ Turn the direction all the way around. The wave below shows the slope for each a
 
 ## Why the gradient is the steepest way
 
+::: why the slope is a wave with one top
 Let the gradient be $(a,b)$, and not $(0,0)$. The slope in the direction $\theta$ is
 
 $$D(\theta)=a\cos\theta+b\sin\theta$$
@@ -60,6 +61,7 @@ $$-a\sin\theta+b\cos\theta=0\quad\text{so}\quad a\sin\theta=b\cos\theta$$
 This is true when $(\cos\theta,\sin\theta)$ is a multiple of $(a,b)$. There are two such directions: **along** the gradient, and exactly **against** it. Divide $(a,b)$ by its length to get the direction, and put it in:
 
 $$D=\frac{a\cdot a+b\cdot b}{\sqrt{a^2+b^2}}=\sqrt{a^2+b^2}$$
+:::
 
 ::: rule What the gradient tells you
 If the gradient is not $(0,0)$:
@@ -73,9 +75,7 @@ At a right angle to the gradient, the slope is 0. You start along a contour line
 
 For the hill with the slopes 3 and 4, the steepest slope is $\sqrt{9+16}=5$. No direction can give you 7. North-east is the direction $\left(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\right)$, and the slope there is $\frac{3+4}{\sqrt{2}}\approx 4.95$. That is almost the steepest way, but not quite.
 
-::: note Where this leads
-A model has millions of weights, so there are endlessly many directions in which you could change them. Trying them all is hopeless. But the same proof works for any number of variables: the best direction for a small step is against the gradient. This is why training is called gradient **descent**.
-:::
+## Worked examples
 
 ::: example From the function to the slope
 Q: Let $f(x,y)=x^2y$. Find the slope at $(1,2)$ if you walk in the direction of $(3,4)$.
@@ -93,11 +93,26 @@ S: Swap the two numbers and turn one sign: $(0.8,0.6)$. Test: $6\times 0.8-8\tim
 A: The steepest slope is 10, in the direction $(0.6,-0.8)$. In the direction $(0.8,0.6)$ the slope is 0.
 :::
 
+::: example From two slopes to the gradient
+Q: At your place the slope in the direction $(0.6,0.8)$ is 10, and the slope to the east, $(1,0)$, is 6. What is the gradient? How steep is the steepest way?
+S: Let the gradient be $(a,b)$. To the east: $a\times 1+b\times 0=a$. So $a=6$.
+S: In the other direction: $0.6a+0.8b=10$. With $a=6$: $3.6+0.8b=10$.
+S: $0.8b=6.4$, so $b=8$.
+S: The steepest slope is the length: $\sqrt{36+64}=10$. So the direction $(0.6,0.8)$ was already the steepest one.
+A: The gradient is $(6,8)$, and the steepest slope is 10.
+:::
+
 %% diff(x**2*y,x).subs({x:1,y:2})*3/5+diff(x**2*y,y).subs({x:1,y:2})*4/5 == 16/5
 %% 7/sqrt(2) ~ 4.95
 %% simplify(diff(a*cos(t)+b*sin(t),t)-(-a*sin(t)+b*cos(t))) == 0
 %% simplify((a*a+b*b)/sqrt(a**2+b**2)-sqrt(a**2+b**2)) == 0
 %% diff((3+t*3/5)**2+(4+t*4/5)**2,t).subs(t,0) == 10
+
+## In machine learning
+
+::: note
+A model has millions of weights, so there are endlessly many directions in which you could change them. Trying them all is hopeless. But the same proof works for any number of variables: the best direction for a small step is against the gradient. This is why training is called gradient **descent**.
+:::
 
 ## Practice
 
@@ -144,4 +159,24 @@ S: East is $(1,0)$, and $0\times 1+5\times 0=0$.
 ::: mistakes
 East 3 and north 4 make 7 to the north-east. => A step of one meter goes only about 0.71 east and 0.71 north. The slope is about 4.95.
 Using $(3,4)$ as a direction. => First divide by the length 5: $(0.6,0.8)$. Otherwise the slope is 5 times too large.
+:::
+
+## On your own
+
+::: own
+Q: The height of a hill is $f(x,y)=100-x^2-2y^2$. You stand at $(4,1)$. A path starts here on which the height does not change at first. Its direction has the length 1, and its first number is positive. Which direction is it? Give fractions with a root, or decimal numbers with three digits after the point.
+A: x || 0.447 := 1/sqrt(5) !~0.0006
+A: y || -0.894 := -2/sqrt(5) !~0.0006
+S: The gradient is $(-2x,-4y)$, and at $(4,1)$ this is $(-8,-4)$.
+S: At a right angle: swap the two numbers and turn one sign: $(4,-8)$. Check: $-8\times 4-4\times(-8)=0$.
+S: Divide by its length $\sqrt{16+64}=\sqrt{80}$: $4\div\sqrt{80}\approx 0.447$ and $-8\div\sqrt{80}\approx -0.894$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: The slope is 3 to the east and 4 to the north. Explain to a friend why it is not 7 to the north-east.
+S: A slope is the rise for one meter of walking.
+S: One meter to the north-east is not one meter east and one meter north. It is only about 0.71 meters of each.
+S: So the rise is $0.71\times 3+0.71\times 4$, about 4.95. The steepest slope of all is 5.
 :::

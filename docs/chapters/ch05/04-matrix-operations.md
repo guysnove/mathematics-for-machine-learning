@@ -33,6 +33,16 @@ The yellow arrow is the first column, the blue one is the second. Turn the pictu
 The first column shows where $(1,0)$ goes. The second column shows where $(0,1)$ goes. Everything else follows.
 :::
 
+::: why why the columns tell you everything
+Every point is a mix of the two basic arrows: $(x,y)=x(1,0)+y(0,1)$. If you multiply this by $A$, the mix stays the same mix:
+
+$$A\begin{pmatrix}x\\y\end{pmatrix}=x\cdot(\text{column 1})+y\cdot(\text{column 2})$$
+
+So as soon as you know where the two arrows go, you know where every point goes.
+
+This also explains the rule "row meets column". In $AB$, the matrix $B$ works first. Its first column is the place of $(1,0)$ after $B$. Now $A$ moves this column. So column 1 of $AB$ is $A$ times column 1 of $B$, and so on.
+:::
+
 ## A matrix times a matrix
 
 For $AB$, every row of $A$ meets every column of $B$. This is the **matrix product**.
@@ -56,9 +66,7 @@ A: [ ] It does not exist. :: The inner numbers, 2 and 2, are equal. So it exists
 S: $(4\times 2)(2\times 5)$: the inner numbers match, and the outer ones give $4\times 5$.
 :::
 
-::: note Where this leads
-One layer of a neural network is a matrix product, plus a simple bend for each number. The chips used for machine learning are famous for one thing: they multiply large matrices extremely fast.
-:::
+## Worked examples
 
 ::: example All predictions at once
 Q: The model says $\hat{y}=0.5+2x$. Find the predictions for $x=1,2,3$ with one matrix.
@@ -74,10 +82,25 @@ S: $BA$: row 1 gives 3 and 6. Row 2 gives $-1$ and $-2+2=0$.
 A: $AB=\begin{pmatrix}1&4\\-1&2\end{pmatrix}$ and $BA=\begin{pmatrix}3&6\\-1&0\end{pmatrix}$. They are different.
 :::
 
+::: example Fibonacci with a matrix
+Q: Let $A=\begin{pmatrix}1&1\\1&0\end{pmatrix}$. Start with the vector $(1,1)$, and multiply by $A$ again and again. What do you see? Find $A^2$ and use it to check your second step.
+S: Step 1: $(1+1,\ 1)=(2,1)$. Step 2: $(2+1,\ 2)=(3,2)$. Step 3: $(3+2,\ 3)=(5,3)$.
+S: The first numbers are 2, 3, 5, 8, 13. Each one is the sum of the two before.
+S: $A^2=\begin{pmatrix}1&1\\1&0\end{pmatrix}\begin{pmatrix}1&1\\1&0\end{pmatrix}=\begin{pmatrix}2&1\\1&1\end{pmatrix}$
+S: $A^2$ times $(1,1)$ is $(2+1,\ 1+1)=(3,2)$. This is what two single steps gave.
+A: You get the Fibonacci numbers. One matrix power does several steps at once.
+:::
+
 %% M([4,1],[1,5])*V(2,3) == V(11,17)
 %% M([1,2],[0,1])*M([3,0],[-1,2]) == M([1,4],[-1,2])
 %% M([3,0],[-1,2])*M([1,2],[0,1]) == M([3,6],[-1,0])
 %% M([1,2],[3,4])*M([2,0],[1,1]) == M([4,2],[10,4])
+
+## In machine learning
+
+::: note
+One layer of a neural network is a matrix product, plus a simple bend for each number. The chips used for machine learning are famous for one thing: they multiply large matrices extremely fast.
+:::
 
 ## Practice
 
@@ -116,4 +139,25 @@ S: $BA$: $(4\times 2)(2\times 3)$ fits. $AB$: $(2\times 3)(4\times 2)$ does not.
 ::: mistakes
 Multiplying two matrices entry by entry. => Rows meet columns.
 $AB$ is always the same as $BA$. => Usually it is not.
+:::
+
+## On your own
+
+::: own
+Q: Every month, 10% of the customers of shop P go over to shop Q, and 20% of the customers of Q go over to P. All others stay. Now P has 300 customers and Q has 600. How many does each shop have after two months?
+A: P || 453 := 0.9*(0.9*300+0.2*600)+0.2*(0.1*300+0.8*600)
+A: Q || 447 := 900-453
+S: As a matrix: $A=\begin{pmatrix}0.9&0.2\\0.1&0.8\end{pmatrix}$. The first column says where the customers of P go, and the second one where the customers of Q go.
+S: After one month: P has $0.9\times 300+0.2\times 600=390$ and Q has $0.1\times 300+0.8\times 600=510$.
+S: After two months: P has $0.9\times 390+0.2\times 510=453$ and Q has $0.1\times 390+0.8\times 510=447$.
+S: Check: nobody is lost. $453+447=900$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why is $AB$ usually different from $BA$? Explain it with movements, not with numbers.
+S: A matrix is a movement of the plane. $AB$ means: first do $B$, then do $A$.
+S: If you change the order, you often end at another place. For example, first turning and then stretching sideways is not the same as first stretching and then turning.
+S: Sometimes one of the two products does not even exist, because the sizes don't fit.
 :::

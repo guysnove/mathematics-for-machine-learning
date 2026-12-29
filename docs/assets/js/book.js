@@ -63,6 +63,15 @@
     exs.forEach(e => e.addEventListener("input", () => { if (checked) say(end, "You changed an answer. Press “Check the whole exam” again to see your new score.", false); }));
   }
 
+  $$(".tell").forEach(x => {
+    const box = $("textarea", x), pts = $(".pts", x), go = $(".cmp", x), all = $$("input", pts); let asked = false;
+    go.onclick = () => {
+      if (pts.hidden && !box.value.trim() && !asked) { asked = true; say(x, "Write your own explanation first. If you said it out loud, press Compare again.", false); box.focus(); return; }
+      pts.hidden = !pts.hidden; go.textContent = pts.hidden ? "Compare" : "Hide the answer"; say(x, "", true);
+    };
+    all.forEach(c => c.onchange = () => { const n = all.filter(c => c.checked).length; say(x, n === all.length ? "You can explain it. That is the best sign that you have understood it." : `${n} of ${all.length}. Read the missing part of the lesson again. Then explain it once more, without looking.`, n === all.length); });
+  });
+
   $$(".example").forEach(x => {
     const steps = $$("ol.s > li", x), an = $(".an", x), nx = $(".next", x), all = $(".all", x); let k = 0;
     const show = n => { steps.forEach((s, i) => s.hidden = i >= n); an.hidden = n <= steps.length; k = n; nx.textContent = n > steps.length ? "Start again" : n === steps.length ? "Show the answer" : n ? "Next step" : "First step"; all.hidden = n > steps.length; };

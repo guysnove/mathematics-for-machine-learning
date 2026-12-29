@@ -32,6 +32,12 @@ Not (A or B) = not A **and** not B: $(A\cup B)^c=A^c\cap B^c$
 Not (A and B) = not A **or** not B: $(A\cap B)^c=A^c\cup B^c$
 :::
 
+::: why why "or" becomes "and"
+Take the first law and look at one element. When is it outside of $A\cup B$? The union contains everything that is in at least one of the two sets. So being outside means: not in $A$, and also not in $B$. That is $A^c\cap B^c$.
+
+Now the second law. When is an element outside of $A\cap B$? To be inside, it must be in both. It fails as soon as one of them is missing. So it is not in $A$, or not in $B$, or in neither. That is $A^c\cup B^c$.
+:::
+
 ::: ask
 Q: What is the opposite of "it is cold and it rains"?
 A: [ ] It is not cold and it does not rain. :: This says too much. On a warm rainy day the first sentence is also false.
@@ -48,9 +54,7 @@ $$P(A^c)=1-P(A)$$
 
 This is very useful for "at least one", because its complement is simply "none". Toss three coins. The chance of at least one head is $1-\frac{1}{8}=\frac{7}{8}$, because only one of the 8 results has no head.
 
-::: note Where this leads
-How likely is it that at least one of 1,000 servers fails today, if each one fails with probability 0.001, independent of the others? Listing all cases is hopeless. The complement needs one line: $1-0.999^{1000}\approx 0.63$. Rare things become normal when you have many tries.
-:::
+## Worked examples
 
 ::: example Two dice
 Q: You roll two dice. What is the probability of at least one 6?
@@ -67,8 +71,23 @@ S: Take 6 out of $A$.
 A: $\{2,4,8,10\}$.
 :::
 
+::: example At least two
+Q: You toss a fair coin 4 times. What is the probability of at least 2 heads?
+S: The complement of "at least 2" is "0 or 1".
+S: No head: 1 result, $TTTT$. Exactly one head: the head can be at 4 places, so 4 results.
+S: That is $1+4=5$ of $2^4=16$ results.
+S: $1-\frac{5}{16}=\frac{11}{16}$
+A: $\frac{11}{16}$, which is about 69%.
+:::
+
 %% 1-0.999**1000 ~ 0.63
 %% 1-(5/6)**2 == 11/36
+
+## In machine learning
+
+::: note
+How likely is it that at least one of 1,000 servers fails today, if each one fails with probability 0.001, independent of the others? Listing all cases is hopeless. The complement needs one line: $1-0.999^{1000}\approx 0.63$. Rare things become normal when you have many tries.
+:::
 
 ## Practice
 
@@ -112,4 +131,24 @@ S: Not (math and English) = not math or not English.
 ::: mistakes
 The complement of $\{2,4,6\}$ is "all odd numbers". => It depends on $U$. For a die it is $\{1,3,5\}$.
 Not (A or B) is "not A or not B". => It is "not A **and** not B".
+:::
+
+## On your own
+
+::: own
+Q: How many times must you roll a die at least, so that the probability of at least one 6 is more than a half?
+A: 4 := floor(log(2)/log(6/5))+1
+S: The complement is "no 6". After $n$ rolls its probability is $\left(\frac{5}{6}\right)^n$. It must be less than a half.
+S: $n=3$: $\frac{125}{216}\approx 0.579$. This is still too large.
+S: $n=4$: $\frac{625}{1296}\approx 0.482$. Now it is less than a half.
+S: So you need 4 rolls. Then "at least one 6" has about $1-0.482=0.518$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why is it often easier to work out "at least one" with the complement? Use an example.
+S: "At least one" covers many cases: exactly one, exactly two, and so on.
+S: Its complement is only one case: none.
+S: So you work out the probability of none and take it away from 1. For example, with three coins: $1-\frac{1}{8}=\frac{7}{8}$.
 :::

@@ -98,11 +98,11 @@ def fields(body):
     return out
 
 
-def exercise(fs, pid, exam=False):
+def exercise(fs, pid, exam=False, own=False):
     q = [v for k, v in fs if k == "Q"][0]
     a = [v.strip() for k, v in fs if k == "A"]
     hint = [v for k, v in fs if k == "H"]; steps = [v for k, v in fs if k == "S"]; wrong = [v for k, v in fs if k == "W"]; pts = [v for k, v in fs if k == "P"]
-    rec = dict(id=pid, q=q, parts=[], choices=[], steps=len(steps), hint=len(hint), wrong=[])
+    rec = dict(id=pid, q=q, parts=[], choices=[], steps=len(steps), hint=len(hint), wrong=[], own=own)
     h = [f'<div class="ex" id="{pid}"' + (f' data-points="{pts[0]}"' if pts else "") + '>', f'<div class="q">{md(take_math(q))}</div>']
     if a and re.match(r"\[[x ]\]", a[0]):
         h.append('<div class="opts" role="radiogroup">')
@@ -138,7 +138,11 @@ def exercise(fs, pid, exam=False):
     return "".join(h) + "</div>"
 
 
-def block(kind, arg, body, key, count):
+OWN = "This problem is new. No example above shows how to solve it, and there is no hint. Take your time, and use paper."
+LEVELS = ["Easy", "Medium", "Challenging"]
+
+
+def block(kind, arg, body, key, count, level=""):
     if kind == "practice" or kind == "exam":
         parts = [p for p in re.split(r"\n(?=Q: )", "\n" + body.strip("\n")) if p.strip()]
         r = []
@@ -152,8 +156,18 @@ def block(kind, arg, body, key, count):
     if kind == "example":
         fs = fields(body)
         p = [v for k, v in fs if k == "Q"][0]; st = [v for k, v in fs if k == "S"]; an = [v for k, v in fs if k == "A"][0]
-        return (f'<div class="example"><h4>{line(take_math(arg))}</h4>{md(take_math(p))}<ol class="s">' + "".join(f"<li hidden>{line(take_math(s))}</li>" for s in st)
+        return (f'<div class="example"><p class="tag">{level}</p><h4>{line(take_math(arg))}</h4>{md(take_math(p))}<ol class="s">' + "".join(f"<li hidden>{line(take_math(s))}</li>" for s in st)
                 + f'</ol><p class="an" hidden><b>Answer:</b> {line(take_math(an))}</p><div class="btns"><button type="button" class="next">First step</button><button type="button" class="alt all">Show all</button></div></div>')
+    if kind == "own":
+        count[0] += 1
+        return f'<div class="own"><p>{OWN}</p>{exercise(fields(body), f"{key}-{count[0]}", own=True)}</div>'
+    if kind == "tell":
+        fs = fields(body); q = [v for k, v in fs if k == "Q"][0]; st = [v for k, v in fs if k == "S"]
+        pts = "".join(f'<label><input type="checkbox"><span>{line(take_math(s))}</span></label>' for s in st)
+        return (f'<div class="tell"><div class="q">{md(take_math(q))}</div><textarea rows="4" aria-label="Your explanation" placeholder="Write two or three sentences, as if you explain it to a friend."></textarea>'
+                f'<div class="btns"><button type="button" class="cmp">Compare</button></div><div class="pts" hidden><p><b>A good explanation says this.</b> Tick what you also said.</p>{pts}</div><p class="res" role="status"></p></div>')
+    if kind == "why":
+        return f'<div class="why"><h4>{"W" + line(take_math(arg))[1:] if arg.startswith("why ") else "Why it works: " + line(take_math(arg))}</h4>{md(take_math(body))}</div>'
     if kind == "mistakes":
         r = "".join(f'<div><p class="no">{line(take_math(a))}</p><p class="yes">{line(take_math(b))}</p></div>' for a, b in (l.split(" => ") for l in body.strip().split("\n")))
         return f'<div class="mistakes">{r}</div>'
@@ -193,10 +207,14 @@ def on_page_markdown(t, page, config, files):
     t = refs(t, src.count("/"))
     keep = {}
     count = [0]
+    nex = len(re.findall(r"^::: example ", t, re.M)); cur = [0]
 
     def do(mm):
         k = f"BLOCKX{len(keep):03d}X"
-        keep[k] = block(mm[1], (mm[2] or "").strip(), mm[3], key, count)
+        level = ""
+        if mm[1] == "example":
+            cur[0] += 1; level = LEVELS[0 if cur[0] == 1 else 2 if cur[0] == nex else 1]
+        keep[k] = block(mm[1], (mm[2] or "").strip(), mm[3], key, count, level)
         return f"\n\n{k}\n\n"
     t = re.sub(r"^::: (\w+)(?: ([^\n]*))?\n(.*?)^:::[ ]*$", do, t, flags=re.S | re.M)
     if ":::" in t: raise SystemExit(f"{src}: a block is not closed")
@@ -204,10 +222,9 @@ def on_page_markdown(t, page, config, files):
     page._keep = keep
     if m:
         l = BY[f"{int(m[1])}.{int(m[2])}"]
-        need = " ".join(f"[[{x}]]" for x in l.get("needs", []))
-        n = refs(need, src.count("/"))
-        n = re.sub(r"\[Lesson ([\d.]+)\]", lambda q: f"[{q[1]} {BY[q[1]]['title']}]", n).replace(") [", "), [")
-        t = (f'<p class="where"><a href="../">Chapter {l["ch"]}: {CH[l["ch"] - 1]["title"]}</a></p>\n\n# {l["ch"]}.{l["n"]} {l["title"]}\n\n' + (f'<p class="need" markdown>Builds on: {n}</p>\n\n' if n else "") + t
+        n = "".join(f'<li><a href="../../{BY[str(x)]["src"][9:-3]}/">{x} {BY[str(x)]["title"]}</a><br>{line(take_math(BY[str(x)]["idea"]))}</li>' for x in l.get("needs", []))
+        n = "" if l.get("exam") else f'<div class="need"><p class="tag">What you need first</p>' + (f"<ul>{n}</ul>" if n else "<p>You only need to know how to count.</p>") + "</div>"
+        t = (f'<p class="where"><a href="../">Chapter {l["ch"]}: {CH[l["ch"] - 1]["title"]}</a></p>\n\n# {l["ch"]}.{l["n"]} {l["title"]}\n\n' + (f"{n}\n\n" if n else "") + t
              + f'\n\n<div class="finish"><label><input type="checkbox" data-lesson="{key}"> I have finished this lesson</label></div>\n')
         page.title = page.title or l["title"]
     if c:

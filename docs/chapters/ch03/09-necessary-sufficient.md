@@ -22,6 +22,12 @@ A square is always a rectangle. So "it is a square" is sufficient for "it is a r
 $p\Rightarrow q$ says two things at once: $p$ is sufficient for $q$, and $q$ is necessary for $p$.
 :::
 
+::: why why one arrow gives two readings
+$p\Rightarrow q$ says: whenever $p$ is true, $q$ is true. So as soon as you know $p$, you can be sure of $q$. That is what "enough" means.
+
+Now look at it from the other end. Suppose $q$ is false. Could $p$ still be true? No, because then $q$ would be true as well. So without $q$ there is no $p$. That is what "needed" means. You have just used the contrapositive from [[3.8]].
+:::
+
 ## How to test
 
 Look for cases that break it.
@@ -52,9 +58,7 @@ The words "only if" give the necessary part. "You may drive only if you have a l
 
 If $A$ is sufficient for $B$, then every result in $A$ is also in $B$. As sets: $A\subseteq B$. So $P(A)\le P(B)$. "It is a 6" is sufficient for "it is even", and indeed $\frac{1}{6}\le\frac{1}{2}$.
 
-::: note Where this leads
-"Our model used a million examples, so it must be good." More data often helps. But it is not sufficient: a million examples from one city tell you little about the rest of the world. Ask which conditions are needed, and which are enough.
-:::
+## Worked examples
 
 ::: example Ends in 0
 Q: Is "$n$ ends in 0" sufficient, necessary, or both for "$n$ is divisible by 5"?
@@ -68,6 +72,21 @@ Q: Is "$n$ is even" sufficient or necessary for "$n$ is divisible by 4"?
 S: Enough? 6 is even, but it is not divisible by 4. No.
 S: Needed? If 4 divides $n$, then 2 divides $n$ too. So $n$ must be even. Yes.
 A: Necessary, but not sufficient.
+:::
+
+::: example A sum of two numbers
+Q: $a$ and $b$ are integers. Is "$a$ and $b$ are both odd" sufficient, necessary, or both for "$a+b$ is even"? And for "$a\times b$ is odd"?
+S: Sum, enough? $3+5=8$, and it always works, because the two extra ones make a pair. Yes.
+S: Sum, needed? $2+4=6$ is even too, but 2 and 4 are not odd. No.
+S: Product, enough? Odd times odd is always odd. Yes.
+S: Product, needed? If one of the numbers were even, the product would have the factor 2. So for an odd product both must be odd. Yes.
+A: For the sum it is sufficient but not necessary. For the product it is both: "if and only if".
+:::
+
+## In machine learning
+
+::: note
+"Our model used a million examples, so it must be good." More data often helps. But it is not sufficient: a million examples from one city tell you little about the rest of the world. Ask which conditions are needed, and which are enough.
 :::
 
 ## Practice
@@ -115,4 +134,26 @@ S: Whenever $A$ happens, $B$ happens too. So $B$ is at least as likely.
 ::: mistakes
 "You must be 18 to vote, so everyone who is 18 may vote." => Being 18 is needed. You may need more, such as being a citizen.
 "Only if" means the same as "if". => "Only if" gives what is needed, "if" gives what is enough.
+:::
+
+## On your own
+
+::: own
+Q: Look at an integer $n$. "$n$ is divisible by 4 and by 6." What is this for "$n$ is divisible by 24"?
+A: [ ] Sufficient, but not necessary :: Try 12. It is divisible by 4 and by 6, but not by 24.
+A: [x] Necessary, but not sufficient :: Yes. Every multiple of 24 is divisible by 4 and by 6. But 12 shows that this is not enough.
+A: [ ] Both :: It is not enough. 12 is a counterexample.
+A: [ ] Neither :: If 24 divides $n$, then 4 and 6 divide $n$ too. So it is needed.
+S: Enough? Look for a number that 4 and 6 divide, but 24 does not. The number 12 does it.
+S: Needed? 24 is $4\times 6$. So every multiple of 24 is a multiple of 4 and of 6.
+S: 4 and 6 share the factor 2. That is why you can't simply multiply them.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain "necessary" and "sufficient" with a cake. Is flour necessary for a cake? Is it sufficient?
+S: Necessary means: without it, it does not work. For an ordinary cake you need flour.
+S: Sufficient means: it is enough. Flour alone is not enough to make a cake.
+S: To test it, look for a counterexample: a case with flour and no cake, or a cake without flour.
 :::

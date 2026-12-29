@@ -37,6 +37,16 @@ In this valley every step multiplies $w$ by $1-2\eta$. So:
 
 In a valley with the same second derivative $c>0$ everywhere, the steps lead to the bottom as long as $0<\eta<\frac{2}{c}$. The steeper the bend, the smaller the step must be.
 
+::: why why the learning rate has a limit
+Take the valley $f(w)=\frac{c}{2}w^2$. Its derivative is $c\,w$, and its second derivative is $c$. One step gives
+
+$$w_{\text{new}}=w-\eta\,c\,w=(1-\eta c)\,w$$
+
+So each step multiplies the distance to the bottom by $1-\eta c$. The distance gets smaller only if this factor lies between $-1$ and 1. That means $0<\eta c<2$, so $0<\eta<\frac{2}{c}$.
+
+And why go against the gradient? In [[4.8]] you proved that this is the direction in which the height falls fastest. But this is true only for a small step, and so the size of the step matters.
+:::
+
 ::: ask
 Q: Let $f(w)=(w-3)^2$. Start at $w=1$ with $\eta=0.25$. Where are you after one step?
 A: 2 := 1-0.25*2*(1-3)
@@ -60,9 +70,7 @@ Two things help. **Scale the features**, so that all directions are about equall
 
 The model $\hat{y}=wx$, the points $(1,1)$ and $(2,3)$, and the loss $\frac{1}{2}\left((w-1)^2+(2w-3)^2\right)$. The derivative is $(w-1)+2(2w-3)=5w-7$. The best $w$ is $\frac{7}{5}=1.4$. From $w=0$ with $\eta=0.1$, the first step goes to $0-0.1\times(-7)=0.7$. That is already half of the way.
 
-::: note Where this leads
-In practice, nobody knows the best learning rate before the training. You try some, for example 0.1, 0.01, 0.001, and look at the loss. If it explodes, $\eta$ is probably too large. If it hardly moves, $\eta$ may be too small. (Also check that you really go against the gradient.) Popular methods such as Adam ([[6.8]]) adjust the step for each weight on their own.
-:::
+## Worked examples
 
 ::: example Two directions
 Q: Let $f(x,y)=x^2+3y^2$. Take one step from $(2,1)$ with $\eta=0.1$.
@@ -77,11 +85,27 @@ S: The loss grows in every step.
 A: The learning rate is probably too large. Try one that is 10 times smaller, with the same data. If the loss still grows, check that you really subtract the gradient.
 :::
 
+::: example Two weights, two steps
+Q: The model is $\hat{y}=a+bx$. The points are $(0,1)$ and $(1,3)$, and the loss is $\frac{1}{2}\left((a-1)^2+(a+b-3)^2\right)$. Start at $a=0$, $b=0$ and take two steps with $\eta=0.5$.
+S: Gradient: for $a$ it is $(a-1)+(a+b-3)$, and for $b$ it is $a+b-3$.
+S: At $(0,0)$: $-1-3=-4$ and $-3$. The loss is $\frac{1}{2}(1+9)=5$.
+S: Step 1: $a=0+0.5\times 4=2$ and $b=0+0.5\times 3=1.5$. The loss is $\frac{1}{2}(1+0.25)=0.625$.
+S: At $(2,1.5)$: $1+0.5=1.5$ and $0.5$.
+S: Step 2: $a=2-0.75=1.25$ and $b=1.5-0.25=1.25$. The loss is $\frac{1}{2}(0.0625+0.25)=0.15625$.
+A: $(1.25,1.25)$. The loss fell from 5 to 0.625 and then to about 0.16. The best line is $1+2x$, with the loss 0.
+:::
+
 %% V(2,1)-V(4,6)/10 == V(8/5,2/5)
 %% solve(diff(((w-1)**2+(2*w-3)**2)/2,w),w) == [7/5]
 %% expand(diff(((w-1)**2+(2*w-3)**2)/2,w)) == 5*w-7
 %% 4-0.1*8 == 3.2
 %% 3.2-0.1*6.4 == 2.56
+
+## In machine learning
+
+::: note
+In practice, nobody knows the best learning rate before the training. You try some, for example 0.1, 0.01, 0.001, and look at the loss. If it explodes, $\eta$ is probably too large. If it hardly moves, $\eta$ may be too small. (Also check that you really go against the gradient.) Popular methods such as Adam ([[6.8]]) adjust the step for each weight on their own.
+:::
 
 ## Practice
 
@@ -125,4 +149,24 @@ S: A smooth and slow curve is typical for small steps. Make $\eta$ larger until 
 ::: mistakes
 Adding the gradient. => $\mathbf{w}+\eta\nabla L$ goes uphill. Subtract it.
 A larger learning rate always learns faster. => Above a limit the loss explodes.
+:::
+
+## On your own
+
+::: own
+Q: Let $f(w)=w^2$. You start at $w=8$, and after one step you are exactly at 2. Which learning rate did you use? Where are you after three steps in all?
+A: learning rate || 0.375 := (8-2)/16
+A: after three steps || 0.125 := 8*(1/4)^3
+S: One step: $8-\eta\times 16=2$, so $16\eta=6$ and $\eta=0.375$.
+S: The factor for each step is $1-2\times 0.375=0.25$.
+S: After three steps: $8\times 0.25^3=0.125$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain gradient descent to somebody who knows no mathematics. What is the learning rate, and what goes wrong if it is too small or too large?
+S: You stand on a hill in the fog. You feel where it goes down most steeply, take a step, and do it again.
+S: The learning rate decides how large the step is.
+S: Too small: you need very many steps. Too large: you jump over the valley, and it can get worse and worse.
 :::

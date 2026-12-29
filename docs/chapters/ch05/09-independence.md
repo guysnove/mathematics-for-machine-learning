@@ -31,6 +31,12 @@ Vectors are **linearly dependent** if one of them is a linear combination of the
 Vectors are **linearly independent** if the only way to get the zero vector is $0\mathbf{v}_1+0\mathbf{v}_2+\dots$
 :::
 
+::: why why the two ideas fit together
+Suppose there is another way to get zero, for example $2\mathbf{v}_1+3\mathbf{v}_2-\mathbf{v}_3=\mathbf{0}$. Then you can solve for one of the vectors: $\mathbf{v}_3=2\mathbf{v}_1+3\mathbf{v}_2$. So this vector is a linear combination of the others, and the vectors are dependent.
+
+It also works backwards. If $\mathbf{v}_3=2\mathbf{v}_1+3\mathbf{v}_2$, bring everything to one side. You have made zero with numbers that are not all 0. So "one vector is a mix of the others" and "there is another way to make zero" say the same thing.
+:::
+
 ## Quick tests
 
 - **Two vectors:** is one a multiple of the other? Then they are dependent.
@@ -48,9 +54,7 @@ S: From 2 to 6 is times 3. So $3k=9$ and $k=3$.
 
 If two columns of $X$ are dependent, then $\det(X^TX)=0$. The formula $(X^TX)^{-1}$ does not exist. There is no single best answer: many different parameters give exactly the same predictions. If the columns are almost dependent, there is an answer, but it jumps wildly when the data change a little.
 
-::: note Where this leads
-Data people call this "multicollinearity". The usual cure is to remove one of the columns, or to use regularization, which you will meet in [[6.10]].
-:::
+## Worked examples
 
 ::: example Find the relation
 Q: Are $(1,0,1)$, $(0,1,1)$ and $(1,1,2)$ independent?
@@ -65,10 +69,26 @@ S: $\det\begin{pmatrix}3&2\\1&5\end{pmatrix}=15-2=13$
 A: This is not 0, so they are independent.
 :::
 
+::: example Three vectors in space
+Q: For which $k$ are $(1,0,2)$, $(2,1,3)$ and $(1,2,k)$ dependent? Then write the third vector as a mix of the first two.
+S: Put the vectors into the columns: $\begin{pmatrix}1&2&1\\0&1&2\\2&3&k\end{pmatrix}$. The determinant must be 0.
+S: Go along the first row: $1\cdot(k-6)-2\cdot(0-4)+1\cdot(0-2)=k-6+8-2=k$.
+S: So $k=0$, and the third vector is $(1,2,0)$.
+S: The mix: $a(1,0,2)+b(2,1,3)=(1,2,0)$. The second component gives $b=2$, and the first one gives $a+4=1$, so $a=-3$.
+S: Check the third one: $2\times(-3)+3\times 2=0$.
+A: $k=0$, and $(1,2,0)=-3(1,0,2)+2(2,1,3)$.
+:::
+
 %% M([1,0,1],[0,1,1],[1,1,2]).det() == 0
 %% M([3,2],[1,5]).det() == 13
 %% 2*V(2,1)+3*V(-1,2) == V(1,8)
 %% (M([1,2],[2,4]).T*M([1,2],[2,4])).det() == 0
+
+## In machine learning
+
+::: note
+Data people call this "multicollinearity". The usual cure is to remove one of the columns, or to use regularization, which you will meet in [[6.10]].
+:::
 
 ## Practice
 
@@ -109,4 +129,26 @@ S: The columns live in $\mathbb{R}^{12}$. More than 12 vectors there are always 
 ::: mistakes
 Different vectors are independent. => $(1,2)$ and $(2,4)$ are different, but dependent.
 A group with the zero vector can be independent. => The zero vector adds nothing. Such a group is always dependent.
+:::
+
+## On your own
+
+::: own
+Q: $\mathbf{u}$ and $\mathbf{v}$ are independent. Are $\mathbf{u}+\mathbf{v}$ and $\mathbf{u}-\mathbf{v}$ independent as well?
+A: [x] Yes, always :: Yes. If a mix of the two is zero, both numbers must be 0.
+A: [ ] No, never :: Test it with $(1,0)$ and $(0,1)$. The new vectors are $(1,1)$ and $(1,-1)$, and they point in different directions.
+A: [ ] It depends on the lengths :: The length does not matter for independence. Only the directions count.
+S: Take any mix that is zero: $a(\mathbf{u}+\mathbf{v})+b(\mathbf{u}-\mathbf{v})=\mathbf{0}$.
+S: Sort it: $(a+b)\mathbf{u}+(a-b)\mathbf{v}=\mathbf{0}$.
+S: $\mathbf{u}$ and $\mathbf{v}$ are independent, so $a+b=0$ and $a-b=0$. Adding gives $2a=0$, so $a=0$ and $b=0$.
+S: The only way to get zero is with two zeros. So the new vectors are independent.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A data table has the columns "price in dollars", "price in cents" and "weight". Explain what is wrong with it, and what this does to a model.
+S: The second column is 100 times the first one. So the columns are dependent, and one of them brings nothing new.
+S: A model can divide its weight between the two columns in endlessly many ways, and always make the same predictions.
+S: So there is no single best answer. Remove one of the two columns.
 :::

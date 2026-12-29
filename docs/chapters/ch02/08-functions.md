@@ -30,6 +30,10 @@ Every input has one output: it is a function.
 Some input has two different outputs: it is not a function.
 :::
 
+::: why why one output is so important
+You want to use the rule to say something for sure. "The input is 5, so the output is 11." This only works if there is no second possible output. If two inputs share one output, nothing goes wrong: you can still say for sure what comes out. So the test looks at the inputs only, and never at whether outputs repeat.
+:::
+
 Every person has exactly one birthday, so "person to birthday" is a function. Many people share a birthday, and that is no problem. But "birthday to person" is not a function, because one date belongs to many people.
 
 ::: ask
@@ -48,9 +52,7 @@ For $y=x^2$ you can put in any real number. But a square is never negative, so t
 
 Some functions have different rules for different inputs. A package costs 5 dollars below 1 kilogram, 9 dollars from 1 to 5 kilograms, and 15 dollars above that. It is still a function, because every weight has exactly one price.
 
-::: note Where this leads
-A machine learning model is a function. The input may be a photo, a sentence, or the size of a house. The output is a label, the next word, or a price. Training does not change this idea. It only changes which function it is.
-:::
+## Worked examples
 
 ::: example Temperatures
 Q: The rule $F=1.8C+32$ turns degrees Celsius into degrees Fahrenheit. What is 25 °C in Fahrenheit? What is 50 °F in Celsius?
@@ -66,9 +68,24 @@ S: Only the number 3 comes out.
 A: It is a function. Its range is just the number 3.
 :::
 
+::: example A price with steps
+Q: A parking garage costs 2 dollars for each hour that has started, but never more than 15 dollars a day. What do 3.5 hours cost? What do 9 hours cost? Is this a function, and what is its range, if you park for more than 0 and at most 24 hours?
+S: 3.5 hours: the 4th hour has started, so $4\times 2=8$ dollars.
+S: 9 hours would cost $9\times 2=18$ dollars. That is more than 15, so you pay 15.
+S: Every parking time has exactly one price. So it is a function.
+S: The prices that can come out are 2, 4, 6, 8, 10, 12, 14 and then 15.
+A: 8 dollars and 15 dollars. It is a function, and its range has only these eight prices.
+:::
+
 %% 9*25/5+32 == 77
 %% solve(9*c/5+32-50,c) == [10]
 %% minimum(x**2+1,x,S.Reals) == 1
+
+## In machine learning
+
+::: note
+A machine learning model is a function. The input may be a photo, a sentence, or the size of a house. The output is a label, the next word, or a price. Training does not change this idea. It only changes which function it is.
+:::
 
 ## Practice
 
@@ -113,4 +130,23 @@ S: One input must not have several outputs. A month has many days.
 ::: mistakes
 "Two inputs give the same output, so it is not a function." => This is allowed. Only one input with two outputs is forbidden.
 "Times 2, then plus 1" for 3 is 8. => Keep the order: $3\times 2+1=7$.
+:::
+
+## On your own
+
+::: own
+Q: A secret function has the form $y=ax+b$. The input 2 gives 11, and the input 5 gives 20. What comes out for the input 10?
+A: 35 := 3*10+5
+S: From 2 to 5 the input grows by 3, and the output grows by 9. So one more in the input is 3 more in the output: $a=3$.
+S: $3\times 2+b=11$, so $b=5$. The rule is $y=3x+5$.
+S: For 10: $3\times 10+5=35$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: "Student to seat number" and "seat number to student": your class writes both for a whole week, and on some days students change seats. When is such a table a function? Explain with your own words.
+S: A function has exactly one output for each input.
+S: On one single day, every student has one seat. So "student to seat" is a function for this day.
+S: Over the whole week, a student can have two different seats. Then one input has two outputs, and it is not a function any more.
 :::

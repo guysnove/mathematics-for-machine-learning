@@ -34,7 +34,9 @@ W: 0.18 :: You multiplied. A wider density must be lower.
 
 Take $Y=X^2$ instead of a line. Now small values are pushed together, and others are pulled apart. So the factor changes from place to place, and the derivative tells you how large it is.
 
+::: why the same probability in both strips
 Look at one thin strip. The probability in it must stay the same, before and after: height times width of the new strip = height times width of the old strip. So the new height is the old height, times old width divided by new width.
+:::
 
 ::: rule Density after a curved change
 Let $Y=g(X)$, where $g$ only rises or only falls. Then
@@ -91,9 +93,7 @@ Any normal quantity with the mean $\mu$ and the standard deviation $\sigma>0$ ca
 
 $$z=\frac{x-\mu}{\sigma}$$
 
-::: note Where this leads
-Z-scores are the "standardizing" from [[1.23]]. And the bell curve is everywhere in machine learning: in the starting values of a network, and in the noise that picture generators learn to remove.
-:::
+## Worked examples
 
 ::: example Compare two tests
 Q: On test A the mean is 60 and the standard deviation is 8. You get 72. On test B the mean is 50 and the standard deviation is 20. You get 75. Which result is better, compared with the others?
@@ -109,6 +109,16 @@ S: The angle goes once around, $2\pi$: $\frac{9}{2}\cdot 2\pi=9\pi$.
 A: $9\pi$, and this fits the well-known formula $\pi r^2$.
 :::
 
+::: example Many small causes
+Q: $X$ is spread evenly over 0 to 1, and $Y=\frac{1}{X}$. Which values can $Y$ take? Find its density. What is $P(Y>4)$?
+S: For $x$ close to 0, $\frac{1}{x}$ is huge, and for $x=1$ it is 1. So $Y$ takes the values from 1 on.
+S: Go back: $x=\frac{1}{y}$, so $\frac{dx}{dy}=-\frac{1}{y^2}$. The sign does not matter.
+S: $f_Y(y)=1\cdot\frac{1}{y^2}$ for $y\ge 1$. The whole area is $\int_1^{\infty}\frac{1}{y^2}\,dy=1$, as it must be.
+S: $P(Y>4)=\int_4^{\infty}\frac{1}{y^2}\,dy=\frac{1}{4}$
+S: Check without the density: $\frac{1}{X}>4$ means $X<\frac{1}{4}$, and that has the probability $\frac{1}{4}$.
+A: Values from 1 on, the density is $\frac{1}{y^2}$, and $P(Y>4)=\frac{1}{4}$.
+:::
+
 %% integrate(1/(2*sqrt(y)),(y,0,1)) == 1
 %% diff(sqrt(y),y) == 1/(2*sqrt(y))
 %% simplify(cos(t)*r*cos(t)+r*sin(t)*sin(t)) == r
@@ -116,6 +126,12 @@ A: $9\pi$, and this fits the well-known formula $\pi r^2$.
 %% integrate(r,(r,0,3))*2*pi == 9*pi
 %% 2*3-1*1 == 5
 %% -log(0.2) ~ 1.61
+
+## In machine learning
+
+::: note
+Z-scores are the "standardizing" from [[1.23]]. And the bell curve is everywhere in machine learning: in the starting values of a network, and in the noise that picture generators learn to remove.
+:::
 
 ## Practice
 
@@ -168,4 +184,24 @@ S: Turned over: $\frac{dx}{dy}=\frac{1}{6}$. This is also the height of the dens
 ::: mistakes
 Stretching the values without changing the height. => The area would no longer be 1.
 The z-score of 52 is 8. => The difference is $-8$ points. Divide it by the standard deviation.
+:::
+
+## On your own
+
+::: own
+Q: $U$ is spread evenly between 0 and 1. You want random numbers $X$ between 0 and 2 with the density $f(x)=\frac{x}{2}$. By which formula do you get $X$ from $U$? Test it: which $X$ do you get for $U=0.25$?
+A: X for U = 0.25 || 1 := sqrt(4*1/4)
+S: The distribution function is $F(x)=\int_0^x\frac{t}{2}\,dt=\frac{x^2}{4}$.
+S: Set it equal to $U$ and solve: $x^2=4U$, so $X=2\sqrt{U}$.
+S: For $U=0.25$: $X=2\times 0.5=1$.
+S: Check: $P(X\le 1)=\frac{1}{4}$, and also $P(U\le 0.25)=\frac{1}{4}$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Every value of a random quantity is multiplied by 3. Explain with butter why the density becomes 3 times lower.
+S: The values now cover a range that is 3 times as wide.
+S: The whole probability is still 1, just as the amount of butter stays the same.
+S: The same amount on 3 times the width makes a layer that is only a third as high.
 :::

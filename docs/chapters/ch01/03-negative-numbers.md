@@ -44,6 +44,10 @@ $$-5<-2$$
 
 even though $5>2$.
 
+::: why the mirror turns the order around
+Think of money. Having 5 dollars is more than having 2 dollars. But owing 5 dollars is worse than owing 2 dollars. On the line you see the same thing. 5 is further from zero than 2, on the right side. Its mirror image $-5$ is just as far from zero, on the left side. So "further from zero" means larger on the right, and smaller on the left.
+:::
+
 ::: rule Left is less
 On a number line, the number further to the left is always smaller. This works for all numbers, positive and negative.
 :::
@@ -63,9 +67,7 @@ The small line has two jobs. Between two numbers it means "take away": $8-3=5$. 
 
 Negative numbers also describe change. If the shop had 15 customers on Tuesday and 9 on Wednesday, the change is $9-15=-6$. The minus sign says "fewer".
 
-::: note Where this leads
-When a model learns, it keeps asking: "should I make this number larger or smaller, and by how much?" The answer is one number with a sign. The sign gives the direction.
-:::
+## Worked examples
 
 ::: example Cold night
 Q: At midnight it is 4 degrees. By 6 in the morning it is 9 degrees colder. What is the temperature?
@@ -80,6 +82,21 @@ Q: A shop made these profits in four weeks: \$200, −\$50, \$120, −\$30. Whic
 S: Two weeks are negative, so the shop lost money in weeks 2 and 4.
 S: $-50<-30$, because $-50$ is further below zero.
 A: Week 2, with a loss of \$50.
+:::
+
+::: example Elevator
+Q: An elevator starts at floor 3. It goes 5 floors down, then 1 floor up, then 4 floors down. On which floor is it now? What was the lowest floor on the way?
+S: 5 down from 3: three floors bring you to 0, and two more to $-2$.
+S: 1 up: $-2+1=-1$.
+S: 4 down: $-1-4=-5$.
+S: The stops were $-2$, $-1$ and $-5$. The one furthest left on the number line is $-5$.
+A: It is on floor $-5$, and that is also the lowest floor.
+:::
+
+## In machine learning
+
+::: note
+When a model learns, it keeps asking: "should I make this number larger or smaller, and by how much?" The answer is one number with a sign. The sign gives the direction.
 :::
 
 ## Practice
@@ -127,4 +144,22 @@ W: 4 :: The size is right, but the number of customers went down.
 $-8>-3$, because 8 is greater than 3. => $-8<-3$. It is further to the left.
 Calling 0 a positive number. => Zero is neither positive nor negative.
 Writing a loss of 50 dollars as a profit of 50. => Keep the sign: the profit is $-50$ dollars.
+:::
+
+## On your own
+
+::: own
+Q: Four cities have the temperatures $-7$, $-12$, 3 and $-1$ degrees. By how many degrees is the warmest city warmer than the coldest one?
+A: 15 := 3+12
+S: The warmest is 3 degrees. The coldest is the one furthest left: $-12$.
+S: From $-12$ up to 0 are 12 degrees, and from 0 to 3 are 3 more: $12+3=15$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A friend says: "$-10$ is larger than $-2$, because 10 is larger than 2." Explain what is wrong.
+S: On the number line, the number further left is smaller.
+S: $-10$ lies further left than $-2$, so $-10<-2$.
+S: An example, such as: 10 degrees below zero is colder than 2 degrees below zero.
 :::

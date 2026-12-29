@@ -35,6 +35,10 @@ $$|3-(-2)|=5\qquad|-2-3|=5$$
 The distance between $a$ and $b$ is $|a-b|$.
 :::
 
+::: why why $|a-b|$ is the distance
+On the same side or on different sides of zero, $a-b$ says how far you must go from $b$ to $a$. If $a$ is to the right, the result is positive. If $a$ is to the left, it is negative, but the number of steps is the same. The bars remove this sign. So only the steps are left. This is also why the order does not matter: $a-b$ and $b-a$ are opposites, and opposites are equally far from 0.
+:::
+
 ## How wrong was the forecast?
 
 An **error** is the guess minus the real value. Over four days, a forecast has the errors 2, −4, 1 and −3. Add them and divide by 4, and you get $-4\div 4=-1$. This is called the mean of the errors. That looks small, because the positive and negative errors hide each other.
@@ -46,9 +50,7 @@ Errors that hide each other
 Move the sliders until the mean error is 0 while the forecast is still wrong every day. What does the mean absolute error say?
 :::
 
-::: note Where this leads
-You have just met your first loss function. That is the number that says how wrong a model is. The mean absolute error is a real one, used every day. Training a model means making a number like this small.
-:::
+## Worked examples
 
 ::: example Work inside the bars first
 Q: Work out $|-6|+|2-9|$.
@@ -64,6 +66,21 @@ S: The sizes are 1, 2, 0, 3 and 2.
 S: $1+2+0+3+2=8$
 S: $8\div 5=1.6$
 A: 1.6.
+:::
+
+::: example Two places
+Q: Which numbers have a distance of 6 from 2? And which numbers $x$ make $|x-2|=6$ true?
+S: The two questions are the same, because $|x-2|$ is the distance between $x$ and 2.
+S: Go 6 steps to the right: $2+6=8$.
+S: Go 6 steps to the left: $2-6=-4$.
+S: Check: $|8-2|=6$ and $|-4-2|=|-6|=6$.
+A: 8 and $-4$. There are two answers, one on each side.
+:::
+
+## In machine learning
+
+::: note
+You have just met your first loss function. That is the number that says how wrong a model is. The mean absolute error is a real one, used every day. Training a model means making a number like this small.
 :::
 
 ## Practice
@@ -112,4 +129,23 @@ S: The distances are 6, 4, 1 and 7. So the order is $-1$, 4, $-6$, 7.
 $|3-8|=|3|-|8|$ => Work inside first: $|3-8|=|-5|=5$.
 $-|-4|=4$ => The sign outside stays: $-|-4|=-4$.
 "The mean error is 0, so the forecast was perfect." => Look at the mean absolute error.
+:::
+
+## On your own
+
+::: own
+Q: Three houses stand on a road at the places 1, 4 and 11. You want to build a bus stop, so that the three distances together are as small as possible. At which place should it be?
+A: 4 := 16-1-11
+S: Try the place 4: the distances are $|4-1|+|4-4|+|4-11|=3+0+7=10$.
+S: Try the place 5: $4+1+6=11$. Try the place 3: $2+1+8=11$. Both are worse.
+S: The stop is at the house in the middle. If you move one step away from it, two houses get further away and only one gets closer.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A model makes the errors 10 and $-10$. Your colleague says: "The mean error is 0, so the model is perfect." What do you answer?
+S: The positive and the negative error hide each other when you add them.
+S: Both guesses are wrong by 10.
+S: Take the absolute values first. The mean absolute error is 10, and this shows the real size of the errors.
 :::

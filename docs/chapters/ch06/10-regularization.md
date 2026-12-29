@@ -55,7 +55,9 @@ With one weight you can work it out. Take the error $(w-3)^2$.
 
 **Lasso:** $(w-3)^2+\lambda|w|$. For positive $w$ the derivative is $2(w-3)+\lambda$, so $w=3-\frac{\lambda}{2}$. When $\lambda$ reaches 6, the weight is 0 and stays there.
 
+::: why why the lasso reaches 0 and ridge does not
 Why this difference? Near 0, the slope of $w^2$ disappears, so the pull gets weaker and weaker. The slope of $|w|$ is 1 on the right side and $-1$ on the left side. So the pull has the same strength until the end, always towards 0.
+:::
 
 ## Weight decay
 
@@ -67,9 +69,7 @@ In [[5.9]] you saw that dependent columns make $X^TX$ singular. Ridge uses $X^TX
 
 How do you choose $\lambda$? Not with the training data: there, no penalty always looks best. Keep some data aside, try several values, and take the one that works best on the data the model has not seen. At the very end, test the chosen model once on a third part that you have never used.
 
-::: note Where this leads
-There are other ways to fight overfitting: more data, stopping the training early, or switching off random parts of a network during training (dropout). All of them give up a little accuracy on the training data to be better on new data.
-:::
+## Worked examples
 
 ::: example Ridge
 Q: Find the minimum of $(w-4)^2+3w^2$.
@@ -85,10 +85,26 @@ S: $\lambda=10$: $4-\frac{10}{2}=-1$. This is negative, and then the weight stop
 A: 3 and 0.
 :::
 
+::: example Two columns that are the same
+Q: Two features are exact copies, so only $w_1+w_2$ matters: the error is $(w_1+w_2-4)^2$. What does ridge do with the penalty $w_1^2+w_2^2$? What does the lasso do with $|w_1|+|w_2|$?
+S: Without a penalty, every pair with the sum 4 is equally good: $(4,0)$, $(1,3)$, $(100,-96)$ and so on.
+S: Ridge: the partial derivatives are $2(w_1+w_2-4)+2w_1=0$ and $2(w_1+w_2-4)+2w_2=0$. So $w_1=w_2$.
+S: Then $2(2w-4)+2w=0$, so $6w=8$ and $w=\frac{4}{3}$.
+S: Lasso: for positive weights only the sum $s$ counts: $(s-4)^2+s$. Its derivative $2(s-4)+1$ is 0 at $s=3.5$.
+S: So $(3.5,0)$, $(0,3.5)$ and every mix between them are equally good.
+A: Ridge shares the work equally: $\left(\frac{4}{3},\frac{4}{3}\right)$. The lasso does not decide. In practice it often keeps one column and drops the other.
+:::
+
 %% solve(diff((w-4)**2+3*w**2,w),w) == [1]
 %% solve(diff((w-3)**2+lam*w**2,w),w) == [3/(1+lam)]
 %% (M([2,2],[2,2])+eye(2)).det() == 5
 %% (1-2*0.1*0.2) == 0.96
+
+## In machine learning
+
+::: note
+There are other ways to fight overfitting: more data, stopping the training early, or switching off random parts of a network during training (dropout). All of them give up a little accuracy on the training data to be better on new data.
+:::
 
 ## Practice
 
@@ -135,4 +151,24 @@ S: The goal is a model that works on new data. So test on data that the model ha
 ::: mistakes
 Ridge switches weights off, as the lasso does. => It only shrinks them. A weight that is not 0 without the penalty never becomes exactly 0. The lasso can give exact zeros.
 A larger error on the training data is always bad. => With regularization you accept it, to do better on new data.
+:::
+
+## On your own
+
+::: own
+Q: The error is $(w-5)^2$. You want the best weight to be exactly 2. Which $\lambda$ do you need with the ridge penalty $\lambda w^2$, and which one with the lasso penalty $\lambda|w|$?
+A: ridge || 1.5 := 5/2-1
+A: lasso || 6 := 2*(5-2)
+S: Ridge: the best weight is $\frac{5}{1+\lambda}=2$. So $1+\lambda=2.5$ and $\lambda=1.5$.
+S: Lasso: the best weight is $5-\frac{\lambda}{2}=2$. So $\lambda=6$.
+S: The two numbers can't be compared directly, because they multiply different things.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why does it help to make large weights expensive, although the model then fits the training data less well? Use the student who learns old exams by heart.
+S: A model with huge weights can follow every small accident in the training data. It learns by heart.
+S: The penalty forces it to keep only what helps a lot. So it learns the general pattern.
+S: On the training data it is a little worse. On new data it is often better, and that is what counts.
 :::

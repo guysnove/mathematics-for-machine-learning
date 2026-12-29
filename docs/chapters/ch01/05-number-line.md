@@ -38,6 +38,10 @@ On the same side of 0, take one from the other: from 3 to 8 is $8-3=5$. Left of 
 Call the two ends $a$ and $b$. The midpoint is $(a+b)\div 2$.
 :::
 
+::: why adding and halving gives the middle
+To reach the middle, start at $a$ and go half of the distance. The distance to $b$ is $b-a$. So the middle is $a$, plus half of $b$, minus half of $a$. Half of $a$ is left, plus half of $b$. That is the same as half of $a+b$. With numbers: between 4 and 10 you go $4+3=7$, and $(4+10)\div 2=7$ gives the same.
+:::
+
 For $-4$ and 6, the midpoint is $(-4+6)\div 2=1$. Check: 1 is 5 steps from each end. You can also walk: the distance is 10, so go half of it, 5 steps, from $-4$ to the right. You arrive at 1.
 
 ## Pieces of the line
@@ -50,9 +54,7 @@ Does an end belong to the piece? A filled dot says yes. An empty circle says no.
 All ages from 20 up to, but not including, 30. A person who is exactly 20 belongs to this group. A person who is exactly 30 belongs to the next group.
 :::
 
-::: note Where this leads
-A model that guesses the price of a house also makes mistakes. How large is a mistake? It is the distance between the guess and the real price. Making that distance small is what "learning" means.
-:::
+## Worked examples
 
 ::: example Read a scale
 Q: The marks on a line say 0, 10, 20, 30, 40, 50. A point lies halfway between 30 and 40. Which number is it?
@@ -67,6 +69,20 @@ S: The numbers are on different sides of 0, so add the parts: $3+7=10$.
 S: Midpoint: $(-3+7)\div 2=4\div 2=2$.
 S: Check: from $-3$ to 2 is 5, and from 2 to 7 is 5.
 A: The distance is 10 and the midpoint is 2.
+:::
+
+::: example From the middle to the other end
+Q: The midpoint of two numbers is 3. One of the numbers is $-8$. What is the other one?
+S: From $-8$ to the middle 3 is a distance of $8+3=11$.
+S: The other number is just as far away on the other side: $3+11=14$.
+S: Check with the rule: $(-8+14)\div 2=6\div 2=3$.
+A: 14.
+:::
+
+## In machine learning
+
+::: note
+A model that guesses the price of a house also makes mistakes. How large is a mistake? It is the distance between the guess and the real price. Making that distance small is what "learning" means.
 :::
 
 ## Practice
@@ -114,4 +130,23 @@ S: The interval has all numbers greater than 1, up to 4, and 4 itself.
 ::: mistakes
 Counting marks without reading the numbers. => If one step stands for 10, three marks to the right of 0 is 30.
 Giving a negative distance. => Distance is never negative. From 8 to 3 is 5, and from 3 to 8 is 5.
+:::
+
+## On your own
+
+::: own
+Q: Two villages lie on a road at kilometer 12 and kilometer 48. A fuel station stands between them. It is twice as far from the first village as from the second one. At which kilometer is it?
+A: 36 := 12+2*(48-12)/3
+S: The distance between the villages is $48-12=36$ kilometers.
+S: "Twice as far" means 2 parts on one side and 1 part on the other, so 3 equal parts. One part is $36\div 3=12$ kilometers.
+S: From the first village go 2 parts: $12+24=36$. The second village is then 12 kilometers away. That fits.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: The distance between $-3$ and 6 is 9, and the distance between 3 and 6 is 3. Explain to a friend why you add in the first case and subtract in the second case.
+S: A distance counts the steps from one number to the other.
+S: $-3$ and 6 are on different sides of 0. You go 3 steps to 0 and then 6 more, so you add.
+S: 3 and 6 are on the same side. The steps from 0 to 3 don't belong to the way, so you take them off.
 :::

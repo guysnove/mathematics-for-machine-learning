@@ -28,6 +28,12 @@ $A$ has 4 elements and $B$ has 4 elements. But the union has 6, not 8. The two s
 $n(A\cup B)$ is at most $n(A)+n(B)$. For sets that you can count to the end, it is equal only if they share nothing.
 :::
 
+::: why why the union can be smaller than the sum
+Count all of $A$ first, then all of $B$. You have counted every element of the union at least once, because each one is in $A$ or in $B$. So the union can't have more than $n(A)+n(B)$ elements.
+
+An element that is in both was counted two times. If there is at least one such element, your count is too large. If there is none, every element was counted exactly once, and the count is right.
+:::
+
 ::: ask
 Q: Every element of $A$ is also in $B$. $A$ has 4 elements and $B$ has 9. How many elements does $A\cup B$ have?
 A: 9 := Max(4,9)
@@ -44,9 +50,7 @@ $$P(A\cup B)=\frac{4}{6}=\frac{2}{3}$$
 
 If you simply add $\frac{3}{6}+\frac{2}{6}$, you get $\frac{5}{6}$. This is wrong, because the 6 was counted twice. In [[1.22]] you added probabilities. That was correct, because those events could not happen together.
 
-::: note Where this leads
-Search engines and databases use unions all day: "show me documents with the word cat or the word kitten". In Python you write `A | B` for the union of two sets.
-:::
+## Worked examples
 
 ::: example Multiples
 Q: Find the union of the multiples of 3 and the multiples of 4, from 1 to 12.
@@ -60,6 +64,20 @@ Q: $A$ is "the first coin shows heads". $B$ is "the second coin shows heads". De
 S: $A=\{HH,HT\}$ and $B=\{HH,TH\}$.
 S: The union is $\{HH,HT,TH\}$.
 A: "At least one coin shows heads".
+:::
+
+::: example How small, how large?
+Q: $A$ has 8 elements and $B$ has 5. How many elements can $A\cup B$ have at least, and how many at most?
+S: At most: if they share nothing, $8+5=13$.
+S: At least: the union contains all of $A$, so it has 8 or more elements.
+S: Can it be exactly 8? Yes, if every element of $B$ is also in $A$.
+A: At least 8 and at most 13.
+:::
+
+## In machine learning
+
+::: note
+Search engines and databases use unions all day: "show me documents with the word cat or the word kitten". In Python you write `A | B` for the union of two sets.
 :::
 
 ## Practice
@@ -101,4 +119,24 @@ S: Shared elements are counted twice in the sum. Without shared elements, the su
 ::: mistakes
 "A or B" leaves out the elements that are in both. => In mathematics, "or" includes both.
 Always adding $n(A)+n(B)$. => Shared elements would count twice.
+:::
+
+## On your own
+
+::: own
+Q: Look at the numbers from 1 to 20. $A$ is the set of the multiples of 2, $B$ of the multiples of 3, and $C$ of the multiples of 5. How many elements does $A\cup B\cup C$ have?
+A: 14 := 10+6+4-3-2-1+0
+S: $A$ has the 10 even numbers.
+S: New from $B$: only the odd multiples of 3: 3, 9 and 15. That is 3 more.
+S: New from $C$: multiples of 5 that are odd and not divisible by 3: only 5. The 15 was already there. That is 1 more, so 14 so far.
+S: Check the list: 2, 3, 4, 5, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: In everyday language, "coffee or tea?" often means only one of them. What does "or" mean in mathematics? Why is the size of a union often smaller than the sum of the two sizes?
+S: In mathematics, "or" means at least one: the first, the second, or both.
+S: Elements that are in both sets appear only once in the union.
+S: If you add the two sizes, you count these elements two times.
 :::

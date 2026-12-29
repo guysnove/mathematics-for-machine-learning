@@ -41,6 +41,12 @@ Move the slider and come closer to 1 from both sides. Then try the other two fun
 
 Here, $x^2-1=(x-1)(x+1)$. Near 1, but not at 1, you may cancel $x-1$. What is left is $x+1$, and this goes to 2.
 
+::: why why you may cancel here
+Usually you may cancel $x-1$ only if it is not 0. At $x=1$ it is 0, so there the two expressions $\frac{(x-1)(x+1)}{x-1}$ and $x+1$ differ: the first one has no value, and the second one is 2.
+
+But a limit never looks at the point itself. It looks only at the places nearby. There $x-1$ is not 0, and the two expressions have exactly the same value. So they go to the same number.
+:::
+
 ::: ask
 Q: Find $\displaystyle\lim_{x\to 4}\frac{x^2-16}{x-4}$.
 A: 8 := limit((x^2-16)/(x-4),x,4)
@@ -62,9 +68,7 @@ You can also ask what happens when $x$ grows forever. $\frac{1}{x}$ goes to 0. F
 
 $$\frac{2+\frac{1}{x}}{1+\frac{3}{x}}\quad\text{goes to}\quad\frac{2}{1}=2$$
 
-::: note Where this leads
-Training a model is also a kind of limit. If all goes well, the error comes closer to some value, step by step. It rarely arrives exactly. You stop when it is close enough.
-:::
+## Worked examples
 
 ::: example Factor and cancel
 Q: Find $\displaystyle\lim_{x\to -1}\frac{x^2+4x+3}{x+1}$.
@@ -81,9 +85,24 @@ S: From the right: $x+3$ goes to 4.
 A: No. The two sides disagree.
 :::
 
+::: example Two hidden factors
+Q: Find $\displaystyle\lim_{x\to 9}\frac{x-9}{\sqrt{x}-3}$.
+S: Putting in 9 gives $\frac{0}{0}$. So make it simpler first.
+S: $x$ is the square of $\sqrt{x}$, and 9 is the square of 3. So $x-9=(\sqrt{x}-3)(\sqrt{x}+3)$. This is the case $a^2-b^2$ from [[2.3]].
+S: Near 9, but not at 9, you may cancel $\sqrt{x}-3$. What is left is $\sqrt{x}+3$.
+S: This goes to $3+3=6$.
+A: 6.
+:::
+
 %% limit((x**2-1)/(x-1),x,1) == 2
 %% limit((x**2+4*x+3)/(x+1),x,-1) == 2
 %% limit((2*x+1)/(x+3),x,oo) == 2
+
+## In machine learning
+
+::: note
+Training a model is also a kind of limit. If all goes well, the error comes closer to some value, step by step. It rarely arrives exactly. You stop when it is close enough.
+:::
 
 ## Practice
 
@@ -126,4 +145,24 @@ S: A limit describes what happens near a point. The point itself does not matter
 ::: mistakes
 $\frac{0}{0}$ is 0, or it is 1. => It tells you nothing yet. Simplify first.
 The limit at $a$ is always $f(a)$. => Only if the function has no hole or jump there.
+:::
+
+## On your own
+
+::: own
+Q: For which number $k$ does $\displaystyle\lim_{x\to 2}\frac{x^2+kx-10}{x-2}$ exist? And what is the limit then?
+A: k || 3 := (10-4)/2
+A: limit || 7 := 2+5
+S: At $x=2$ the bottom goes to 0. If the top does not go to 0 as well, the values run away, and there is no limit.
+S: So the top must be 0 at 2: $4+2k-10=0$, and $k=3$.
+S: Now $x^2+3x-10=(x-2)(x+5)$. Cancel $x-2$. What is left is $x+5$, and it goes to 7.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain to a friend what "the limit is 2, but the function has no value there" means. Use a road with a hole.
+S: You can walk toward the hole from both sides and come as close as you like. So you know at which height the road would go on.
+S: This height is the limit.
+S: At the hole itself there is no road. The function has no value there, and the limit does not care.
 :::

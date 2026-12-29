@@ -41,7 +41,9 @@ $$\int_a^b f(x)\,dx=F(b)-F(a)$$
 
 For $x^2$, take $F(x)=\frac{x^3}{3}$, because its derivative is $x^2$. So the area from 0 to 2 is $\frac{2^3}{3}-0=\frac{8}{3}$.
 
+::: why speed and distance
 Why does it work? Think of the car. $F$ is the distance, and $f$ is the speed. Adding up all the tiny distances, speed times time, gives the whole distance: where you are at the end, minus where you were at the start.
+:::
 
 ::: ask
 Q: Work out $\displaystyle\int_0^3 x^2\,dx$.
@@ -64,9 +66,11 @@ $$P(a\le X\le b)=\int_a^b f(x)\,dx$$
 
 For one exact value, the strip has no width, so its area is 0. This is the promise from [[4.2]].
 
-::: note Where this leads
-Models that create pictures learn a density: a "landscape" over all possible pictures, high where pictures look real. Creating a new picture means drawing a point from this density.
-:::
+## The average height
+
+The average height of a curve is its area divided by its width: $\frac{1}{b-a}\int_a^b f(x)\,dx$.
+
+## Worked examples
 
 ::: example A polynomial
 Q: Work out $\int_1^2(3x^2+2x)\,dx$.
@@ -83,13 +87,26 @@ S: $P(X>0.5)=1^3-0.5^3=1-0.125=0.875$
 A: 0.875.
 :::
 
-The average height of a curve is its area divided by its width: $\frac{1}{b-a}\int_a^b f(x)\,dx$.
+::: example The area between two curves
+Q: How large is the area between $y=x$ and $y=x^2$?
+S: Where do they meet? $x=x^2$ gives $x(1-x)=0$, so at 0 and at 1.
+S: Between 0 and 1 the line is higher: for $x=0.5$ it is 0.5, and the curve is only 0.25.
+S: The height of a strip is the difference: $\int_0^1(x-x^2)\,dx$.
+S: Antiderivative: $\frac{x^2}{2}-\frac{x^3}{3}$. At 1 this is $\frac{1}{2}-\frac{1}{3}=\frac{1}{6}$, and at 0 it is 0.
+A: $\frac{1}{6}$.
+:::
 
 %% integrate(3*x**2+2*x,(x,1,2)) == 10
 %% integrate(x,(x,-2,1)) == -3/2
 %% integrate(3*x**2,(x,1/2,1)) == 7/8
 %% integrate(x**2,(x,0,2)) == 8/3
 %% integrate(exp(-x/2)/2,(x,0,oo)) == 1
+
+## In machine learning
+
+::: note
+Models that create pictures learn a density: a "landscape" over all possible pictures, high where pictures look real. Creating a new picture means drawing a point from this density.
+:::
 
 ## Practice
 
@@ -133,4 +150,23 @@ S: The height is not a probability. A tall curve must simply be narrow.
 ::: mistakes
 Working out $F(a)-F(b)$. => The end comes first: $F(b)-F(a)$.
 Reading the height of a density as a probability. => Only areas are probabilities.
+:::
+
+## On your own
+
+::: own
+Q: For $x$ from 0 to 1 a quantity has the density $f(x)=2x$. For which number $m$ is $P(X\le m)$ exactly a half? Give two digits after the point. (This $m$ is the median.)
+A: 0.71 := sqrt(1/2) !~0.0051
+S: $P(X\le m)=\int_0^m 2x\,dx=m^2$.
+S: $m^2=\frac{1}{2}$, so $m=\sqrt{\frac{1}{2}}\approx 0.71$.
+S: Does it make sense? The density is higher on the right side, so the median lies to the right of 0.5.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain with a car why the area under the speed curve is the distance.
+S: For a very short time the speed hardly changes. The distance in this time is speed times time.
+S: Speed times time is the area of a thin strip: its height is the speed and its width is the time.
+S: All strips together give the whole distance, and that is the area under the curve.
 :::

@@ -58,7 +58,9 @@ To learn, the model must know how the loss changes with each score. Write the lo
 
 $$L=-z_{\text{right}}+\ln\left(e^{z_1}+e^{z_2}+\dots+e^{z_n}\right)$$
 
+::: why where the short gradient comes from
 Take the derivative for one score $z_i$. The second part gives $\frac{e^{z_i}}{e^{z_1}+\dots+e^{z_n}}$, and this is just $p_i$. The first part gives $-1$, but only for the right answer.
+:::
 
 Write the answer as a **one-hot** list $\mathbf{y}$: 1 for the right answer, 0 for the others. For the cat it is $(1,0,0)$. Then all derivatives fit into one line:
 
@@ -77,9 +79,7 @@ Choose the right answer and take steps against the gradient. The right answer so
 
 From here, backpropagation carries $\mathbf{p}-\mathbf{y}$ back through the layers, exactly as in [[6.3]].
 
-::: note Where this leads
-A language model does this for every word it writes. It gives one score to each word piece it knows, often more than 50,000 of them, and softmax turns them into probabilities. Before that, people often divide all scores by a **temperature**. A low temperature makes the favorite even stronger. A high one gives rare words a better chance.
-:::
+## Worked examples
 
 ::: example Exact numbers
 Q: The scores are $\ln 1$, $\ln 2$ and $\ln 5$. Find the probabilities.
@@ -95,6 +95,14 @@ S: One-hot: $(0,0,1)$. So $(0.2,0.5,0.3)-(0,0,1)=(0.2,0.5,-0.7)$.
 A: The loss is about 1.20 and the gradient is $(0.2,0.5,-0.7)$. Its parts add up to 0, as always.
 :::
 
+::: example Turn the temperature
+Q: The scores are $\ln 9$ and 0. Find the probabilities. Then divide all scores by the temperature 2, and by the temperature 0.5.
+S: Normal: $e^{\ln 9}=9$ and $e^0=1$. The probabilities are $\frac{9}{10}$ and $\frac{1}{10}$.
+S: Temperature 2: $\frac{\ln 9}{2}=\ln 3$, because $3^2=9$. So 3 and 1: $\frac{3}{4}$ and $\frac{1}{4}$.
+S: Temperature 0.5: dividing by 0.5 doubles the score: $2\ln 9=\ln 81$. So 81 and 1: $\frac{81}{82}\approx 0.988$.
+A: 0.9 and 0.1. With temperature 2: 0.75 and 0.25. With temperature 0.5: about 0.988 and 0.012.
+:::
+
 %% exp(2)/(exp(2)+exp(1)+exp(-1)) ~ 0.705
 %% exp(1)/(exp(2)+exp(1)+exp(-1)) ~ 0.259
 %% exp(-1)/(exp(2)+exp(1)+exp(-1)) ~ 0.035
@@ -103,6 +111,12 @@ A: The loss is about 1.20 and the gradient is $(0.2,0.5,-0.7)$. Its parts add up
 %% simplify(diff(-log(exp(x)/(exp(x)+exp(y)+exp(z))),y)-exp(y)/(exp(x)+exp(y)+exp(z))) == 0
 %% simplify(exp(z)/(exp(z)+1)-1/(1+exp(-z))) == 0
 %% -log(0.3) ~ 1.20
+
+## In machine learning
+
+::: note
+A language model does this for every word it writes. It gives one score to each word piece it knows, often more than 50,000 of them, and softmax turns them into probabilities. Before that, people often divide all scores by a **temperature**. A low temperature makes the favorite even stronger. A high one gives rare words a better chance.
+:::
 
 ## Practice
 
@@ -147,4 +161,24 @@ S: $\mathbf{p}=\mathbf{y}$, so $\mathbf{p}-\mathbf{y}$ is zero everywhere. (In r
 Dividing the scores by their sum. => Scores can be negative, or add up to 0. First use $e^z$.
 Working out $e^{1000}$ in a program. => The number is too large for a computer. First subtract the largest score from all scores. The result is the same.
 Using softmax when several answers can be right at once. => A photo can show a cat and a dog. Then use one sigmoid for each answer.
+:::
+
+## On your own
+
+::: own
+Q: A model must choose between 4 answers. At the start it knows nothing and gives every answer the same score. What is its loss? After some training the loss is only $\ln 2$ on one question. Which probability does the right answer have now?
+A: loss at the start || 1.386 := log(4) !~0.0006
+A: probability || 0.5 := exp(-log(2))
+S: Equal scores give equal probabilities, $\frac{1}{4}$ each.
+S: The loss is $-\ln\frac{1}{4}=\ln 4\approx 1.386$. This is a good test: if a new model starts with a very different loss, something is wrong.
+S: $-\ln p=\ln 2$ means $p=\frac{1}{2}$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain the two steps of softmax to a friend, and why both of them are needed. What happens if you add 10 to all scores?
+S: First, $e^z$ makes every score positive, and larger scores stay larger.
+S: Then dividing by the sum makes all shares add up to 1. Now they are probabilities.
+S: Adding 10 multiplies every $e^z$ by the same number. It cancels in the fraction, so nothing changes.
 :::

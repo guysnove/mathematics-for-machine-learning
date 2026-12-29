@@ -35,7 +35,9 @@ Growth of 5% in each step: multiply by $1+0.05=1.05$.
 Loss of 20% in each step: multiply by $1-0.20=0.8$.
 :::
 
+::: why why percent becomes a factor
 1,000 dollars with 5% interest a year become $1000\cdot 1.05^t$ dollars after $t$ years. After 2 years: $1000\times 1.05^2=1102.5$. After 10 years: about 1,628.89.
+:::
 
 A medicine may have a **half-life** of 6 hours. This means that after every 6 hours, half of it is left: 200, 100, 50, 25 milligrams. It never becomes exactly 0. The graph comes closer and closer to 0, but it does not touch it.
 
@@ -47,9 +49,7 @@ S: $500\times 1.1^2=500\times 1.21=605$
 W: 600 :: You added 50 dollars two times. In the second year, the first 50 dollars grow too.
 :::
 
-::: note Where this leads
-When a deep network learns, a signal travels back through its layers and says what must change. If every layer makes this signal a little smaller, say times 0.9, then after 100 layers almost nothing is left: $0.9^{100}\approx 0.00003$. This is called the vanishing gradient problem, and it held deep learning back for years.
-:::
+## Worked examples
 
 ::: example Find the rule
 Q: A table shows the values 2, 6, 18, 54 for $x=0,1,2,3$. Which exponential function fits?
@@ -66,12 +66,27 @@ S: At least one: $1-0.16=0.84$.
 A: About 84%.
 :::
 
+::: example How old is it?
+Q: A material loses 10% of its strength every year. In which year does it fall below half of its first strength?
+S: Every year 90% is left, so after $t$ years the strength is $0.9^t$ of the first value.
+S: Try some years: $0.9^2=0.81$, and $0.9^4=0.81^2=0.6561$.
+S: $0.9^6=0.6561\times 0.81\approx 0.531$. This is still more than a half.
+S: $0.9^7\approx 0.531\times 0.9\approx 0.478$. This is less than a half.
+A: During the 7th year. (Not after 5 years. Each year the 10% are taken from a smaller amount.)
+:::
+
 %% 2**29/100 == 5368709.12
 %% 1000*1.05**10 ~ 1628.89
 %% (5/6)**10 ~ 0.16
 %% 0.9**100 ~ 0.00003
 %% 5000*1.04**3 ~ 5624
 %% 18000*0.85**2 == 13005
+
+## In machine learning
+
+::: note
+When a deep network learns, a signal travels back through its layers and says what must change. If every layer makes this signal a little smaller, say times 0.9, then after 100 layers almost nothing is left: $0.9^{100}\approx 0.00003$. This is called the vanishing gradient problem, and it held deep learning back for years.
+:::
 
 ## Practice
 
@@ -118,4 +133,23 @@ S: Multiplying and dividing positive numbers always gives a positive number. So 
 $5\cdot 2^3=10^3$ => Powers first: $5\cdot 2^3=40$.
 Growth of 5% has the factor 0.05. => The factor is 1.05.
 A loss of 20% has the factor 0.2. => The factor is 0.8.
+:::
+
+## On your own
+
+::: own
+Q: A plant on a lake doubles its area every day. It covers the lake completely on day 30. On which day did it cover only a quarter of the lake?
+A: 28 := 30-2 !uday
+S: One day before day 30 it covered a half, because it doubles every day.
+S: One more day back it covered a half of this half, a quarter. That was day 28.
+S: So for four weeks nobody would have been worried.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain to a friend the difference between "it grows by 100 each year" and "it grows by 10% each year". Which one wins in the long run?
+S: "By 100" adds the same amount every year. This is a straight line.
+S: "By 10%" multiplies by 1.1 every year. The amount that is added gets larger and larger, because 10% of more is more.
+S: In the long run the growth by 10% always wins, even if it starts far behind.
 :::

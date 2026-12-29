@@ -41,6 +41,8 @@ If 3 of 8 balls are red, then the ratio of red to not red is $3:5$, and the prob
 **Does it make sense?** A probability is between 0 and 1. A standard deviation is never negative. A person is not 17 meters tall.
 :::
 
+## Worked examples
+
 ::: example One week in a shop
 Q: A shop has 12, 15, 9, 18 and 16 customers in five days. Find the mean and the standard deviation. In what percentage of the days did more people come than the mean?
 S: Mean: $(12+15+9+18+16)\div 5=70\div 5=14$.
@@ -56,6 +58,15 @@ S: $\frac{5}{2{,}000}=\frac{1}{400}$
 S: $\frac{1}{400}=0.0025=2.5\times 10^{-3}$
 S: $0.0025=0.25\%$
 A: $\frac{1}{400}$, or $2.5\times 10^{-3}$, or 0.25%.
+:::
+
+::: example Which offer is better?
+Q: You earn \$2,000 in a month. Offer A: 10% more now, and 10% more again next year. Offer B: \$400 more now, and nothing next year. Which one pays more next year, and how many percent more is that?
+S: Offer A: $2{,}000\times 1.1\times 1.1=2{,}420$ dollars.
+S: Offer B: $2{,}000+400=2{,}400$ dollars.
+S: The difference is \$20. Compared with offer B: $20\div 2{,}400\approx 0.0083$, so less than 1%.
+S: But look at the first year too. Offer A pays \$2,200 and offer B pays \$2,400. So offer B is better in the first year.
+A: Next year offer A pays \$20 more, about 0.8%. In the first year offer B pays \$200 more.
 :::
 
 ## Mixed practice
@@ -120,4 +131,24 @@ S: Variance: $(9+0+0+1+4)\div 5=2.8$. Root: $\sqrt{2.8}\approx 1.67$.
 $-3^2=9$ => $-3^2=-9$, but $(-3)^2=9$.
 From 40% to 50% is "10 percent more". => It is 10 percentage points, or 25% more.
 Odds of $3:7$ mean $\frac{3}{7}$. => They mean $\frac{3}{10}$.
+:::
+
+## On your own
+
+::: own
+Q: A test for a rare illness is given to 10,000 people. 1% of them are ill. The test finds 90% of the ill people. It also gives a false alarm for 5% of the healthy people. What percentage of all people with an alarm are really ill? Round to a whole number.
+A: 15 := 90/(90+495)*100 !~0.5 !u%
+S: Ill: 1% of 10,000 is 100 people. The test finds $0.9\times 100=90$ of them.
+S: Healthy: 9,900 people. False alarms: $0.05\times 9{,}900=495$.
+S: All alarms: $90+495=585$. Really ill: $90\div 585\approx 0.15=15\%$ after rounding.
+S: So most alarms are false, although the test looks good. There are simply many more healthy people.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Choose one idea from this chapter that was hard for you at first. Explain it to somebody who has never heard of it.
+S: I said in one sentence what the idea is good for.
+S: I gave an example with small numbers, and the numbers are right.
+S: I named the mistake that is easy to make, and I said how to see that it is wrong.
 :::

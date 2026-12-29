@@ -68,9 +68,13 @@ $$3a+3b=7\qquad 3a+5b=10$$
 
 So $b=1.5$ and $a=\frac{5}{6}\approx 0.83$.
 
-::: note Where this leads
-You have just done machine learning by hand. The model is $a+bx$, the parameters are $a$ and $b$, the error is the sum of squares, and training means finding the lowest place, where the gradient is zero. A large language model has billions of parameters. There nobody can solve the equations directly, so the computer walks downhill step by step. Chapter 6 shows how.
+::: why why the best place is flat
+Suppose one partial derivative were not 0, for example the one for $a$ were 2. Then the sum $S$ rises if you make $a$ a little larger. So it falls if you make $a$ a little smaller. You could still get lower, and this would not be the lowest place. So at the lowest place both partial derivatives must be 0.
+
+And why is this flat place a lowest one, and not a top? $S$ is a sum of squares. If you move $a$ or $b$ very far away, the errors get huge, and $S$ grows without end. So there is a lowest place somewhere, and we have found the only flat one.
 :::
+
+## Worked examples
 
 ::: example Gradient at a point
 Q: Let $f(x,y)=x^2y-y^3$. Find the gradient at $(2,1)$.
@@ -86,11 +90,27 @@ S: $2y+6=0$ gives $y=-3$.
 A: $(2,-3)$.
 :::
 
+::: example A box with little cardboard
+Q: A box without a lid should hold 32 liters (32 cubic decimeters). Its bottom is $x$ by $y$ decimeters. How large must $x$ and $y$ be so that you need as little cardboard as possible?
+S: The height is $\frac{32}{xy}$. Cardboard: the bottom $xy$, and four sides: $2x\cdot\frac{32}{xy}+2y\cdot\frac{32}{xy}=\frac{64}{y}+\frac{64}{x}$.
+S: So $f(x,y)=xy+\frac{64}{x}+\frac{64}{y}$.
+S: Both partial derivatives are 0: $y-\frac{64}{x^2}=0$ and $x-\frac{64}{y^2}=0$.
+S: The two equations look the same with $x$ and $y$ swapped, so try $x=y$: $x^3=64$ and $x=4$.
+S: Height: $\frac{32}{16}=2$. Cardboard: $16+16+16=48$ square decimeters. For $x=y=5$ it would be $25+12.8+12.8=50.6$, which is more.
+A: $x=y=4$ decimeters, and the box is 2 decimeters high.
+:::
+
 %% diff(x**2*y-y**3,x).subs({x:2,y:1}) == 4
 %% diff(x**2*y-y**3,y).subs({x:2,y:1}) == 1
 %% solve([3*a+3*b-7,3*a+5*b-10],[a,b]) == {a:5/6,b:3/2}
 %% diff((1-a)**2+(2-a-b)**2+(4-a-2*b)**2,a) == 2*(3*a+3*b-7)
 %% diff((1-a)**2+(2-a-b)**2+(4-a-2*b)**2,b) == 2*(3*a+5*b-10)
+
+## In machine learning
+
+::: note
+You have just done machine learning by hand. The model is $a+bx$, the parameters are $a$ and $b$, the error is the sum of squares, and training means finding the lowest place, where the gradient is zero. A large language model has billions of parameters. There nobody can solve the equations directly, so the computer walks downhill step by step. Chapter 6 shows how.
+:::
 
 ## Practice
 
@@ -135,4 +155,23 @@ S: The slope is 0 in the $x$ direction and 5 in the $y$ direction.
 ::: mistakes
 For $\frac{\partial f}{\partial x}$, the term $y^4$ gives $4y^3$. => $y$ stands still, so $y^4$ is a constant and gives 0.
 The gradient points to the valley. => It points up. Walk against it to go down.
+:::
+
+## On your own
+
+::: own
+Q: Fit the line $y=bx$, which goes through the origin, to the points $(1,2)$, $(2,3)$ and $(3,7)$ with least squares. Which $b$ is best? Give a fraction.
+A: 29/14 := (1*2+2*3+3*7)/(1+4+9)
+S: $S(b)=(b-2)^2+(2b-3)^2+(3b-7)^2$.
+S: $S'(b)=2(b-2)+4(2b-3)+6(3b-7)=28b-58$.
+S: $28b-58=0$ gives $b=\frac{58}{28}=\frac{29}{14}\approx 2.07$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: What does a partial derivative mean? Explain it with the price of a taxi ride that depends on the distance and on the waiting time.
+S: You change only one of the two, for example the distance. The other one, the waiting time, stays fixed.
+S: Then you ask how fast the price grows. This is the partial derivative for the distance.
+S: The gradient puts both answers into one list.
 :::

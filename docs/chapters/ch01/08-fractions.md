@@ -33,6 +33,12 @@ What is $\frac{2}{3}$ of 12? Cut 12 into 3 equal parts: $12\div 3=4$. Take 2 of 
 Divide by the bottom number. Then multiply by the top number.
 :::
 
+::: why divide first, then multiply
+$\frac{2}{3}$ of 12 means: 12 is cut into 3 equal parts, and you take 2 of them. Cutting into 3 equal parts is dividing by 3. Taking 2 parts is multiplying by 2. So the two numbers of the fraction tell you the two steps.
+
+You may also change the order: $12\times 2\div 3=24\div 3=8$. That means: put two amounts of 12 together, and take a third of everything. It is the same amount.
+:::
+
 ::: ask
 Q: What is $\frac{2}{5}$ of 30?
 A: 12 := 2*30/5
@@ -56,9 +62,7 @@ Half of a small pizza is less than half of a large pizza. A fraction always belo
 
 In data, the whole is often a group of people. In class A, 12 of 30 students walk to school. In class B, 10 of 20 walk. More students walk in class A. But the fraction is $\frac{12}{30}$ in class A, which is less than a half, and $\frac{10}{20}$ in class B, which is exactly a half. The fraction of a group that has something is called a **proportion of a group**. It lets you compare groups of different sizes.
 
-::: note Where this leads
-How good is a model that sorts photos? If it is right on 90 of 100 photos, we say its accuracy is $\frac{90}{100}$. One of the most common scores in machine learning is a fraction of a group.
-:::
+## Worked examples
 
 ::: example Fraction of a class
 Q: $\frac{3}{4}$ of 20 students finished their homework. How many students is that?
@@ -72,6 +76,21 @@ Q: Write $\frac{11}{4}$ as a mixed number.
 S: Four quarters are one whole. $11\div 4$ is 2, remainder 3.
 S: So there are 2 wholes and 3 quarters.
 A: $2\frac{3}{4}$, a number between 2 and 3.
+:::
+
+::: example Go back to the whole
+Q: After you have read $\frac{3}{8}$ of a book, 150 pages are left. How many pages does the book have?
+S: The whole book is $\frac{8}{8}$. So $\frac{5}{8}$ of the book are left.
+S: 5 parts are 150 pages. One part is $150\div 5=30$ pages.
+S: The whole book has 8 parts: $8\times 30=240$.
+S: Check: $\frac{3}{8}$ of 240 is $3\times 30=90$, and $240-90=150$.
+A: 240 pages.
+:::
+
+## In machine learning
+
+::: note
+How good is a model that sorts photos? If it is right on 90 of 100 photos, we say its accuracy is $\frac{90}{100}$. One of the most common scores in machine learning is a fraction of a group.
 :::
 
 ## Practice
@@ -116,4 +135,22 @@ S: Half of 10 is 5, and $6>5$. Half of 20 is 10, and $8<10$. So team A won the l
 ::: mistakes
 $\frac{1}{8}>\frac{1}{4}$, because 8 is greater than 4. => $\frac{1}{8}<\frac{1}{4}$. More parts means smaller parts.
 Calling 3 of 4 unequal parts "three quarters". => The parts must be equal.
+:::
+
+## On your own
+
+::: own
+Q: In a school, $\frac{2}{5}$ of the 300 students play a sport. Of the students who play a sport, $\frac{3}{4}$ play in a team. How many students play in a team?
+A: 90 := 300*2/5*3/4
+S: The first whole is all 300 students: $300\div 5=60$, and $2\times 60=120$ play a sport.
+S: Now the whole changes. It is the 120 students who play a sport: $120\div 4=30$, and $3\times 30=90$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A friend says: "$\frac{1}{6}$ is larger than $\frac{1}{5}$, because 6 is larger than 5." Explain what is wrong.
+S: The bottom number says into how many equal parts the whole is cut.
+S: More parts means that each part is smaller.
+S: So one of 6 parts is smaller than one of 5 parts, if the whole is the same.
 :::

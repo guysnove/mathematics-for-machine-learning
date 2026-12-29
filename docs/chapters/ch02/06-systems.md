@@ -36,6 +36,10 @@ So $2x=8$, $x=4$, and $y=4+2=6$.
 
 With the **elimination method** you add or subtract the equations. For $x+y=10$ and $x-y=2$, add the left sides and the right sides. The $y$ disappears: $2x=12$, so $x=6$. Then $y=4$.
 
+::: why why you may add two equations
+In an equation, both sides are the same number. Take $x+y=10$ and add the same thing on both sides. That is allowed, as you know from [[2.4]]. What do we add? On the left we add $x-y$. On the right we add 2. The second equation says that these two are equal. So we have added the same amount on both sides, and the scales stay level.
+:::
+
 ::: rule Finish the job
 Find both unknowns. Then put them into both equations to check.
 :::
@@ -55,9 +59,7 @@ S: $2x=12$, so $x=6$. Then $y=9-6=3$.
 - $x+y=3$ and $x+y=5$ can't both be true. The lines are parallel. There is **no solution**.
 - $x+y=3$ and $2x+2y=6$ say the same thing twice. It is one line. There are **endlessly many solutions**.
 
-::: note Where this leads
-With 3 unknowns you need 3 facts, and with 1,000 unknowns you need 1,000. Each fact must say something new, and all of them must fit together. For example, $x=1$, $y=1$ and $x+y=3$ can't all be true at once. Chapter 5 shows a way to write such large systems in one short line, and a computer solves them in a moment.
-:::
+## Worked examples
 
 ::: example Tickets
 Q: 20 people go to the theater. Adults pay 12 dollars and children pay 8. Together they pay 200 dollars. How many adults are there?
@@ -76,11 +78,27 @@ S: Check the second one: $2\times 3-1=5$.
 A: $x=3$ and $y=1$.
 :::
 
+::: example Mix two juices
+Q: Juice A has 10% sugar and juice B has 25% sugar. You want 6 liters of a mix with 15% sugar. How many liters of each do you need?
+S: Two unknowns, $a$ and $b$. Liters: $a+b=6$.
+S: Sugar: $0.1a+0.25b=0.15\times 6$, so $0.1a+0.25b=0.9$.
+S: From the first equation $a=6-b$. Put it in: $0.1(6-b)+0.25b=0.9$, so $0.6+0.15b=0.9$.
+S: $0.15b=0.3$, so $b=2$ and $a=4$.
+S: Check the sugar: $0.1\times 4+0.25\times 2=0.4+0.5=0.9$.
+A: 4 liters of juice A and 2 liters of juice B.
+:::
+
 %% solve([2*c+m-11,c+m-7],[c,m]) == {c:4,m:3}
 %% solve([a+c-20,12*a+8*c-200],[a,c]) == {a:10,c:10}
 %% solve([4*x+y-13,2*x-y-5],[x,y]) == {x:3,y:1}
 %% solve([3*x+2*y-12,2*x+y-7],[x,y]) == {x:2,y:3}
 %% solve([x+y-3,x+y-5],[x,y]) == []
+
+## In machine learning
+
+::: note
+With 3 unknowns you need 3 facts, and with 1,000 unknowns you need 1,000. Each fact must say something new, and all of them must fit together. For example, $x=1$, $y=1$ and $x+y=3$ can't all be true at once. Chapter 5 shows a way to write such large systems in one short line, and a computer solves them in a moment.
+:::
 
 ## Practice
 
@@ -124,4 +142,24 @@ S: The first equation times 2 is $2x+2y=8$. It can't be 8 and 9 at the same time
 Two times $x+y=5$ is $2x+y=10$. => Multiply every term: $2x+2y=10$.
 Stopping when you know $x$. => You also need $y$.
 Checking only one equation. => Both must be true.
+:::
+
+## On your own
+
+::: own
+Q: A number has two digits. The two digits add up to 11. If you swap them, the new number is 27 larger. What is the number?
+A: 47 := 10*4+7
+S: Call the tens digit $t$ and the ones digit $n$. Then $t+n=11$.
+S: The number is $10t+n$, and the swapped one is $10n+t$. The difference is $9n-9t=27$, so $n-t=3$.
+S: Add the two equations: $2n=14$, so $n=7$ and $t=4$.
+S: Check: $74-47=27$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why does a system of two equations sometimes have no solution, and sometimes endlessly many? Use lines in your explanation.
+S: All pairs that make one equation true lie on a line.
+S: If the lines are parallel, they never meet. So no pair makes both equations true.
+S: If both equations give the same line, every point of it makes both true. Then the second equation says nothing new.
 :::

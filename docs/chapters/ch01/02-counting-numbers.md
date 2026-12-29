@@ -58,9 +58,13 @@ To compare two whole numbers:
 1. The number with more digits is larger: $809>98$. (Zeros in front don't count: 007 is just 7.)
 2. With the same number of digits, start at the left. The first place where the digits differ decides: $350>305$, because 5 tens are more than 0 tens.
 
-::: note Where this leads
-A computer counts too: words in a message, clicks on a page, pictures with a cat. Every count is a whole number, and 0 is a possible count. Forgetting that 0 can happen is a common mistake in data work.
+::: why more digits win
+The smallest number with three digits is 100. The largest number with two digits is 99. So even the smallest one with three digits is larger than every number with two digits. The same is true for four digits and three: 1,000 comes after 999.
+
+Now take two numbers with the same number of digits, such as 350 and 305. The hundreds are equal. The tens differ, and one ten more is worth 10. All that the ones can add is 9. So the ones can never make up for a missing ten, and you can stop at the first place that differs.
 :::
+
+## Worked examples
 
 ::: example Put them in order
 Q: Order 305, 53, 350 and 35, from small to large.
@@ -74,6 +78,20 @@ Q: A small parking lot has 5 spaces. How many different answers are there to "ho
 S: The lot can be full, so 0 is possible. It can be empty, so 5 is possible.
 S: The list is 0, 1, 2, 3, 4, 5.
 A: 6 different answers, not 5. Zero counts too.
+:::
+
+::: example A number puzzle
+Q: You have the four digit cards 4, 0, 7 and 2. Each card is used once. What is the largest number with four digits, and what is the smallest one?
+S: The first place is worth most. For the largest number, put the largest digit there, then the next one: 7,420.
+S: For the smallest number, you want the smallest digit in front. But 0 can't stand there. Then it would be a number with only three digits.
+S: So put the 2 in front. Now the 0 may come, then 4 and 7: 2,047.
+A: The largest is 7,420 and the smallest is 2,047.
+:::
+
+## In machine learning
+
+::: note
+A computer counts too: words in a message, clicks on a page, pictures with a cat. Every count is a whole number, and 0 is a possible count. Forgetting that 0 can happen is a common mistake in data work.
 :::
 
 ## Practice
@@ -121,4 +139,23 @@ S: The whole numbers are 0, 1, 2, 3 and so on. The natural numbers are the same 
 ::: mistakes
 Leaving 0 out of a list of possible counts. => Ask "can there be none?" If yes, start the list at 0.
 Reading 305 and 350 as equal because they have the same digits. => $305<350$. The same digit in another place has another value.
+:::
+
+## On your own
+
+::: own
+Q: A number has three digits. The hundreds digit is 3 more than the ones digit. The tens digit is 0. All three digits together make 11. Which number is it?
+A: 704 := 100*7+10*0+4
+S: The tens digit gives nothing, so the hundreds digit and the ones digit together make 11.
+S: Try pairs that make 11 and are 3 apart: 9 and 2 are 7 apart, 8 and 3 are 5 apart, 7 and 4 are 3 apart.
+S: The hundreds digit is the larger one: 704.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why does 407 need the zero? What does the zero do there?
+S: The place of a digit decides what it is worth.
+S: The zero says that there are no tens.
+S: Without it, the 4 would move to the tens place, and the number would be 47.
 :::

@@ -20,6 +20,14 @@ Each step to the right makes the number 10 times larger. Look at the number as s
 
 **From a large number:** move the point to the left until one digit is in front of it. Count the places. 230,000 becomes $2.3\times 10^5$.
 
+::: why what moving the point does
+Moving the point one place to the left divides the number by 10. To keep the value, multiply by 10 again. In 230,000 the point moves 5 places, so you divide by 10 five times and multiply by 10 five times:
+
+$$230{,}000=2.3\times 10\times 10\times 10\times 10\times 10=2.3\times 10^5$$
+
+For small numbers it is the other way around. In 0.00032 the point moves 4 places to the right. That multiplies by $10^4$, so you must divide by $10^4$ again. Dividing by $10^4$ is the same as multiplying by $10^{-4}$.
+:::
+
 **From a small number:** move the point to the right until one digit that is not 0 is in front of it. The exponent is negative. 0.00032 becomes $3.2\times 10^{-4}$.
 
 ::: rule Which sign does the exponent have?
@@ -50,9 +58,7 @@ S: $2\times 10^{-4}=0.0002$
 W: -20000 :: The minus sign belongs to the exponent. It makes the number small, not negative.
 :::
 
-::: note Where this leads
-You will meet this notation in every training log. The learning rate, which sets how big each step of learning is, is often a number such as 1e-4 or 3e-5. The number of values inside a model may be $7\times 10^9$.
-:::
+## Worked examples
 
 ::: example Multiply
 Q: Work out $(3\times 10^4)\times(7\times 10^{-6})$.
@@ -66,6 +72,21 @@ Q: A website had $6\times 10^6$ visits, and $1.5\times 10^4$ of these visits led
 S: Divide the front numbers: $1.5\div 6=0.25$. Subtract the exponents: $4-6=-2$.
 S: $0.25\times 10^{-2}=2.5\times 10^{-3}=0.0025$
 A: 0.0025, which is 0.25%. That is 1 sale in 400 visits.
+:::
+
+::: example Add two numbers with different powers
+Q: Work out $3\times 10^5+4\times 10^4$ in scientific notation.
+S: You can't add the front numbers yet, because they count different things: hundred thousands and ten thousands.
+S: Write both with the same power: $4\times 10^4=0.4\times 10^5$.
+S: Now add: $3\times 10^5+0.4\times 10^5=3.4\times 10^5$.
+S: Check with ordinary numbers: $300{,}000+40{,}000=340{,}000$.
+A: $3.4\times 10^5$.
+:::
+
+## In machine learning
+
+::: note
+You will meet this notation in every training log. The learning rate, which sets how big each step of learning is, is often a number such as 1e-4 or 3e-5. The number of values inside a model may be $7\times 10^9$.
 :::
 
 ## Practice
@@ -108,4 +129,22 @@ S: $24\times 60\times 60=86{,}400=8.64\times 10^4$
 $0.00032=3.2\times 10^4$ => A small number needs a negative exponent: $0.00032=3.2\times 10^{-4}$.
 $9\times 10^7>3\times 10^8$, because 9 is greater than 3. => Compare the powers first: $9\times 10^7<3\times 10^8$.
 Leaving the answer as $45\times 10^5$. => The front number must be less than 10: $4.5\times 10^6$.
+:::
+
+## On your own
+
+::: own
+Q: Light travels $3\times 10^8$ meters in one second. The sun is $1.5\times 10^{11}$ meters away. How many minutes does its light need to reach us? Give one digit after the point.
+A: 8.3 := 1.5*10^11/(3*10^8)/60 !~0.051
+S: Time is distance divided by speed: $1.5\div 3=0.5$ and $11-8=3$. That is $0.5\times 10^3=500$ seconds.
+S: One minute has 60 seconds: $500\div 60\approx 8.3$ minutes.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: How can you see at once that $2\times 10^6$ is larger than $9\times 10^5$, although 9 is larger than 2?
+S: The power of ten says how large the number is. $10^6$ is ten times $10^5$.
+S: The front number is always less than 10, so it can never make up for a missing power.
+S: Compare the front numbers only when the powers are equal.
 :::

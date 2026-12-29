@@ -24,6 +24,12 @@ A set $A$ and its complement always make a partition, if neither of them is empt
 If the parts of a partition cover everything that can happen, their probabilities add to 1.
 :::
 
+::: why why the probabilities add to 1
+Something must happen, so all results together have the probability 1. The parts of a partition have nothing in common. So you may simply add their probabilities, as in [[3.5]]. And no result is left out, so together they are everything. That makes the sum exactly 1.
+
+If one result were in two parts, it would be counted twice, and the sum would be too large. If one were left out, the sum would be too small.
+:::
+
 ::: ask
 Q: A ball is red, blue or green. $P(\text{red})=0.45$ and $P(\text{blue})=0.3$. Find $P(\text{green})$.
 A: 0.25 := 1-0.45-0.3
@@ -45,9 +51,7 @@ The yellow interval includes its ends, the blue one does not. The green part is 
 
 The intersection of $[0,10]$ and $[5,15)$ is $[5,10]$. The union is $[0,15)$.
 
-::: note Where this leads
-Before you train a model, you cut your data into a training part, a validation part and a test part. This must be a partition. If one example is in two parts, your test result is too good to be true. Two different rows can also belong to the same person. Then keep all rows of this person in one part. This mistake is called data leakage, and it happens to professionals too.
-:::
+## Worked examples
 
 ::: example Museum prices
 Q: Write the museum groups so that every age from 0 up has exactly one price.
@@ -63,8 +67,23 @@ S: $200-54-81=65$
 A: 65 adults.
 :::
 
+::: example Go through the parts
+Q: A shop has three groups of customers: 50% are students, 30% are workers and 20% are retired. 10% of the students, 20% of the workers and 40% of the retired people buy a book. What percentage of all customers buy a book?
+S: The three groups are a partition, so every customer who buys a book is in exactly one of them.
+S: Take 100 customers. Students: $0.1\times 50=5$ buy a book.
+S: Workers: $0.2\times 30=6$. Retired: $0.4\times 20=8$.
+S: Together: $5+6+8=19$ of 100.
+A: 19%.
+:::
+
 %% Interval(0,10).intersect(Interval.Ropen(5,15)) == Interval(5,10)
 %% Interval(-2,3).intersect(Interval.open(1,5)) == Interval.Lopen(1,3)
+
+## In machine learning
+
+::: note
+Before you train a model, you cut your data into a training part, a validation part and a test part. This must be a partition. If one example is in two parts, your test result is too good to be true. Two different rows can also belong to the same person. Then keep all rows of this person in one part. This mistake is called data leakage, and it happens to professionals too.
+:::
 
 ## Practice
 
@@ -109,4 +128,24 @@ S: $0.6-0.15=0.45$
 ::: mistakes
 Groups such as 20 to 30 and 30 to 40. => Say where 30 belongs: $[20,30)$ and $[30,40)$.
 Writing $[2,\infty]$. => Infinity always has a round bracket: $[2,\infty)$.
+:::
+
+## On your own
+
+::: own
+Q: Divide the whole numbers from 0 to 100 into groups by their remainder when you divide by 7. How many groups are there? How many numbers are in the group with the remainder 3?
+A: groups || 7 := 6+1
+A: numbers || 14 := floor((100-3)/7)+1
+S: The possible remainders are 0, 1, 2, 3, 4, 5 and 6. So there are 7 groups, and every number is in exactly one of them. It is a partition.
+S: The remainder 3 belongs to 3, 10, 17 and so on, up to 94. The next one would be 101.
+S: From 3 to 94 are $91\div 7=13$ steps, so there are 14 numbers.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: You sort people by age into $[0,18]$, $[18,65]$ and $[70,100]$. Explain what is wrong with this, and repair it.
+S: The age 18 is in two groups.
+S: Ages between 65 and 70 are in no group, and ages above 100 are missing too.
+S: Repaired, for example: $[0,18)$, $[18,65)$ and $[65,\infty)$.
 :::

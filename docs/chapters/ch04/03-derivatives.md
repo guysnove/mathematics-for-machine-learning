@@ -31,9 +31,11 @@ $$f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}$$
 
 For $f(x)=x^2$:
 
+::: why the slope of x²
 $$\frac{(x+h)^2-x^2}{h}=\frac{2xh+h^2}{h}=2x+h$$
 
 When $h$ goes to 0, this goes to $2x$. So the slope of $x^2$ is $2x$, at every place. At 3 it is 6, at 0 it is 0, at $-1$ it is $-2$.
+:::
 
 The derivative is itself a function. It tells you the slope for every $x$. Another way to write it is $\frac{dy}{dx}$. Think of it as "a tiny change of $y$ divided by a tiny change of $x$".
 
@@ -62,9 +64,7 @@ For $x^2$ at 3, the tangent is $y=9+6(x-3)$. At 2.9 it gives $9-0.6=8.4$. The tr
 
 At a corner, as in $|x|$ at 0, the slope from the left and the slope from the right differ. So there is no derivative. At a jump there is none either. If a function has a derivative at a point, it is continuous there. The opposite is not always true.
 
-::: note Where this leads
-This is the most important lesson in the chapter. The derivative answers: "if I make this number a little larger, does the error grow or shrink, and how fast?" A model that learns asks this question again and again.
-:::
+## Worked examples
 
 ::: example From the definition
 Q: Find the derivative of $f(x)=x^2+4x$ from the definition.
@@ -81,9 +81,23 @@ S: $\frac{26-5}{5-2}=\frac{21}{3}=7$
 A: 7.
 :::
 
+::: example The derivative of 1 divided by x
+Q: Find the derivative of $f(x)=\frac{1}{x}$ from the definition, for $x$ not 0.
+S: First the difference: $\frac{1}{x+h}-\frac{1}{x}=\frac{x-(x+h)}{x(x+h)}=\frac{-h}{x(x+h)}$.
+S: Divide by $h$: $\frac{-1}{x(x+h)}$.
+S: Let $h$ go to 0. Then $x+h$ goes to $x$.
+A: $f'(x)=-\frac{1}{x^2}$. The slope is negative everywhere, because $\frac{1}{x}$ falls on both sides.
+:::
+
 %% diff(x**2+4*x,x) == 2*x+4
 %% limit(((x+k)**2-x**2)/k,k,0) == 2*x
 %% 9+6*(2.9-3) == 8.4
+
+## In machine learning
+
+::: note
+This is the most important lesson in the chapter. The derivative answers: "if I make this number a little larger, does the error grow or shrink, and how fast?" A model that learns asks this question again and again.
+:::
 
 ## Practice
 
@@ -126,4 +140,24 @@ S: The derivative is the slope. Negative means down.
 ::: mistakes
 Mixing up the height $f(a)$ and the slope $f'(a)$. => $x^2$ at 1 has the height 1 and the slope 2.
 Putting $h=0$ in at once. => This gives $\frac{0}{0}$. Simplify first.
+:::
+
+## On your own
+
+::: own
+Q: A line touches the curve $y=x^2$ in one point as a tangent. The line goes through the point $(0,-9)$. At which positive $x$ does it touch the curve?
+A: 3 := sqrt(9)
+S: The tangent at $a$ is $y=a^2+2a(x-a)$.
+S: At $x=0$ its height is $a^2-2a^2=-a^2$.
+S: This must be $-9$, so $a^2=9$ and $a=3$.
+S: Check: the tangent at 3 is $y=9+6(x-3)=6x-9$, and at 0 it is $-9$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: How can a car have a speed at one single moment? Explain it with average speeds.
+S: An average speed needs two moments: distance divided by time.
+S: Take the second moment closer and closer to the first. The average speeds come closer to one number.
+S: This number, the limit, is the speed at the moment. It is the derivative of the distance.
 :::

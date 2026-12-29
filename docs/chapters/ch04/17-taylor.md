@@ -28,7 +28,9 @@ The last term belongs to the highest power $n$.
 Here $f''$ is the second derivative from [[4.9]], and $f'''$ is the third one: take the derivative three times. Near another point $a$, write $a$ instead of 0 and $x-a$ instead of $x$.
 :::
 
+::: why the factorials
 Why the factorials? If you differentiate $x^3$ three times, you get $3\times 2\times 1=6=3!$. Dividing by $3!$ removes this factor.
+:::
 
 If you go on without an end, you get the **Taylor series**. All derivatives of $e^x$ at 0 are 1, so
 
@@ -60,9 +62,7 @@ With a small step $h$, the error of the tangent line usually shrinks like $h^2$.
 
 $X$ has the mean 4 and a small standard deviation of 0.2. What is the standard deviation of $\sqrt{X}$? Near 4, the root behaves like its tangent, with the slope $\frac{1}{2\sqrt{4}}=\frac{1}{4}$. So the spread is about $\frac{1}{4}\times 0.2=0.05$. This is the **delta method**: multiply the spread by the size of the slope.
 
-::: note Where this leads
-Gradient descent uses the first Taylor term: it treats the landscape as a tilted plane and takes a small step down. That is why the step must be small: the copy is good only nearby. Faster methods use the second term as well. You will meet both in Chapter 6.
-:::
+## Worked examples
 
 ::: example Around another point
 Q: Estimate $\sqrt{4.1}$ with a tangent line.
@@ -78,6 +78,15 @@ S: $1+(-x)+\frac{(-x)^2}{2}+\frac{(-x)^3}{6}$
 A: $1-x+\frac{x^2}{2}-\frac{x^3}{6}+\dots$
 :::
 
+::: example A limit with a series
+Q: Find $\displaystyle\lim_{x\to 0}\frac{1-\cos x}{x^2}$.
+S: Putting in 0 gives $\frac{0}{0}$. No factor can be canceled here. Use the series.
+S: $\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}-\dots$, so $1-\cos x=\frac{x^2}{2}-\frac{x^4}{24}+\dots$
+S: Divide by $x^2$: $\frac{1}{2}-\frac{x^2}{24}+\dots$
+S: When $x$ goes to 0, all terms with $x$ go to 0.
+A: $\frac{1}{2}$.
+:::
+
 %% series(sin(x),x,0,6).removeO() == x-x**3/6+x**5/120
 %% series(cos(x),x,0,5).removeO() == 1-x**2/2+x**4/24
 %% sin(0.3) ~ 0.29552
@@ -87,6 +96,12 @@ A: $1-x+\frac{x^2}{2}-\frac{x^3}{6}+\dots$
 %% series(log(1+x),x,0,4).removeO() == x-x**2/2+x**3/3
 %% exp(-0.2) ~ 0.8187
 %% log(1.05) ~ 0.04879
+
+## In machine learning
+
+::: note
+Gradient descent uses the first Taylor term: it treats the landscape as a tilted plane and takes a small step down. That is why the step must be small: the copy is good only nearby. Faster methods use the second term as well. You will meet both in Chapter 6.
+:::
 
 ## Practice
 
@@ -134,4 +149,23 @@ S: $0.3-0.027\div 6=0.3-0.0045=0.2955$. The true value is about 0.29552.
 ::: mistakes
 Forgetting the factorials. => The term is $\frac{f'''(0)}{3!}x^3$, not $f'''(0)x^3$.
 Using a copy at 0 for a value far away. => Choose a point close to the value you need.
+:::
+
+## On your own
+
+::: own
+Q: Estimate $\int_0^1 e^{-x^2}\,dx$. No formula with ordinary functions gives this area. Use the first four terms of the series: $e^u\approx 1+u+\frac{u^2}{2}+\frac{u^3}{6}$ with $u=-x^2$. Give three digits after the point.
+A: 0.743 := 1-1/3+1/10-1/42 !~0.0006
+S: Put in $u=-x^2$: $1-x^2+\frac{x^4}{2}-\frac{x^6}{6}$.
+S: Integrate each term from 0 to 1: $1-\frac{1}{3}+\frac{1}{10}-\frac{1}{42}\approx 0.743$.
+S: The true value is about 0.747. Only four terms, and the error is less than 0.005.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain to a friend how a calculator can work out $e^{0.1}$ with only adding and multiplying. Why does it work so well for 0.1 and worse for 5?
+S: Near 0 a polynomial can copy $e^x$. It has the same height, the same slope, the same bend, and so on.
+S: The calculator puts 0.1 into the polynomial $1+x+\frac{x^2}{2}+\dots$
+S: For 0.1 the terms get small very fast. For 5 they are large at first, so you need many more terms.
 :::

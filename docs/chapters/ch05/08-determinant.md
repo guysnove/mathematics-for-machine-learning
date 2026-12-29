@@ -22,6 +22,16 @@ $$\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$$
 Its size says how many times larger every area becomes. A negative sign says that the picture is mirrored. If it is 0, the plane is squashed, and the matrix has no inverse.
 :::
 
+::: why why the area is $ad-bc$
+Take the parallelogram with the sides $(a,c)$ and $(b,d)$, and let all four numbers be positive. Put it into a large rectangle that is $a+b$ wide and $c+d$ high. Outside of the parallelogram there are left over:
+
+- two small rectangles, each with the area $bc$,
+- two triangles that make a rectangle $a\times c$ together,
+- two triangles that make a rectangle $b\times d$ together.
+
+So the area is $(a+b)(c+d)-2bc-ac-bd$. Multiply out: $ac+ad+bc+bd-2bc-ac-bd=ad-bc$. (If the second arrow lies on the other side of the first one, you get the same number with a minus sign.)
+:::
+
 ::: ask
 Q: Find $\det\begin{pmatrix}3&1\\2&4\end{pmatrix}$.
 A: 10 := 3*4-1*2
@@ -47,9 +57,7 @@ If the matrix is triangular, it is much easier: multiply the numbers on the diag
 - $\det(A^{-1})=\frac{1}{\det A}$.
 - If you multiply a whole $n\times n$ matrix by $c$, the determinant grows by $c^n$. In the plane, both directions are stretched, so it is $c^2$.
 
-::: note Where this leads
-In [[4.15]] the Jacobian determinant told you how a density gets thinner when you change variables. Now you can see why: its size is the factor for small areas. If areas become 6 times larger, the density becomes 6 times lower.
-:::
+## Worked examples
 
 ::: example Area of a parallelogram
 Q: Two sides of a parallelogram are the vectors $(4,1)$ and $(2,3)$. How large is its area?
@@ -65,10 +73,24 @@ S: $3A$ stretches 3 times more in both directions: $3^2\times 3=27$.
 A: $-6$ and 27.
 :::
 
+::: example A triangle from its corners
+Q: A triangle has the corners $(1,1)$, $(5,2)$ and $(2,6)$. How large is its area?
+S: Start at the corner $(1,1)$. The two sides from there are the vectors $(4,1)$ and $(1,5)$.
+S: The parallelogram with these sides has the area $\left|\det\begin{pmatrix}4&1\\1&5\end{pmatrix}\right|=4\times 5-1\times 1=19$.
+S: The triangle is half of the parallelogram.
+A: 9.5.
+:::
+
 %% M([1,2,0],[3,1,4],[0,2,1]).det() == -13
 %% M([4,2],[1,3]).det() == 10
 %% (3*M([3,0],[0,1])).det() == 27
 %% M([3,1,9],[0,-2,5],[0,0,5]).det() == -30
+
+## In machine learning
+
+::: note
+In [[4.15]] the Jacobian determinant told you how a density gets thinner when you change variables. Now you can see why: its size is the factor for small areas. If areas become 6 times larger, the density becomes 6 times lower.
+:::
 
 ## Practice
 
@@ -111,4 +133,23 @@ S: The unit square becomes flat. Different points land on the same place.
 ::: mistakes
 For a $2\times 2$ matrix, $\det(3A)=3\det A$. => Both directions are stretched: $\det(3A)=9\det A$.
 $\det(A+B)$ is $\det A+\det B$. => There is no such rule. It works only for products.
+:::
+
+## On your own
+
+::: own
+Q: For which two numbers $k$ does the system $(2-k)x+2y=0$ and $x+(3-k)y=0$ have other solutions than $x=0$, $y=0$? Type both numbers.
+A: 1, 4 := solve((2-x)*(3-x)-2,x) !set
+S: If the matrix has an inverse, then $(0,0)$ is the only solution. So look for the $k$ that make the determinant 0.
+S: $(2-k)(3-k)-2\times 1=k^2-5k+4$
+S: $k^2-5k+4=(k-1)(k-4)=0$, so $k=1$ or $k=4$. (You will need exactly this trick in [[5.14]].)
+:::
+
+## Explain it yourself
+
+::: tell
+Q: What does it tell you if a matrix has the determinant 6? The determinant $-6$? And the determinant 0?
+S: 6: every area becomes 6 times as large.
+S: $-6$: also 6 times as large, but the picture is mirrored as well.
+S: 0: every area becomes 0. The plane is squashed onto a line or a point, and there is no way back.
 :::

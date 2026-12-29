@@ -54,6 +54,14 @@ Move the slider to 2. The outputs fall onto one line. What do the pink inputs ha
 Rank + dimension of the null space = number of columns.
 :::
 
+::: why why the count is always right
+Bring the matrix into a staircase. Every column either has a pivot or it has none.
+
+The columns with a pivot are independent, and their number is the rank. A column without a pivot belongs to an unknown that you may choose freely. Each free unknown gives one direction in the null space: set it to 1, set the other free ones to 0, and climb up.
+
+So every column is counted exactly once, on one side or on the other. In the matrix with the two columns $(1,2)$ and $(2,4)$, the first column has the pivot, and the second one is free.
+:::
+
 For $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$, the rank is 1. The outputs lie on the line through $(1,2)$. The null space is the line through $(2,-1)$, because $1\times 2+2\times(-1)=0$. And $1+1=2$ columns.
 
 The equation $A\mathbf{x}=\mathbf{b}$ has a solution exactly when $\mathbf{b}$ lies in the column space.
@@ -73,9 +81,7 @@ Take $A=\begin{pmatrix}1&2&3\\2&4&6\\1&3&5\end{pmatrix}$.
 
 There are two pivots, so the rank is 2. Then the null space has the dimension $3-2=1$. The staircase finds it too. The last unknown $z$ has no pivot, so choose $z=1$. Row 2 says $y+2z=0$, so $y=-2$. Row 1 says $x+2y+3z=0$, so $x=1$. The null space is the line through $(1,-2,1)$.
 
-::: note Where this leads
-Large models can be adapted to a new task by adding a matrix of very low rank to the big ones. Low rank means few numbers to train. This trick is called LoRA, for "low-rank adaptation".
-:::
+## Worked examples
 
 ::: example Food, rent, total
 Q: The table is $\begin{pmatrix}4&9&13\\5&9&14\\3&8&11\end{pmatrix}$, with the columns food, rent, total. Find the rank and a vector in the null space.
@@ -92,12 +98,28 @@ S: $(6,3)=3(2,1)$. But $(1,1)$ is not a multiple of $(2,1)$.
 A: $(6,3)$ yes, $(1,1)$ no.
 :::
 
+::: example Two spaces of one matrix
+Q: Let $A=\begin{pmatrix}1&2&0&3\\0&0&1&2\\1&2&1&5\end{pmatrix}$. Find the rank and a basis of the null space.
+S: Row 3 minus row 1: $(0,0,1,2)$. Row 3 minus row 2: $(0,0,0,0)$.
+S: The staircase has pivots in column 1 and in column 3. So the rank is 2.
+S: The unknowns $x_2$ and $x_4$ are free. The rows say $x_3=-2x_4$ and $x_1=-2x_2-3x_4$.
+S: For $x_2=1,\ x_4=0$: $(-2,1,0,0)$. For $x_2=0,\ x_4=1$: $(-3,0,-2,1)$.
+S: Check the second one in row 3: $-3+0-2+5=0$.
+A: Rank 2, and the null space has the basis $(-2,1,0,0)$, $(-3,0,-2,1)$. And $2+2=4$ columns.
+:::
+
 %% M([1,2,3],[2,4,6],[1,3,5]).rank() == 2
 %% M([1,2,3],[2,4,6],[1,3,5])*V(1,-2,1) == V(0,0,0)
 %% M([4,9,13],[5,9,14],[3,8,11]).rank() == 2
 %% M([4,9,13],[5,9,14],[3,8,11])*V(1,1,-1) == V(0,0,0)
 %% 9/2*V(1,1)+5/2*V(1,-1) == V(7,2)
 %% M([1,2],[2,4])*V(2,-1) == V(0,0)
+
+## In machine learning
+
+::: note
+Large models can be adapted to a new task by adding a matrix of very low rank to the big ones. Low rank means few numbers to train. This trick is called LoRA, for "low-rank adaptation".
+:::
 
 ## Practice
 
@@ -153,4 +175,24 @@ S: Test both rules: adding two vectors, and multiplying one by any number, also 
 ::: mistakes
 The rank is the number of columns. => It is the number of **independent** columns.
 Every line is a subspace. => Only the lines through the origin.
+:::
+
+## On your own
+
+::: own
+Q: Look at all vectors $(x,y,z)$ with $x+2y-z=0$. Is this a subspace of $\mathbb{R}^3$? What is its dimension?
+A: dimension || 2 := 3-1
+S: Add two such vectors, or multiply one by a number: the equation is still true. So you never leave the collection. It is a subspace, a plane through the origin.
+S: It is the null space of the matrix $\begin{pmatrix}1&2&-1\end{pmatrix}$, which has the rank 1.
+S: Rank + dimension = number of columns, so the dimension is $3-1=2$.
+S: A basis is, for example, $(1,0,1)$ and $(0,1,2)$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain the null space of a matrix to a friend, without a formula. Why is it a problem for a model if the null space of $X$ is more than the zero vector?
+S: The null space holds the inputs that the matrix turns into zero. The matrix can't see them.
+S: If you add such a vector to the parameters, the predictions don't change at all.
+S: So many different parameters fit the data equally well, and the data can't decide which ones are right.
 :::

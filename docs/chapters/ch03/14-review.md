@@ -35,6 +35,8 @@ And one way to disprove: a single counterexample.
 Say what "everything" is. Fill the overlap first. Write the opposite carefully before you use it.
 :::
 
+## Worked examples
+
 ::: example A café
 Q: 100 guests: 60 order coffee, 45 order tea, 20 order both. How many order neither? What is the probability that a guest orders exactly one of the two?
 S: At least one: $60+45-20=85$. Neither: $100-85=15$.
@@ -49,6 +51,14 @@ S: Base case: start with $n=0$. The empty set has one subset, itself. That is $2
 S: Step: assume that a set with $k$ elements has $2^k$ subsets. Add one new element.
 S: Every old subset can stay as it is, or take the new element. So there are $2^k+2^k=2\cdot 2^k=2^{k+1}$ subsets.
 A: This is the claim for $k+1$. ∎
+:::
+
+::: example A test in a factory
+Q: A machine makes parts. 6% have a scratch, 4% have the wrong size, and 1% have both. You take two parts, independent of each other. What is the probability that both are perfect?
+S: A part has at least one fault: $0.06+0.04-0.01=0.09$.
+S: The complement is a perfect part: $1-0.09=0.91$.
+S: Two independent parts: multiply. $0.91\times 0.91=0.8281$.
+A: About 0.83.
 :::
 
 ## Mixed practice
@@ -96,4 +106,23 @@ S: Step: $k(2k+1)+4k+3=2k^2+5k+3=(k+1)(2k+3)$. This is the claim for $k+1$. ∎
 ::: mistakes
 "Or" means one or the other, but not both. => In mathematics, both is allowed.
 $(A\cap B)^c$ is $A^c\cap B^c$. => It is $A^c\cup B^c$.
+:::
+
+## On your own
+
+::: own
+Q: How many whole numbers from 1 to 100 are divisible neither by 2 nor by 5?
+A: 40 := 100-(50+20-10)
+S: Divisible by 2: 50 numbers. Divisible by 5: 20 numbers. By both, so by 10: 10 numbers.
+S: At least one of the two: $50+20-10=60$.
+S: Neither: $100-60=40$. These are the numbers that end in 1, 3, 7 or 9.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Choose one of the four ways to prove something. Explain how it works and when you would use it, with a small example of your own.
+S: I said what the first line of the proof is.
+S: I said why the last line really proves the claim.
+S: My example has a clear claim, and each step follows from the one before.
 :::

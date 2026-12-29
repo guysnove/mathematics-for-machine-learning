@@ -34,6 +34,16 @@ There are three safe moves. Each one is a **row operation**.
 None of them changes the solutions.
 :::
 
+::: why why the solutions don't change
+Suppose some numbers $x,y,z$ make all equations true.
+
+- If you swap two equations, both are still true.
+- If you multiply both sides of a true equation by 5, it stays true.
+- If you add one true equation to another one, you add the same number on both sides. So the new equation is true as well.
+
+So no solution gets lost. Can a new one appear? No, because every move can be undone: swap back, divide by 5, or take the row away again. That is why you may not multiply by 0. There is no way back.
+:::
+
 ## Build a staircase
 
 The goal is zeros below the diagonal. Start with the first number in row 1. The first number in a row that is not 0 is called the **pivot**. Use it to clear the numbers below it.
@@ -77,9 +87,7 @@ The staircase shows you how many solutions there are.
 
 The number of pivots tells you how many equations really say something new. In [[5.10]] this number gets a name: the rank.
 
-::: note Where this leads
-When you call `solve(A, b)` in Python, a careful form of this recipe runs inside. For 1,000 equations it needs about 330 million multiplications, and a computer does them in a moment. One detail makes it reliable: it swaps the largest number of the column (by size) into the pivot place, so that rounding errors stay small.
-:::
+## Worked examples
 
 ::: example A zero in the pivot place
 Q: Solve $2y=6$ and $3x+y=9$ with row operations.
@@ -97,12 +105,28 @@ S: For $c=10$ the last row says that 0 equals 1. For $c=9$ it says $0=0$, and $z
 A: No solution for $c=10$. Endlessly many for $c=9$: choose any $z$, then $y=3-2z$ and $x=z$.
 :::
 
+::: example Find the parabola
+Q: A parabola $y=ax^2+bx+c$ goes through the points $(1,6)$, $(2,11)$ and $(3,20)$. Find $a$, $b$ and $c$.
+S: Put in each point: $a+b+c=6$, then $4a+2b+c=11$ and $9a+3b+c=20$.
+S: Row 2 minus 4 times row 1: $(0,-2,-3,-13)$. Row 3 minus 9 times row 1: $(0,-6,-8,-34)$.
+S: Row 3 minus 3 times row 2: $(0,0,1,5)$. So $c=5$.
+S: Row 2: $-2b-15=-13$, so $b=-1$. Row 1: $a-1+5=6$, so $a=2$.
+S: Check with $x=3$: $2\times 9-3+5=20$.
+A: $y=2x^2-x+5$.
+:::
+
 %% solve([x+y+z-6,2*x+3*y+z-11,x+2*y+3*z-14],[x,y,z]) == {x:1,y:2,z:3}
 %% solve([x+y+z-3,x+2*y+3*z-6,2*x+3*y+4*z-10],[x,y,z]) == []
 %% solve([x+y+z-3,x+2*y+3*z-6,2*x+3*y+4*z-9],[x,y,z]) == {x:z,y:3-2*z}
 %% solve([2*y-6,3*x+y-9],[x,y]) == {x:2,y:3}
 %% round(1000**3/3/10**7)*10 == 330
 %% M([1,1,1,6],[2,3,1,11],[1,2,3,14]).rank() == 3
+
+## In machine learning
+
+::: note
+When you call `solve(A, b)` in Python, a careful form of this recipe runs inside. For 1,000 equations it needs about 330 million multiplications, and a computer does them in a moment. One detail makes it reliable: it swaps the largest number of the column (by size) into the pivot place, so that rounding errors stay small.
+:::
 
 ## Practice
 
@@ -153,4 +177,26 @@ S: Each choice of the free unknown gives you another solution.
 Changing only the left side of a row. => The right side is a part of the equation. Change it too.
 A row of zeros, $(0,0,0,0)$, means that there is no solution. => It says $0=0$, which is always true. It only tells you nothing new.
 Using row 1 to clear the second column after the first column is done. => Then the zeros in the first column are lost. Use row 2.
+:::
+
+## On your own
+
+::: own
+Q: A shop sells three kinds of gift boxes. Box A has 1 pen, 1 book and 1 cup and costs 20 dollars. Box B has 2 pens, 1 book and 3 cups and costs 36 dollars. Box C has 1 pen, 2 books and 1 cup and costs 31 dollars. What does each thing cost?
+A: pen || 2 := 9-7
+A: book || 11 := 31-20
+A: cup || 7 := 25-2*9
+S: The rows are $(1,1,1,20)$, $(2,1,3,36)$ and $(1,2,1,31)$.
+S: Row 2 minus 2 times row 1: $(0,-1,1,-4)$. Row 3 minus row 1: $(0,1,0,11)$.
+S: Row 3 already says that a book costs 11. Row 2: $-11+c=-4$, so a cup costs 7.
+S: Row 1: $p+11+7=20$, so a pen costs 2. Check box B: $4+11+21=36$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: At the end of the elimination you see the row $(0,0,0,0)$. Does that mean that there is no solution? Explain what it tells you.
+S: No. The row says that 0 equals 0. That is always true.
+S: It tells you that one equation said nothing new. It was a mix of the others.
+S: If some unknown then has no pivot, you may choose it freely, and there are endlessly many solutions.
 :::

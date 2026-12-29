@@ -22,6 +22,12 @@ $n(A\times B)=n(A)\times n(B)$
 With more sets you go on multiplying.
 :::
 
+::: why why you multiply
+Draw a table. Give every element of $A$ a row, and every element of $B$ a column. Each cell is one pair, and each pair has exactly one cell. A table with 2 rows and 3 columns has $2\times 3$ cells.
+
+With a third set, take each of these pairs and combine it with every element of the new set. Each pair turns into $n(C)$ results. So you multiply again.
+:::
+
 ::: ask
 Q: A menu has 4 starters, 6 main dishes and 3 desserts. How many different meals with one of each are possible?
 A: 72 := 4*6*3
@@ -47,9 +53,7 @@ The sum 7 has six cells, so its probability is $\frac{6}{36}=\frac{1}{6}$.
 
 Take all real numbers $\mathbb{R}$ two times. The pairs in $\mathbb{R}\times\mathbb{R}$ are all points of the plane, just as in [[2.10]]. We write $\mathbb{R}^2$. The graph of $y=2x+1$ is a subset of it: all points $(x,y)$ that make the equation true.
 
-::: note Where this leads
-A house with 5 numbers (area, rooms, age and so on) is a point in $\mathbb{R}^5$. A small gray photo with 1,000 dots, one number for each dot, is a point in $\mathbb{R}^{1000}$. Nobody can draw such a space, but calculating with it works exactly as in the plane. Chapter 5 is about this.
-:::
+## Worked examples
 
 ::: example Passwords
 Q: A code has one letter (26 choices) and then one digit. How many codes are there?
@@ -63,6 +67,21 @@ Q: You roll two dice. What is the probability that the sum is at least 10?
 S: Sum 10: $(4,6),(5,5),(6,4)$. Sum 11: $(5,6),(6,5)$. Sum 12: $(6,6)$.
 S: That is $3+2+1=6$ cells.
 A: $\frac{6}{36}=\frac{1}{6}$.
+:::
+
+::: example Codes without repeating
+Q: A code has 3 digits from 0 to 9. How many codes are there? How many have three different digits? What is the probability that a random code has at least two equal digits?
+S: All codes: $10\times 10\times 10=1000$.
+S: Three different digits: 10 choices, then 9, then 8: $10\times 9\times 8=720$.
+S: At least two equal digits is the complement: $1000-720=280$ codes.
+S: $280\div 1000=0.28$
+A: 1,000 codes, 720 with different digits, and a probability of 0.28.
+:::
+
+## In machine learning
+
+::: note
+A house with 5 numbers (area, rooms, age and so on) is a point in $\mathbb{R}^5$. A small gray photo with 1,000 dots, one number for each dot, is a point in $\mathbb{R}^{1000}$. Nobody can draw such a space, but calculating with it works exactly as in the plane. Chapter 5 is about this.
 :::
 
 ## Practice
@@ -109,4 +128,23 @@ S: The points $(0,y)$ for every $y$ make the upright axis.
 ::: mistakes
 Two dice have 21 results, because $(2,5)$ and $(5,2)$ are the same. => They are two results. Only then are all 36 equally likely.
 $n(A\times B)$ is $n(A)+n(B)$. => It is a table: rows times columns.
+:::
+
+## On your own
+
+::: own
+Q: You roll two dice and multiply the two numbers. What is the probability that the product is odd, and what is the probability that it is 12? Give fractions.
+A: odd || 1/4 := 9/36
+A: 12 || 1/9 := 4/36
+S: Odd times odd is the only way to an odd product. That gives $3\times 3=9$ cells of 36: $\frac{9}{36}=\frac{1}{4}$.
+S: The product 12 comes from $(2,6)$, $(3,4)$, $(4,3)$ and $(6,2)$. That is 4 cells: $\frac{4}{36}=\frac{1}{9}$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: With two dice, the sum 7 is more likely than the sum 2. Explain why. A friend says that $(2,5)$ and $(5,2)$ are the same. What do you answer?
+S: All 36 pairs are equally likely, but the sums don't have the same number of pairs.
+S: The sum 2 comes only from $(1,1)$. The sum 7 comes from six pairs.
+S: $(2,5)$ and $(5,2)$ are different results. With one red die and one blue die you can see it.
 :::

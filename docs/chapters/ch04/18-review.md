@@ -46,6 +46,8 @@ Total amount, area, probability, mean? Integrate.
 Too difficult? Use the tangent or a Taylor polynomial nearby.
 :::
 
+## Worked examples
+
 ::: example Flat place with two inputs
 Q: Find the flat point of $f(x,y)=x^2+xy+y^2-6x$.
 S: $2x+y-6=0$ and $x+2y=0$.
@@ -58,6 +60,15 @@ Q: Find the derivative of $x^3e^{2x}$.
 S: Product rule: $3x^2e^{2x}+x^3\cdot 2e^{2x}$.
 S: Take out $x^2e^{2x}$.
 A: $x^2e^{2x}(3+2x)$.
+:::
+
+::: example From the data to a prediction
+Q: Three independent exponential waiting times are 2, 4 and 6 minutes. Which rate $\lambda$ fits best? With this $\lambda$, what is the probability that the next call takes longer than 8 minutes?
+S: The log-likelihood is $\ell(\lambda)=3\ln\lambda-12\lambda$, because $2+4+6=12$.
+S: $\ell'(\lambda)=\frac{3}{\lambda}-12=0$ gives $\lambda=\frac{1}{4}$.
+S: $\ell''(\lambda)=-\frac{3}{\lambda^2}$ is negative, so this is a top.
+S: $P(X>8)=e^{-8\lambda}=e^{-2}\approx 0.135$
+A: $\lambda=\frac{1}{4}$, and the probability is about 13.5%.
 :::
 
 %% solve(diff(3*log(lam)-12*lam,lam),lam) == [1/4]
@@ -121,4 +132,23 @@ S: The gradient points up as steeply as possible. The way down is the opposite.
 ::: mistakes
 More than half of the waiting times are longer than the mean. => About 63% are shorter: $1-e^{-1}\approx 0.63$. A few very long ones pull the mean up.
 Mixing up the two lists. => Check an integral by taking the derivative of your answer.
+:::
+
+## On your own
+
+::: own
+Q: A model has the error $E(w)=\frac{1}{2}(3w-6)^2+\frac{1}{2}(w-4)^2$. For which $w$ is the error smallest? Give a decimal number.
+A: 2.2 := 22/10
+S: Chain rule: $E'(w)=3(3w-6)+(w-4)=10w-22$.
+S: $10w-22=0$ gives $w=2.2$.
+S: $E''(w)=10$ is positive, so this is a bottom. The best $w$ lies between 2 and 4, the best values of the two parts alone.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain to somebody who has never heard of calculus what a derivative and an integral are, and how they belong together. Use a car.
+S: The derivative says how fast something changes: from the distance you get the speed.
+S: The integral adds up many small pieces: from the speed you get the distance.
+S: Each one undoes the other. Only the starting point is lost, and this is the $+C$.
 :::

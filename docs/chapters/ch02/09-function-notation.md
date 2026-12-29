@@ -66,11 +66,19 @@ $f$ turns 3 into 7, and $f^{-1}$ turns 7 back into 3. The small $-1$ is only a n
 Write $y=f(x)$. Solve this equation for $x$. Now you have a rule that starts with the output $y$ and gives back the input $x$.
 :::
 
+::: why why the steps are undone in the opposite order
+In the morning you put on socks first and then shoes. In the evening you must take off the shoes first. With functions it is the same. $f(x)=2x+1$ first doubles, then adds 1. The last thing that happened was "plus 1", so it must be undone first.
+
+Check it with letters. Send $x$ through $f$, and then through $f^{-1}$:
+
+$$f^{-1}(f(x))=\frac{(2x+1)-1}{2}=\frac{2x}{2}=x$$
+
+You always come back to $x$.
+:::
+
 Going back works only if every output comes from **one** input. For $x^2$ the output 9 comes from 3 and from $-3$, so there is no way to know. If you allow only inputs from 0 on, it works, and the inverse function is the square root.
 
-::: note Where this leads
-A deep neural network is a long composition: the output of the first layer goes into the second, the output of the second goes into the third, and so on. The word "deep" means only that there are many of them.
-:::
+## Worked examples
 
 ::: example A square inside
 Q: Let $h(x)=3x^2-2x+1$. Find $h(2)$ and $h(-1)$.
@@ -94,10 +102,25 @@ S: $\frac{68-32}{1.8}=\frac{36}{1.8}=20$
 A: $C=\frac{F-32}{1.8}$, and 68 °F is 20 °C.
 :::
 
+::: example Find the function inside
+Q: Let $f(x)=2x+3$. For another function $g$ you know that $f(g(x))=6x-1$. What is $g(x)$?
+S: $f$ takes its input, doubles it and adds 3. Its input is $g(x)$, so $f(g(x))=2g(x)+3$.
+S: This must be $6x-1$: $2g(x)+3=6x-1$.
+S: Take away 3: $2g(x)=6x-4$. Divide by 2: $g(x)=3x-2$.
+S: Check: $2(3x-2)+3=6x-4+3=6x-1$.
+A: $g(x)=3x-2$.
+:::
+
 %% 3*2**2-2*2+1 == 9
 %% 3*(-1)**2-2*(-1)+1 == 6
 %% expand((a+1)**2) == a**2+2*a+1
 %% 5-2*(a+3) == -1-2*a
+
+## In machine learning
+
+::: note
+A deep neural network is a long composition: the output of the first layer goes into the second, the output of the second goes into the third, and so on. The word "deep" means only that there are many of them.
+:::
 
 ## Practice
 
@@ -153,4 +176,23 @@ S: Take away 2, then multiply by 4: $4(x-2)=4x-8$.
 ::: mistakes
 $f(x+1)$ is the same as $f(x)+1$. => For $f(x)=2x+1$ the first is $2x+3$ and the second is $2x+2$.
 $f(3)$ means $f$ times 3. => It means the output for the input 3.
+:::
+
+## On your own
+
+::: own
+Q: Let $f(x)=2x-6$. Is there an input that comes out unchanged, so that $f(x)=x$? Which one? What do you get when you send this number through $f$ a hundred times?
+A: input || 6 := solve(2*x-6-x,x)[0]
+A: after 100 times || 6 := 2*6-6
+S: Solve $2x-6=x$. This gives $x=6$. Check: $f(6)=2\times 6-6=6$.
+S: What comes out is 6 again. If you put it in again, you get 6 again. So after a hundred times it is still 6.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: What is the difference between $f(x+2)$ and $f(x)+2$? Explain it with a vending machine or with your own example.
+S: In $f(x+2)$ the input is changed first. Then the function works with the new input.
+S: In $f(x)+2$ the function works with the old input. Then 2 is added to the output.
+S: An example with numbers, such as $f(x)=x^2$ and $x=1$: $f(3)=9$, but $f(1)+2=3$.
 :::

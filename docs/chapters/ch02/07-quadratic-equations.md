@@ -67,11 +67,11 @@ This is called **completing the square**. Do the same three steps with letters. 
 
 $$\left(x+\frac{b}{2a}\right)^2=\frac{b^2-4ac}{4a^2}$$
 
+::: why turn it into a square
 Take the root on both sides, then take $\frac{b}{2a}$ away. What you get is the quadratic formula. So it is not magic. Somebody did these steps once for all equations.
-
-::: note Where this leads
-The error of a simple model, drawn as a curve, often has exactly this shape: one smooth valley. The lowest point of the valley is the best model. In Chapter 4 you will find it with calculus.
 :::
+
+## Worked examples
 
 ::: example With the formula
 Q: Solve $2x^2-3x-2=0$.
@@ -89,12 +89,28 @@ S: This gives $p=0.5$ or $p=1.5$. A probability can't be 1.5.
 A: $p=0.5$.
 :::
 
+::: example The width of a path
+Q: A garden is 6 meters wide and 10 meters long. A path of the same width runs all around it, on the outside. The garden and the path together have an area of 140 square meters. How wide is the path?
+S: The path has the width $x$. It is on both sides, so the whole area is $(6+2x)(10+2x)=140$.
+S: Multiply out: $60+32x+4x^2=140$. So $4x^2+32x-80=0$. Divide by 4: $x^2+8x-20=0$.
+S: Two numbers with the product $-20$ and the sum 8: they are 10 and $-2$. So $(x+10)(x-2)=0$.
+S: The solutions are $-10$ and 2. A width can't be negative.
+S: Check: $10\times 14=140$.
+A: 2 meters.
+:::
+
 %% solve(x**2+6*x+5,x) == [-5,-1]
 %% expand((x+b/(2*a))**2-(b**2-4*a*c)/(4*a**2)-(x**2+b/a*x+c/a)) == 0
 %% solve(2*x**2-3*x-2,x) == [-1/2,2]
 %% expand((x-2)*(x-3)) == x**2-5*x+6
 %% solve((x-3)**2-16,x) == [-1,7]
 %% solve(1-(1-p)**2-3/4,p) == [1/2,3/2]
+
+## In machine learning
+
+::: note
+The error of a simple model, drawn as a curve, often has exactly this shape: one smooth valley. The lowest point of the valley is the best model. In Chapter 4 you will find it with calculus.
+:::
 
 ## Practice
 
@@ -143,4 +159,24 @@ W: 64 :: First take half of 8, then square.
 $x^2=25$ has only the solution 5. => Also $-5$.
 From $x^2=4x$ follows $x=4$. => Don't divide by $x$. The solutions are 0 and 4.
 $(x+3)^2$ is $x^2+9$. => $(x+3)(x+3)=x^2+6x+9$.
+:::
+
+## On your own
+
+::: own
+Q: In a tournament, every team plays once against every other team. There are 45 games. How many teams are there?
+A: 10 := (1+sqrt(1+4*90))/2
+S: Each of the $n$ teams plays against $n-1$ others. That counts every game twice, so there are $\frac{n(n-1)}{2}$ games.
+S: $\frac{n(n-1)}{2}=45$, so $n^2-n-90=0$.
+S: Two numbers with the product $-90$ and the sum $-1$: $-10$ and 9. So $(n-10)(n+9)=0$.
+S: Only 10 makes sense. Check: $10\times 9\div 2=45$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: How can you see, without solving, whether a quadratic equation has two solutions, one or none? Explain why this works.
+S: Look at $b^2-4ac$, the part under the root.
+S: If it is positive, the root gives a number to add and to subtract: two solutions. If it is 0, adding and subtracting give the same: one solution.
+S: If it is negative, there is no real root, so there is no real solution. The curve does not touch the axis.
 :::

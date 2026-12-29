@@ -54,6 +54,12 @@ A or B, when both can't happen together: add.
 A and B, when they are independent: multiply.
 :::
 
+::: why why independent events multiply
+Write down all results of one coin and one die: heads with 1, heads with 2, and so on. That is a table with 2 rows and 6 columns, so $2\times 6=12$ results. All are equally likely.
+
+"Heads and a 6" is just one of these 12 cells: $\frac{1}{12}$. And this is $\frac{1}{2}\times\frac{1}{6}$. In other words: the 6 comes in a sixth of all cases, and in half of *these* the coin shows heads. A part of a part means multiply.
+:::
+
 ## At least one
 
 You roll a die 3 times. What is the probability of at least one 6? It could be one 6, or two, or three. That is a lot to count. Turn the question around: what is the probability of no 6 at all? For one roll, the probability of "no 6" is $\frac{5}{6}$. The rolls are independent, so multiply:
@@ -64,9 +70,7 @@ $$1-\left(\frac{5}{6}\right)^3=1-\frac{125}{216}=\frac{91}{216}\approx 0.42$$
 
 **Odds** compare "for" with "against". With 3 red balls and 7 others, the odds of red are $3:7$. The probability is $\frac{3}{3+7}=\frac{3}{10}$, not $\frac{3}{7}$.
 
-::: note Where this leads
-When a model looks at a photo, it does not say "cat". It says "cat: 0.92, dog: 0.07, fox: 0.01". These are probabilities, and they add up to 1. Learning to read them is a large part of machine learning.
-:::
+## Worked examples
 
 ::: example What is left?
 Q: A traffic light is green with probability $\frac{1}{2}$ and yellow with probability $\frac{1}{10}$. What is the probability of red?
@@ -81,6 +85,21 @@ Q: A basketball player makes 80% of her free throws. She throws two times, and t
 S: Both in: $0.8\times 0.8=0.64$.
 S: One miss: $1-0.8=0.2$. Both missed: $0.2\times 0.2=0.04$.
 A: 64% and 4%. In the remaining 32% she makes exactly one.
+:::
+
+::: example Without putting the ball back
+Q: A bag holds 3 red balls and 2 blue balls. You take one ball, keep it, and then take a second one. What is the probability that both are red?
+S: First ball: 3 of 5 are red, so $\frac{3}{5}$.
+S: Now the bag has changed. If the first ball was red, 2 red balls are left among 4 balls: $\frac{2}{4}$.
+S: The two draws are not independent. But a part of a part still means multiply: $\frac{3}{5}\times\frac{2}{4}=\frac{6}{20}=\frac{3}{10}$.
+S: Check by counting. There are $5\times 4=20$ ordered pairs, and $3\times 2=6$ of them are red and red.
+A: $\frac{3}{10}$. With putting the ball back it would be $\frac{9}{25}$, which is a bit more.
+:::
+
+## In machine learning
+
+::: note
+When a model looks at a photo, it does not say "cat". It says "cat: 0.92, dog: 0.07, fox: 0.01". These are probabilities, and they add up to 1. Learning to read them is a large part of machine learning.
 :::
 
 ## Practice
@@ -130,4 +149,23 @@ S: Every probability lies between 0 and 1. The number 1.1 is too large.
 Heads and a 6: $\frac{1}{2}+\frac{1}{6}$. => "And" with independent events means multiply: $\frac{1}{2}\times\frac{1}{6}=\frac{1}{12}$.
 Odds of $3:7$ mean a probability of $\frac{3}{7}$. => There are 10 parts: $\frac{3}{10}$.
 "Five heads in a row, so tails must come now." => The coin has no memory. The probability is still $\frac{1}{2}$.
+:::
+
+## On your own
+
+::: own
+Q: Each of three alarm clocks rings in the morning with probability 0.9. They do not influence each other. What is the probability that at least one of them rings?
+A: 0.999 := 1-(1-0.9)^3
+S: Turn the question around: what is the probability that none rings?
+S: One clock fails with probability $1-0.9=0.1$. All three fail with $0.1\times 0.1\times 0.1=0.001$.
+S: At least one rings: $1-0.001=0.999$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A coin has shown heads 5 times in a row. Your friend says: "Now tails is more likely." What do you answer? And what does a probability of $\frac{1}{2}$ really promise?
+S: The coin does not remember. The next throw is independent of the throws before, so tails still has the probability $\frac{1}{2}$.
+S: The probability does not promise anything for a few throws.
+S: It says that after very many throws, the share of tails stays close to one half.
 :::

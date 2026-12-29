@@ -27,6 +27,12 @@ If the intersection is empty, the sets are **disjoint**. In probability we say t
 "A or B" is the union $A\cup B$. It is never smaller than $A$ or $B$.
 :::
 
+::: why why "and" makes sets smaller
+To be in $A\cap B$, an element must pass two tests: it must be in $A$, and it must be in $B$. Every element that passes both tests has passed the first one. So $A\cap B$ is a part of $A$, and also a part of $B$. A part is never larger than the whole.
+
+To be in $A\cup B$, one test is enough. So everything from $A$ is in it, and everything from $B$. This is why the union is never smaller than one of the two.
+:::
+
 ## A table is full of intersections
 
 30 students were asked whether they play a sport and whether they have a pet.
@@ -54,9 +60,7 @@ For three sets, keep what is in all three. $\{1,2,3,4\}$, $\{2,3,4,5\}$ and $\{3
 
 Intervals work the same way. "At least $-2$" and "less than 3" together mean $-2\le x<3$.
 
-::: note Where this leads
-How good is a detector of spam? Look at the intersection of "the model says spam" and "it really is spam". Count its emails. Divide this count by the size of the first set, and you get the precision. Divide it by the size of the second set, and you get the recall. For example, a model marks 50 emails as spam, and 40 of them really are spam. In all, there were 80 spam emails. The precision is $\frac{40}{50}=80\%$, and the recall is $\frac{40}{80}=50\%$. (If the model marks no email at all, the precision would be a division by 0. Then it has no value.) These two numbers appear in almost every report about a classifier.
-:::
+## Worked examples
 
 ::: example Factors
 Q: Which numbers divide both 12 and 18?
@@ -70,6 +74,21 @@ Q: $A$ is "even" and $B$ is "more than 3". Find $P(A\cap B)$.
 S: $A=\{2,4,6\}$ and $B=\{4,5,6\}$.
 S: Both: $\{4,6\}$.
 A: $\frac{2}{6}=\frac{1}{3}$.
+:::
+
+::: example Find what is hidden in the table
+Q: 60 people were asked about a new app. 36 are under 30. 25 people like the app, and 20 of these are under 30. How many people are 30 or older and don't like the app? What part of the people under 30 like it?
+S: 30 or older: $60-36=24$ people.
+S: Of the 25 who like the app, 20 are under 30. So $25-20=5$ are 30 or older.
+S: 30 or older and don't like it: $24-5=19$.
+S: Part of the people under 30: $\frac{20}{36}=\frac{5}{9}$.
+A: 19 people, and $\frac{5}{9}$ of the people under 30 like the app.
+:::
+
+## In machine learning
+
+::: note
+How good is a detector of spam? Look at the intersection of "the model says spam" and "it really is spam". Count its emails. Divide this count by the size of the first set, and you get the precision. Divide it by the size of the second set, and you get the recall. For example, a model marks 50 emails as spam, and 40 of them really are spam. In all, there were 80 spam emails. The precision is $\frac{40}{50}=80\%$, and the recall is $\frac{40}{80}=50\%$. (If the model marks no email at all, the precision would be a division by 0. Then it has no value.) These two numbers appear in almost every report about a classifier.
 :::
 
 ## Practice
@@ -113,4 +132,22 @@ S: An element would have to be in the empty set too, and nothing is.
 ::: mistakes
 $\{1,2\}\cap\{2,3\}$ is $\{1,2,3\}$. => This is the union. The intersection is $\{2\}$.
 $\{1\}\cap\{2\}$ is 0. => It is the empty set $\varnothing$, not the number 0.
+:::
+
+## On your own
+
+::: own
+Q: A model marks 60 emails as spam. The precision is 75%. In all there are 90 spam emails. What is the recall, in percent?
+A: 50 := 60*0.75/90*100 !u%
+S: The precision says that 75% of the 60 marked emails really are spam: $0.75\times 60=45$. This is the intersection.
+S: The recall divides the same 45 by all the spam: $45\div 90=0.5=50\%$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Two sets are called disjoint. What does that mean? Give one example of two events with a die that are disjoint, and one example of two events that are not.
+S: Disjoint means that no element is in both. The intersection is empty.
+S: For example, "even" and "odd" are disjoint. No number is both.
+S: For example, "even" and "more than 4" are not disjoint, because the 6 is in both.
 :::

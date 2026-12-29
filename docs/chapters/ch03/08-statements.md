@@ -44,6 +44,14 @@ Take "if a number is divisible by 4, then it is even". This is true.
 
 A conditional and its contrapositive always say the same thing. A conditional and its converse are two different claims. One can be true while the other one is false.
 
+::: why why the contrapositive says the same
+A conditional is broken only in one case. For "if $p$, then $q$" this is the case: $p$ is true and $q$ is false.
+
+Now look at "if not $q$, then not $p$". It is broken if its first part is true and its second part is false. So "not $q$" is true, which means that $q$ is false. And "not $p$" is false, which means that $p$ is true. That is exactly the same case. Both sentences are broken together and kept together, so they say the same thing.
+
+The converse "if $q$, then $p$" is broken when $q$ is true and $p$ is false. That is a different case.
+:::
+
 ::: ask
 Q: "If you live in Paris, you live in France." Which sentence says the same?
 A: [ ] If you live in France, you live in Paris. :: This is the converse. You could live in Lyon.
@@ -64,9 +72,7 @@ Not (all are) = some are not.
 Not (some are) = none are.
 :::
 
-::: note Where this leads
-"Every photo with a cat contains the word cat in its file name." A model may learn such a rule from your data. One counterexample shows that the rule is false in general. Testing a model means looking for counterexamples.
-:::
+## Worked examples
 
 ::: example Negate a promise
 Q: What is the negation of "if you study, you pass"?
@@ -79,6 +85,21 @@ Q: Is $x^2>x$ true for every real number $x$?
 S: Test some numbers: $3^2=9>3$. That works, but it proves nothing.
 S: Try a number between 0 and 1: $0.5^2=0.25<0.5$.
 A: No. $x=0.5$ is a counterexample.
+:::
+
+::: example Four cards
+Q: Every card has a letter on one side and a number on the other side. Somebody claims: "If there is an E on one side, then there is an even number on the other side." On the table you see E, K, 4 and 7. Which cards must you turn over to test the claim?
+S: The claim is broken only by a card with an E and an odd number.
+S: The E could have an odd number on its back. Turn it over.
+S: The K can't break the claim. The 4 can't break it either: whatever letter is on its back, the number is even.
+S: The 7 is odd. If an E is on its back, the claim is broken. Turn it over.
+A: The E and the 7. Most people choose the E and the 4, which mixes up a claim and its converse.
+:::
+
+## In machine learning
+
+::: note
+"Every photo with a cat contains the word cat in its file name." A model may learn such a rule from your data. One counterexample shows that the rule is false in general. Testing a model means looking for counterexamples.
 :::
 
 ## Practice
@@ -125,4 +146,26 @@ S: $1^2=1$, and 1 is not greater than 1. The number 0 works as well.
 ::: mistakes
 "If it rains, the street is wet. The street is wet, so it rained." => Someone may have washed the street. This uses the converse.
 The opposite of "all" is "none". => It is "not all", so "some are not".
+:::
+
+## On your own
+
+::: own
+Q: Three people stand in front of you. One of them always lies, and two always tell the truth. Ana says: "Ben is the liar." Ben says: "Cleo is the liar." Cleo says: "Ben is the liar." Who is the liar?
+A: [ ] Ana :: Then Cleo tells the truth, and Ben would be the liar too. That makes two liars.
+A: [x] Ben :: Yes. Then Ana and Cleo tell the truth, and Ben's sentence is false. Everything fits.
+A: [ ] Cleo :: Then Ana tells the truth and says that Ben is the liar. That makes two liars.
+S: Test each case, and look for something that does not fit.
+S: If Ana lies, then Cleo is honest. But Cleo says that Ben lies. That does not fit, because there is only one liar.
+S: If Cleo lies, then Ana is honest, and she says that Ben lies. That does not fit either.
+S: If Ben lies, then Ana and Cleo are honest, and both say so. This fits.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A friend says: "If it is a dog, it has four legs. My cat has four legs, so it is a dog." Explain the mistake, and name it.
+S: The first sentence is true. It says something about all dogs.
+S: But it does not say anything about animals with four legs that are not dogs.
+S: Your friend used the converse: "if it has four legs, it is a dog". A converse does not follow, and the cat is a counterexample.
 :::

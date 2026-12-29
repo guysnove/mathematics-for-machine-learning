@@ -46,6 +46,14 @@ The authors of the method suggest $\beta_1=0.9$, $\beta_2=0.999$, $\eta=0.001$ a
 
 Both averages start at 0. So at first they are much too small. After one step with the gradient $g=4$, the average is $m=0.9\times 0+0.1\times 4=0.4$, and not 4. Divide by $1-0.9=0.1$, and you get 4 again. This is the **bias correction**. After many steps, $\beta^t$ is almost 0, and the correction disappears by itself.
 
+::: why why this number repairs the average
+Let the gradient be the same number $g$ in every step, and look at what is still missing, $g-m$. One step gives
+
+$$g-m=g-\beta m_{\text{old}}-(1-\beta)g=\beta\,(g-m_{\text{old}})$$
+
+So each step multiplies the missing part by $\beta$. At the start everything is missing, because $m=0$. After $t$ steps, $\beta^tg$ is missing, and $m=(1-\beta^t)\,g$. Divide by $1-\beta^t$, and you have exactly $g$. If the gradients change, the result is a fair weighted mean of them.
+:::
+
 ::: ask
 Q: The first gradient is 5, and $\beta_1=0.9$.
 A: $m$ after the first step || 0.5 := 0.9*0+0.1*5
@@ -70,9 +78,7 @@ Blue is plain gradient descent, yellow is Adam. Take steps. Then make the valley
 - With a fixed $\eta$, Adam usually keeps shaking around the best point, like SGD. So people make $\eta$ smaller towards the end.
 - It is not always the winner. For some tasks, SGD with momentum gives a model that works better on new data. Try both if you can.
 
-::: note Where this leads
-Many large language models are trained with a small variation called AdamW. It makes all weights a little smaller in each step, separate from the division by $\sqrt{\hat{v}}$. You will see in [[6.10]] why small weights are good. In PyTorch it is one line: `torch.optim.AdamW(model.parameters(), lr=1e-3)`.
-:::
+## Worked examples
 
 ::: example The first step
 Q: A weight has the value 2, and its first gradient is 4. Take one step of Adam with $\eta=0.1$, $\beta_1=0.9$ and $\beta_2=0.999$. (Leave out $\varepsilon$.)
@@ -91,10 +97,25 @@ S: Step: $0.1\times\frac{2.947}{\sqrt{9.997}}\approx 0.093$.
 A: About $1.9-0.093=1.807$.
 :::
 
+::: example Two weights with very different gradients
+Q: The loss is $10a+0.001b$, so the gradient is always $(10,0.001)$. Start at $(0,0)$ and take 5 steps with $\eta=0.01$. Where do you land with gradient descent, and where with Adam? (Leave out $\varepsilon$.)
+S: Gradient descent: each step is $-0.01\times 10=-0.1$ for $a$ and $-0.01\times 0.001=-0.00001$ for $b$.
+S: After 5 steps: $a=-0.5$ and $b=-0.00005$. The second weight has hardly moved.
+S: Adam: the gradient never changes. So $\hat{m}=g$ and $\hat{v}=g^2$ in every step, as you have just seen.
+S: Each step is $0.01\times\frac{g}{\sqrt{g^2}}=0.01$ for both weights, because both gradients are positive.
+A: Gradient descent: $(-0.5,-0.00005)$. Adam: $(-0.05,-0.05)$.
+:::
+
 %% 0.1*(0.56/0.19)/sqrt(0.019984/0.001999) ~ 0.093
 %% 0.999*0.016+0.001*4 == 0.019984
 %% 1-0.999**2 == 0.001999
 %% simplify(((1-a)*g/(1-a))/sqrt((1-b)*g**2/(1-b))-g/Abs(g)) == 0
+
+## In machine learning
+
+::: note
+Many large language models are trained with a small variation called AdamW. It makes all weights a little smaller in each step, separate from the division by $\sqrt{\hat{v}}$. You will see in [[6.10]] why small weights are good. In PyTorch it is one line: `torch.optim.AdamW(model.parameters(), lr=1e-3)`.
+:::
 
 ## Practice
 
@@ -144,4 +165,25 @@ S: The root of the average square is the usual size of the gradient. Dividing by
 Dividing by $\hat{v}$. => Divide by the root, $\sqrt{\hat{v}}$. Then the units of the gradient cancel.
 Adam needs no learning rate. => It does. $\eta$ sets how far each weight moves in one step.
 Leaving out the bias correction. => With $\beta_1=0.9$ and $\beta_2=0.999$, the first step would be about 3 times too large.
+:::
+
+## On your own
+
+::: own
+Q: The first gradient of a weight is 3, and the second one is $-3$. Use $\beta_1=0.9$ and $\beta_2=0.999$. Find $\hat{m}$ and $\sqrt{\hat{v}}$ after the second step. Give three digits after the point for the first one.
+A: m-hat || -0.158 := (0.9*0.3-0.3)/0.19 !~0.0006
+A: root of v-hat || 3 := sqrt((0.999*0.009+0.009)/(1-0.999^2))
+S: $m$: after the first step $0.1\times 3=0.3$. After the second: $0.9\times 0.3+0.1\times(-3)=-0.03$.
+S: Correct it: $\frac{-0.03}{0.19}\approx -0.158$.
+S: $g^2$ is 9 both times. So $\hat{v}=9$ and $\sqrt{\hat{v}}=3$.
+S: The step is only about $\frac{0.158}{3}\approx 0.05$ times $\eta$. When the gradient changes its sign, Adam becomes careful.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain what the two memories of Adam are for. Why does it help to divide by the second one?
+S: The first memory is an average of the gradients. It says in which direction the weight should go, and shaking cancels out.
+S: The second memory is an average of the squared gradients. Its root says how large the gradients of this weight usually are.
+S: Dividing by this usual size makes the steps of all weights similar, so one learning rate can serve all of them.
 :::

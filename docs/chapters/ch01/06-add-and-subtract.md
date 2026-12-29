@@ -45,6 +45,16 @@ $$5-9=5+(-9)=-4$$
 $$2-(-3)=2+3=5$$
 :::
 
+::: why taking away a debt
+You can also see it in a pattern. Each time you take away 1 less, the answer grows by 1:
+
+$$2-2=0\qquad 2-1=1\qquad 2-0=2$$
+
+Go on in the same way. The next number to take away is $-1$, then $-2$, then $-3$. The answers must go on as well: 3, 4, 5. So $2-(-3)=5$.
+
+There is also a check. An answer to a subtraction is right if you can add your way back: $5+(-3)=2$.
+:::
+
 ::: ask
 Q: What is $-4-(-6)$?
 A: 2 := -4-(-6)
@@ -57,9 +67,7 @@ W: -10 :: You added the two sizes. Taking away a negative number moves you to th
 
 Before you trust an answer, make a rough guess with easy numbers. For $398+205$, think $400+200=600$. The exact sum is 603, which is close. If you had found 503 or 6,030, the guess would warn you.
 
-::: note Where this leads
-Making a rough guess first is one of the best habits in data work. A computer will happily give you an answer that is 100 times too large. Only you know that a person can't be 17 meters tall.
-:::
+## Worked examples
 
 ::: example Carry two times
 Q: Work out $368+457$.
@@ -75,6 +83,20 @@ Q: You have \$120. You get \$45. Then you pay a bill of \$200. What does the acc
 S: $120+45=165$
 S: $165-200=-35$
 A: −\$35. You owe the bank 35 dollars.
+:::
+
+::: example Find the missing number
+Q: Which number belongs in the empty place: $-6-?=4$
+S: Ask: what must I take away from $-6$ to reach 4? The answer is larger than the start, so I must take away a negative number.
+S: From $-6$ to 4 are 10 steps to the right. Taking away $-10$ moves 10 steps to the right.
+S: Check: $-6-(-10)=-6+10=4$.
+A: $-10$.
+:::
+
+## In machine learning
+
+::: note
+Making a rough guess first is one of the best habits in data work. A computer will happily give you an answer that is 100 times too large. Only you know that a person can't be 17 meters tall.
 :::
 
 ## Practice
@@ -126,4 +148,22 @@ S: $-7+12=5$, and then $5-4=1$.
 $5-(-2)=3$ => $5-(-2)=5+2=7$. Two minus signs next to each other mean plus.
 $-4-3=-1$ => $-4-3=-7$. Subtracting 3 goes further to the left.
 $4-9=5$, because the order doesn't matter. => The order matters when you subtract: $4-9=-5$.
+:::
+
+## On your own
+
+::: own
+Q: In a game you have −15 points. In the next three rounds you get 8 points, lose 5 points, and then a penalty of 12 points from an earlier round is taken away. How many points do you have now?
+A: 0 := -15+8-5+12
+S: After two rounds: $-15+8-5=-12$.
+S: A penalty of 12 points is $-12$. Taking it away means: $-12-(-12)=-12+12=0$.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why does "minus a negative number" make the answer larger? Explain it without the rule "two minus signs make a plus".
+S: A negative number can stand for a debt. When a debt is taken away, you have more.
+S: Or: subtracting moves left. Subtracting a negative number turns this around, so you move right.
+S: You can check by adding back: $2-(-3)=5$ is right because $5+(-3)=2$.
 :::

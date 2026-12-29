@@ -21,9 +21,24 @@ Neural networks, and many other models, learn like this, only with millions of n
 
 ## How to use a lesson
 
+Every lesson goes the same way, in ten steps:
+
+1. **A question** from everyday life or from machine learning. It shows why you need the new idea.
+2. **What you need first**, with links to the lessons before it.
+3. **The idea** in simple words.
+4. **An experiment**, so that you can see it.
+5. **The rule**, written exactly.
+6. **Why it works**, step by step.
+7. **Three worked examples**: easy, medium and challenging.
+8. **In machine learning**: where the idea is used.
+9. **Practice**, and then a new problem that you solve **on your own**.
+10. **Explain it yourself.** If you can explain an idea in your own words, you have understood it.
+
+Some tips:
+
 **Move something.** The dark green boards are small experiments with one idea each. Guess what will happen, then move the slider and see.
 
-**Answer before you look.** Type your answer and press "Check". You can write 3/4, 0.75 or 75%. If you are wrong, the page often tells you which step to look at. There is a hint, and a solution with every step.
+**Answer before you look.** Type your answer and press "Check". You can write 3/4, 0.75 or 75%. If you are wrong, the page often tells you which step to look at. There is usually a hint, and always a solution with every step.
 
 **Open the examples slowly.** They show one step at a time. Try to find the next step yourself.
 

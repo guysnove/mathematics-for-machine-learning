@@ -51,6 +51,14 @@ $\log\frac{a}{b}=\log a-\log b$
 $\log(a^n)=n\log a$
 :::
 
+::: why why times becomes plus
+Give the two logarithms names. Let $x$ be the logarithm of $a$ and $y$ the logarithm of $b$. For the base 10 that means $a=10^x$ and $b=10^y$. Now multiply:
+
+$$ab=10^x\times 10^y=10^{x+y}$$
+
+The exponent of $ab$ is $x+y$. So $\log(ab)=x+y=\log a+\log b$. A logarithm is an exponent, and exponents are added when you multiply. Dividing subtracts them. A power $a^n$ multiplies $a$ by itself $n$ times, so its logarithm is added $n$ times.
+:::
+
 There is no law for $\log(a+b)$.
 
 ::: ask
@@ -94,9 +102,7 @@ Look at the towns on the ordinary scale. Then press "Log scale". Move the pink t
 
 On a **log scale** with the base 10, every step multiplies by 10. So 10, 100 and 1,000 are equally far apart. It is used for incomes, for sounds, and for earthquakes.
 
-::: note Where this leads
-A model that reads a long text multiplies thousands of small probabilities. The product is so small that a computer rounds it to 0. So everybody adds the logarithms instead. The most common error function for models that choose between labels is called "log loss".
-:::
+## Worked examples
 
 ::: example How long does doubling take?
 Q: Money grows by 5% a year. After how many years has it doubled?
@@ -112,6 +118,16 @@ S: The exponent comes down: $3\log x-\log y$.
 A: $3\log x-\log y$.
 :::
 
+::: example An equation with two logarithms
+Q: Solve $\log x+\log(x-3)=1$. (Base 10.)
+S: Two logarithms that are added become one: $\log(x(x-3))=1$.
+S: The logarithm is 1, so $x(x-3)=10^1=10$.
+S: $x^2-3x-10=0$, so $(x-5)(x+2)=0$. The solutions are 5 and $-2$.
+S: Check the inputs. A logarithm needs a positive number, so $-2$ is not allowed.
+S: For 5: $\log 5+\log 2=\log 10=1$.
+A: $x=5$.
+:::
+
 %% log(8)/2 ~ 1.04
 %% exp(3) ~ 20.09
 %% 5*exp(2*(log(8)/2)) == 40
@@ -120,6 +136,12 @@ A: $3\log x-\log y$.
 %% log(50)/log(3) ~ 3.561
 %% log(2)/log(1.07) ~ 10.2
 %% log10(29) ~ 1.4624
+
+## In machine learning
+
+::: note
+A model that reads a long text multiplies thousands of small probabilities. The product is so small that a computer rounds it to 0. So everybody adds the logarithms instead. The most common error function for models that choose between labels is called "log loss".
+:::
 
 ## Practice
 
@@ -181,4 +203,23 @@ S: $2x=\ln 5\approx 1.609$, so $x\approx 0.805$.
 $\log_2 8=4$ => It is not a division. $2^3=8$, so $\log_2 8=3$.
 $\log(a+b)$ is $\log a+\log b$. => The law is for products: $\log(ab)=\log a+\log b$.
 From $2^x=1000$ follows $x=500$. => $x\approx 9.97$. Ten doublings are enough.
+:::
+
+## On your own
+
+::: own
+Q: Without a calculator: how many digits does the number $2^{100}$ have? Use $\log_{10} 2\approx 0.30103$.
+A: 31 := floor(100*log(2)/log(10))+1
+S: $\log_{10}(2^{100})\approx 100\times 0.30103=30.103$.
+S: So $2^{100}$ lies between $10^{30}$ and $10^{31}$.
+S: $10^{30}$ is a 1 with 30 zeros, so it has 31 digits. $2^{100}$ has 31 digits too.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Explain to somebody who has never heard of it what $\log_2 32$ asks, and what the answer is. Then explain why $\log_2 0$ has no answer.
+S: It asks: which exponent does 2 need to give 32? Or: how many times must you double 1?
+S: The answer is 5, because $2^5=32$.
+S: No exponent makes a power of 2 equal to 0. It gets smaller and smaller for negative exponents, but it always stays above 0.
 :::

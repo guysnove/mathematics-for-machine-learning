@@ -54,15 +54,19 @@ These tests are for a point where the slope is 0.
 **Use the second derivative** $f''(x)$. If it is positive, the curve bends up, and you have a bottom. If it is negative, you have a top. If it is 0, this test tells you nothing.
 :::
 
+::: why why the second derivative works
+$f''$ is the slope of the slope. Suppose $f'(a)=0$ and $f''(a)$ is positive. Then the slope is growing as you walk past $a$. At $a$ it is 0. So just before $a$ it was negative, and just after $a$ it is positive. The curve falls, is flat for a moment, and rises. That is a bottom.
+
+If $f''(a)$ is negative, everything is the other way around: first up, then down. That is a top. If $f''(a)=0$, you can't tell. $x^4$ has a bottom at 0, and $x^3$ has neither, although both have the second derivative 0 there.
+:::
+
 At a **local minimum**, nothing nearby is lower. The **global minimum** is the lowest point of all. On an interval, compare the heights at all critical points **and at both ends**. The highest or lowest point may be at an end, where the slope is not 0.
 
 ## With two inputs
 
 For $f(x,y)$, set both partial derivatives to 0. Now there is a third possibility. $x^2-y^2$ is flat at $(0,0)$. Along $x$ it is a valley, and along $y$ it is a hill. This is a **saddle point**, like the seat of a horse saddle. How can you tell the three kinds apart by calculating? With two inputs there are several second derivatives, and you need all of them. The test is in [[6.2]].
 
-::: note Where this leads
-The error of a large model has a landscape with millions of directions. For a bottom, the curve must bend up in every one of them. In large networks, people have found that many flat points are saddle points, not bottoms. This is good news. At a saddle there is still a way down.
-:::
+## Worked examples
 
 ::: example Highest and lowest on an interval
 Q: Find the highest and the lowest value of $f(x)=x^3-3x^2$ for $-1\le x\le 3$.
@@ -79,11 +83,27 @@ S: $A''(x)=-2$ is negative, so this is a top.
 A: A square with sides of 10 meters. Its area is 100 square meters.
 :::
 
+::: example The fastest way to the station
+Q: You stand in a field, 3 kilometers from a straight road. The station is on the road, 9 kilometers from the point of the road that is nearest to you. On the field you walk 4 kilometers in an hour, and on the road 5. Where should you reach the road?
+S: You reach the road $x$ kilometers from the nearest point. The way over the field is $\sqrt{9+x^2}$ (Pythagoras), and $9-x$ is left on the road.
+S: Time: $T(x)=\frac{\sqrt{9+x^2}}{4}+\frac{9-x}{5}$.
+S: $T'(x)=\frac{x}{4\sqrt{9+x^2}}-\frac{1}{5}=0$, so $5x=4\sqrt{9+x^2}$.
+S: Square both sides: $25x^2=144+16x^2$, so $x^2=16$ and $x=4$.
+S: Compare with the ends: $T(4)=\frac{5}{4}+\frac{5}{5}=2.25$, $T(0)=0.75+1.8=2.55$, and $T(9)=\frac{\sqrt{90}}{4}\approx 2.37$.
+A: 4 kilometers from the nearest point. You need 2.25 hours.
+:::
+
 %% solve(diff(p*(200-20*p),p),p) == [5]
 %% 5*(200-100) == 500
 %% solve(diff(x**3-3*x**2,x),x) == [0,2]
 %% (-1)**3-3*(-1)**2 == -4
 %% solve(diff(2*x**3-3*x**2-12*x,x),x) == [-1,2]
+
+## In machine learning
+
+::: note
+The error of a large model has a landscape with millions of directions. For a bottom, the curve must bend up in every one of them. In large networks, people have found that many flat points are saddle points, not bottoms. This is good news. At a saddle there is still a way down.
+:::
 
 ## Practice
 
@@ -135,4 +155,23 @@ W: 27 :: This is the first derivative, $f'(2)$.
 ::: mistakes
 The derivative is 0, so it is a minimum. => It can be a maximum, a saddle, or just a flat place, as for $x^3$ at 0.
 Forgetting the ends of the interval. => Compare them too.
+:::
+
+## On your own
+
+::: own
+Q: Look at the function $f(x)=x+\frac{16}{x}$ for $x>0$. What is its lowest value? Does it have a highest value?
+A: lowest value || 8 := 4+16/4
+S: $f'(x)=1-\frac{16}{x^2}=0$ gives $x^2=16$, and $x=4$ is the only positive solution.
+S: $f''(x)=\frac{32}{x^3}$ is positive, so this is a bottom. The value is $4+\frac{16}{4}=8$.
+S: There is no highest value. Near 0, $\frac{16}{x}$ grows without end, and for large $x$ the function grows without end too.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: You want the highest value of a function on an interval. Your friend says: "Set the derivative to 0, and you are done." What is missing?
+S: The derivative can also be 0 at a bottom, or at a place that is neither a top nor a bottom.
+S: The highest value can be at an end of the interval, where the slope is not 0. Or at a corner without a derivative.
+S: So you compare the heights at all critical points and at both ends.
 :::

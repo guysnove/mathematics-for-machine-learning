@@ -46,6 +46,14 @@ ReLU: pass the slope on if the input was positive. Otherwise pass on 0. (Exactly
 A value that is used in several places: add the slopes that come back.
 :::
 
+::: why why these local rules are enough
+Each step of a network is a small function. The slope that comes back says how the loss reacts to the **output** of this step. Now you want to know how it reacts to an **input**. That is the chain rule: slope of the output, times the derivative of the output for this input.
+
+For $h=wx$, the derivative for $w$ is $x$, and the derivative for $x$ is $w$. For the ReLU it is 1 or 0. For a value that is used in several places there are several routes, and routes are added, as in [[6.1]].
+
+So no step needs to know the whole network. It needs only its own inputs and the slope that comes back.
+:::
+
 ::: ask
 Q: A slope of 5 comes back to a ReLU. In the forward pass, its input was $-1$. Which slope goes further back?
 A: 0 := 5*0
@@ -86,9 +94,7 @@ Look at the shapes. If $W$ is $3\times 2$, then $\boldsymbol\delta$ is $3\times 
 
 Change $w_1$ from 3 to 3.01. The loss becomes $(3.01\times 2\times 0.5-1)^2=4.0401$. The change divided by 0.01 is 4.01, very close to 4. This test is called a **gradient check**. It has found many bugs.
 
-::: note Where this leads
-When you write `loss.backward()` in PyTorch, exactly this happens: the program walks back through all steps and applies the local rules. It is one line of code, and now you know what is inside.
-:::
+## Worked examples
 
 ::: example Used two times
 Q: Let $f=xy+y$ at $x=4$, $y=2$. Find both derivatives.
@@ -105,6 +111,16 @@ S: $W^T\boldsymbol\delta=\begin{pmatrix}1&0\\2&1\end{pmatrix}\begin{pmatrix}2\\0
 A: $\begin{pmatrix}2&2\\0&0\end{pmatrix}$ and $(2,4)$.
 :::
 
+::: example One weight, used two times
+Q: A network uses the same weight twice: $a=wx$ and $\hat{y}=wa$, with $L=(\hat{y}-y)^2$. Here $x=2$, $w=3$ and $y=10$. Find $\frac{\partial L}{\partial w}$.
+S: Forward: $a=6$, $\hat{y}=18$ and $L=64$.
+S: Backward: $\frac{\partial L}{\partial\hat{y}}=2\times 8=16$.
+S: The second use, $\hat{y}=wa$: $16\times a=16\times 6=96$. And back to $a$: $16\times w=48$.
+S: The first use, $a=wx$: $48\times x=48\times 2=96$.
+S: Add both: $96+96=192$. Check: $L=(2w^2-10)^2$, so $L'=2(2w^2-10)\cdot 4w$, and at $w=3$ this is $2\times 8\times 12=192$.
+A: 192.
+:::
+
 %% diff((w*3+b-5)**2,b).subs({w:2,b:1}) == 4
 %% diff((w*3+b-5)**2,w).subs({w:2,b:1}) == 12
 %% diff((p*2*q-1)**2,p).subs({p:3,q:1/2}) == 4
@@ -112,6 +128,12 @@ A: $\begin{pmatrix}2&2\\0&0\end{pmatrix}$ and $(2,4)$.
 %% (3.01*2*0.5-1)**2 == 4.0401
 %% V(2,0)*V(1,1).T == M([2,2],[0,0])
 %% M([1,2],[0,1]).T*V(2,0) == V(2,4)
+
+## In machine learning
+
+::: note
+When you write `loss.backward()` in PyTorch, exactly this happens: the program walks back through all steps and applies the local rules. It is one line of code, and now you know what is inside.
+:::
 
 ## Practice
 
@@ -160,4 +182,26 @@ S: For $w$: $4\times 3=12$. For $b$: 4.
 ::: mistakes
 Overwriting a slope when a value is used two times. => Add both slopes.
 Using $W\boldsymbol\delta$ to go back. => It is $W^T\boldsymbol\delta$. Check the shapes.
+:::
+
+## On your own
+
+::: own
+Q: A network adds two paths: $a=\max(0,wx)$ and $\hat{y}=a+x$, with $L=(\hat{y}-y)^2$. Here $x=2$, $w=1.5$ and $y=4$. Find $\hat{y}$, $\frac{\partial L}{\partial w}$ and $\frac{\partial L}{\partial x}$.
+A: y-hat || 5 := 1.5*2+2
+A: slope for w || 4 := 2*(5-4)*2
+A: slope for x || 5 := 2*(5-4)*1.5+2*(5-4)
+S: Forward: $wx=3$, so $a=3$ and $\hat{y}=5$. The loss is 1.
+S: Backward: $\frac{\partial L}{\partial\hat{y}}=2$. The sum passes it on to both paths: 2 for $a$, and 2 for the direct path of $x$.
+S: The ReLU passes on 2. For $w$: $2\times x=4$. For $x$ over this path: $2\times w=3$.
+S: $x$ is used two times. Add: $3+2=5$. (Networks with such direct paths are called residual networks.)
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why does backpropagation start at the loss and go backward? Explain it with the team of five people.
+S: The loss at the end tells how bad the product is. Only there do you know that something must change.
+S: The last person learns how much the result depends on the own work, and on what came from the person before. This message goes back.
+S: Each one needs only the message from behind and the own part. So after one pass back, everybody knows the own share.
 :::

@@ -13,7 +13,9 @@ One fifth and two fifths are three fifths. It works like one apple and two apple
 
 $$\frac{1}{5}+\frac{2}{5}=\frac{3}{5}$$
 
+::: why why the bottom number stays
 The bottom number tells you the size of the parts, and that does not change. So never add the bottom numbers. If you did, $\frac{1}{2}+\frac{1}{2}$ would be $\frac{2}{4}$, which is only a half. But two halves make a whole.
+:::
 
 ## Different sizes: cut first
 
@@ -56,9 +58,7 @@ When you subtract, you sometimes have to open one whole. In $3\frac{1}{4}-1\frac
 
 $$3\frac{1}{4}-1\frac{3}{4}=1\frac{2}{4}=1\frac{1}{2}$$
 
-::: note Where this leads
-In a survey, everybody chooses exactly one answer. $\frac{1}{4}$ of the people choose A and $\frac{1}{3}$ choose B. Then $\frac{7}{12}$ choose A or B, and $1-\frac{7}{12}=\frac{5}{12}$ choose something else. You will use exactly this for probabilities in [[1.22]].
-:::
+## Worked examples
 
 ::: example Subtract
 Q: Work out $\frac{3}{4}-\frac{1}{6}$.
@@ -73,6 +73,20 @@ Q: You eat $\frac{3}{8}$ of a pizza at noon and $\frac{1}{4}$ in the evening. Ho
 S: Eaten: $\frac{3}{8}+\frac{1}{4}=\frac{3}{8}+\frac{2}{8}=\frac{5}{8}$.
 S: The whole pizza is $\frac{8}{8}$. Left: $\frac{8}{8}-\frac{5}{8}=\frac{3}{8}$.
 A: $\frac{3}{8}$ of the pizza.
+:::
+
+::: example Two pipes
+Q: One pipe fills a tank in 3 hours. Another pipe fills it in 4 hours. Both are open for one hour. Which fraction of the tank is still empty?
+S: In one hour the first pipe fills $\frac{1}{3}$ of the tank, and the second one $\frac{1}{4}$.
+S: Together: $\frac{1}{3}+\frac{1}{4}=\frac{4}{12}+\frac{3}{12}=\frac{7}{12}$.
+S: Empty: $\frac{12}{12}-\frac{7}{12}=\frac{5}{12}$.
+A: $\frac{5}{12}$ of the tank.
+:::
+
+## In machine learning
+
+::: note
+In a survey, everybody chooses exactly one answer. $\frac{1}{4}$ of the people choose A and $\frac{1}{3}$ choose B. Then $\frac{7}{12}$ choose A or B, and $1-\frac{7}{12}=\frac{5}{12}$ choose something else. You will use exactly this for probabilities in [[1.22]].
 :::
 
 ## Practice
@@ -120,4 +134,23 @@ W: 11/15 :: This is tea and coffee together. What is left of the whole group?
 ::: mistakes
 $\frac{1}{3}+\frac{1}{3}=\frac{2}{6}$ => $\frac{1}{3}+\frac{1}{3}=\frac{2}{3}$. The size of the parts stays the same.
 $\frac{1}{2}=\frac{1}{6}$ when you look for a common denominator. => Multiply both numbers: $\frac{1}{2}=\frac{3}{6}$.
+:::
+
+## On your own
+
+::: own
+Q: Find the sum $\frac{1}{2}+\frac{1}{4}+\frac{1}{8}+\frac{1}{16}$ as a fraction. How much is missing to 1?
+A: sum || 15/16 := 1/2+1/4+1/8+1/16
+A: missing || 1/16 := 1/16
+S: All bottom numbers fit into 16: $\frac{8}{16}+\frac{4}{16}+\frac{2}{16}+\frac{1}{16}=\frac{15}{16}$.
+S: Missing to 1: $\frac{16}{16}-\frac{15}{16}=\frac{1}{16}$. It is always as much as the last piece.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: A friend adds $\frac{1}{2}$ and $\frac{1}{3}$ and gets $\frac{2}{5}$. Without the right answer: how can you see that this is wrong? And why must the parts have the same size?
+S: $\frac{2}{5}$ is less than a half. But one part alone is already a half, so the sum must be more.
+S: You can count parts only if they have the same size, as you can't count halves and thirds together as "2 parts".
+S: The bottom number is the name of the size. It is not an amount to add.
 :::

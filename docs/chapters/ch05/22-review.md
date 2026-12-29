@@ -46,6 +46,8 @@ This is the data set from above. Look at the line and at the errors. Then change
 Before you calculate, write the shape under every letter. $X^TX$ is $(2\times 4)(4\times 2)$, and that gives $2\times 2$. If the shapes don't fit, the formula is wrong.
 :::
 
+## Worked examples
+
 ::: example Correlation from a covariance matrix
 Q: $\Sigma=\begin{pmatrix}9&6\\6&9\end{pmatrix}$. Find the correlation, and the share of the first main direction.
 S: Correlation: covariance divided by both standard deviations, $\frac{6}{3\times 3}\approx 0.67$.
@@ -59,6 +61,15 @@ Q: A $2\times 2$ matrix has the singular values 4 and 0.5. What is its condition
 S: $4\div 0.5=8$
 S: The determinant is the product, up to the sign: $4\times 0.5=2$.
 A: 8 and 2.
+:::
+
+::: example One matrix, five questions
+Q: Let $A=\begin{pmatrix}2&2\\1&3\end{pmatrix}$. Find the determinant, the eigenvalues, the eigenvectors, and $A^3\mathbf{x}$ for $\mathbf{x}=(4,1)$.
+S: Determinant: $6-2=4$. Trace: 5. So $\lambda^2-5\lambda+4=0$, and the eigenvalues are 4 and 1.
+S: For $\lambda=4$: $-2x+2y=0$, so $(1,1)$. For $\lambda=1$: $x+2y=0$, so $(2,-1)$.
+S: Write $\mathbf{x}$ as a mix: $a(1,1)+b(2,-1)=(4,1)$. So $a+2b=4$ and $a-b=1$. This gives $b=1$ and $a=2$.
+S: $A^3\mathbf{x}=2\cdot 4^3(1,1)+1\cdot 1^3(2,-1)=(128,128)+(2,-1)$.
+A: Determinant 4, eigenvalues 4 and 1, eigenvectors $(1,1)$ and $(2,-1)$, and $A^3\mathbf{x}=(130,127)$.
 :::
 
 %% M([1,1],[1,2],[1,3],[1,4]).T*M([1,1],[1,2],[1,3],[1,4]) == M([4,10],[10,30])
@@ -119,4 +130,24 @@ S: $(2\times 3)(3\times 2)(2\times 1)$: the inner numbers cancel, and $2\times 1
 ::: mistakes
 $AB=BA$ => For matrices the order matters.
 $(AB)^{-1}=A^{-1}B^{-1}$ => $(AB)^{-1}=B^{-1}A^{-1}$. The last step is undone first.
+:::
+
+## On your own
+
+::: own
+Q: A table has three columns: hours of sleep, hours awake, and the points in a test. For each person, sleep and awake together are 24. A colleague wants to fit a line with an intercept and all three facts as they are: a column of ones, sleep, and awake, to predict the points. What is the rank of this $X$, if there are 100 people with different hours of sleep?
+A: rank || 2 := 3-1
+S: The matrix has three columns: ones, sleep, awake.
+S: Sleep + awake = 24 times the column of ones. So one column is a mix of the others.
+S: Ones and sleep are independent, because the hours of sleep differ. So the rank is 2.
+S: $X^TX$ has no inverse, and there is no single best answer. Leave out one of the three columns.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Tell the story of the best line in your own words: from the table of data to the normal equations. Use the words "column space", "projection" and "right angle".
+S: All predictions that the model can make form the column space of $X$.
+S: The real values usually lie outside. The best prediction is the projection, the closest point in this space.
+S: The residuals stand at a right angle to all columns. Written as a formula, this is $X^T(\mathbf{y}-X\mathbf{b})=\mathbf{0}$, and these are the normal equations.
 :::

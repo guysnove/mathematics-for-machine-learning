@@ -26,6 +26,7 @@ Move the exponent from left to right. Then set the base to 0.5. When do the bars
 
 ## Exponent 0 and negative exponents
 
+::: why follow the pattern
 Go down one step at a time. Every step divides by 2:
 
 | $2^3$ | $2^2$ | $2^1$ | $2^0$ | $2^{-1}$ | $2^{-2}$ |
@@ -33,6 +34,7 @@ Go down one step at a time. Every step divides by 2:
 | 8 | 4 | 2 | 1 | $\frac{1}{2}$ | $\frac{1}{4}$ |
 
 So the pattern itself tells us what these powers must be.
+:::
 
 ::: rule Zero and negative exponents
 $a^0=1$ and $a^{-n}=\frac{1}{a^n}$, for every base $a$ that is not 0.
@@ -60,9 +62,7 @@ S: $3^4\times 3^5=3^9$, because $4+5=9$.
 W: 3^20 :: You multiplied the exponents. When you multiply powers, add the exponents.
 :::
 
-::: note Where this leads
-Three yes-or-no questions give $2^3=8$ possible answers. Twenty questions give $2^{20}=1{,}048{,}576$. The number of possibilities explodes. This is why a model can't simply try everything. It needs a clever way to search, and Chapter 6 is about that way.
-:::
+## Worked examples
 
 ::: example Two powers
 Q: Work out $4^3-3^2$.
@@ -77,6 +77,21 @@ Q: A test has 6 questions with "true" or "false". How many ways are there to fil
 S: Every question has 2 possible answers, so there are $2^6=64$ ways.
 S: Only one of them is all correct.
 A: 64 ways, and a chance of $\frac{1}{64}$, which is about 1.6%.
+:::
+
+::: example Write it with one base
+Q: Write $\frac{4^3\times 2^5}{8^2}$ as one power of 2.
+S: 4 and 8 are powers of 2: $4=2^2$ and $8=2^3$.
+S: $4^3=(2^2)^3=2^6$ and $8^2=(2^3)^2=2^6$.
+S: On top: $2^6\times 2^5=2^{11}$. Divided by $2^6$: $2^{11-6}=2^5$.
+S: Check with numbers: $64\times 32\div 64=32$.
+A: $2^5$, which is 32.
+:::
+
+## In machine learning
+
+::: note
+Three yes-or-no questions give $2^3=8$ possible answers. Twenty questions give $2^{20}=1{,}048{,}576$. The number of possibilities explodes. This is why a model can't simply try everything. It needs a clever way to search, and Chapter 6 is about that way.
 :::
 
 ## Practice
@@ -125,4 +140,22 @@ W: 18 :: You added. Every result of the first roll goes with every result of the
 $3^4=12$ => $3^4=3\times 3\times 3\times 3=81$.
 $-3^2=9$ => $-3^2=-9$, but $(-3)^2=9$.
 $2^{-3}=-8$ => $2^{-3}=\frac{1}{2^3}=\frac{1}{8}$.
+:::
+
+## On your own
+
+::: own
+Q: Bacteria in a dish double every hour. After 10 hours the dish is full. After how many hours was it half full?
+A: 9 := 10-1 !uhours
+S: Go backwards. One hour before the end there was half as much, because each hour doubles the number.
+S: So it was half full after 9 hours. (Not after 5 hours. Then it was filled only to $\frac{1}{2^5}=\frac{1}{32}$.)
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why is $5^0$ equal to 1 and not 0? Explain it with a pattern or with the rule for dividing.
+S: In the pattern 125, 25, 5, each step divides by 5. The next step gives 1, and its exponent is 0.
+S: Or: $5^3\div 5^3$ is 1, because a number divided by itself is 1. The rule says $5^{3-3}=5^0$.
+S: The exponent 0 does not mean "nothing". It means that you start with 1 and don't multiply by 5 at all.
 :::

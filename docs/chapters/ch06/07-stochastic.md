@@ -45,6 +45,16 @@ S: $50{,}000\div 250=200$
 
 If the examples are drawn at random and independently, the noise of a mean shrinks with the square root of their number. ("Noise" means the standard deviation here: how far the small-batch gradient typically lies from the full one.) If the batch is 4 times larger, the noise is only halved, but the work is 4 times as much. So very large batches are often not worth it.
 
+::: why why a small group is right on average, and how the noise shrinks
+**Right on average.** Draw one example at random. Each one has the probability $\frac{1}{n}$. So the expected value of its gradient is $\sum_{i=1}^{n}\frac{1}{n}\nabla\ell_i$. That is exactly the full gradient. The mean of several such draws has the same expected value.
+
+**The noise.** Let the variance of a single gradient be $\sigma^2$. For independent draws there is no covariance, so the variances add ([[5.16]]). A sum of $B$ gradients has the variance $B\sigma^2$. The mean divides the sum by $B$, and so it divides the variance by $B^2$:
+
+$$\frac{B\sigma^2}{B^2}=\frac{\sigma^2}{B}$$
+
+The standard deviation is the root of this: $\frac{\sigma}{\sqrt{B}}$. So for half of the noise you need a batch that is 4 times larger.
+:::
+
 With a fixed learning rate, SGD usually never stands still. It keeps shaking around the best point. If you make the learning rate smaller over time, the shaking dies down.
 
 ## A step by hand
@@ -63,9 +73,7 @@ With momentum, each step mixes the new gradient with the old direction: $\mathbf
 
 **Shuffle** the data before every epoch. If all the cats come first and all the dogs later, the model learns "everything is a cat", and then "everything is a dog".
 
-::: note Where this leads
-Almost every large model of today was trained with some form of mini-batch gradient descent. There is another advantage: a graphics chip can work on all the examples of a batch at the same time. So batch sizes are often chosen to fill the memory of the chip.
-:::
+## Worked examples
 
 ::: example Full and small
 Q: Four examples have the gradients 3, −1, 7 and −1. What is the full gradient? What is the gradient of a batch with the first two?
@@ -81,10 +89,25 @@ S: Five epochs: $5\times 200=1{,}000$.
 A: 1,000 steps.
 :::
 
+::: example Choose the batch size
+Q: For one weight, the gradients of single examples have the standard deviation 12. The full gradient is 2. How large must the batch be so that the noise is only 0.5? How large must it be so that the noise is as large as the full gradient?
+S: The noise is $\frac{12}{\sqrt{B}}$.
+S: $\frac{12}{\sqrt{B}}=0.5$ gives $\sqrt{B}=24$, so $B=576$.
+S: $\frac{12}{\sqrt{B}}=2$ gives $\sqrt{B}=6$, so $B=36$.
+S: Compare the work: $576\div 36=16$ times as much, for 4 times less noise.
+A: 576, and 36.
+:::
+
 %% 2*3*(1*3-6) == -18
 %% (3-1+7-1)/4 == 2
 %% 1+0.9+0.81 == 2.71
 %% 2*1*(2*1-2)+2*2*(2*2-3)+2*3*(2*3-7) == -2
+
+## In machine learning
+
+::: note
+Almost every large model of today was trained with some form of mini-batch gradient descent. There is another advantage: a graphics chip can work on all the examples of a batch at the same time. So batch sizes are often chosen to fill the memory of the chip.
+:::
 
 ## Practice
 
@@ -127,4 +150,24 @@ S: 1, then 1.9, then $0.9\times 1.9+1=2.71$. The steps in a common direction bec
 ::: mistakes
 A noisy gradient is useless. => It is right on average, and it is much cheaper.
 Using the data always in the same order. => Shuffle them before every epoch.
+:::
+
+## On your own
+
+::: own
+Q: There are 1,200 examples, and the batch size is 32. How many steps has one epoch? How many examples are in the last batch?
+A: steps || 38 := ceiling(1200/32)
+A: last batch || 16 := 1200-37*32
+S: $1200\div 32=37.5$. So there are 37 full batches and one smaller one: 38 steps.
+S: The full batches use $37\times 32=1184$ examples.
+S: $1200-1184=16$ are left for the last batch.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: Why is it a good idea to train with small groups of examples, although each step is less exact? Use the soup.
+S: One spoon tells you nearly as much as the whole pot, if you have stirred well. So a few random examples are enough for a rough direction.
+S: You can take many cheap steps in the time of one exact step.
+S: The mistakes of single steps go in different directions and cancel out, because the direction is right on average.
 :::

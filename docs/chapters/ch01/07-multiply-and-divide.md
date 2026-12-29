@@ -89,9 +89,15 @@ Different signs give a negative answer: $-3\times 2=-6$.
 
 And two special numbers: any number times 0 is 0, and you can never divide by 0.
 
-::: note Where this leads
-A neural network does two things millions of times: it multiplies pairs of numbers, and it adds the products. That is most of the work. You already know both operations.
+::: why minus times minus
+The table shows a pattern. Here is the reason behind it. Splitting a factor must always work, also with negative numbers. Look at $-3\times(2+(-2))$. The bracket is 0, so the answer is 0. Now split it:
+
+$$-3\times 2+(-3)\times(-2)=0$$
+
+The first part is $-6$. Which number brings $-6$ back to 0? Only 6. So $-3\times(-2)$ has to be 6.
 :::
+
+## Worked examples
 
 ::: example Divide in steps
 Q: Work out $156\div 12$.
@@ -107,6 +113,20 @@ S: Shop A: $18\div 6=3$ dollars for one bottle.
 S: Shop B: 2 dollars for each bottle make $12\times 2=24$ dollars. $30-24=6$ dollars are left for 12 bottles. That is half a dollar more for each one.
 S: So one bottle costs \$2.50 in Shop B.
 A: Shop B, with \$2.50 for one bottle.
+:::
+
+::: example Pack the boxes
+Q: A factory packs 1,000 light bulbs. A box holds 16 bulbs, and a crate holds 12 boxes. How many full crates are there? How many full boxes and how many single bulbs are left over?
+S: How many boxes? $16\times 62=992$, and $1{,}000-992=8$. So there are 62 full boxes, and 8 bulbs are left.
+S: How many crates? $12\times 5=60$, and $62-60=2$. So there are 5 full crates, and 2 boxes are left.
+S: Check: $5\times 12\times 16+2\times 16+8=960+32+8=1{,}000$.
+A: 5 crates, 2 boxes and 8 single bulbs.
+:::
+
+## In machine learning
+
+::: note
+A neural network does two things millions of times: it multiplies pairs of numbers, and it adds the products. That is most of the work. You already know both operations.
 :::
 
 ## Practice
@@ -169,4 +189,23 @@ $612\div 6=12$ => $612\div 6=102$. The 6 does not fit into the 1, so write a 0 t
 $34\times 12=340+2$ => $34\times 12=340+68=408$. Multiply both parts by 34.
 $-8\times(-3)=-24$ => $-8\times(-3)=24$. Same signs give a positive answer.
 "50 students, 12 in a bus, so 4 buses." => Two students are left. You need 5 buses.
+:::
+
+## On your own
+
+::: own
+Q: A number is divided by 7. The quotient is 13 and the remainder is as large as it can be. What is the number?
+A: 97 := 7*13+6
+S: A remainder is always smaller than the number you divide by. So the largest one is 6.
+S: Go backwards: $7\times 13+6=91+6=97$.
+S: Check: 97 divided by 7 is 13, remainder 6. With one more, 98, you would get exactly 14.
+:::
+
+## Explain it yourself
+
+::: tell
+Q: You know $7\times 12=84$ from splitting: 70 and 14. Explain with rows of dots why splitting is allowed.
+S: $7\times 12$ is a picture with 7 rows and 12 dots in each row.
+S: Draw a line after 10 dots in every row. On the left are $7\times 10$ dots, on the right $7\times 2$ dots.
+S: No dot was added or lost, so the two parts together are still all the dots.
 :::
