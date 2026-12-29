@@ -75,7 +75,9 @@ For a circle it is easier to use the distance $r$ from the middle and the angle 
 
 You can check the factor $r$ with the formula for $J$. The point is $x=r\cos\theta$ and $y=r\sin\theta$. The four partial derivatives give
 
-$$J=\cos\theta\cdot r\cos\theta-(-r\sin\theta)\cdot\sin\theta=r\left((\cos\theta)^2+(\sin\theta)^2\right)=r$$
+$$J=\cos\theta\cdot r\cos\theta-(-r\sin\theta)\cdot\sin\theta$$
+
+$$J=r\left((\cos\theta)^2+(\sin\theta)^2\right)=r$$
 
 ## The bell curve
 
