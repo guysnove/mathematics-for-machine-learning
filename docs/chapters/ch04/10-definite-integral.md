@@ -100,7 +100,7 @@ H: It is a triangle. You can use its area.
 S: The triangle has the width 6 and the height 3: $\frac{6\times 3}{2}=9$.
 
 Q: Work out $\displaystyle\int_0^1 x^4\,dx$.
-A: 1/5 := integrate(x^4,(x,0,1)) !simplest
+A: 1/5 := integrate(x^4,(x,0,1))
 H: The antiderivative is $\frac{x^5}{5}$.
 S: $\frac{1}{5}-0=\frac{1}{5}$
 

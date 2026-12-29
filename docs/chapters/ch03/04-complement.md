@@ -95,7 +95,7 @@ A: [ ] $\varnothing$ :: Only if $A$ is empty itself.
 S: $A^c$ is everything outside $A$. What lies outside of that is $A$ again.
 
 Q: You toss four coins. What is the probability of at least one tail?
-A: 15/16 := 1-(1/2)^4 !simplest
+A: 15/16 := 1-(1/2)^4
 H: What is the complement?
 S: No tail means four heads: $\frac{1}{16}$.
 S: $1-\frac{1}{16}=\frac{15}{16}$

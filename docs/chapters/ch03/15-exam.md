@@ -91,7 +91,7 @@ P: 8
 Q: A die with four sides (1 to 4) is rolled two times.
 A: How many results are there? || 16 := 4^2
 A: How many have a sum of at least 7? || 3 := len([1 for i in range(1,5) for j in range(1,5) if i+j>=7])
-A: Probability that the sum is at least 7 or the first roll is a 4 || 5/16 := len([1 for i in range(1,5) for j in range(1,5) if i+j>=7 or i==4])/16 !simplest
+A: Probability that the sum is at least 7 or the first roll is a 4 || 5/16 := len([1 for i in range(1,5) for j in range(1,5) if i+j>=7 or i==4])/16
 S: $4\times 4=16$ pairs. Sum at least 7: $(3,4),(4,3),(4,4)$.
 S: First roll 4: four pairs, and two of them already have a sum of at least 7. So $3+4-2=5$ of 16. See [[3.6]].
 P: 6

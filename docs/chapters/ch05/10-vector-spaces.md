@@ -11,7 +11,7 @@ terms:
   column space: "All outputs Ax that a matrix can produce."
   null space: "All inputs that a matrix sends to zero."
 ---
-A budget table has three columns: food, rent, and total. The total is food plus rent. So the table has three columns, but only two pieces of information. The number 2 is more honest than the number 3. It is called the rank.
+A budget table has three columns: food, rent, and total. The total is food plus rent. So the table has three columns, but at most two pieces of information. (If the rent were always twice the food, it would be only one.) Here it is 2, and the number 2 is more honest than the number 3. It is called the rank.
 
 ## What is a vector space?
 
@@ -115,7 +115,7 @@ S: You must be able to add and stretch without leaving it. This works for a line
 
 Q: A matrix has 3 rows, 5 columns and the rank 3. What is the dimension of its null space?
 A: 2 := 5-3
-H: Rank + null space = number of columns.
+H: Rank + dimension of the null space = number of columns.
 S: $5-3=2$
 W: 0 :: You used the rows. The columns count here.
 

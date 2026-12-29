@@ -92,8 +92,8 @@ S: $u=x^2+1$ goes from 1 to 2: $\frac{2^5-1}{5}=\frac{31}{5}$. See [[4.12]].
 P: 5
 
 Q: $f(x)=c(1-x^2)$ is a density for $-1\le x\le 1$.
-A: $c=$ || 3/4 := 1/integrate(1-x^2,(x,-1,1)) !simplest
-A: $P(0\le X\le 1)$ || 1/2 := integrate(3*(1-x^2)/4,(x,0,1)) !simplest
+A: $c=$ || 3/4 := 1/integrate(1-x^2,(x,-1,1))
+A: $P(0\le X\le 1)$ || 1/2 := integrate(3*(1-x^2)/4,(x,0,1))
 S: $\int_{-1}^1(1-x^2)\,dx=2-\frac{2}{3}=\frac{4}{3}$, so $c=\frac{3}{4}$.
 S: The density is the same on both sides of 0, so half of it lies on the right. See [[4.10]].
 P: 5

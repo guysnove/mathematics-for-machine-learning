@@ -60,7 +60,7 @@ $$f(\mathbf{x}+\mathbf{h})\approx f(\mathbf{x})+\nabla f\cdot\mathbf{h}+\tfrac{1
 At a flat point the middle part is gone, and the Hessian usually decides.
 
 ::: rule Flat point: which kind?
-$H$ positive definite: a minimum.
+$H$ positive definite: a minimum, at least compared with all points nearby.
 
 All eigenvalues negative: a maximum.
 
@@ -71,7 +71,7 @@ If an eigenvalue is 0 and the others don't have mixed signs, this test can't dec
 
 ::: sim bowl
 The Hessian makes the landscape
-Think of the matrix as the Hessian at a flat point. Set a = 2, b = 0, c = −2. Then find all three kinds of flat points.
+Think of the matrix as the Hessian at a flat point. Set a = 2, b = 0, c = −2. Then find all three kinds of flat points. (The board draws the height $\mathbf{x}^TA\mathbf{x}$, so its Hessian is really $2A$. The kind of point is the same.)
 :::
 
 ## Newton's method

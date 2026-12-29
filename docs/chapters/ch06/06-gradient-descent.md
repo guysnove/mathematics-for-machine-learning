@@ -72,9 +72,9 @@ A: $(1.6,0.4)$. The steep direction, $y$, shrinks much faster.
 :::
 
 ::: example Read the losses
-Q: The loss after each step is 10, 12, 15, 21. What is wrong, and what do you do?
+Q: The loss after each step is 10, 12, 15, 21. What is probably wrong, and what do you try first?
 S: The loss grows in every step.
-A: The learning rate is too large. Make it smaller, for example 10 times.
+A: The learning rate is probably too large. Try one that is 10 times smaller, with the same data. If the loss still grows, check that you really subtract the gradient.
 :::
 
 %% V(2,1)-V(4,6)/10 == V(8/5,2/5)

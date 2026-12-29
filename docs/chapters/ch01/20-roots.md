@@ -72,7 +72,7 @@ A: 15.
 Q: Find $\sqrt{90}$ with one digit after the point, without the root key.
 S: $9^2=81$ and $10^2=100$, so it is between 9 and 10.
 S: $9.4^2=88.36$ and $9.5^2=90.25$.
-S: 90.25 is much closer to 90 than 88.36 is.
+S: So it is between 9.4 and 9.5. To round, test the middle: $9.45^2=89.3025$. This is less than 90, so $\sqrt{90}$ is more than 9.45.
 A: About 9.5.
 :::
 
@@ -84,7 +84,7 @@ A: 13 := sqrt(169)
 H: Try 12, 13 and 14.
 S: $13\times 13=169$
 
-Q: $\sqrt{\frac{9}{25}}$
+Q: $\sqrt{\frac{9}{25}}$, as a fraction.
 A: 3/5 := sqrt(9/25) !simplest
 H: Take the root of the top and of the bottom.
 S: $\frac{3}{5}\times\frac{3}{5}=\frac{9}{25}$, so the root is $\frac{3}{5}$.

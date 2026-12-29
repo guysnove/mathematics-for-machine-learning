@@ -43,7 +43,7 @@ Now find $U$ and $V$ for the same matrix.
 
 ::: rule How to find the SVD
 1. Find the eigenvalues of $A^TA$. Their roots are the singular values.
-2. The eigenvectors of $A^TA$, made to length 1, are $\mathbf{v}_1,\mathbf{v}_2,\dots$, the columns of $V$.
+2. The eigenvectors of $A^TA$, made to length 1 and at right angles to each other, are $\mathbf{v}_1,\mathbf{v}_2,\dots$, the columns of $V$. (For different eigenvalues the right angles come by themselves. If an eigenvalue appears twice, you must choose two directions at a right angle.)
 3. For each $\sigma_i>0$, the column of $U$ is $\mathbf{u}_i=\frac{1}{\sigma_i}A\mathbf{v}_i$.
 :::
 
@@ -59,7 +59,7 @@ $$V^T=\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$$
 
 Multiply $U\,\Sigma\,V^T$, and you get $A$ again.
 
-(If some $\sigma_i$ is 0, you can't divide by it. Then fill up $U$ with any vectors of length 1 at right angles to the others.)
+(If some $\sigma_i$ is 0, you can't divide by it. Then fill up $U$ with any vectors of length 1 at right angles to the others. The matrix does not have to be square either. For $A=\begin{pmatrix}3&4\end{pmatrix}$ the shapes are $U$: $1\times 1$, $\Sigma$: $1\times 2$ and $V$: $2\times 2$.)
 
 ## A matrix in layers
 

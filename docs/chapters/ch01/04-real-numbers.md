@@ -90,12 +90,14 @@ W: 5 :: 5 is the numerator. It says how many parts you have.
 Q: Write $\frac{1}{5}$ as a decimal number.
 A: 0.2 := 1/5 !decimal
 H: Work out 1 divided by 5. Or think of one dollar shared between 5 people.
-S: $\frac{1}{5}=\frac{2}{10}=0.2$
+S: One dollar is 100 cents. Shared between 5 people, each one gets 20 cents.
+S: 20 cents are 0.20 dollars, so $\frac{1}{5}=0.2$.
 
 Q: Find the number halfway between 0.2 and 0.3.
 A: 0.25 := (2/10+3/10)/2
 H: Add the two numbers and divide by 2.
-S: $(0.2+0.3)\div 2=0.5\div 2=0.25$
+S: Think of 20 cents and 30 cents. The gap is 10 cents, so go 5 cents up from 20: 25 cents.
+S: As a calculation: $(0.2+0.3)\div 2=0.5\div 2=0.25$
 
 Q: Which of these numbers is irrational?
 A: [ ] $0.333\dots$ :: The digit 3 repeats forever, so this is a fraction: one third.

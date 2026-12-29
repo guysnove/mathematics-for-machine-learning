@@ -115,7 +115,7 @@ A: [ ] You can't say :: You can. The first part is false, and that is enough.
 S: The only broken case is "first part true, second part false". Here the first part is false.
 
 Q: Which integer is a counterexample to "$n^2>n$ for every integer $n$"? There are two. Type one of them.
-A: 1|0 := 1|0 !text
+A: 1|0 := 1|0 !any
 H: Try very small numbers.
 S: $1^2=1$, and 1 is not greater than 1. The number 0 works as well.
 :::

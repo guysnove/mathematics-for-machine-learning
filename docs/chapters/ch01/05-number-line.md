@@ -35,10 +35,10 @@ Drag the two points, or use the sliders. First put both on the same side of 0. T
 On the same side of 0, take one from the other: from 3 to 8 is $8-3=5$. Left of 0 it works the same way: $-3$ and $-8$ are also $8-3=5$ apart. On different sides, go through 0 and add the two parts: from $-4$ to 6 is $4+6=10$.
 
 ::: rule Halfway
-The midpoint of two numbers $a$ and $b$ is $(a+b)\div 2$.
+Call the two ends $a$ and $b$. The midpoint is $(a+b)\div 2$.
 :::
 
-For $-4$ and 6, the midpoint is $(-4+6)\div 2=1$. Check: 1 is 5 steps from each end.
+For $-4$ and 6, the midpoint is $(-4+6)\div 2=1$. Check: 1 is 5 steps from each end. You can also walk: the distance is 10, so go half of it, 5 steps, from $-4$ to the right. You arrive at 1.
 
 ## Pieces of the line
 

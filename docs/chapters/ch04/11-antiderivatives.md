@@ -49,11 +49,15 @@ If you know one point, you can find $C$. Suppose $F'(x)=2x+1$ and $F(0)=3$. Then
 
 Take a density $f$. The **distribution function** $F(x)$ is the area up to $x$. It is the probability of a value that is at most $x$. For $f(x)=3x^2$ on 0 to 1, it is $F(x)=x^3$ there. So $P(X\le\frac{1}{2})=\frac{1}{8}$.
 
-An important example is the **exponential distribution**. It describes waiting times when calls come at random, with no plan, and on average there are $\lambda$ calls in a minute. (Calls that come exactly every 15 minutes have the same average, but no such surprise.) ($\lambda$ is the Greek letter lambda.)
+An important example is the **exponential distribution**. It is a **model** for waiting times. It fits when calls come independently of each other, always at the same rate of $\lambda$ calls in a minute, and when it does not matter how long you have waited already. ($\lambda$ is the Greek letter lambda, and here it is above 0.)
+
+The average alone does not tell you which model is right. Think of two call centers, both with a gap of 2 minutes on average. In the first one, each gap is either 1 minute or 3 minutes. You never wait longer than 4 minutes. In the second one, the gaps follow the exponential distribution. There you wait longer than 4 minutes in about 14% of the cases. So first choose the model, and then calculate. In this book, "exponential waiting times" tells you the choice.
 
 $$f(x)=\lambda e^{-\lambda x}\qquad F(x)=1-e^{-\lambda x}\qquad\text{for }x\ge 0$$
 
-Below 0 both are 0, because you can't wait a negative time.
+Below 0 both are 0, because you can't wait a negative time. $F$ comes from $f$ by adding up the area from 0 to $x$. An antiderivative of $\lambda e^{-\lambda t}$ is $-e^{-\lambda t}$, so
+
+$$F(x)=-e^{-\lambda x}-(-e^{0})=1-e^{-\lambda x}$$
 
 ::: note Where this leads
 You will often see a formula with a strange number in front, such as $\frac{1}{\sqrt{2\pi}}$. Its only job is to make the whole area 1. It is called a normalizing constant.

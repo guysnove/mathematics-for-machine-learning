@@ -70,9 +70,9 @@ A: $\frac{1}{2}(e^4-1)\approx 26.80$.
 :::
 
 ::: example A long wait
-Q: Calls come at random with the rate $\lambda=0.5$ in a minute. What is the probability of waiting longer than 4 minutes?
+Q: Waiting times are exponential with the rate $\lambda=0.5$ in a minute. What is the probability of waiting longer than 4 minutes?
 S: $\int_4^{\infty}0.5\,e^{-0.5x}\,dx$. Take $u=0.5x$, so $du=0.5\,dx$. The start becomes 2.
-S: $\int_2^{\infty}e^{-u}\,du=e^{-2}$, because $e^{-u}$ goes to 0 far away.
+S: The end $\infty$ means: stop at some large $b$, and let $b$ grow. $\int_2^b e^{-u}\,du=e^{-2}-e^{-b}$, and $e^{-b}$ goes to 0. So $e^{-2}$ is left. (More about this in [[4.13]].)
 A: $e^{-2}\approx 0.135$, about 14%.
 :::
 

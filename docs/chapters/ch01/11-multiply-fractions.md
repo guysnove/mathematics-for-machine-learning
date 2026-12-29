@@ -88,7 +88,7 @@ A: 5 pieces.
 ## Practice
 
 ::: practice
-Q: $\frac{2}{3}\times\frac{4}{5}$
+Q: $\frac{2}{3}\times\frac{4}{5}$, as a fraction.
 A: 8/15 := (2/3)*(4/5) !simplest
 H: Top times top, bottom times bottom.
 S: $\frac{2}{3}\times\frac{4}{5}=\frac{8}{15}$

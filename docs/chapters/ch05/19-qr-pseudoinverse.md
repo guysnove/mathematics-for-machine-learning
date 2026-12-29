@@ -15,7 +15,7 @@ Remember Gram-Schmidt from [[5.12]]: from a slanted set of vectors, you make one
 
 $$A=QR$$
 
-$Q$ has the straightened columns, all of length 1 and at right angles. $R$ is the notebook: a triangular matrix that says how to mix them to get $A$ back. In this form it exists if the columns of $A$ are independent.
+$Q$ has the straightened columns, all of length 1 and at right angles. $R$ is the notebook: a triangular matrix that says how to mix them to get $A$ back. This recipe needs independent columns. If they are dependent, nothing is left in some step, and you can't divide by the length 0. A QR decomposition still exists, but you must choose the missing direction yourself, and $R$ gets a 0 on its diagonal.
 
 Take $A=\begin{pmatrix}3&1\\4&3\end{pmatrix}$ with the columns $\mathbf{a}_1=(3,4)$ and $\mathbf{a}_2=(1,3)$.
 
@@ -74,7 +74,7 @@ Dividing by 0 is not possible, so a direction that $A$ has squashed is simply le
 If $A$ has an inverse, then $A^+=A^{-1}$. If the columns of $A$ are independent, then $A^+=(A^TA)^{-1}A^T$. So the pseudo-inverse does not replace the old formulas. It contains them.
 
 ::: note Where this leads
-In Python, `lstsq(A, b)` from NumPy gives you the best answer, and it works with the SVD. Large neural networks have more weights than data points, so endlessly many settings fit the data exactly. Which one you get then matters a lot. "Prefer the small one" is the same idea as regularization in [[6.10]].
+In Python, `lstsq(A, b)` from NumPy gives you the best answer, and it works with the SVD. Many large neural networks have more weights than data points. Then there are often endlessly many settings that fit the data equally well. Which one you get matters a lot. "Prefer the small one" is the same idea as regularization in [[6.10]].
 :::
 
 ::: example A best line with QR

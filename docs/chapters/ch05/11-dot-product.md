@@ -22,7 +22,7 @@ A vector with itself gives its squared length: $\mathbf{x}\cdot\mathbf{x}=\|\mat
 
 ## The angle
 
-You know the cosine from [[4.6]]. It belongs to every angle: it is 1 for 0°, 0 for 90°, and $-1$ for 180°, and it falls all the way from 0° to 180°. Your calculator has a key for it, cos. The dot product gives you the cosine, and from it you know the angle $\theta$.
+You know the cosine from [[4.6]]. It belongs to every angle: it is 1 for 0°, 0 for 90°, and $-1$ for 180°, and it falls all the way from 0° to 180°. Your calculator has a key for it, cos. The dot product gives you the cosine. To get the angle $\theta$ from it, use the key $\cos^{-1}$. It goes backwards: $\cos^{-1}(0.5)=60°$.
 
 ::: sim dot
 Agree or disagree?
@@ -37,7 +37,7 @@ Positive: less than 90°. Zero: exactly 90°. Negative: more than 90°.
 
 For two vectors that are not zero: if the dot product is 0, they are **orthogonal**: they stand at a right angle.
 
-The cosine alone, without the lengths, is the **cosine similarity**. It lies between $-1$ and 1. (The zero vector has no direction, so it has no cosine similarity.) It asks only for the direction. A long text and a short text about cats point in the same direction, even if one vector is much longer.
+The cosine alone, without the lengths, is the **cosine similarity**. It lies between $-1$ and 1. (The zero vector has no direction, so it has no cosine similarity.) It asks only for the direction. If a long text uses the same words in the same proportions as a short one, both vectors point in the same direction. $(1,2)$ and $(2,4)$ have the similarity 1. For $(1,2)$ and $(2,3)$ it is a little smaller, about 0.99.
 
 ::: ask
 Q: For which $k$ are $(k,3)$ and $(2,-4)$ orthogonal?

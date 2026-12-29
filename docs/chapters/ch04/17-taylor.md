@@ -21,14 +21,16 @@ Raise the highest power. The yellow polynomial follows the white curve further a
 A **Taylor polynomial** with the highest power $n$ has the same value as the function at one point, and also the same first derivative, second derivative and so on, up to derivative $n$.
 
 ::: rule Taylor polynomial near 0
-$$f(x)\approx f(0)+f'(0)\,x+\frac{f''(0)}{2!}x^2+\frac{f'''(0)}{3!}x^3+\dots$$
+$$f(x)\approx f(0)+f'(0)\,x+\frac{f''(0)}{2!}x^2+\frac{f'''(0)}{3!}x^3+\dots+\frac{f^{(n)}(0)}{n!}x^n$$
+
+The last term belongs to the highest power $n$.
 
 Here $f''$ is the second derivative from [[4.9]], and $f'''$ is the third one: take the derivative three times. Near another point $a$, write $a$ instead of 0 and $x-a$ instead of $x$.
 :::
 
 Why the factorials? If you differentiate $x^3$ three times, you get $3\times 2\times 1=6=3!$. Dividing by $3!$ removes this factor.
 
-With endlessly many terms you get the **Taylor series**. All derivatives of $e^x$ at 0 are 1, so
+If you go on without an end, you get the **Taylor series**. All derivatives of $e^x$ at 0 are 1, so
 
 $$e^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+\dots$$
 
@@ -48,7 +50,7 @@ Four more that you will meet:
 
 Why does the sine have only odd powers? Its derivatives are $\cos x$, $-\sin x$, $-\cos x$, $\sin x$, and then it starts again ([[4.6]]). At 0 they are 1, 0, $-1$, 0. So every second term is missing, and the signs change.
 
-The copy is good near the point and gets worse further away.
+The copy is good near the point and gets worse further away. Outside the allowed values it can fail completely. For $x=2$, the terms of the series for $\ln(1+x)$ are $2,-2,\frac{8}{3},-4,\dots$ They grow, so the sum never settles down, although $\ln 3$ is a perfectly good number.
 
 ## How far can you trust it?
 

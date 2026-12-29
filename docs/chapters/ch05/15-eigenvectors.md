@@ -116,10 +116,10 @@ H: Raise each number to the fourth power.
 S: $3^4=81$ and $2^4=16$.
 
 Q: $A=\begin{pmatrix}3&1\\1&3\end{pmatrix}$. Are its two eigenvector directions orthogonal?
-A: [x] Yes, because $A$ is symmetric :: Yes. They are $(1,1)$ and $(1,-1)$, with the dot product 0.
-A: [ ] No, eigenvectors are never orthogonal :: For symmetric matrices they are.
+A: [x] Yes, because $A$ is symmetric and its two eigenvalues are different :: Yes. They are $(1,1)$ and $(1,-1)$, with the dot product 0.
+A: [ ] No, eigenvectors are never orthogonal :: For a symmetric matrix with different eigenvalues they always are.
 A: [ ] You must know the eigenvalues first :: For a symmetric matrix with different eigenvalues it is always true.
-S: Symmetric matrices have orthogonal eigenvectors. Check: $(1,1)\cdot(1,-1)=0$.
+S: The eigenvalues are 4 and 2. For a symmetric matrix, eigenvectors of different eigenvalues are orthogonal. Check: $(1,1)\cdot(1,-1)=0$.
 
 Q: A customer who has a subscription keeps it next month with probability 0.7. A customer without one takes it with probability 0.6. What share has a subscription in the long run? Give a fraction.
 A: 2/3 := solve(w-0.7*w-0.6*(1-w),w)[0] !simplest

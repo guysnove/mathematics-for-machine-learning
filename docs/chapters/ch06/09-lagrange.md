@@ -55,7 +55,7 @@ $$2\Sigma\mathbf{w}=\lambda\cdot 2\mathbf{w}\qquad\text{so}\qquad\Sigma\mathbf{w
 This is the equation for eigenvectors, so the best direction is one of them. Which one? Multiply both sides by $\mathbf{w}^T$ from the left. Because $\mathbf{w}^T\mathbf{w}=1$, you get $\mathbf{w}^T\Sigma\mathbf{w}=\lambda$. So the variance in this direction is the eigenvalue itself. Take the eigenvector with the largest eigenvalue. In [[5.14]] and [[5.18]] this was a claim. Now it is proved.
 
 ::: note Where this leads
-"Make the error small, but keep the weights small too." This is a constrained problem. With a Lagrange multiplier it becomes "error plus $\lambda$ times the size of the weights". That is regularization, the topic of the next lesson. The $\lambda$ there plays the same role: it is the price for large weights.
+"Make the error small, but keep the weights small too." This is a constrained problem. With a Lagrange multiplier it becomes "error plus $\lambda$ times the size of the weights". (Here $\lambda$ is not negative. We make the error small and allow the size to be at most some limit, so the penalty must push the size down.) That is regularization, the topic of the next lesson. The $\lambda$ there plays the same role: it is the price for large weights.
 :::
 
 ::: example The closest point of a line

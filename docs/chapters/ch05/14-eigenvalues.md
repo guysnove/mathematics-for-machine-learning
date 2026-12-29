@@ -54,10 +54,10 @@ This gives you a quick check. The sum of the eigenvalues is the **trace**. Their
 
 ## Many steps become easy
 
-If $A\mathbf{v}=2\mathbf{v}$, then $A$ used ten times gives $2^{10}\mathbf{v}=1024\,\mathbf{v}$. Eigenvalues above 1 grow without end, and below 1 (in size) they fade away.
+If $A\mathbf{v}=2\mathbf{v}$, then $A$ used ten times gives $2^{10}\mathbf{v}=1024\,\mathbf{v}$. If you use $A$ again and again, the part along an eigenvector is multiplied by $\lambda$ each time. If $\lambda$ is larger than 1 in size, this part grows without end. If it is smaller than 1 in size, it fades away. The eigenvalue itself never changes.
 
 ::: note Where this leads
-The eigenvalues of a table of variances show the main directions of your data. The largest one belongs to the direction in which the data are spread out most. Keeping only the strongest directions is called principal component analysis, PCA. It can turn 1,000 columns into 20. [[5.18]] is about it.
+Take the table of variances of your data. Its eigenvectors show the main directions. Each eigenvalue is the variance in its direction, and their sum is the whole variance. The largest one belongs to the direction in which the data are spread out most. Keeping only the strongest directions is called principal component analysis, PCA. It can turn 1,000 columns into 20. [[5.18]] is about it.
 :::
 
 ::: example Two eigenvalues

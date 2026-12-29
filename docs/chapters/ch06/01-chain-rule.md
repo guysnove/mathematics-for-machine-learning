@@ -37,7 +37,7 @@ $$\frac{dz}{dt}=2xy\cdot 1+x^2\cdot 2t=2t\cdot t^2+t^2\cdot 2t=4t^3$$
 Check it directly: $z=t^2\cdot t^2=t^4$, and its derivative is $4t^3$.
 
 ::: ask
-Q: The temperature has the gradient $(-2,5)$ at your place. You walk with the velocity $(1,1)$. How fast does the temperature change, for each unit of time?
+Q: The temperature has the gradient $(-2,5)$ at your place (degrees for each meter). You walk with the velocity $(1,1)$ (meters for each second). By how many degrees does the temperature change in each second, at this moment?
 A: 3 := -2*1+5*1
 H: Gradient · speed.
 S: $-2\times 1+5\times 1=3$. It gets warmer by 3 degrees in each unit of time.

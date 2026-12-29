@@ -110,7 +110,7 @@ H: Use the rule that is valid on each side.
 S: Left: $2^2=4$. Right: $8-2=6$. They differ, so there is no limit at 2.
 
 Q: Where does $\frac{3x+4}{6x-1}$ go when $x$ grows forever?
-A: 1/2 := limit((3*x+4)/(6*x-1),x,oo) !simplest
+A: 1/2 := limit((3*x+4)/(6*x-1),x,oo)
 H: Divide the top and the bottom by $x$.
 S: $\frac{3+\frac{4}{x}}{6-\frac{1}{x}}$ goes to $\frac{3}{6}=\frac{1}{2}$.
 

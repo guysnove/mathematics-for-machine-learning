@@ -85,7 +85,7 @@ A: 7 := 25+22-40
 H: By how much is the sum too large?
 S: $25+22=47$, and this is 7 more than 40.
 
-Q: You draw one card from 52. Half of the cards are red, and there are 4 queens, 2 of them red. What is the probability of a red card or a queen?
+Q: You draw one card from 52. Half of the cards are red, and there are 4 queens, 2 of them red. What is the probability of a red card or a queen? Give a fraction.
 A: 7/13 := (26+4-2)/52 !simplest
 H: How many cards are red or queens?
 S: $26+4-2=28$, and $\frac{28}{52}=\frac{7}{13}$.
@@ -96,11 +96,11 @@ A: 0.8 := 0.5+0.3
 H: What is $P(A\cap B)$ here?
 S: The overlap is 0, so $0.5+0.3=0.8$.
 
-Q: You know the sizes of $A$, of $B$ and of the overlap. In which order do you fill the Venn diagram?
-A: [ ] First the two outer parts, then the middle :: The numbers for $A$ and $B$ include the middle. You would count it twice.
-A: [x] First the middle, then the rest :: Yes. Then you can subtract the middle from each circle.
-A: [ ] The order does not matter :: You can't know "only A" before you know the overlap.
-S: "18 learn French" includes those who learn both. So the overlap comes first.
+Q: You know the sizes of $A$, of $B$ and of the overlap. Which area of the Venn diagram can you fill without any calculation?
+A: [ ] Only $A$ :: The number for $A$ includes the middle. First take the overlap away.
+A: [x] The middle :: Yes. It is the overlap, and that number is given. For the outer parts you must subtract it first.
+A: [ ] Neither :: For this you must first know how many are in at least one circle.
+S: "18 learn French" includes those who learn both. If 5 learn both, then $18-5=13$ learn only French. That is why it helps to write down the overlap first.
 :::
 
 ## Common mistakes

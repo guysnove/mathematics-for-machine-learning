@@ -36,7 +36,7 @@ Press "Next step". Yellow numbers go forward. Pink numbers come back. Then make 
 - The bend: $h$ is positive, so the slope is 1. $\frac{\partial L}{\partial h}=2$
 - $\frac{\partial L}{\partial w_1}=2\times x=4$
 
-Every line uses the line before. This is **backpropagation**.
+Look at the first 4. It is used two times. Multiplied by $a$ it gives the slope for $w_2$, and there this branch ends. Multiplied by $w_2$ it gives the slope for $a$, and only this branch goes further back, through the bend to $w_1$. Every slope uses results that are already known, so nothing is worked out twice. This is **backpropagation**.
 
 ::: rule Three local rules
 Times a weight, $h=wx$: the slope for $w$ is (slope of $h$) times $x$. The slope for $x$ is (slope of $h$) times $w$.

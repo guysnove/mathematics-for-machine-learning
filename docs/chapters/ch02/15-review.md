@@ -42,7 +42,7 @@ Give the unknown a name. Write down what you know as an equation. Solve it. Then
 :::
 
 ::: example How many tosses?
-Q: How many times must you toss a coin so that the chance of "always heads" is at most 1%?
+Q: How many times must you toss a fair coin so that the chance of "always heads" is at most 1%?
 S: The chance is $0.5^n$. So $0.5^n\le 0.01$.
 S: Take logarithms: $n\log 0.5\le\log 0.01$.
 S: $\log 0.5$ is negative, so the sign turns around: $n\ge\frac{\log 0.01}{\log 0.5}\approx 6.64$.

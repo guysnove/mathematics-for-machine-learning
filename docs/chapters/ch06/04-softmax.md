@@ -122,10 +122,10 @@ A: 0.51 := -log(0.6) !~0.005
 H: $-\ln$ of the probability of the right answer.
 S: $-\ln 0.6\approx 0.51$
 
-Q: The scores are $(1,2,0)$ and the gradient is $(0.1,-0.4,0.3)$. Take one step with $\eta=1$.
-A: 0.9, 2.4, -0.3 := [1-0.1,2+0.4,0-0.3] !list
+Q: The scores are $(\ln 1,\ln 6,\ln 3)$, about $(0,1.79,1.10)$. They give exactly the probabilities $(0.1,0.6,0.3)$ from above, so the gradient is $(0.1,-0.4,0.3)$. Take one step with $\eta=1$. Give two digits after the point.
+A: -0.1, 2.19, 0.8 := [0-0.1,log(6)+0.4,log(3)-0.3] !list !~0.0051
 H: New scores = old scores minus the gradient.
-S: $(1,2,0)-(0.1,-0.4,0.3)=(0.9,2.4,-0.3)$. The right score went up.
+S: $(0,1.79,1.10)-(0.1,-0.4,0.3)=(-0.1,2.19,0.8)$. The right score went up, and the two others went down.
 W: 1.1 :: You added the gradient. Go against it.
 
 Q: You add 100 to every score. What happens to the probabilities?

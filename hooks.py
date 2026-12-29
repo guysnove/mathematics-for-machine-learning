@@ -117,10 +117,11 @@ def exercise(fs, pid, exam=False):
             lab, rest = (o.split("||", 1) + [None])[:2] if "||" in o else ("", o)
             m = re.match(r"\s*(.*?)\s*(?::=\s*(.*?))?\s*((?:!\S+\s*)*)$", rest, re.S)
             flags = m[3].split()
+            if re.search(r"digits? after the point|decimal", q + lab) and not re.search(r"[/|a-z:^]", m[1]) and "!decimal" not in flags: flags.append("!decimal")   # asked for a decimal number, so 2/9 is not enough
             unit = next((f[2:].replace("_", " ") for f in flags if f.startswith("!u")), "")
             tol = next((f[2:] for f in flags if f.startswith("!~")), "")
             kind = " ".join(f[1:] for f in flags if not f.startswith(("!u", "!~")))
-            rec["parts"].append(dict(answer=m[1], check=m[2], flags=flags))
+            rec["parts"].append(dict(label=lab, answer=m[1], check=m[2], flags=flags))
             label = line(take_math(lab.strip())) if lab.strip() else ""
             h.append(f'<label class="in">{f"<span>{label}</span>" if label else ""}<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" data-a="{esc(m[1])}" data-k="{esc(kind)}" data-tol="{esc(tol)}"{"" if label else " aria-label=\"Your answer\""}>{f"<i>{esc(unit)}</i>" if unit else ""}</label>')
         for w in wrong:

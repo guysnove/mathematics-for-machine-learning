@@ -57,7 +57,7 @@ For $\mathbf{v}_1=(1,2)$ and $\mathbf{v}_2=(3,1)$: the dot products are 5 and 5,
 
 ## Errors stand at a right angle
 
-Look at the best line through three points from [[5.7]]: $\hat{y}=\frac{5}{6}+\frac{3}{2}x$. The errors (real value minus prediction) are $\frac{1}{6},-\frac{1}{3},\frac{1}{6}$. Their sum is 0. And their dot product with the $x$ values $(0,1,2)$ is $-\frac{1}{3}+\frac{2}{6}=0$. The errors are orthogonal to every column of $X$. That is no accident. In the next lesson you will see why.
+Look at the best line through three points from [[5.7]]: $\hat{y}=\frac{5}{6}+\frac{3}{2}x$. The **residuals** (real value minus prediction) are $\frac{1}{6},-\frac{1}{3},\frac{1}{6}$. For example, $1-\frac{5}{6}=\frac{1}{6}$ for the first point. (In [[1.18]] an error was prediction minus real value. A residual has the opposite sign, and the size is the same.) Their sum is 0. And their dot product with the $x$ values $(0,1,2)$ is $-\frac{1}{3}+\frac{2}{6}=0$. The residuals are orthogonal to every column of $X$. That is no accident. In the next lesson you will see why.
 
 ::: note Where this leads
 In a very deep network, signals pass through many matrices. If each one stretches a little, the signal explodes. If each one shrinks a little, it dies. Orthogonal matrices do neither. So they are a good choice for starting values.
@@ -107,7 +107,7 @@ A: 0, 4 := list(V(3,4)-V(3,4).dot(V(2,0))/4*V(2,0)) !list
 H: What is the shadow of $(3,4)$ on the $x$-axis?
 S: The shadow is $\frac{6}{4}(2,0)=(3,0)$. What is left is $(0,4)$.
 
-Q: The errors of a line fit are $1,-2,3$ and one more. The line has a free height. What is the last error?
+Q: The residuals of a least squares line are $1,-2,3$ and one more. The line has a free height. What is the last error?
 A: -2 := -(1-2+3)
 H: The errors are orthogonal to the column of ones.
 S: So they add up to 0: $1-2+3=2$, and the last one is $-2$.

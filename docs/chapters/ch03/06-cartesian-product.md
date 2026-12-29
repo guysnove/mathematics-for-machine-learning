@@ -32,7 +32,7 @@ W: 13 :: You added. Each choice combines with all the others, so multiply.
 
 ## Two dice
 
-The results of two dice are the pairs in $D\times D$, where $D=\{1,2,3,4,5,6\}$. There are 36. If the dice are fair, all are equally likely.
+The results of two dice are the pairs in $D\times D$, where $D=\{1,2,3,4,5,6\}$. There are 36. If both dice are fair **and** independent, all 36 are equally likely. Fair alone is not enough: if the second die always copied the first one, only 6 of the 36 pairs could happen. In this book, dice are fair and independent.
 
 ::: sim pairs
 The grid of two dice
@@ -80,14 +80,14 @@ A: [ ] No, 5 is not in the first set :: 5 is the second part of the pair, so it 
 A: [ ] No, the pair must be $(5,3)$ :: The first part comes from the first set. 5 is not there.
 S: First part from the first set, second part from the second set. Both fit.
 
-Q: You roll two dice. What is the probability of the sum 4?
+Q: You roll two dice. What is the probability of the sum 4? Give a fraction.
 A: 1/12 := 3/36 !simplest
 H: List the pairs with the sum 4.
 S: $(1,3),(2,2),(3,1)$: three of 36, so $\frac{3}{36}=\frac{1}{12}$.
 W: 1/18 :: (1, 3) and (3, 1) are two different results.
 
 Q: You roll two dice. What is the probability that both numbers are odd?
-A: 1/4 := 9/36 !simplest
+A: 1/4 := 9/36
 H: How many odd numbers does each die have?
 S: $3\times 3=9$ pairs, so $\frac{9}{36}=\frac{1}{4}$.
 

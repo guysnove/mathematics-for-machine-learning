@@ -36,7 +36,7 @@ $$\frac{1}{2}+\frac{1}{3}=\frac{3}{6}+\frac{2}{6}=\frac{5}{6}$$
 You can always multiply the two bottom numbers to get a common denominator. It may be larger than you need, but the answer is still correct.
 
 ::: ask
-Q: What is $\frac{1}{3}+\frac{1}{4}$?
+Q: What is $\frac{1}{3}+\frac{1}{4}$? Give a fraction.
 A: 7/12 := 1/3+1/4 !simplest
 H: 12 is in the 3 times table and in the 4 times table.
 S: $\frac{1}{3}=\frac{4}{12}$ and $\frac{1}{4}=\frac{3}{12}$.
@@ -78,7 +78,7 @@ A: $\frac{3}{8}$ of the pizza.
 ## Practice
 
 ::: practice
-Q: $\frac{3}{7}+\frac{2}{7}$
+Q: $\frac{3}{7}+\frac{2}{7}$, as a fraction.
 A: 5/7 := 3/7+2/7 !simplest
 H: The parts already have the same size.
 S: $\frac{3}{7}+\frac{2}{7}=\frac{5}{7}$

@@ -56,7 +56,7 @@ S: $2x=12$, so $x=6$. Then $y=9-6=3$.
 - $x+y=3$ and $2x+2y=6$ say the same thing twice. It is one line. There are **endlessly many solutions**.
 
 ::: note Where this leads
-With 3 unknowns you need 3 facts, and with 1,000 unknowns you need 1,000. Each fact must say something new, and no two may contradict each other. Chapter 5 shows a way to write such large systems in one short line, and a computer solves them in a moment.
+With 3 unknowns you need 3 facts, and with 1,000 unknowns you need 1,000. Each fact must say something new, and all of them must fit together. For example, $x=1$, $y=1$ and $x+y=3$ can't all be true at once. Chapter 5 shows a way to write such large systems in one short line, and a computer solves them in a moment.
 :::
 
 ::: example Tickets

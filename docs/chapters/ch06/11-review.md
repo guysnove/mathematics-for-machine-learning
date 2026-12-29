@@ -58,7 +58,12 @@ Go back to the experiment and look at both numbers. When all 16 points are right
 
 ## Second model: a small neural network
 
-A line can't bend. A network can. This one has eight hidden parts. Each of them is a small S-shaped step. Together they can copy a wave.
+A line can't bend. A network can. It also has another job. The first model predicts a color, so its output is a probability. This one predicts a **height**, and a height can be negative. So two things change:
+
+- **The parts.** The network has eight hidden parts. Each one has the form $v\tanh(wx+b)$. The function $\tanh$ is a smooth S-shaped step, like the sigmoid, but between $-1$ and 1. The weight $v$ makes the step higher, or turns it around.
+- **The loss.** Log loss needs probabilities. For heights, use the mean of the squared errors.
+
+Add the eight steps and one more bias, and you have the curve. Together they can copy a wave.
 
 ::: sim tinynet
 A network learns a curve

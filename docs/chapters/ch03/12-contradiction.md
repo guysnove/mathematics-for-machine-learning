@@ -23,7 +23,7 @@ Is there a smallest positive number?
 Name the smallest positive number that you can. Then let the book answer. Can you ever win?
 :::
 
-**Claim.** There is no smallest positive number.
+**Claim.** There is no smallest positive real number.
 
 **Proof.** Assume that there is one, and call it $r$. Then $\frac{r}{2}$ is also positive, and it is smaller than $r$. But $r$ was the smallest. This is a contradiction, so there is no smallest positive number. ∎
 

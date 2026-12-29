@@ -40,18 +40,18 @@ S: $\int_0^2 9y\,dy=\frac{9\times 4}{2}=18$
 
 ## Two random things together
 
-Two quantities, such as height and weight, have a **joint density** $f(x,y)$: a surface with the total volume 1. The probability of a region is the volume above it.
+Two quantities, such as height and weight, have a **joint density** $f(x,y)$: a surface that is never below 0 and has the total volume 1. The probability of a region is the volume above it.
 
 If you want only $X$, integrate $y$ away. The result is the **marginal density** of $X$. For $f(x,y)=x+y$ on the square from 0 to 1, it is $\int_0^1(x+y)\,dy=x+\frac{1}{2}$.
 
-If the density is the same everywhere on a square, a probability is simply a share of the area. This makes a famous puzzle easy. Ana and Ben each arrive at a random time between 12 and 1 o'clock, independent of each other. Each one waits 20 minutes and then leaves. How likely is it that they meet?
+If the density is the same everywhere on a square, a probability is simply a share of the area. This makes a famous puzzle easy. Ana and Ben each arrive at a random time between 12 and 1 o'clock. All times are equally likely, and the two are independent of each other. Each one waits 20 minutes and then leaves. How likely is it that they meet?
 
 ::: sim meeting
 Will they meet?
 Each point is one day: across is Ana, up is Ben. In the blue area they meet. Try 200 days and compare. From how many minutes on is the chance more than 50%?
 :::
 
-The two white corners are triangles with sides of 40 minutes. Together they make a square of $40\times 40$. So the probability is
+They meet if their times differ by at most 20 minutes. They miss each other if one comes more than 20 minutes after the other. That leaves two white corners, triangles with sides of $60-20=40$ minutes. Together they make a square of $40\times 40$. So the probability is
 
 $$1-\frac{40\times 40}{60\times 60}=1-\frac{4}{9}=\frac{5}{9}$$
 
@@ -99,17 +99,17 @@ H: Use the result of the last question.
 S: $\int_0^2\frac{9x}{2}\,dx=\frac{9}{2}\cdot 2=9$
 
 Q: The joint density is $4xy$ on the square from 0 to 1. Find $P(X\le\frac{1}{2})$.
-A: 1/4 := integrate(4*x*y,(y,0,1),(x,0,1/2)) !simplest
+A: 1/4 := integrate(4*x*y,(y,0,1),(x,0,1/2))
 H: First integrate $y$ away: $\int_0^1 4xy\,dy=2x$.
 S: $\int_0^{1/2}2x\,dx=\left(\frac{1}{2}\right)^2=\frac{1}{4}$
 
 Q: $X$ and $Y$ are spread evenly and independently over 0 to 1. Find $P(X+Y\le 1)$.
-A: 1/2 := integrate(1,(y,0,1-x),(x,0,1)) !simplest
+A: 1/2 := integrate(1,(y,0,1-x),(x,0,1))
 H: Draw the square and the line $x+y=1$.
 S: The line cuts the square into two equal triangles. The lower one has the area $\frac{1}{2}$.
 
 Q: Ana and Ben wait 30 minutes instead of 20. What is the probability that they meet?
-A: 3/4 := 1-(30/60)^2 !simplest
+A: 3/4 := 1-(30/60)^2
 H: The corners now have sides of 30 minutes.
 S: $1-\frac{30\times 30}{60\times 60}=1-\frac{1}{4}=\frac{3}{4}$
 :::

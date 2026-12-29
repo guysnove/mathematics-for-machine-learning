@@ -98,7 +98,7 @@ A: B := B !text
 H: Which bracket stands at 65 in each interval?
 S: $[50,65)$ does not include 65, but $[65,80)$ does. So it is a B.
 
-Q: A random number lies between 0 and 1, and all places are equally likely. What is the probability that it is between 0.15 and 0.6?
+Q: A random number lies between 0 and 1, and all places are equally likely. So the probability of a piece is its length divided by the whole length. What is the probability that the number is between 0.15 and 0.6?
 A: 0.45 := 0.6-0.15
 H: How long is this piece?
 S: $0.6-0.15=0.45$

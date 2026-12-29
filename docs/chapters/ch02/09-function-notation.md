@@ -45,7 +45,7 @@ W: 38 :: This is $f(14)$. Here 14 is the output.
 
 ## One after another
 
-You can send the output of one function into another one. This is called **composition**. In $f(g(x))$, start inside: first $g$, then $f$.
+You can send the output of one function into another one. This is called **composition**. In $f(g(x))$, start inside: first $g$, then $f$. (The output of $g$ must be allowed as an input of $f$.)
 
 ::: sim chain
 Two machines in a row
@@ -132,7 +132,7 @@ A: [ ] 82 tickets cost 10 dollars. :: You mixed up input and output.
 S: The input stands in the brackets: 10 tickets. The output is the price: 82 dollars.
 
 Q: A fair die has $p(x)=\frac{1}{6}$ for each number $x$ from 1 to 6. Find $p(2)+p(4)+p(6)$.
-A: 1/2 := 3/6 !simplest
+A: 1/2 := 3/6
 H: Three equal numbers are added.
 S: $\frac{1}{6}+\frac{1}{6}+\frac{1}{6}=\frac{3}{6}=\frac{1}{2}$. This is the probability of an even number.
 

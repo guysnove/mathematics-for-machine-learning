@@ -81,7 +81,7 @@ The yellow wave is A sin(kx). The pink line shows its slope. Where is the slope 
 :::
 
 ::: note Where this leads
-A language model reads all words of a sentence at the same time. How does it know their order? One famous method gives each place in the sentence a list of sine and cosine values, from fast waves and slow waves. Together they work like the hands of a clock. Waves also help a model with everything that repeats: days, weeks and seasons.
+Many language models look at all the words of your question at the same time. How do they know the order of the words? One famous method, among several others, gives each place in the sentence a list of sine and cosine values, from fast waves and slow waves. Together they work like the hands of a clock. Waves also help a model with everything that repeats: days, weeks and seasons.
 :::
 
 ::: example A slope with the chain rule

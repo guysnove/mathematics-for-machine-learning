@@ -18,7 +18,7 @@ This is the data set from above. Look at the line and at the errors. Then change
 | Compare the columns | Transpose, product | $X^TX=\begin{pmatrix}4&10\\10&30\end{pmatrix}$, $X^T\mathbf{y}=\begin{pmatrix}16\\47\end{pmatrix}$ |
 | Is there one answer? | Determinant | $4\times 30-10^2=20$, not 0: yes |
 | Find the line | Inverse | $\hat{y}=0.5+1.4x$ |
-| Check the errors | Orthogonality | $0.1,-0.3,0.3,-0.1$: sum 0 |
+| Check the residuals | Orthogonality | Residuals $0.1,-0.3,0.3,-0.1$: the sum is 0, and with the hours $0.1-0.6+0.9-0.4=0$ |
 | Is it a minimum? | Positive definite | $4>0$ and $20>0$: a bowl |
 
 ## The chapter on one page
@@ -37,6 +37,7 @@ This is the data set from above. Look at the line and at the errors. Then change
 | Positive definite | A bowl with one lowest point |
 | SVD | Turn, stretch, turn; for every matrix |
 | PCA | Keep the directions with the largest variance |
+| QR | $Q$ has right angles, $R$ is a staircase: climb from the bottom up |
 | Pseudo-inverse | The shortest of the best answers |
 | Tensor | A table with any number of axes |
 | Gradient | $\nabla(\mathbf{x}^TA\mathbf{x})=2A\mathbf{x}$, if $A$ is symmetric |

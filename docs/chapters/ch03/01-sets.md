@@ -68,7 +68,7 @@ A: $\{M,I,S,P\}$, with 4 elements.
 :::
 
 ::: example Two coins
-Q: You toss two fair coins. Write the sample space and the event "at least one head". What is its probability?
+Q: You toss two fair coins, and neither one changes the other. Write the sample space and the event "at least one head". What is its probability?
 S: Sample space: $\{HH,HT,TH,TT\}$, with 4 results.
 S: At least one head: $\{HH,HT,TH\}$, with 3 results.
 A: The probability is $\frac{3}{4}$.

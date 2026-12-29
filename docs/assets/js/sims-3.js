@@ -61,7 +61,7 @@ SIMS.oddeven = s => {
 };
 SIMS.smaller = s => {
   s.v.k = 0; s.slider("x", "You say: the smallest positive number is", .1, 1, .1, 1); s.on = () => s.v.k = 0; s.button("The book answers", () => s.v.k = Math.min(12, s.v.k + 1)); s.button("Start again", () => s.v.k = 0, 1);
-  s.draw = W => { s.h(110); const x = s.v.x, m = 26, X = v => m + v * (W - 2 * m); s.line(m, 60, W - m, 60, "w", 2); [0, 1].forEach(v => { s.line(X(v), 52, X(v), 68, "w", 2); s.text(X(v), 90, v); }); for (let i = 0; i <= s.v.k; i++) s.dot(X(x / 2 ** i), 60, i === s.v.k ? 8 : 4, i === s.v.k ? "y" : "d"); const v = x / 2 ** s.v.k; s.say(s.v.k ? `Half of your number is ${+v.toPrecision(4)}. It is smaller, and still greater than 0. So your number was not the smallest.` : `You claim that ${x} is the smallest positive number. Let the book answer.`); };
+  s.draw = W => { s.h(110); const x = s.v.x, m = 26, X = v => m + v * (W - 2 * m); s.line(m, 60, W - m, 60, "w", 2); [0, 1].forEach(v => { s.line(X(v), 52, X(v), 68, "w", 2); s.text(X(v), 90, v); }); for (let i = 0; i <= s.v.k; i++) s.dot(X(x / 2 ** i), 60, i === s.v.k ? 8 : 4, i === s.v.k ? "y" : "d"); const v = x / 2 ** s.v.k; s.say(s.v.k ? `Half of ${+(2 * v).toPrecision(4)} is ${+v.toPrecision(4)}. It is smaller, and still greater than 0. So your number was not the smallest.` : `You claim that ${x} is the smallest positive number. Let the book answer.`); };
 };
 SIMS.stairs = s => {
   s.slider("n", "n", 1, 10, 1, 4);

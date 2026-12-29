@@ -28,7 +28,7 @@ The blue part goes across. The pink part goes up. Make a line that falls. Then m
 The **slope** says how much the line goes up for each step to the right.
 
 ::: rule Slope
-The slope of the line through $(x_1,y_1)$ and $(x_2,y_2)$ is
+The slope of the line through two different points $(x_1,y_1)$ and $(x_2,y_2)$ is
 
 $$m=\frac{y_2-y_1}{x_2-x_1}$$
 :::

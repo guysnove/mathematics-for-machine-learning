@@ -43,6 +43,7 @@
     if (!String(typed).trim()) return { ok: false, empty: true, msg: "Type an answer first." };
     const has = k => (" " + kind + " ").includes(" " + k + " ");
     if (has("text")) return { ok: want.split("|").some(w => plain(w) === plain(typed)), msg: "" };
+    if (has("any")) return { ok: want.split("|").some(w => same(parse(typed), parse(w))), msg: "" };
     if (has("ratio")) {
       const p = s => s.split(/:|\bto\b/).map(x => parse(x)), a = p(typed), b = p(want);
       if (a.length !== b.length || a.some(isNaN)) return { ok: false, msg: "Write a ratio with a colon, like 3 : 4." };
@@ -54,6 +55,9 @@
     if (has("list") || has("set")) {
       const p = s => s.trim().replace(/^[a-z]\s*=\s*/i, "").replace(/^[[({]([^()]*)[\])}]$/, "$1").replace(/\b(and|or)\b/g, ",").split(/[;,<>]/).map(x => x.trim()).filter(Boolean).map(x => parse(x)), b = p(want); let a = p(typed);
       if (has("set")) a = a.filter((x, i) => !a.slice(0, i).some(y => same(x, y)));   // in a set, repeating does not matter
+      const signs = String(typed).match(/[<>]/g);   // 89 < 98 is fine as a list, 89 > 98 is not true
+      if (signs && !(signs.length === a.length - 1 && signs.every((g, i) => g === "<" ? a[i] < a[i + 1] : a[i] > a[i + 1]))) return { ok: false, msg: "Check the direction of the signs, or write commas between the numbers." };
+      if (has("decimal") && /\d\s*\/\s*\d/.test(typed)) return { ok: false, near: true, msg: "Write decimal numbers, not fractions." };
       if (a.some(isNaN)) return { ok: false, msg: "Write the numbers with commas between them, like 1, 2, 3." };
       const srt = x => [...x].sort((m, n) => m - n), eq = (m, n) => m.length === n.length && m.every((v, i) => same(v, n[i], +tol || 0));
       if (has("set") ? eq(srt(a), srt(b)) : eq(a, b)) return { ok: true };
@@ -92,9 +96,9 @@
     if (has("power") && clean(s).match(/\d+/)[0] !== clean(want).match(/\d+/)[0]) return { ok: false, near: true, msg: "The value is right. Now use the base of the question." };
     if (has("mixed")) { const m = s.match(/(\d+)\s*\/\s*(\d+)$/); if (m && /\d\s+\d/.test(s) && +m[1] >= +m[2]) return { ok: false, near: true, msg: "The value is right, but the fraction part must be less than 1." }; }
     if (has("mixed") && !/^[-−]?\d+\s+\d+\s*\/\s*\d+$/.test(s) && !/[½¼¾⅓⅔⅛⅜⅝⅞⅕]/.test(s)) return { ok: false, near: true, msg: "The value is right. Now write it as a mixed number, like 1 3/4." };
-    if (has("decimal") && !/^[-−]?[\d ,]*\.?\d+$/.test(s)) return { ok: false, near: true, msg: "The value is right. Now write it as a decimal number." };
+    if (has("decimal") && !/^[-−]?[\d ,]*\.?\d+\s*%?$/.test(s)) return { ok: false, near: true, msg: "The value is right. Now write it as a decimal number." };
     if (has("sci")) {
-      const m = clean(s).match(/^(-?[\d.]+)\*10\^\(?(-?\d+)\)?$/);
+      const m = clean(s).replace(/\s/g, "").match(/^(-?[\d.]+)\*10\^\(?(-?\d+)\)?$/);
       if (!m) return { ok: false, near: true, msg: "The value is right. Now write it as a number times a power of ten, like 4.5 x 10^6." };
       if (Math.abs(+m[1]) < 1 || Math.abs(+m[1]) >= 10) return { ok: false, near: true, msg: "The value is right, but the front number must be at least 1 and less than 10." };
     }

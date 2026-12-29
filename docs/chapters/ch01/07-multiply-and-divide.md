@@ -104,7 +104,8 @@ A: 13.
 ::: example Which one is cheaper?
 Q: Shop A sells 6 bottles for \$18. Shop B sells 12 bottles for \$30. Where is one bottle cheaper?
 S: Shop A: $18\div 6=3$ dollars for one bottle.
-S: Shop B: $30\div 12=2.5$ dollars for one bottle.
+S: Shop B: 2 dollars for each bottle make $12\times 2=24$ dollars. $30-24=6$ dollars are left for 12 bottles. That is half a dollar more for each one.
+S: So one bottle costs \$2.50 in Shop B.
 A: Shop B, with \$2.50 for one bottle.
 :::
 

@@ -17,7 +17,7 @@ SIMS.tiles = s => {
     for (let i = 0; i < a; i++) { s.rect(X, Y - x * u, x * u, x * u, "b", "k", 2); s.text(X + x * u / 2, Y - x * u / 2 + 5, "x²", "k", 14, "middle", 1); X += 6 * u + 8; }
     X = 14; Y = 14 + 6 * u + 14 + 6 * u; for (let i = 0; i < b; i++) { s.rect(X, Y - x * u, u, x * u, "y", "k", 1); X += u + 6; } X += 14; for (let i = 0; i < c; i++) s.rect(X + (i % 3) * (u + 4), Y - u - Math.floor(i / 3) * (u + 4), u, u, "p");
     const T = [a && `${a > 1 ? a : ""}x^2`, b && `${b > 1 ? b : ""}x`, c].filter(Boolean).join("+") || "0", V = [a && `${a}\\times${x * x}`, b && `${b}\\times${x}`, c].filter(Boolean).join("+") || "0", n = [a, b, c].filter(Boolean).length;
-    s.text(W - 10, Y + 24, `${plur(n, "term")}`, "d", 14, "end"); s.say(`$${T}$. With $x=${x}$: $${V}=${a * x * x + b * x + c}$. Blue tiles have the area $x^2$, yellow tiles $x$, pink tiles 1. They have different sizes, so you can’t mix them.`);
+    s.text(W - 10, Y + 24, `${plur(n, "term")}`, "d", 14, "end"); s.say(`$${T}$. With $x=${x}$: $${V}=${a * x * x + b * x + c}$. Blue tiles have the area $x^2$, yellow tiles $x$, pink tiles 1. ${x === 1 ? "For $x=1$ all of them happen to have the same size. Change x, and they grow in different ways." : "They grow in different ways when x changes."} So you can’t mix them.`);
   };
 };
 SIMS.spread = s => {
@@ -74,7 +74,7 @@ SIMS.lines2 = s => {
   };
 };
 SIMS.parabola = s => {
-  s.slider("a", "a", -2, 2, .5, 1); s.slider("b", "b", -6, 6, 1, -5); s.slider("c", "c", -6, 9, 1, 6); s.on = k => { if (s.v.a === 0) s.v.a = .5; };
+  s.slider("a", "a", -2, 2, .5, 1); s.slider("b", "b", -6, 6, 1, -4); s.slider("c", "c", -6, 9, 1, 3); s.on = k => { if (s.v.a === 0) s.v.a = .5; };
   s.draw = W => {
     const { a, b, c } = s.v, P = s.plane(-7, 7, -8, 10), D = b * b - 4 * a * c; s.curve(P, x => a * x * x + b * x + c, "y");
     const q = D < 0 ? [] : D === 0 ? [-b / 2 / a] : [(-b - Math.sqrt(D)) / 2 / a, (-b + Math.sqrt(D)) / 2 / a].sort((x, y) => x - y); q.forEach(x => Math.abs(x) <= 7 && s.dot(P.X(x), P.Y(0), 8, "p"));
@@ -105,6 +105,7 @@ SIMS.slope = s => {
     const { k0: a, k1: b, k2: c, k3: d } = s.v, P = s.plane(-10, 10, -10, 10); const set = (i, j) => (x, y) => { s.v[i] = cl(Math.round(P.ix(x))); s.v[j] = cl(Math.round(P.iy(y))); };
     if (a !== c) { const m = (d - b) / (c - a); s.curve(P, x => b + m * (x - a), "w", 2.5); s.line(P.X(a), P.Y(b), P.X(c), P.Y(b), "b", 3); s.line(P.X(c), P.Y(b), P.X(c), P.Y(d), "p", 3); }
     s.handle(P.X(a), P.Y(b), "y", set("k0", "k1")); s.handle(P.X(c), P.Y(d), "y", set("k2", "k3"));
+    if (a === c && b === d) { s.say("Both points are at the same place. Many lines go through one point, so there is no single slope. Move one of them."); return; }
     if (a === c) { s.say("Both points have the same x. The line is vertical, and dividing by 0 is not possible: it has no slope."); return; }
     const m = (d - b) / (c - a), h = b - m * a, n = v => v < 0 ? `(${v})` : v, e = v => Math.abs(v - +v.toFixed(2)) < 1e-9;
     s.say(`<span class="b">Across: ${fmt(c - a)}</span>. <span class="p">Up: ${fmt(d - b)}</span>. Slope: $\\frac{${d}-${n(b)}}{${c}-${n(a)}}${e(m) ? "=" : "\\approx"}${+m.toFixed(2)}$. Line: $y${e(m) && e(h) ? "=" : "\\approx"}${poly([+m.toFixed(2), +h.toFixed(2)])}$.`);
@@ -119,10 +120,10 @@ SIMS.growth = s => {
   s.draw = W => { const { l, r, t } = s.v, q = 1 + r / 100, A = x => 100 + l * x, B = x => 100 * q ** x, top = Math.max(300, A(15), Math.min(B(15), 2500)), P = s.plane(0, 15, 0, top, { sx: 5, xn: "steps", left: 14 }); s.curve(P, A, "b"); s.curve(P, B, "y"); s.line(P.X(t), P.t, P.X(t), P.t + P.H, "d", 1.5, "4 5"); [[A, "b"], [B, "y"]].forEach(([f, c]) => f(t) <= top && s.dot(P.X(t), P.Y(f(t)), 7, c)); s.say(`After ${plur(t, "step")}: <span class="b">adding ${l} gives ${fmt(A(t))}</span>, <span class="y">multiplying by ${fmt(q)} gives ${Math.abs(B(t) - +B(t).toFixed(1)) < 1e-9 ? "" : "about "}${fmt(B(t), 1)}</span>.` + (B(t) > A(t) ? " Multiplying is ahead." : A(t) > B(t) ? " Adding is ahead." : "")); };
 };
 SIMS.logq = s => {
-  s.select("b", "Base", ["2", "3", "10"], 0); s.slider("x", "Exponent", -3, 6, .1, 2); s.select("y", "Number to reach", ["8", "50", "1", "0.5"], 1);
+  s.select("b", "Base", ["2", "3", "10"], 0); s.slider("x", "Exponent", -3, 6, .1, 2); s.select("y", "Number to reach", ["8", "50", "1", "0.5"], 0);
   s.draw = W => {
     const b = [2, 3, 10][s.v.b], y = [8, 50, 1, .5][s.v.y], x = s.v.x, v = b ** x, L = Math.log(y) / Math.log(b), P = s.plane(-3, 6, 0, 64, { xn: "exponent" }); s.curve(P, t => b ** t, "y"); s.line(P.L, P.Y(y), W - 12, P.Y(y), "p", 2, "6 5"); if (v <= 64) s.dot(P.X(x), P.Y(v), 8, "b"); 
-    const close = Math.abs(x - L) < .051; s.say(`$${b}^{${x}}${Math.abs(v - +v.toFixed(2)) < 1e-9 ? "=" : "\\approx"}${+v.toFixed(2)}$. ` + (close ? `So $\\log_{${b}} ${y}${Math.abs(L - Math.round(L)) < 1e-9 ? "=" : "\\approx"}${+L.toFixed(2)}$. The logarithm is the exponent you were looking for.` : `You want ${y}. ${v < y ? "Use a larger exponent." : "Use a smaller exponent."}`));
+    const close = Math.abs(x - L) < .051; s.say(`$${b}^{${x}}${Math.abs(v - +v.toFixed(2)) < 1e-9 ? "=" : "\\approx"}${+v.toFixed(2)}$. ` + (close ? `So $\\log_{${b}} ${y}${Math.abs(L - Math.round(L)) < 1e-9 ? "=" : "\\approx"}${+L.toFixed(2)}$. The logarithm is the exponent you were looking for.${Math.abs(x - L) > 1e-9 ? " The slider moves in steps of 0.1, so this is as close as you can get here." : ""}` : `You want ${y}. ${v < y ? "Use a larger exponent." : "Use a smaller exponent."}`));
   };
 };
 SIMS.logscale = s => {
@@ -150,5 +151,5 @@ SIMS.likelihood = s => {
 };
 SIMS.plans = s => {
   s.slider("a", "Plan A: fixed price", 0, 50, 5, 20, x => "$" + x); s.slider("m", "Plan A: price of a minute", 0, .3, .01, .1, x => "$" + x.toFixed(2)); s.slider("x", "Minutes", 0, 600, 10, 200);
-  s.draw = W => { const { a, m, x } = s.v, A = t => a + m * t, B = t => 35 + .05 * t, P = s.plane(0, 600, 0, 100, { xn: "minutes", yn: "dollars" }); s.curve(P, A, "y"); s.curve(P, B, "b"); [[A, "y"], [B, "b"]].forEach(([f, c]) => f(x) <= 100 && s.dot(P.X(x), P.Y(f(x)), 7, c)); const e = Math.abs(m - .05) < 1e-9 ? null : (35 - a) / (m - .05); if (e !== null && e >= 0 && e <= 600 && A(e) <= 100) s.dot(P.X(e), P.Y(A(e)), 6, "p"); s.say(`At ${x} minutes: <span class="y">A costs \\$${A(x).toFixed(2)}</span>, <span class="b">B costs \\$${B(x).toFixed(2)}</span>. ` + (e !== null && e >= 0 && e <= 600 ? `Both cost the same at ${Math.abs(e - Math.round(e)) < 1e-6 ? "" : "about "}${fmt(e, 0)} minutes.` : "They never cost the same between 0 and 600 minutes.")); };
+  s.draw = W => { const { a, m, x } = s.v, A = t => a + m * t, B = t => 35 + .05 * t, P = s.plane(0, 600, 0, 100, { xn: "minutes", yn: "dollars" }); s.curve(P, A, "y"); s.curve(P, B, "b"); [[A, "y"], [B, "b"]].forEach(([f, c]) => f(x) <= 100 && s.dot(P.X(x), P.Y(f(x)), 7, c)); const e = Math.abs(m - .05) < 1e-9 ? null : (35 - a) / (m - .05); if (e !== null && e >= 0 && e <= 600 && A(e) <= 100) s.dot(P.X(e), P.Y(A(e)), 6, "p"); s.say(`At ${x} minutes: <span class="y">A costs \\$${A(x).toFixed(2)}</span>, <span class="b">B costs \\$${B(x).toFixed(2)}</span>. ` + (e !== null && e >= 0 && e <= 600 ? `Both cost the same at ${Math.abs(e - Math.round(e)) < 1e-6 ? "" : "about "}${fmt(e, 0)} minutes.` : Math.abs(m - .05) < 1e-9 && a === 35 ? "The two plans are the same. They cost the same for any number of minutes." : "They never cost the same between 0 and 600 minutes.")); };
 };

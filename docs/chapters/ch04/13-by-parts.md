@@ -49,11 +49,11 @@ An endless area can have a finite size. But not always: for $\frac{1}{x}$ you ge
 
 ## The mean waiting time
 
-The mean of a continuous quantity is $\int x\,f(x)\,dx$: each value times its density, all added up. For the exponential distribution:
+The mean of a continuous quantity is $\int_{-\infty}^{\infty}x\,f(x)\,dx$: each value times its density, all added up. Where the density is 0, nothing is added. For the exponential distribution from [[4.11]], start at 0:
 
 $$\int_0^{\infty}x\,\lambda e^{-\lambda x}\,dx=\frac{1}{\lambda}$$
 
-Why? Take $u=x$ and $dv=\lambda e^{-\lambda x}\,dx$, so $v=-e^{-\lambda x}$. The part $uv=-x\,e^{-\lambda x}$ is 0 at the start, and far away it goes to 0 again, because $e^{-\lambda x}$ shrinks much faster than $x$ grows. What is left is $\int_0^{\infty}e^{-\lambda x}\,dx=\frac{1}{\lambda}$. If 4 calls come in an hour, you wait $\frac{1}{4}$ of an hour on average: 15 minutes. That is what common sense says, and now it is proved.
+Why? Take $u=x$ and $dv=\lambda e^{-\lambda x}\,dx$, so $v=-e^{-\lambda x}$. The part $uv=-x\,e^{-\lambda x}$ is 0 at the start, and far away it goes to 0 again, because $e^{-\lambda x}$ shrinks much faster than $x$ grows. What is left is $\int_0^{\infty}e^{-\lambda x}\,dx=\frac{1}{\lambda}$. If waiting times are exponential and 4 calls come in an hour on average, you wait $\frac{1}{4}$ of an hour on average: 15 minutes. That is what common sense says, and now it is proved.
 
 ::: note Where this leads
 Integrals of this kind appear whenever you want the mean of something random. In real models they are often too hard to solve by hand. Then the computer draws many random examples and takes their mean. This is called the Monte Carlo method.
@@ -98,7 +98,7 @@ A: 0.5 := integrate(1/x^3,(x,1,oo))
 H: The antiderivative is $-\frac{1}{2x^2}$.
 S: Far away it goes to 0. At 1 it is $-\frac{1}{2}$. So $0-(-\frac{1}{2})=\frac{1}{2}$.
 
-Q: Calls come at random with the rate of 6 in an hour. How many minutes do you wait on average?
+Q: Waiting times are exponential, with 6 calls in an hour on average. How many minutes do you wait on average?
 A: 10 := 60/6 !uminutes
 H: The mean is $\frac{1}{\lambda}$.
 S: $\frac{1}{6}$ of an hour is 10 minutes.

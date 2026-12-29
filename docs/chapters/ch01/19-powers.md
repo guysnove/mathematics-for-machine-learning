@@ -107,7 +107,7 @@ A: 49 := 7^8/7^6
 H: Subtract the exponents.
 S: $7^8\div 7^6=7^2=49$
 
-Q: $\left(\frac{2}{3}\right)^3$
+Q: $\left(\frac{2}{3}\right)^3$, as a fraction.
 A: 8/27 := (2/3)^3 !simplest
 H: The power is for the top and for the bottom.
 S: $\frac{2\times 2\times 2}{3\times 3\times 3}=\frac{8}{27}$

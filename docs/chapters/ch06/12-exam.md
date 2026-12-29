@@ -133,7 +133,7 @@ A: Length (L2 norm) of $\mathbf{c}$ || 13 := sqrt(9+16+144)
 A: Best $\mathbf{w}$ with the penalty $8\|\mathbf{w}\|_1$ || 0, 0, 0, 8 := [Max(0,3-4),0,0,12-4] !list
 A: Best $\mathbf{w}$ with the penalty $1\cdot\|\mathbf{w}\|_2^2$ || 1.5, -2, 0, 6 := [3/2,-4/2,0,12/2] !list
 S: $\sqrt{9+16+144}=\sqrt{169}=13$.
-S: Lasso: each weight moves 4 towards 0 and stops there. Ridge: each weight is divided by $1+1=2$. See [[6.10]].
+S: The loss is a sum with one part for each weight, so you can solve each part alone. Lasso: each weight moves 4 towards 0 and stops there. Ridge: each weight is divided by $1+1=2$. See [[6.10]].
 P: 10
 :::
 

@@ -7,7 +7,7 @@ At the start of this chapter, a speedometer and a distance seemed to be differen
 
 ## One example with everything
 
-Calls come at random, on average $\lambda$ per minute. The time until the next call has the density $f(t)=\lambda e^{-\lambda t}$.
+The waiting times are independent and exponential, all with the same rate $\lambda$ per minute. The time until the next call has the density $f(t)=\lambda e^{-\lambda t}$.
 
 ::: sim waiting
 Waiting for a call
@@ -22,7 +22,7 @@ Change the rate and the time. The blue area is the probability that the call has
 | Which $\lambda$ fits my data? | Derivative of the log-likelihood | 1 divided by the mean of the data |
 | How do I create such times? | Change of variables | $-\frac{\ln U}{\lambda}$ |
 
-The fourth line deserves a look. For three independent waiting times 2, 3 and 7, you multiply the densities. So the log-likelihood is $\ell(\lambda)=3\ln\lambda-12\lambda$. Its slope is $\frac{3}{\lambda}-12$. This is 0 for $\lambda=\frac{3}{12}=\frac{1}{4}$. The mean of the data is 4.
+The fourth line deserves a look. For three independent waiting times 2, 3 and 7, you multiply the densities: $\lambda e^{-2\lambda}\cdot\lambda e^{-3\lambda}\cdot\lambda e^{-7\lambda}=\lambda^3e^{-12\lambda}$. So the log-likelihood is $\ell(\lambda)=3\ln\lambda-12\lambda$. Its slope is $\frac{3}{\lambda}-12$. This is 0 for $\lambda=\frac{3}{12}=\frac{1}{4}$. The mean of the data is 4.
 
 ## The chapter on one page
 
@@ -83,18 +83,18 @@ A: 15/8 := integrate(x*(x^2+1)^3,(x,0,1)) !simplest
 H: $u=x^2+1$ goes from 1 to 2.
 S: $\frac{1}{2}\int_1^2 u^3\,du=\frac{1}{2}\cdot\frac{16-1}{4}=\frac{15}{8}$
 
-Q: Calls come at the rate $\lambda=0.25$ in a minute. What is the probability of waiting longer than 8 minutes? Give three digits after the point.
+Q: Waiting times are exponential with the rate $\lambda=0.25$ in a minute. What is the probability of waiting longer than 8 minutes? Give three digits after the point.
 A: 0.135 := exp(-2) !~0.0005
 H: $e^{-\lambda t}$
 S: $e^{-0.25\times 8}=e^{-2}\approx 0.135$
 
-Q: Four waiting times are 1, 4, 4 and 3 minutes. Which $\lambda$ fits best? Give a fraction.
+Q: Four independent exponential waiting times are 1, 4, 4 and 3 minutes. Which $\lambda$ fits best? Give a fraction.
 A: 1/3 := 4/(1+4+4+3) !simplest
 H: 1 divided by the mean.
 S: The mean is $\frac{12}{4}=3$, so $\lambda=\frac{1}{3}$.
 
 Q: $f(x,y)=cxy$ is a density on the square from 0 to 2. Find $c$.
-A: 1/4 := 1/integrate(x*y,(x,0,2),(y,0,2)) !simplest
+A: 1/4 := 1/integrate(x*y,(x,0,2),(y,0,2))
 H: $\int_0^2 x\,dx=2$
 S: The volume is $c\cdot 2\cdot 2=4c$, so $c=\frac{1}{4}$.
 

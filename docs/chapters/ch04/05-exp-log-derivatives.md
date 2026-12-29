@@ -104,7 +104,7 @@ S: $1\cdot\ln x+x\cdot\frac{1}{x}=\ln x+1$
 Q: Let $y=200e^{-0.1t}$. How fast does $y$ change at the moment when $y=50$?
 A: -5 := -0.1*50
 H: $y'=-0.1\,y$
-S: $-0.1\times 50=-5$. It falls by 5 in each unit of time.
+S: $-0.1\times 50=-5$. At this moment it falls at a rate of 5 for each unit of time. (A little later $y$ is smaller, so it falls more slowly.)
 W: -20 :: This is the change at the start, when $y=200$.
 
 Q: You see 7 heads in 10 throws. Which $p$ makes this most likely?

@@ -82,7 +82,7 @@ Common choices are: enough to keep 90% or 95% of the variance, or exactly two, b
 
 ## Two warnings
 
-**Units matter.** If one column is in grams and another one in kilometers, the column with the large numbers wins, only because of its unit. So people usually turn every column into z-scores first ([[5.1]]). A column with the same value everywhere has no spread. Leave it out.
+**Units matter.** PCA looks for spread. Write a column of heights in millimeters instead of meters, and its variance becomes a million times larger. Then this column wins, only because of its unit. (Large numbers alone don't matter, because you center first. A column with 999 and 1001 has less spread than one with 0 and 10.) So people usually turn every column into z-scores first ([[5.1]]). A column with the same value everywhere has no spread. Leave it out.
 
 **The sign is free.** $(2,1)$ and $(-2,-1)$ lie on the same line. Two programs may give you opposite signs, and both are right.
 
@@ -142,7 +142,7 @@ S: One keeps 50%, two keep 80%, three keep 95%. So you need three.
 W: 2 :: Two keep 80%. That is not enough.
 
 Q: One column is a height in millimeters, the other one is a number of children. What should you do before PCA?
-A: [x] Turn both columns into z-scores :: Yes. Then no column wins only because of its unit.
+A: [x] Turn both columns into z-scores :: Yes. Then both have the same spread, and no column wins only because of its unit.
 A: [ ] Nothing, PCA finds the important column :: It would find the column with the largest numbers, the millimeters.
 A: [ ] Remove the height :: You would lose information. The problem is only the unit.
 S: The variance of millimeters is enormous compared with the variance of a small count. After standardizing, both start equal.

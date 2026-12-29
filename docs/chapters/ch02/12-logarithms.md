@@ -24,7 +24,7 @@ A **logarithm** is an exponent. $\log_b y$ asks: which exponent does $b$ need to
 
 ::: sim logq
 Search for the exponent
-You want to reach the pink line. Change the exponent until the blue point is on it. That exponent is the logarithm.
+You want to reach the pink line. Change the exponent until the blue point is on it. That exponent is the logarithm. You can hit 8 exactly. Then try 50, and come as close as you can.
 :::
 
 Powers of a positive base are always positive. So the logarithm of 0 or of a negative number does not exist.

@@ -55,11 +55,11 @@ With one weight you can work it out. Take the error $(w-3)^2$.
 
 **Lasso:** $(w-3)^2+\lambda|w|$. For positive $w$ the derivative is $2(w-3)+\lambda$, so $w=3-\frac{\lambda}{2}$. When $\lambda$ reaches 6, the weight is 0 and stays there.
 
-Why this difference? Near 0, the slope of $w^2$ disappears, so the pull gets weaker and weaker. The slope of $|w|$ stays 1. It pulls with the same strength until the end.
+Why this difference? Near 0, the slope of $w^2$ disappears, so the pull gets weaker and weaker. The slope of $|w|$ is 1 on the right side and $-1$ on the left side. So the pull has the same strength until the end, always towards 0.
 
 ## Weight decay
 
-One step of gradient descent on $\lambda w^2$ alone gives $w-\eta\cdot 2\lambda w=(1-2\eta\lambda)w$. Every step makes all weights a little smaller. That is why it is called weight decay. (With Adam, a penalty in the loss and a direct decay of the weights are not the same. That is the reason for AdamW in [[6.8]].)
+One step of gradient descent on $\lambda w^2$ alone gives $w-\eta\cdot 2\lambda w=(1-2\eta\lambda)w$. If $\eta\lambda$ is small, the factor lies just below 1, and every step makes all weights a little smaller. That is why it is called weight decay. (With Adam, a penalty in the loss and a direct decay of the weights are not the same. That is the reason for AdamW in [[6.8]].)
 
 ## A cure for dependent columns
 
@@ -118,10 +118,10 @@ S: $6-2=4$. And $6-7=-1$ is below 0, so the weight stops at 0.
 W: -1 :: The lasso stops at 0. It does not push the weight to the other side.
 
 Q: You have 1,000 features and think that only a few of them matter. Which penalty do you try first?
-A: [ ] Ridge (L2) :: It makes all weights small, but keeps all 1,000 features.
+A: [ ] Ridge (L2) :: It usually makes the weights smaller, but hardly ever exactly 0. So most of the 1,000 features stay.
 A: [x] Lasso (L1) :: Yes. With a penalty that is strong enough, it sets many weights to exactly 0.
 A: [ ] No penalty :: With so many features, the model would probably learn the noise.
-S: The L1 penalty switches features off. What stays is a short list.
+S: The L1 penalty can set weights to exactly 0, and then these features are switched off. How many stay depends on $\lambda$.
 
 Q: How do you choose $\lambda$?
 A: [ ] The value with the smallest error on the training data :: There, $\lambda=0$ always wins.
@@ -133,6 +133,6 @@ S: The goal is a model that works on new data. So test on data that the model ha
 ## Common mistakes
 
 ::: mistakes
-Ridge sets weights to exactly 0. => It only shrinks them. The lasso gives exact zeros.
+Ridge switches weights off, as the lasso does. => It only shrinks them. A weight that is not 0 without the penalty never becomes exactly 0. The lasso can give exact zeros.
 A larger error on the training data is always bad. => With regularization you accept it, to do better on new data.
 :::

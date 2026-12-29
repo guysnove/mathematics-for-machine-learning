@@ -55,7 +55,7 @@ For three sets, keep what is in all three. $\{1,2,3,4\}$, $\{2,3,4,5\}$ and $\{3
 Intervals work the same way. "At least $-2$" and "less than 3" together mean $-2\le x<3$.
 
 ::: note Where this leads
-How good is a detector of spam? Look at the intersection of "the model says spam" and "it really is spam". Divide it by the first set, and you get the precision. Divide it by the second set, and you get the recall. For example, a model marks 50 emails as spam, and 40 of them really are spam. In all, there were 80 spam emails. The precision is $\frac{40}{50}=80\%$, and the recall is $\frac{40}{80}=50\%$. These two numbers appear in almost every report about a classifier.
+How good is a detector of spam? Look at the intersection of "the model says spam" and "it really is spam". Count its emails. Divide this count by the size of the first set, and you get the precision. Divide it by the size of the second set, and you get the recall. For example, a model marks 50 emails as spam, and 40 of them really are spam. In all, there were 80 spam emails. The precision is $\frac{40}{50}=80\%$, and the recall is $\frac{40}{80}=50\%$. (If the model marks no email at all, the precision would be a division by 0. Then it has no value.) These two numbers appear in almost every report about a classifier.
 :::
 
 ::: example Factors
@@ -91,7 +91,7 @@ A: [x] No, because 2 is in both :: Yes. 2 is prime and even.
 A: [ ] No, because 9 is in both :: 9 is neither prime nor even.
 S: The intersection is $\{2\}$, so it is not empty.
 
-Q: You roll a die. $A$ is "odd" and $B$ is "less than 4". Find $P(A\cap B)$.
+Q: You roll a die. $A$ is "odd" and $B$ is "less than 4". Find $P(A\cap B)$ as a fraction.
 A: 1/3 := Rational(2,6) !simplest
 H: Which odd numbers are less than 4?
 S: $\{1,3\}$, so $\frac{2}{6}=\frac{1}{3}$.

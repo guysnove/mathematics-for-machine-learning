@@ -27,7 +27,7 @@ Choose two events for two dice. Green cells belong to both. Check the rule for "
 | Direct | Assume $p$ | Most claims |
 | Contrapositive | Assume not $q$ | When $p$ gives you nothing to work with |
 | Contradiction | Assume the claim is false | "There is no ..." |
-| Induction | Check $n=1$ | "For every natural number" |
+| Induction | Check the smallest allowed $n$, often 1 | "For every natural number" |
 
 And one way to disprove: a single counterexample.
 
@@ -64,7 +64,7 @@ A: 10 := 40+25-55
 H: By how much is $40+25$ too large?
 S: $40+25-55=10$
 
-Q: You roll two dice. What is the probability that the sum is 8 or that there is at least one 6?
+Q: You roll two dice. What is the probability that the sum is 8 or that there is at least one 6? Give a fraction.
 A: 7/18 := (5+11-2)/36 !simplest
 H: Sum 8 has 5 cells, at least one 6 has 11. How many are in both?
 S: $(2,6)$ and $(6,2)$ are in both: $5+11-2=14$.

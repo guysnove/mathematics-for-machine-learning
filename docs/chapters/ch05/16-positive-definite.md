@@ -143,7 +143,7 @@ Q: Why can a covariance matrix not have a negative eigenvalue?
 A: [ ] Because its entries are positive :: Covariances can be negative.
 A: [x] Because then some mixture would have a negative variance :: Yes. A variance is a mean of squares.
 A: [ ] Because it is square :: Many square matrices have negative eigenvalues.
-S: In the direction of the eigenvector, the variance is the eigenvalue. A variance is never negative.
+S: Take an eigenvector of length 1. In its direction, the variance is the eigenvalue. A variance is never negative.
 
 Q: Find the covariance of $x=(2,4,6)$ and $y=(9,6,3)$.
 A: -4 := V(-2,0,2).dot(V(3,0,-3))/3

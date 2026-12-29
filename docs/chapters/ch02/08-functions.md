@@ -94,11 +94,12 @@ A: 14 := 1.8*(-10)+32
 H: Multiply first.
 S: $1.8\times(-10)+32=-18+32=14$
 
-Q: What is the range of $y=x^2+1$?
+Q: You may put in any real number $x$. What is the range of $y=x^2+1$?
 A: [ ] all real numbers :: Can you get 0? The square would have to be $-1$.
 A: [ ] $y\ge 0$ :: The square is at least 0, but then 1 is added.
 A: [x] $y\ge 1$ :: Yes. The smallest square is 0, so the smallest output is 1.
-S: $x^2\ge 0$ for every $x$, so $x^2+1\ge 1$.
+S: $x^2\ge 0$ for every $x$, so $x^2+1\ge 1$. Nothing below 1 comes out.
+S: And everything from 1 on does come out: for the output $y$, put in $x=\sqrt{y-1}$.
 
 Q: Which one is not a function?
 A: [ ] A student and his or her height today :: Every student has one height.

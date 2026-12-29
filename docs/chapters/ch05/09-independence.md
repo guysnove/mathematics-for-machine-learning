@@ -35,7 +35,7 @@ Vectors are **linearly independent** if the only way to get the zero vector is $
 
 - **Two vectors:** is one a multiple of the other? Then they are dependent.
 - **$n$ vectors in $\mathbb{R}^n$:** put them into the columns of a matrix. If the determinant is 0, they are dependent.
-- **Too many vectors:** three vectors in the plane are always dependent. Two directions are enough to reach everything.
+- **Too many vectors:** three vectors in the plane are always dependent. Two directions are enough to reach everything. In general, $\mathbb{R}^n$ has room for at most $n$ independent vectors.
 
 ::: ask
 Q: For which $k$ are $(2,k)$ and $(6,9)$ dependent?

@@ -27,7 +27,7 @@ What is left, $\mathbf{v}-\text{proj}$, is orthogonal to $\mathbf{u}$.
 For $\mathbf{v}=(1,3)$ and $\mathbf{u}=(2,1)$: the dot products are 5 and 5. So the projection is $1\cdot(2,1)=(2,1)$. What is left is $(-1,2)$, with the length $\sqrt{5}$. That is the distance from the point to the line.
 
 ::: ask
-Q: Project $(3,1)$ onto the line through $(1,2)$.
+Q: Project $(3,1)$ onto the line through the origin and $(1,2)$.
 A: 1, 2 := list(V(3,1).dot(V(1,2))/5*V(1,2)) !list
 H: $\mathbf{v}\cdot\mathbf{u}=5$ and $\mathbf{u}\cdot\mathbf{u}=5$.
 S: $\frac{5}{5}(1,2)=(1,2)$
@@ -60,7 +60,7 @@ A: Fitted values 7, 7, 7, 7. Residuals $-3,0,0,3$.
 :::
 
 ::: example Distance to a line
-Q: How far is $(5,0)$ from the line through $(3,4)$?
+Q: How far is $(5,0)$ from the line through the origin and $(3,4)$?
 S: Projection: $\frac{15}{25}(3,4)=(1.8,2.4)$.
 S: What is left: $(3.2,-2.4)$.
 S: $\sqrt{10.24+5.76}=\sqrt{16}=4$
@@ -75,17 +75,17 @@ A: 4.
 ## Practice
 
 ::: practice
-Q: Project $(2,5)$ onto the $x$-axis, the line through $(1,0)$.
+Q: Project $(2,5)$ onto the $x$-axis, the line through the origin and $(1,0)$.
 A: 2, 0 := [2,0] !list
 H: Where does the shadow fall?
 S: $\frac{2}{1}(1,0)=(2,0)$
 
-Q: Project $(2,1,2)$ onto the line through $(1,0,1)$.
+Q: Project $(2,1,2)$ onto the line through the origin and $(1,0,1)$.
 A: 2, 0, 2 := list(V(2,1,2).dot(V(1,0,1))/2*V(1,0,1)) !list
 H: $\mathbf{v}\cdot\mathbf{u}=4$ and $\mathbf{u}\cdot\mathbf{u}=2$.
 S: $2(1,0,1)=(2,0,2)$
 
-Q: How far is $(6,2)$ from the line through $(1,1)$? Give two digits after the point.
+Q: How far is $(6,2)$ from the line through the origin and $(1,1)$? Give two digits after the point.
 A: 2.83 := norm(V(6,2)-4*V(1,1)) !~0.005
 H: First find the projection: $\frac{8}{2}(1,1)$.
 S: The projection is $(4,4)$. What is left is $(2,-2)$.

@@ -98,7 +98,7 @@ A: 0.128.
 
 ::: practice
 Q: Where does $\frac{5n}{2n+1}$ go when $n$ grows forever?
-A: 5/2 := limit(5*n/(2*n+1),n,oo) !simplest
+A: 5/2 := limit(5*n/(2*n+1),n,oo)
 H: Divide the top and the bottom by $n$.
 S: $\frac{5}{2+\frac{1}{n}}$ goes to $\frac{5}{2}$.
 

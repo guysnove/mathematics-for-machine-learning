@@ -35,7 +35,7 @@ A: 3/4 := 36/48 !simplest
 S: Divide both by 12: $\frac{36}{48}=\frac{3}{4}$. See [[1.9]].
 P: 2
 
-Q: $\frac{3}{5}+\frac{1}{6}$
+Q: $\frac{3}{5}+\frac{1}{6}$, as a fraction.
 A: 23/30 := 3/5+1/6 !simplest
 S: $\frac{18}{30}+\frac{5}{30}=\frac{23}{30}$. See [[1.10]].
 P: 2

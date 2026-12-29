@@ -58,7 +58,7 @@ Clear the numbers below the staircase
 Choose a row to change, a row to use, and a number. Make zeros in the lower left corner. If you are stuck, let the board do one step. Then try the other systems.
 :::
 
-If the pivot place holds a 0, swap the row with one below it that has a number there.
+If the pivot place holds a 0, swap the row with one below it that has a number there. If all numbers below it are 0 too, this column gets no pivot. Go one column to the right and stay in the same row. For example, $0x+2y=6$ gives $y=3$, and $x$ may be any number.
 
 ::: ask
 Q: The first row is $(1,2,5)$ and the second one is $(3,8,19)$. Take 3 times row 1 away from row 2. What is the new row 2?

@@ -68,6 +68,8 @@ S: Check: $9+21=30$.
 A: 21 dry days.
 :::
 
+The next example and some of the questions below use larger numbers. If that is too early for you, go on and come back after [[1.7]].
+
 ::: example A bank account
 Q: An account starts with \$250. On Tuesday \$80 comes in. On Thursday a bill of \$45 is paid. How much is left?
 S: After Tuesday: $250+80=330$.
@@ -77,7 +79,6 @@ A: \$285.
 
 ## Practice
 
-Some questions here use subtraction with larger numbers, or multiplication. If that is too early for you, go on and come back after [[1.7]].
 
 ::: practice
 Q: A warehouse had 120 boxes. It sent 45 boxes away. How many boxes are left?

@@ -58,7 +58,7 @@ If $A$ is sufficient for $B$, then every result in $A$ is also in $B$. As sets: 
 
 ::: example Ends in 0
 Q: Is "$n$ ends in 0" sufficient, necessary, or both for "$n$ is divisible by 5"?
-S: Enough? 10, 20, 130: every number that ends in 0 is divisible by 5. Yes.
+S: Enough? A number that ends in 0 is $10k$ for some integer $k$. And $10k=5\times(2k)$, so 5 divides it. Yes.
 S: Needed? 15 is divisible by 5 but does not end in 0. No.
 A: Sufficient, but not necessary.
 :::

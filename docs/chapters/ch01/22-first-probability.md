@@ -44,7 +44,7 @@ The share of red so far is the **relative frequency**. At first it jumps up and 
 
 **Or.** What is the probability of red or green? A ball can't be both, so add: $\frac{3}{10}+\frac{2}{10}=\frac{5}{10}=\frac{1}{2}$.
 
-**And.** Toss a coin and roll a die. What is the probability of heads and a 6? The coin does not change the die. Such events are **independent**, and then you multiply: $\frac{1}{2}\times\frac{1}{6}=\frac{1}{12}$.
+**And.** Toss a coin and roll a die. (In this book, coins and dice are fair, and no throw changes another one.) What is the probability of heads and a 6? The coin does not change the die. Such events are **independent**, and then you multiply: $\frac{1}{2}\times\frac{1}{6}=\frac{1}{12}$.
 
 ::: rule Three rules
 Not A: $1-P(A)$.
@@ -98,20 +98,20 @@ H: Both together make 1.
 S: $1-0.12=0.88$
 
 Q: You roll a die and toss a coin. What is the probability of an even number and tails?
-A: 1/4 := (3/6)*(1/2) !simplest
+A: 1/4 := (3/6)*(1/2)
 H: Three of the six numbers are even.
 S: $\frac{1}{2}\times\frac{1}{2}=\frac{1}{4}$
 W: 1 :: You added. For "and" with independent events, multiply.
 
 Q: You toss a coin four times. What is the probability of at least one tail?
-A: 15/16 := 1-(1/2)^4 !simplest
+A: 15/16 := 1-(1/2)^4
 H: What is the probability of no tail at all?
 S: No tail means four heads: $\left(\frac{1}{2}\right)^4=\frac{1}{16}$.
 S: At least one tail: $1-\frac{1}{16}=\frac{15}{16}$.
 W: 1/16 :: This is the probability of no tail. Take it away from 1.
 
 Q: The odds of winning a game are $1:19$. What is the probability of winning?
-A: 1/20 := 1/(1+19) !simplest
+A: 1/20 := 1/(1+19)
 H: Add both sides to get all the parts.
 S: $\frac{1}{1+19}=\frac{1}{20}$, which is 5%.
 W: 1/19 :: The 19 stands only for the games you lose. Add the 1.

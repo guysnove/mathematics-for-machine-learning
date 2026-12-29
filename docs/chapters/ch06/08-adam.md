@@ -66,7 +66,7 @@ Blue is plain gradient descent, yellow is Adam. Take steps. Then make the valley
 
 ## What Adam does not do
 
-- You still have to choose $\eta$. Only the choice is easier, because the steps no longer depend on the size of the gradients.
+- You still have to choose $\eta$. Only the choice is easier. If you multiply all gradients of a weight by 100, the steps stay the same. But a change from one step to the next still counts: after the gradients 4 and 4 the second step is $0.1$, and after 4 and 2 it is about $0.093$ (both with $\eta=0.1$).
 - With a fixed $\eta$, Adam usually keeps shaking around the best point, like SGD. So people make $\eta$ smaller towards the end.
 - It is not always the winner. For some tasks, SGD with momentum gives a model that works better on new data. Try both if you can.
 

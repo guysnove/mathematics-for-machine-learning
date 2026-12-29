@@ -43,7 +43,7 @@ S: $50{,}000\div 250=200$
 
 ## How much noise?
 
-If the examples are drawn at random and independently, the noise of a mean shrinks with the square root of their number. If the batch is 4 times larger, the noise is only halved, but the work is 4 times as much. So very large batches are often not worth it.
+If the examples are drawn at random and independently, the noise of a mean shrinks with the square root of their number. ("Noise" means the standard deviation here: how far the small-batch gradient typically lies from the full one.) If the batch is 4 times larger, the noise is only halved, but the work is 4 times as much. So very large batches are often not worth it.
 
 With a fixed learning rate, SGD usually never stands still. It keeps shaking around the best point. If you make the learning rate smaller over time, the shaking dies down.
 
