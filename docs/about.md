@@ -6,7 +6,7 @@ hide: [navigation]
 
 This is a free interactive textbook. It teaches the mathematics that you need for machine learning, from the first numbers to gradient descent. It is not for sale.
 
-The lessons are based on the first six modules of a video course on mathematics, probability and statistics by [Guysnove](https://github.com/guysnove). They were written again as a book, so you do not need the videos. The text, the experiments and the exercises were written with the help of Claude Code.
+The lessons are based on the first six modules of a video course on mathematics, probability and statistics by [Guysnove](https://github.com/guysnove). They were written again as a book, so you do not need the videos. Eight more lessons were added. The text, the experiments and the exercises were written with the help of Claude Code.
 
 ## How mistakes are caught
 
@@ -28,5 +28,16 @@ His work has the license [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/
 ## Other sources
 
 The course behind this book used the free textbooks of [OpenStax](https://openstax.org/) as references. No text was copied from them.
+
+Eight lessons were added for this book: 4.6, 4.8, 5.6, 5.18, 5.19, 5.21, 6.4 and 6.8. Their rules were compared with these sources:
+
+- [Calculus, Volume 1](https://openstax.org/books/calculus-volume-1/pages/3-5-derivatives-of-trigonometric-functions) and [Volume 3](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient) by OpenStax
+- [Linear Algebra](https://hefferon.net/linearalgebra/) by Jim Hefferon
+- [Introduction to Applied Linear Algebra](https://web.stanford.edu/~boyd/vmls) by Stephen Boyd and Lieven Vandenberghe
+- [Gradient notes](https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1194/readings/gradient-notes.pdf) of the Stanford class CS224n
+- [Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980) by Diederik Kingma and Jimmy Ba
+- the manuals of [NumPy](https://numpy.org/doc/stable/), [PyTorch](https://docs.pytorch.org/docs/main/notes/broadcasting.html) and [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html)
+
+No text was copied from them either. The examples were also worked out with NumPy, PyTorch and scikit-learn.
 
 Formulas are drawn with [KaTeX](https://katex.org/) (MIT license). The letters are [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) by the Braille Institute, made to be easy to read. The pages are built with [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).

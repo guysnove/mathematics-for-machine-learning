@@ -3,3 +3,14 @@ hht hth thh café
 backpropagation antiderivative antiderivatives
 unmix multicollinearity eigenvector eigenvectors eigenvalue eigenvalues pca svd semidefinite diagonalization pytorch lora orthonormal
 multivariable relu sgd overfitting
+numpy
+softmax
+logits
+adamw
+adam
+hefferon
+lieven
+vandenberghe
+diederik
+kingma
+scikit

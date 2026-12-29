@@ -1,7 +1,7 @@
 ---
 title: The Chain Rule with Many Variables
 idea: Multiply along each route, and add up the routes.
-needs: ["4.6", "4.4"]
+needs: ["4.7", "4.4"]
 terms:
   multivariable chain rule: "Multiply the derivatives along each route from input to output, then add the routes."
   sigmoid: "The S-shaped function 1/(1 + e⁻ᶻ). It turns any number into one between 0 and 1."

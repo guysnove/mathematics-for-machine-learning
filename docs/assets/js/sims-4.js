@@ -96,9 +96,39 @@ SIMS.series = s => {
 SIMS.taylor = s => {
   const fac = [1, 1, 2, 6, 24, 120, 720, 5040, 40320], F = [["eˣ", Math.exp, k => 1 / fac[k], [-3, 3], [-2, 10]], ["sin x", Math.sin, k => k % 2 ? (k % 4 === 1 ? 1 : -1) / fac[k] : 0, [-6, 6], [-3, 3]], ["ln(1 + x)", x => x > -1 ? Math.log(1 + x) : NaN, k => k ? (k % 2 ? 1 : -1) / k : 0, [-1, 3], [-3, 3]]];
   s.select("f", "Function", F.map(f => f[0]), 0); s.slider("n", "Highest power", 0, 8, 1, 1); s.slider("x", "Look at x", -.9, 2.5, .1, 1);
-  s.draw = W => { const [, f, c, X, Y] = F[s.v.f], { n, x } = s.v, P = s.plane(...X, ...Y), T = t => { let v = 0; for (let k = 0; k <= n; k++) v += c(k) * t ** k; return v; }; s.curve(P, f, "w"); s.curve(P, T, "y"); if (f(x) < P.y1) s.dot(P.X(x), P.Y(f(x)), 6, "w"); if (Math.abs(T(x)) < P.y1) s.dot(P.X(x), P.Y(T(x)), 6, "y"); const E = Math.abs(f(x) - T(x)); s.say(`At $x=${x}$: the function is about ${fmt(f(x), 5)}, <span class="y">the polynomial ${fmt(T(x), 5)}</span>. Difference: ${E < 1e-5 && E > 0 ? "less than 0.00001" : fmt(E, 5)}.` + (s.v.f === 1 ? " (sin x is a function that goes up and down like a wave.)" : "") + (s.v.f === 2 && x > 1 ? " Beyond x = 1, more terms make it worse. This series works only up to 1." : "")); };
+  s.draw = W => { const [, f, c, X, Y] = F[s.v.f], { n, x } = s.v, P = s.plane(...X, ...Y), T = t => { let v = 0; for (let k = 0; k <= n; k++) v += c(k) * t ** k; return v; }; s.curve(P, f, "w"); s.curve(P, T, "y"); if (f(x) < P.y1) s.dot(P.X(x), P.Y(f(x)), 6, "w"); if (Math.abs(T(x)) < P.y1) s.dot(P.X(x), P.Y(T(x)), 6, "y"); const E = Math.abs(f(x) - T(x)); s.say(`At $x=${x}$: the function is about ${fmt(f(x), 5)}, <span class="y">the polynomial ${fmt(T(x), 5)}</span>. Difference: ${E < 1e-5 && E > 0 ? "less than 0.00001" : fmt(E, 5)}.` + (s.v.f === 2 && x > 1 ? " Beyond x = 1, more terms make it worse. This series works only up to 1." : "")); };
 };
 SIMS.waiting = s => {
   s.slider("l", "Rate λ (calls in a minute)", .1, 1, .05, .25, x => x.toFixed(2)); s.slider("t", "Time t in minutes", 0, 12, .5, 4);
   s.draw = W => { const { l, t } = s.v, P = s.plane(0, 14, 0, l * 1.15, { xn: "minutes" }), f = x => l * Math.exp(-l * x); let d = `M${P.X(0)} ${P.Y(0)}`; for (let i = 0; i <= 60; i++) d += `L${P.X(t * i / 60).toFixed(1)} ${P.Y(f(t * i / 60)).toFixed(1)}`; s.path(d + `L${P.X(t)} ${P.Y(0)}Z`, null, 0, "b"); s.curve(P, f, "y"); if (1 / l < 14) s.line(P.X(1 / l), P.t, P.X(1 / l), P.Y(0), "p", 2, "6 5"); const F = 1 - Math.exp(-l * t); s.say(`The next call comes within ${fmt(t)} minutes with probability <span class="b">$1-e^{-${+(l * t).toFixed(3)}}${near(F)}$</span>. You wait longer with probability ${fmt(1 - F, 3)}. <span class="p">Mean waiting time: $\\frac{1}{${l}}${near(1 / l, 2)}$ minutes</span>.`); };
+};
+SIMS.wheel = s => {
+  s.slider("t", "Turn", 0, 720, 5, 40, x => `${fmt(x)}°`);
+  s.draw = W => {
+    s.h(300); const t = s.v.t * Math.PI / 180, R = Math.min(68, W * .19), cx = R + 16, cy = 92, x = Math.cos(t), y = Math.sin(t), L = 2 * R + 48, w = W - L - 14, X = d => L + d / 720 * w;
+    s.mk("circle", { cx, cy, r: R, fill: "none", stroke: CH.w, "stroke-width": 2 }); s.line(cx - R - 8, cy, cx + R + 8, cy, "d", 1); s.line(cx, cy - R - 8, cx, cy + R + 8, "d", 1);
+    s.line(cx, cy, cx + R * x, cy - R * y, "w", 2); s.line(cx, cy, cx + R * x, cy, "b", 5); s.line(cx + R * x, cy, cx + R * x, cy - R * y, "y", 5); s.dot(cx + R * x, cy - R * y, 8, "p");
+    [[cy, Math.sin, "y", "sin t, the height"], [cy + 134, Math.cos, "b", "cos t, the way across"]].forEach(([m, f, c, n], k) => { const r = k ? 42 : R; s.line(L, m, W - 10, m, "d", 1); let a = "", b = ""; for (let i = 0; i <= 180; i++) { const d = i * 4, q = `${X(d).toFixed(1)} ${(m - r * f(d * Math.PI / 180)).toFixed(1)}`; a += (i ? "L" : "M") + q; if (d <= s.v.t) b += (b ? "L" : "M") + q; } s.path(a, "f", 2); if (b.includes("L")) s.path(b, c, 3.5); s.dot(X(s.v.t), m - r * f(t), 7, c); s.text(W - 12, m - r - 8, n, c, 14, "end"); });
+    [0, 360, 720].forEach(d => s.text(X(d), 292, d + "°", "d", 13, d ? d > 360 ? "end" : "middle" : "start"));
+    s.say(`After ${fmt(s.v.t)}°: <span class="y">height sin t = ${fmt(y)}</span>, <span class="b">way across cos t = ${fmt(x)}</span>. In radians the turn is $${fmt(t).replace("−", "-")}$. ` + (Math.abs(y) < 1e-9 ? "The height is 0 here." : s.v.t > 360 ? "The second round repeats the first one." : ""));
+  };
+};
+SIMS.waveslope = s => {
+  s.slider("a", "Height A", .5, 3, .5, 2); s.slider("k", "Speed k", 1, 4, 1, 1); s.slider("x", "Place x", 0, 6.2, .1, .5);
+  s.draw = W => {
+    const { a, k, x } = s.v, P = s.plane(0, 6.4, -3.4, 3.4, { sx: 1 }), f = t => a * Math.sin(k * t), m = a * k * Math.cos(k * x), y = f(x), q = .8 / Math.hypot(1, m * .6); s.curve(P, f, "y"); s.line(P.X(x - q), P.Y(y - q * m), P.X(x + q), P.Y(y + q * m), "p", 4); s.dot(P.X(x), P.Y(y), 7, "b");
+    s.say(`$${a === 1 ? "" : a}\\sin(${k === 1 ? "" : k}x)$ at $x=${x}$: the height is about ${fmt(y)}, and <span class="p">the slope is about ${fmt(m)}</span>. The rule: slope $=${a * k === 1 ? "" : a * k}\\cos(${k === 1 ? "" : k}x)$. The slope is never larger than ${fmt(a * k)}. ` + (Math.abs(m) < .11 * a * k ? "Here the wave is almost flat." : Math.abs(m) > .985 * a * k ? "Here the wave is about as steep as it can be." : ""));
+  };
+};
+SIMS.compass = s => {
+  s.slider("g", "Your direction", 0, 360, 5, 0, x => `${fmt(x)}°`); s.slider("a", "Slope to the east", -5, 5, 1, 3); s.slider("b", "Slope to the north", -5, 5, 1, 4);
+  s.draw = W => {
+    s.h(340); const { a, b, g } = s.v, t = g * Math.PI / 180, R = 78, cx = W / 2, cy = 96, L = Math.hypot(a, b), D = r => a * Math.cos(r) + b * Math.sin(r), d = D(t), id = "c" + Math.random().toString(36).slice(2);
+    const cp = s.mk("clipPath", { id }), c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", R); cp.append(c); s.mk("circle", { cx, cy, r: R, fill: CH.f });
+    if (L) { const u = [a / L, b / L]; for (let i = -4; i <= 4; i++) { const px = cx + u[0] * i * 20, py = cy - u[1] * i * 20; s.line(px - u[1] * 90, py - u[0] * 90, px + u[1] * 90, py + u[0] * 90, "d", 1).setAttribute("clip-path", `url(#${id})`); } s.arrow(cx, cy, cx + u[0] * 58, cy - u[1] * 58, "p", 4); }
+    s.arrow(cx, cy, cx + R * Math.cos(t), cy - R * Math.sin(t), "y", 4); s.text(cx + R + 8, cy + 5, "east", "d", 13, "start"); s.text(cx, 13, "north", "d", 13);
+    const X = q => 30 + q / 360 * (W - 44), Y = v => 262 - v * 8; s.line(30, Y(0), W - 14, Y(0), "d", 1.5); let p = ""; for (let i = 0; i <= 120; i++) p += (i ? "L" : "M") + X(i * 3).toFixed(1) + " " + Y(D(i * Math.PI / 60)).toFixed(1); s.path(p, "w", 2.5);
+    if (L) { const m = (Math.atan2(b, a) * 180 / Math.PI + 360) % 360; s.line(X(m), Y(0), X(m), Y(L), "p", 2, "5 5"); s.dot(X(m), Y(L), 5, "p"); } s.line(X(g), Y(0), X(g), Y(d), "y", 4); s.dot(X(g), Y(d), 7, "y"); [0, 90, 180, 270, 360].forEach(q => s.text(X(q), 334, q + "°", "d", 13, q === 360 ? "end" : "middle"));
+    s.say(L ? `<span class="y">Slope in your direction: about ${fmt(d)}</span>. <span class="p">Gradient (${fmt(a)}, ${fmt(b)}): the steepest slope is $\\sqrt{${a * a}+${b * b}}${near(L, 2)}$</span>. ` + (d > .995 * L ? "You are going the steepest way up." : d < -.995 * L ? "You are going the steepest way down." : Math.abs(d) < .06 * L ? "You walk along a contour line. The slope is almost 0." : "") : "The gradient is (0, 0). The ground is flat in every direction.");
+  };
 };

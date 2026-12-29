@@ -1,7 +1,7 @@
 ---
 title: Jacobian and Hessian
 idea: The Jacobian collects all slopes. The Hessian collects all bends.
-needs: ["6.1", "5.15"]
+needs: ["6.1", "5.16"]
 terms:
   Jacobian: "The matrix of all first derivatives. Row i belongs to output i."
   Hessian: "The matrix of all second derivatives of a function with one output."
@@ -32,7 +32,7 @@ Real map and prediction
 The bent grid shows the real map. Make the square smaller. How well does the yellow shape predict the blue one?
 :::
 
-The determinant of $J$ tells how much small areas grow. This is the Jacobian determinant from [[4.13]].
+The determinant of $J$ tells how much small areas grow. This is the Jacobian determinant from [[4.15]].
 
 ::: rule Chain rule with matrices
 If you do $g$ first and then $f$, the Jacobian of both together is $J_f\,J_g$. A chain of functions becomes a product of matrices.
@@ -80,7 +80,7 @@ If you know the bend, you can jump straight to the lowest point of the local bow
 
 $$\mathbf{x}_{\text{new}}=\mathbf{x}-H^{-1}\nabla f$$
 
-This is **Newton's method**. If the function really is a bowl of the form in [[5.15]], one step is enough.
+This is **Newton's method**. If the function really is a bowl of the form in [[5.16]], one step is enough.
 
 ::: note Where this leads
 Why does nobody train large networks with Newton's method? With a million parameters, the Hessian has a million times a million entries. That does not fit into any memory. So people use only the gradient, and take many small steps.

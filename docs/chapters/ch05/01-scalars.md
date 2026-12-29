@@ -46,7 +46,7 @@ W: 45 :: The old variance is 9. It grows by the factor $5^2$, not by 5.
 
 ## One step to z-scores
 
-In [[4.13]] you met the z-score $z=\frac{x-\mu}{\sigma}$. Here $\mu$ is the mean and $\sigma$ is the standard deviation. Now you can see what it does. First it shifts the data, so that the mean is 0. Then it scales them, so that the standard deviation is 1. The units disappear, because you divide centimeters by centimeters.
+In [[4.15]] you met the z-score $z=\frac{x-\mu}{\sigma}$. Here $\mu$ is the mean and $\sigma$ is the standard deviation. Now you can see what it does. First it shifts the data, so that the mean is 0. Then it scales them, so that the standard deviation is 1. The units disappear, because you divide centimeters by centimeters.
 
 ::: note Where this leads
 In machine learning code, shapes are everything. "Shapes do not match" is probably the most common error message. Get used to asking of every object: is this a number, a list or a table, and how large is it?

@@ -13,9 +13,9 @@ Every lesson has an experiment to play with, examples that open step by step, an
 | 1. Arithmetic | 25 | yes |
 | 2. Algebra | 16 | yes |
 | 3. Sets and Logic | 15 | yes |
-| 4. Calculus | 17 | yes |
-| 5. Linear Algebra | 19 | yes |
-| 6. Optimization for Machine Learning | 10 | yes |
+| 4. Calculus | 19 | yes |
+| 5. Linear Algebra | 23 | yes |
+| 6. Optimization for Machine Learning | 12 | yes |
 
 ## Build it on your computer
 

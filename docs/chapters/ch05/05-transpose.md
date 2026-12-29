@@ -49,7 +49,7 @@ W: 7 :: This is the length. Here you need its square.
 
 ## The formula for the best line
 
-In [[4.6]] you searched for the line $a+bx$ that fits three points, $(0,1)$, $(1,2)$, $(2,4)$. You had to solve $3a+3b=7$ and $3a+5b=10$. Look what the transpose does:
+In [[4.7]] you searched for the line $a+bx$ that fits three points, $(0,1)$, $(1,2)$, $(2,4)$. You had to solve $3a+3b=7$ and $3a+5b=10$. Look what the transpose does:
 
 $$X=\begin{pmatrix}1&0\\1&1\\1&2\end{pmatrix}\qquad X^TX=\begin{pmatrix}3&3\\3&5\end{pmatrix}\qquad X^T\mathbf{y}=\begin{pmatrix}7\\10\end{pmatrix}$$
 
@@ -60,7 +60,7 @@ $$X^TX\,\mathbf{b}=X^T\mathbf{y}$$
 These are the **normal equations**. Three points or a million points: the formula is the same.
 
 ::: note Where this leads
-$X^TX$ compares every column of your data with every other column. It is always square and symmetric. You will meet it again in [[5.12]], [[5.15]] and [[5.16]]. It carries almost everything that a linear model can know about the data.
+$X^TX$ compares every column of your data with every other column. It is always square and symmetric. You will meet it again in [[5.13]], [[5.16]] and [[5.17]]. It carries almost everything that a linear model can know about the data.
 :::
 
 ::: example Product with its own transpose

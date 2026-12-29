@@ -1,0 +1,125 @@
+---
+title: Singular Value Decomposition
+idea: Every matrix is a turn, a stretch, and another turn. The largest stretches carry most of the picture.
+needs: ["5.15", "5.12"]
+terms:
+  singular value decomposition: "A = UΣVᵀ: turn, stretch along the axes, turn again. It exists for every matrix."
+  singular value: "One of the stretches in Σ. Never negative, sorted from large to small."
+  low-rank approximation: "A simpler matrix made of only the most important layers."
+---
+A photo from your phone would be far too large to send if nobody had found a trick: most of its numbers are not needed. Which ones? There is a way to take any matrix apart into layers, sorted by importance. Then you keep the first few, and forget the rest.
+
+## Every matrix: turn, stretch, turn
+
+::: rule Singular value decomposition
+Every matrix can be written as
+
+$$A=U\,\Sigma\,V^T$$
+
+$U$ and $V$ are orthogonal: they only turn or mirror. $\Sigma$ is diagonal: it stretches. Its entries $\sigma_1\ge\sigma_2\ge\dots\ge 0$ are the singular values.
+:::
+
+This is the **singular value decomposition**, or SVD. A diagonalization exists only for some square matrices. The SVD exists for every matrix, of any shape.
+
+::: sim ellipse
+A circle becomes an ellipse
+Change the matrix. The dashed blue and pink directions become the longest and the shortest half of the ellipse. When does the ellipse become a line?
+:::
+
+Each **singular value** is the length of one half of the ellipse. How do you find them? They are the square roots of the eigenvalues of $A^TA$.
+
+For $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$: $A^TA=\begin{pmatrix}25&20\\20&25\end{pmatrix}$ has the eigenvalues 45 and 5. So $\sigma_1=\sqrt{45}\approx 6.71$ and $\sigma_2=\sqrt{5}\approx 2.24$.
+
+::: ask
+Q: $A^TA$ has the eigenvalues 16 and 1. What are the singular values of $A$?
+A: 4, 1 := [4,1] !list
+H: Take the roots.
+S: $\sqrt{16}=4$ and $\sqrt{1}=1$.
+:::
+
+## A matrix in layers
+
+The same formula can be read as a sum of simple layers:
+
+$$A=\sigma_1\mathbf{u}_1\mathbf{v}_1^T+\sigma_2\mathbf{u}_2\mathbf{v}_2^T+\dots$$
+
+Each layer has the rank 1: all its rows are multiples of one row. The first layer is the most important one. If you keep only the first $k$ layers, you get a **low-rank approximation**. No other matrix of rank $k$ comes closer to $A$.
+
+::: sim layers
+Rebuild a face from layers
+Start with one layer and add more. When do you recognize the face? How many numbers do you need then, compared with the original?
+:::
+
+For an $m\times n$ matrix, a layer needs only $m+n+1$ numbers.
+
+## Two more uses
+
+- The number of singular values above 0 is the **rank**.
+- The largest divided by the smallest is the **condition number**. If it is huge, the matrix almost squashes some direction, and small errors in the data become large errors in the answer.
+
+::: note Where this leads
+Take a data matrix, center its columns, and find its SVD. The directions in $V$ are the main directions of the data. This is how computers do PCA, which comes next in [[5.18]]. Shops use the same idea: a huge table of people and products becomes a few hidden "tastes", and with these you can guess what somebody will like.
+:::
+
+::: example Storage
+Q: An image has $300\times 200$ numbers. You keep 20 layers. How many numbers is that, and what share of the original?
+S: Original: $300\times 200=60{,}000$.
+S: 20 layers: $20\times(300+200+1)=10{,}020$.
+S: $\frac{10020}{60000}=0.167$
+A: 10,020 numbers, about 17%.
+:::
+
+::: example How much is kept?
+Q: The singular values are 6, 3 and 1. Which share does the first layer keep? (Use the squares.)
+S: Squares: 36, 9, 1. Their sum is 46.
+S: $\frac{36}{46}\approx 0.78$
+A: About 78%.
+:::
+
+%% (M([3,0],[4,5]).T*M([3,0],[4,5])).eigenvals() == {45:1,5:1}
+%% sqrt(45) ~ 6.71
+%% sqrt(5) ~ 2.24
+%% 36/46 ~ 0.78
+%% (M([1,2],[2,1]).T*M([1,2],[2,1])).eigenvals() == {9:1,1:1}
+
+## Practice
+
+::: practice
+Q: What are the singular values of $\begin{pmatrix}4&0\\0&-7\end{pmatrix}$? Largest first.
+A: 7, 4 := [7,4] !list
+H: Singular values are never negative.
+S: The stretches are 4 and 7 in size. The minus sign goes into the turning part.
+
+Q: What are the singular values of $\begin{pmatrix}1&2\\2&1\end{pmatrix}$? Largest first.
+A: 3, 1 := [3,1] !list
+H: $A^TA=\begin{pmatrix}5&4\\4&5\end{pmatrix}$
+S: Its eigenvalues are 9 and 1. The roots are 3 and 1.
+
+Q: A $400\times 100$ matrix is stored with 5 layers. How many numbers do you need?
+A: 2505 := 5*(400+100+1)
+H: $m+n+1$ for each layer.
+S: $5\times 501=2{,}505$, instead of 40,000.
+
+Q: The singular values are 10, 4 and 2. What share do the first two layers keep? Give a percentage with one digit after the point.
+A: 96.7 := (100+16)/120*100 !~0.05 !u%
+H: Use the squares: 100, 16, 4.
+S: $\frac{116}{120}\approx 0.967$
+
+Q: The singular values are 5 and 0.5. The matrix is used on a circle with the radius 1. What is the area of the ellipse, as a multiple of $\pi$?
+A: 2.5 := 5*0.5
+H: The area grows by the product of the stretches.
+S: $5\times 0.5=2.5$, so the area is $2.5\pi$.
+
+Q: Why does a photo need far fewer layers than random noise?
+A: [ ] A photo has fewer pixels. :: Take a photo and noise of the same size. The difference is still there.
+A: [x] Neighboring rows of a photo are similar. :: Yes. A few patterns describe most of it.
+A: [ ] Noise has no singular values. :: Every matrix has them. For noise they are all of similar size.
+S: Similar rows are almost multiples of each other, so a few layers are enough.
+:::
+
+## Common mistakes
+
+::: mistakes
+Singular values and eigenvalues are the same. => Only for symmetric matrices without negative eigenvalues.
+The SVD exists only for square matrices. => It exists for every matrix.
+:::

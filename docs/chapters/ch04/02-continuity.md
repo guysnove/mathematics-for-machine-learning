@@ -54,7 +54,7 @@ The blue point is below 0 and the pink one is above. Cut the interval in half an
 
 ## Two kinds of random numbers
 
-The number of emails you get today can be 3 or 4, but not 3.5. It is **discrete**. The time until the next email can be any positive number. It is **continuous**. For a continuous quantity, the probability of one exact value is 0. Only intervals have a probability above 0. You will see why in [[4.8]].
+The number of emails you get today can be 3 or 4, but not 3.5. It is **discrete**. The time until the next email can be any positive number. It is **continuous**. For a continuous quantity, the probability of one exact value is 0. Only intervals have a probability above 0. You will see why in [[4.10]].
 
 ::: note Where this leads
 "Is it a cat, yes or no?" is a jump: 0 or 1. A tiny change of the model often changes nothing, and then suddenly everything. That is terrible for learning. So models give a smooth score between 0 and 1 instead. A smooth score tells you if you are getting warmer.

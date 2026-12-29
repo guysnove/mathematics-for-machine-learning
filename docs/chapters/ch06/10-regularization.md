@@ -1,0 +1,138 @@
+---
+title: Norms and Regularization
+idea: Punish large weights a little, and the model stops learning the noise.
+needs: ["6.9", "5.2", "5.9"]
+terms:
+  L1 norm: "The sum of the sizes of all components. The distance along the streets."
+  L2 norm: "The ordinary length, straight as the crow flies."
+  regularization: "Adding a penalty for large weights to the loss."
+  overfitting: "Learning the noise of the training data by heart, and failing on new data."
+---
+A student learns the answers of all old exams by heart. On the old exams the result is perfect. In the new exam the student fails. Models do this too. To stop it, we make it expensive to have large weights. But first we must say what "large" means.
+
+## Three ways to measure
+
+::: sim norms
+How far away is v?
+Drag the vector. Then choose another way to measure. All points on the blue line are equally far from the origin.
+:::
+
+For $\mathbf{v}=(3,-4)$:
+
+- **L2 norm**, straight as a bird flies: $\|\mathbf{v}\|_2=\sqrt{9+16}=5$
+- **L1 norm**, along the streets: $\|\mathbf{v}\|_1=3+4=7$
+- $L\infty$ norm, only the largest part: $\|\mathbf{v}\|_\infty=4$
+
+::: ask
+Q: What is the L1 norm of $(1,-2,2)$?
+A: 5 := 1+2+2
+H: Add the sizes, without the signs.
+S: $1+2+2=5$
+W: 1 :: You added the numbers with their signs. Take the sizes.
+W: 3 :: This is the L2 norm.
+:::
+
+## Make large weights expensive
+
+**Overfitting** often shows itself in huge weights that balance each other in strange ways. **Regularization** adds a penalty:
+
+$$\text{new loss}=\text{error}+\lambda\cdot\text{size of the weights}$$
+
+::: rule Two popular penalties
+**Ridge** (L2, also called weight decay): $\lambda\,\|\mathbf{w}\|_2^2$. All weights become smaller.
+
+**Lasso** (L1): $\lambda\,\|\mathbf{w}\|_1$. Some weights become exactly 0.
+:::
+
+::: sim penalty
+Pull the weight towards zero
+Without a penalty, the best weight is 3. Make λ larger. Compare the two penalties. Which one can switch the weight off completely?
+:::
+
+With one weight you can work it out. Take the error $(w-3)^2$.
+
+**Ridge:** $(w-3)^2+\lambda w^2$ has the derivative $2(w-3)+2\lambda w$. It is zero at $w=\frac{3}{1+\lambda}$. This gets smaller, but it never becomes 0.
+
+**Lasso:** $(w-3)^2+\lambda|w|$. For positive $w$ the derivative is $2(w-3)+\lambda$, so $w=3-\frac{\lambda}{2}$. When $\lambda$ reaches 6, the weight is 0 and stays there.
+
+Why this difference? Near 0, the slope of $w^2$ disappears, so the pull gets weaker and weaker. The slope of $|w|$ stays 1. It pulls with the same strength until the end.
+
+## Weight decay
+
+One step of gradient descent on $\lambda w^2$ alone gives $w-\eta\cdot 2\lambda w=(1-2\eta\lambda)w$. Every step makes all weights a little smaller. That is why it is called weight decay.
+
+## A cure for dependent columns
+
+In [[5.9]] you saw that dependent columns make $X^TX$ singular. Ridge uses $X^TX+\lambda I$ instead. All eigenvalues grow by $\lambda$, so none of them is 0. There is always exactly one best answer.
+
+How do you choose $\lambda$? Not with the training data: there, no penalty always looks best. Keep some data aside, try several values, and take the one that works best on the data the model has not seen.
+
+::: note Where this leads
+There are other ways to fight overfitting: more data, stopping the training early, or switching off random parts of a network during training (dropout). All of them give up a little accuracy on the training data to be better on new data.
+:::
+
+::: example Ridge
+Q: Find the minimum of $(w-4)^2+3w^2$.
+S: Derivative: $2(w-4)+6w=8w-8$.
+S: $8w-8=0$ gives $w=1$.
+A: $w=1$. The formula $\frac{4}{1+3}$ gives the same.
+:::
+
+::: example Lasso
+Q: Find the minimum of $(w-4)^2+\lambda|w|$ for $\lambda=2$ and for $\lambda=10$.
+S: $\lambda=2$: $4-\frac{2}{2}=3$.
+S: $\lambda=10$: $4-\frac{10}{2}=-1$. This is negative, and then the weight stops at 0.
+A: 3 and 0.
+:::
+
+%% solve(diff((w-4)**2+3*w**2,w),w) == [1]
+%% solve(diff((w-3)**2+lam*w**2,w),w) == [3/(1+lam)]
+%% (M([2,2],[2,2])+eye(2)).det() == 5
+%% (1-2*0.1*0.2) == 0.96
+
+## Practice
+
+::: practice
+Q: Find three norms of $(6,8)$.
+A: L2 || 10 := sqrt(36+64)
+A: L1 || 14 := 6+8
+A: $L\infty$ || 8 := Max(6,8)
+H: Straight, along the streets, only the largest.
+S: $\sqrt{36+64}=10$, $6+8=14$, and the largest part is 8.
+
+Q: What is the L1 distance between $(2,3)$ and $(5,7)$?
+A: 7 := 3+4
+H: Subtract first. Then take the L1 norm.
+S: The difference is $(3,4)$, and $3+4=7$.
+
+Q: Find the minimum of $(w-6)^2+2w^2$.
+A: $w=$ || 2 := solve(diff((w-6)^2+2*w^2,w),w)[0]
+H: $\frac{6}{1+\lambda}$
+S: $\frac{6}{1+2}=2$
+
+Q: Find the best $w$ for $(w-6)^2+\lambda|w|$.
+A: For $\lambda=4$ || 4 := Max(0,6-4/2)
+A: For $\lambda=14$ || 0 := Max(0,6-14/2)
+H: $6-\frac{\lambda}{2}$, but not below 0.
+S: $6-2=4$. And $6-7=-1$ is below 0, so the weight stops at 0.
+W: -1 :: The lasso stops at 0. It does not push the weight to the other side.
+
+Q: You have 1,000 features and think that only a few of them matter. Which penalty do you try first?
+A: [ ] Ridge (L2) :: It makes all weights small, but keeps all 1,000 features.
+A: [x] Lasso (L1) :: Yes. It sets many weights to exactly 0.
+A: [ ] No penalty :: With so many features, the model would probably learn the noise.
+S: The L1 penalty switches features off. What stays is a short list.
+
+Q: How do you choose $\lambda$?
+A: [ ] The value with the smallest error on the training data :: There, $\lambda=0$ always wins.
+A: [x] The value with the smallest error on data that were kept aside :: Yes. These data show how the model does on something new.
+A: [ ] Always 1 :: The best value depends on the data.
+S: The goal is a model that works on new data. So test on data that the model has not seen.
+:::
+
+## Common mistakes
+
+::: mistakes
+Ridge sets weights to exactly 0. => It only shrinks them. The lasso gives exact zeros.
+A larger error on the training data is always bad. => With regularization you accept it, to do better on new data.
+:::
