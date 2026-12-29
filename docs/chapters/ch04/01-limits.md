@@ -36,7 +36,7 @@ Move the slider and come closer to 1 from both sides. Then try the other two fun
 ::: rule Three steps
 1. Put the number in. If you get an ordinary number, this is the limit (for all the usual functions, where they are defined).
 2. If you get $\frac{0}{0}$, make the expression simpler first. Often a factor cancels.
-3. If top and bottom still disagree, look at both sides separately.
+3. If only the bottom goes to 0, or if the function is made of pieces, look at the left side and the right side separately.
 :::
 
 Here, $x^2-1=(x-1)(x+1)$. Near 1, but not at 1, you may cancel $x-1$. What is left is $x+1$, and this goes to 2.

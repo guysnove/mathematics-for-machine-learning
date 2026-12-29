@@ -51,7 +51,7 @@ A squared length is never negative. So $X^TX$ is always positive semidefinite. I
 
 ## The covariance matrix
 
-The **covariance** of two quantities is like a variance for two: the mean of the products of their distances from their means. Put all variances on a diagonal and all covariances next to it. This is the **covariance matrix** $\Sigma$. (The Greek letter $\Sigma$ is only a name here, not a sum.)
+The **covariance** of two quantities is like a variance for two: for each pair of values, take both differences from the mean and multiply them. Then take the mean of these products. Put all variances on a diagonal and all covariances next to it. This is the **covariance matrix** $\Sigma$. (The Greek letter $\Sigma$ is only a name here, not a sum.)
 
 It answers questions about mixtures. For the mixture $\mathbf{w}\cdot(X,Y)$, the variance is $\mathbf{w}^T\Sigma\,\mathbf{w}$. So
 

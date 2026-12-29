@@ -7,7 +7,7 @@ terms:
   factorial: "n! is the product of all whole numbers from 1 to n."
   likelihood: "How probable the data are, if a certain guess is true."
 ---
-A machine has four parts. Each part works with probability 0.95. The machine works only if all four work. Is 0.95 good enough? Multiply: $0.95\times 0.95\times 0.95\times 0.95\approx 0.81$. Almost one machine in five fails.
+A machine has four parts. Each part works with probability 0.95, independent of the others. The machine works only if all four work. Is 0.95 good enough? Multiply: $0.95\times 0.95\times 0.95\times 0.95\approx 0.81$. Almost one machine in five fails.
 
 ## The sign
 

@@ -5,7 +5,7 @@ needs: ["6.3", "6.6", "6.8"]
 terms:
   logistic regression: "A model that gives a probability: the sigmoid of a weighted sum."
 ---
-You started this book by counting apples. Now you will train two models. There is nothing new in this lesson. Every part has been a lesson before.
+You started this book by counting apples. Now you will train two models. Almost nothing here is new. Nearly every part has been a lesson before.
 
 ## Five steps, always the same
 
@@ -47,7 +47,7 @@ Behind the button is exactly what you know: a forward pass, a backward pass, a s
 
 | In the training | You learned it in |
 |---|---|
-| Weighted sum, mean of the errors | Chapter 1 and 2 |
+| Weighted sum, mean of the errors | Chapters 1 and 2 |
 | Training set and test set don't overlap | Chapter 3 |
 | Derivative, chain rule, log loss | Chapter 4 |
 | Vectors, matrices, shapes | Chapter 5 |

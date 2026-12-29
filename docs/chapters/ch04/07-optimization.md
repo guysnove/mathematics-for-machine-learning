@@ -25,7 +25,7 @@ $$R'(p)=200-40p=0\quad\text{so}\quad p=5$$
 
 At 5 dollars, 100 people come, and you earn 500 dollars.
 
-A point where the derivative is 0 is a **critical point**.
+A point where the derivative is 0, or where there is no derivative, is a **critical point**.
 
 ::: ask
 Q: At which $x$ does $x^2-6x+5$ have its lowest point?

@@ -37,7 +37,7 @@ The distance between $a$ and $b$ is $|a-b|$.
 
 ## How wrong was the forecast?
 
-An **error** is the guess minus the real value. Over four days, a forecast has the errors 2, −4, 1 and −3. Add them and divide by 4, and you get $-4\div 4=-1$. That looks small, because the positive and negative errors hide each other.
+An **error** is the guess minus the real value. Over four days, a forecast has the errors 2, −4, 1 and −3. Add them and divide by 4, and you get $-4\div 4=-1$. This is called the mean of the errors. That looks small, because the positive and negative errors hide each other.
 
 Take the absolute values first: 2, 4, 1 and 3. Their mean is $10\div 4=2.5$. This is the **mean absolute error**. It says: on a typical day, the forecast was 2.5 degrees off.
 
@@ -94,7 +94,7 @@ H: For the second one, take the sizes first.
 S: $-5+3-1+3=0$, so the mean error is 0.
 S: $5+3+1+3=12$ and $12\div 4=3$.
 
-Q: Can $|x|$ be negative?
+Q: Let $x$ stand for any number. Can $|x|$ be negative?
 A: [ ] Yes, if $x$ is negative :: For a negative number the bars remove the minus sign.
 A: [x] No, never :: Yes. It is a distance, and the smallest distance is 0.
 A: [ ] Yes, if $x$ is 0 :: The absolute value of 0 is 0, which is not negative.

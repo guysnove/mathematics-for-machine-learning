@@ -49,7 +49,7 @@ $$P(A^c)=1-P(A)$$
 This is very useful for "at least one", because its complement is simply "none". Toss three coins. The chance of at least one head is $1-\frac{1}{8}=\frac{7}{8}$, because only one of the 8 results has no head.
 
 ::: note Where this leads
-How likely is it that at least one of 1,000 servers fails today, if each one fails with probability 0.001? Listing all cases is hopeless. The complement needs one line: $1-0.999^{1000}\approx 0.63$. Rare things become normal when you have many tries.
+How likely is it that at least one of 1,000 servers fails today, if each one fails with probability 0.001, independent of the others? Listing all cases is hopeless. The complement needs one line: $1-0.999^{1000}\approx 0.63$. Rare things become normal when you have many tries.
 :::
 
 ::: example Two dice
@@ -100,7 +100,7 @@ H: What is the complement?
 S: No tail means four heads: $\frac{1}{16}$.
 S: $1-\frac{1}{16}=\frac{15}{16}$
 
-Q: A student did not pass both math and English. Which is certain?
+Q: "The student passed math and English." This sentence is false. Which is certain?
 A: [ ] The student failed both. :: Maybe, but failing one of them is enough.
 A: [x] The student failed math or English, or both. :: Yes. This is De Morgan's second law.
 A: [ ] The student passed one of them. :: The student may have failed both.

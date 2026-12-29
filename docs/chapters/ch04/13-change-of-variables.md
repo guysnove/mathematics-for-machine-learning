@@ -19,7 +19,7 @@ Multiply and add. Which of the two changes the height? What happens for a factor
 :::
 
 ::: rule Stretching a density
-If $Y=kX+c$, then the density of $Y$ is the density of $X$, stretched $k$ times in width and divided by $|k|$ in height. Adding $c$ only moves it.
+If $Y=kX+c$, then the density of $Y$ is the density of $X$, stretched $|k|$ times in width and divided by $|k|$ in height. A negative $k$ also mirrors it. Adding $c$ only moves it.
 :::
 
 ::: ask
@@ -34,7 +34,7 @@ For a function that is not a line, the stretching differs from place to place. T
 
 ## Make random numbers with any distribution
 
-A computer can easily give you random numbers $U$, spread evenly between 0 and 1. How do you get waiting times? Take the formula $F(x)=1-e^{-\lambda x}$ and turn it around:
+A computer can easily give you random numbers $U$, spread evenly between 0 and 1. How do you get waiting times? Take the formula $F(x)=1-e^{-\lambda x}$, set it equal to $U$ and solve for $x$. This gives $-\frac{\ln(1-U)}{\lambda}$. But $1-U$ is also spread evenly between 0 and 1, so you may use $U$ itself:
 
 $$X=-\frac{\ln U}{\lambda}$$
 
@@ -127,5 +127,5 @@ S: Adding only moves the curve. The width and the height stay.
 
 ::: mistakes
 Stretching the values without changing the height. => The area would no longer be 1.
-The z-score of 52 is 8. => The distance is $-8$ points. Divide it by the standard deviation.
+The z-score of 52 is 8. => The difference is $-8$ points. Divide it by the standard deviation.
 :::

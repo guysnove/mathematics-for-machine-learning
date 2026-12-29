@@ -99,7 +99,7 @@ P: 5
 
 ::: exam
 Q: Waiting times have the density $\frac{1}{3}e^{-x/3}$ (in minutes). Give decimals with three digits after the point.
-A: Probability to wait longer than 6 minutes || 0.135 := exp(-2) !~0.0005
+A: Probability of waiting longer than 6 minutes || 0.135 := exp(-2) !~0.0005
 A: Probability of at most 3 minutes || 0.632 := 1-exp(-1) !~0.0005
 A: Mean waiting time || 3 := integrate(x*exp(-x/3)/3,(x,0,oo)) !uminutes
 A: Half of all waits are shorter than this time || 2.079 := 3*log(2) !~0.0005 !uminutes

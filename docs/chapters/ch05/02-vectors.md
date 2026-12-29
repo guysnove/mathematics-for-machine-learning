@@ -43,7 +43,7 @@ S: $(4,-8)-(6,3)=(-2,-11)$
 
 ## Length
 
-By the theorem of Pythagoras, the length of $(3,4)$ is $\sqrt{3^2+4^2}=\sqrt{25}=5$. The length is called the **norm**:
+The theorem of Pythagoras says: in a triangle with a right angle, square the two short sides and add them, and you get the square of the long side. The arrow is the long side. So the length of $(3,4)$ is $\sqrt{3^2+4^2}=\sqrt{25}=5$. The length is called the **norm**:
 
 ::: rule Length of a vector
 $$\|\mathbf{v}\|=\sqrt{v_1^2+v_2^2+\dots+v_n^2}$$

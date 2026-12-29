@@ -20,6 +20,8 @@ A fraction is also a division:
 
 $$\frac{3}{4}=3\div 4=0.75$$
 
+Numbers with a point, such as 0.75, get their own lesson: [[1.12]]. For now, think of money. 0.75 dollars are 75 cents.
+
 The denominator can never be 0. You can share a pizza between 3 friends, or 2, or 1. Sharing it between 0 friends makes no sense. So dividing by 0 has no answer.
 
 ## Rational numbers
@@ -36,7 +38,7 @@ Written as a decimal number, a rational number does one of two things. It ends, 
 
 Draw a square with sides of length 1. How long is the line from corner to corner? It is a number that gives 2 when you multiply it by itself. We call it the square root of 2 and write $\sqrt{2}$. ([[1.20]] is about square roots.)
 
-Its decimal starts $1.41421356\dots$ It never ends, and it never repeats. Long ago, people proved that no fraction is equal to it. A number like this is an **irrational number**. Another famous one is $\pi$, which starts $3.14159\dots$ It tells you how far a circle of width 1 rolls in one full turn.
+Its decimal starts $1.41421356\dots$ It never ends, and it never falls into a pattern that repeats. Long ago, people proved that no fraction of two integers is equal to it. A number like this is an **irrational number**. Another famous one is $\pi$, which starts $3.14159\dots$ It tells you how far a circle of width 1 rolls in one full turn.
 
 ::: sim zoom
 Zoom in on a number

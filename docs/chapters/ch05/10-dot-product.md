@@ -5,6 +5,7 @@ needs: ["5.5", "5.2"]
 terms:
   dot product: "The sum of the products of matching components: x · y = x₁y₁ + x₂y₂ + …"
   orthogonal: "At a right angle. The dot product is 0."
+  cosine: "A number from −1 to 1 that belongs to an angle: 1 for 0°, 0 for 90°, −1 for 180°."
   cosine similarity: "The cosine of the angle between two vectors, from −1 to 1."
   correlation: "The cosine similarity of two centered data vectors. It measures how well a line fits."
 ---
@@ -21,6 +22,8 @@ For $(2,3)$ and $(4,-1)$: $2\times 4+3\times(-1)=5$. The result is one number. Y
 A vector with itself gives its squared length: $\mathbf{x}\cdot\mathbf{x}=\|\mathbf{x}\|^2$.
 
 ## The angle
+
+The **cosine** is a number that belongs to every angle. It is 1 for 0°, 0 for 90°, and $-1$ for 180°, and it falls all the way from 0° to 180°. Your calculator has a key for it, cos. The dot product gives you the cosine, and from it you know the angle $\theta$ (the Greek letter theta).
 
 ::: sim dot
 Agree or disagree?

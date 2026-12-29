@@ -54,7 +54,7 @@ You can also build convex functions from others: sums, positive multiples, the l
 | Model | Loss | Convex? |
 |---|---|---|
 | Linear regression | squared error | Yes |
-| Logistic regression | log loss | Yes |
+| Logistic regression (you will train one in [[6.9]]) | log loss | Yes |
 | Neural network with hidden layers | almost any | No, in general |
 
 ::: note Where this leads

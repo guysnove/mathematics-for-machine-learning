@@ -56,7 +56,7 @@ The normal equations $X^TX\,\mathbf{b}=X^T\mathbf{y}$ now have a solution in one
 
 $$\mathbf{b}=(X^TX)^{-1}X^T\mathbf{y}$$
 
-This is the most famous formula in statistics. It works if $X^TX$ has an inverse.
+This is one of the most famous formulas in statistics. It works if $X^TX$ has an inverse.
 
 ::: note Where this leads
 Computers rarely work out an inverse. They solve $A\mathbf{x}=\mathbf{b}$ directly, which is faster and more exact. If you see `inv(A) @ b` in Python code, `solve(A, b)` is usually the better choice.

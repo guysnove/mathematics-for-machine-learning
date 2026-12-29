@@ -44,7 +44,7 @@ A long fraction line works like brackets. First finish the top, then the bottom,
 $$\frac{6+4}{7-2}=\frac{10}{5}=2$$
 
 ::: ask
-Q: You want the mean of 5 and 7. You type $5+7\div 2$ and get 8.5. What should you type?
+Q: You want the number halfway between 5 and 7. You type $5+7\div 2$ and get 8.5. What should you type?
 A: [ ] $5\div 2+7$ :: Now only the 5 is divided by 2.
 A: [x] $(5+7)\div 2$ :: Yes. The brackets make the computer add first. The result is 6.
 A: [ ] $5+(7\div 2)$ :: These brackets change nothing. The division already came first.

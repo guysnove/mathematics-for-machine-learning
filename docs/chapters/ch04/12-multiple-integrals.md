@@ -44,7 +44,7 @@ Two quantities, such as height and weight, have a **joint density** $f(x,y)$: a 
 
 If you want only $X$, integrate $y$ away. The result is the **marginal density** of $X$. For $f(x,y)=x+y$ on the square from 0 to 1, it is $\int_0^1(x+y)\,dy=x+\frac{1}{2}$.
 
-If the density is the same everywhere on a square, probability is simply area. This makes a famous puzzle easy. Ana and Ben each arrive at a random minute between 12 and 1 o'clock. Each one waits 20 minutes and then leaves. How likely is it that they meet?
+If the density is the same everywhere on a square, probability is simply area. This makes a famous puzzle easy. Ana and Ben each arrive at a random time between 12 and 1 o'clock, independent of each other. Each one waits 20 minutes and then leaves. How likely is it that they meet?
 
 ::: sim meeting
 Will they meet?

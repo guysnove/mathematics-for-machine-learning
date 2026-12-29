@@ -75,7 +75,7 @@ S: Check with $x=1$: the long form gives $2\times 6-3\times(-1)=15$, and the sho
 A: $-x+16$, or $16-x$.
 :::
 
-::: example Why distances from the mean add to zero
+::: example Why the differences from the mean add to zero
 Q: The mean of three values $a$, $b$, $c$ is $m$. What is $(a-m)+(b-m)+(c-m)$?
 S: Collect: $a+b+c-3m$.
 S: The mean is $m=(a+b+c)\div 3$, so $3m=a+b+c$.

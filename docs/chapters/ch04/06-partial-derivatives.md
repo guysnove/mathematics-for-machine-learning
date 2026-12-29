@@ -61,7 +61,7 @@ $$3a+3b=7\qquad 3a+5b=10$$
 So $b=1.5$ and $a=\frac{5}{6}\approx 0.83$.
 
 ::: note Where this leads
-You have just done machine learning by hand. The model is $a+bx$, the parameters are $a$ and $b$, the error is the sum of squares, and training means finding the place where the gradient is zero. A large language model does the same with billions of parameters.
+You have just done machine learning by hand. The model is $a+bx$, the parameters are $a$ and $b$, the error is the sum of squares, and training means finding the lowest place, where the gradient is zero. A large language model has billions of parameters. There nobody can solve the equations directly, so the computer walks downhill step by step. Chapter 6 shows how.
 :::
 
 ::: example Gradient at a point

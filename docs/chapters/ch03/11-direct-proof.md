@@ -24,7 +24,7 @@ Every number is drawn in pairs of dots. An odd number has one dot without a part
 
 ## When the street splits
 
-Sometimes one calculation can't cover everything. Then cut the possibilities into cases. This is a **proof by cases**. The cases must be a partition, as in [[3.7]]: nothing may be missing.
+Sometimes one calculation can't cover everything. Then cut the possibilities into cases. This is a **proof by cases**. Together, the cases must cover everything, like the parts of a partition in [[3.7]]. Nothing may be missing.
 
 **Claim.** $n(n+1)$ is always even.
 

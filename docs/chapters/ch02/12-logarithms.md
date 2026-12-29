@@ -42,6 +42,8 @@ In this chapter, $\log$ without a base means base 10.
 $100\times 1000=100{,}000$. The logarithms are 2, 3 and 5. And $2+3=5$.
 
 ::: rule Laws of logarithms
+For positive numbers $a$ and $b$:
+
 $\log(ab)=\log a+\log b$
 
 $\log\frac{a}{b}=\log a-\log b$

@@ -28,7 +28,7 @@ This is the data set from above. Look at the line and at the errors. Then change
 | Vector | A list, and an arrow |
 | Matrix | A table, and a movement of space |
 | Determinant | How much areas grow |
-| Independent | Nobody is superfluous |
+| Independent | No vector can be made from the others |
 | Rank | The number of really different directions |
 | Dot product | How much two vectors agree |
 | Projection | The closest point, a shadow |

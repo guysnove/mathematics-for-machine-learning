@@ -19,7 +19,7 @@ $$A=U\,\Sigma\,V^T$$
 $U$ and $V$ are orthogonal: they only turn or mirror. $\Sigma$ is diagonal: it stretches. Its entries $\sigma_1\ge\sigma_2\ge\dots\ge 0$ are the singular values.
 :::
 
-This is the **singular value decomposition**, or SVD. Eigenvectors exist only for some square matrices. The SVD exists for every matrix, of any shape.
+This is the **singular value decomposition**, or SVD. A diagonalization exists only for some square matrices. The SVD exists for every matrix, of any shape.
 
 ::: sim ellipse
 A circle becomes an ellipse

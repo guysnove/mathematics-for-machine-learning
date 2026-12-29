@@ -80,7 +80,7 @@ A: The largest value is 2, at $(1,1)$. The smallest is $-2$, at $(-1,-1)$.
 ## Practice
 
 ::: practice
-Q: A rectangle has the distance around it 60 meters. What is its largest area?
+Q: The distance around a rectangle is 60 meters. How large can its area be?
 A: 225 := 15*15 !usquare_meters
 H: $x+y=30$
 S: The best rectangle is a square with sides of 15: $15\times 15=225$.

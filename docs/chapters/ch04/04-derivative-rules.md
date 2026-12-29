@@ -89,6 +89,7 @@ Q: The data are 2, 4 and 9. For a guess $m$, the sum of the squared errors is $S
 S: Chain rule for each term: the derivative of $(2-m)^2$ is $2(2-m)\cdot(-1)$.
 S: Together: $S'(m)=-2(2-m)-2(4-m)-2(9-m)=-30+6m$.
 S: $-30+6m=0$ gives $m=5$.
+S: Below 5 the slope is negative, and above 5 it is positive. So $S$ falls first and then rises, and $m=5$ is the lowest point.
 A: $m=5$, and that is the mean of the data. So the mean is the guess with the smallest squared error.
 :::
 

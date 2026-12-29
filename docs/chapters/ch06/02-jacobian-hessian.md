@@ -65,6 +65,8 @@ $H$ positive definite: a minimum.
 All eigenvalues negative: a maximum.
 
 Some positive, some negative: a saddle point.
+
+If an eigenvalue is 0 and the others don't have mixed signs, this test can't decide.
 :::
 
 ::: sim bowl

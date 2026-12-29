@@ -22,7 +22,7 @@ If 3 of 8 balls are red, then the ratio of red to not red is $3:5$, and the prob
 |---|---|
 | Negative numbers | Further left is smaller: $-5<-2$ |
 | Subtract | Add the opposite: $2-(-3)=5$ |
-| Signs | Same signs give plus, different signs give minus |
+| Signs when you multiply or divide | Same signs give plus, different signs give minus |
 | Add fractions | Same bottom number first |
 | Multiply fractions | Top times top, bottom times bottom |
 | Divide fractions | Turn the second one over, then multiply |
@@ -44,7 +44,7 @@ If 3 of 8 balls are red, then the ratio of red to not red is $3:5$, and the prob
 ::: example One week in a shop
 Q: A shop has 12, 15, 9, 18 and 16 customers in five days. Find the mean and the standard deviation. In what percentage of the days did more people come than the mean?
 S: Mean: $(12+15+9+18+16)\div 5=70\div 5=14$.
-S: Distances: $-2$, 1, $-5$, 4, 2. Squares: 4, 1, 25, 16, 4.
+S: Differences: $-2$, 1, $-5$, 4, 2. Squares: 4, 1, 25, 16, 4.
 S: Variance: $50\div 5=10$. Standard deviation: $\sqrt{10}\approx 3.16$.
 S: 15, 18 and 16 are more than 14. That is 3 of 5 days: $\frac{3}{5}=60\%$.
 A: The mean is 14, the standard deviation is about 3.16, and 60% of the days were above the mean.
@@ -109,7 +109,7 @@ Q: Look at 1, 4, 4, 5, 6.
 A: Mean || 4 := (1+4+4+5+6)/5
 A: Median || 4 := sorted([1,4,4,5,6])[2]
 A: Standard deviation, two digits after the point || 1.67 := sqrt((9+0+0+1+4)/5) !~0.005
-H: The distances from the mean are $-3$, 0, 0, 1, 2.
+H: The differences from the mean are $-3$, 0, 0, 1, 2.
 S: Mean: $20\div 5=4$. The middle value is 4.
 S: Variance: $(9+0+0+1+4)\div 5=2.8$. Root: $\sqrt{2.8}\approx 1.67$.
 :::

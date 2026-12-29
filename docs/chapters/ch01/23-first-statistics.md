@@ -37,9 +37,9 @@ Another group has the points 2, 5, 9, 9 and 10. Its mean is also 7. But this gro
 
 The **range** is the largest value minus the smallest: $9-4=5$ for the first group. It is easy, but it looks at only two values.
 
-A better way uses all values. How far is each one from the mean of 7?
+A better way uses all values. Subtract the mean of 7 from each one. A minus sign says that the value is below the mean.
 
-| Value | Distance from the mean | Squared |
+| Value | Value − mean | Squared |
 |---|---|---|
 | 4 | $-3$ | 9 |
 | 7 | 0 | 0 |
@@ -47,7 +47,7 @@ A better way uses all values. How far is each one from the mean of 7?
 | 8 | 1 | 1 |
 | 9 | 2 | 4 |
 
-The distances with their signs always add up to 0, so their mean tells us nothing. Squaring makes them positive. The mean of the squares is the **variance**:
+These differences always add up to 0, so their mean tells us nothing. A square is never negative, so the squares can't hide each other. The mean of the squares is the **variance**:
 
 $$(9+0+0+1+4)\div 5=14\div 5=2.8$$
 
@@ -59,8 +59,8 @@ A typical student is about 1.67 points away from the mean. In the other group it
 
 ::: rule Standard deviation
 1. Find the mean.
-2. Find the distance of every value from the mean.
-3. Square the distances.
+2. Subtract the mean from every value.
+3. Square these differences.
 4. Take the mean of the squares. This is the variance.
 5. Take the square root.
 :::
@@ -98,7 +98,7 @@ A: The mean is 15 and the median is 14.5.
 ::: example Variance and standard deviation
 Q: Find the variance and the standard deviation of 2, 4, 6.
 S: Mean: $(2+4+6)\div 3=4$.
-S: Distances: $-2$, 0, 2. Squares: 4, 0, 4.
+S: Differences: $-2$, 0, 2. Squares: 4, 0, 4.
 S: Variance: $8\div 3\approx 2.67$.
 S: Standard deviation: $\sqrt{\frac{8}{3}}\approx 1.63$.
 A: The variance is about 2.67, and the standard deviation is about 1.63.
@@ -128,7 +128,7 @@ Q: Find the variance and the standard deviation of 3, 5, 7, 9.
 A: Variance || 5 := ((3-6)^2+(5-6)^2+(7-6)^2+(9-6)^2)/4
 A: Standard deviation, two digits after the point || 2.24 := sqrt(5) !~0.005
 H: The mean is 6.
-S: Distances: $-3$, $-1$, 1, 3. Squares: 9, 1, 1, 9.
+S: Differences: $-3$, $-1$, 1, 3. Squares: 9, 1, 1, 9.
 S: $(9+1+1+9)\div 4=20\div 4=5$, and $\sqrt{5}\approx 2.24$.
 
 Q: 4 students have 5 points each, and 6 students have 8 points each. What is the mean?

@@ -82,7 +82,7 @@ A: 15/8 := integrate(x*(x^2+1)^3,(x,0,1)) !simplest
 H: $u=x^2+1$ goes from 1 to 2.
 S: $\frac{1}{2}\int_1^2 u^3\,du=\frac{1}{2}\cdot\frac{16-1}{4}=\frac{15}{8}$
 
-Q: Calls come at the rate $\lambda=0.25$ in a minute. What is the probability to wait longer than 8 minutes? Give three digits after the point.
+Q: Calls come at the rate $\lambda=0.25$ in a minute. What is the probability of waiting longer than 8 minutes? Give three digits after the point.
 A: 0.135 := exp(-2) !~0.0005
 H: $e^{-\lambda t}$
 S: $e^{-0.25\times 8}=e^{-2}\approx 0.135$

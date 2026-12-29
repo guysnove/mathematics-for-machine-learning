@@ -23,7 +23,7 @@ Each step to the right makes the number 10 times larger. Look at the number as s
 **From a small number:** move the point to the right until one digit that is not 0 is in front of it. The exponent is negative. 0.00032 becomes $3.2\times 10^{-4}$.
 
 ::: rule Which sign does the exponent have?
-Numbers of 10 or more have a positive exponent. Numbers between 0 and 1 have a negative exponent.
+Numbers of 10 or more have a positive exponent. Numbers between 0 and 1 have a negative exponent. For numbers from 1 up to, but not including, 10, the exponent is 0.
 :::
 
 If the front number is too large or too small, repair it: $45\times 10^5=4.5\times 10^6$.

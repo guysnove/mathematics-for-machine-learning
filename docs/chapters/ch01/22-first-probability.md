@@ -56,7 +56,7 @@ A and B, when they are independent: multiply.
 
 ## At least one
 
-You roll a die 3 times. What is the probability of at least one 6? It could be one 6, or two, or three. That is a lot to count. Turn the question around: what is the probability of no 6 at all? Each roll has $\frac{5}{6}$, so
+You roll a die 3 times. What is the probability of at least one 6? It could be one 6, or two, or three. That is a lot to count. Turn the question around: what is the probability of no 6 at all? For one roll, the probability of "no 6" is $\frac{5}{6}$. The rolls are independent, so multiply:
 
 $$1-\left(\frac{5}{6}\right)^3=1-\frac{125}{216}=\frac{91}{216}\approx 0.42$$
 

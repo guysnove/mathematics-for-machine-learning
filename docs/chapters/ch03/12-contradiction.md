@@ -6,7 +6,7 @@ terms:
   proof by contradiction: "Assume that the claim is false and show that this leads to something impossible."
   contradiction: "Something that can't be true, such as a number that is even and odd."
 ---
-"If I had left my keys in the car, the car would be locked and I would have heard the beep. There was no beep. So the keys are not in the car." You think like this every day. You try the opposite, and it does not fit.
+"If my keys were still in the car, it would have beeped when I closed the door. There was no beep. So the keys are not in the car." You think like this every day. You try the opposite, and it does not fit.
 
 ## The method
 
@@ -61,7 +61,7 @@ If you make a calculation error, you also get nonsense. A famous trick "proves" 
 Some limits of machine learning are proved like this. One example: no learning method can be the best one for every possible problem. This result is called the "no free lunch" theorem. It tells you to compare several models on your own data.
 :::
 
-::: example Socks and boxes
+::: example Letters and boxes
 Q: You put 5 letters into 4 boxes. Prove that some box has at least 2 letters.
 S: Assume the opposite: every box has at most 1 letter.
 S: Then there are at most $4\times 1=4$ letters.

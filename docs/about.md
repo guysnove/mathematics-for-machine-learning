@@ -10,7 +10,7 @@ The lessons are based on the first six modules of a video course on mathematics,
 
 ## How mistakes are caught
 
-A program checks the whole book before every change goes online. It works out every sum in every formula again. It solves every exercise in a second way and compares the answers. It tries the right answer and the typical wrong answers on every exercise. If one thing does not fit, the book is not published.
+A program checks the whole book before every change goes online. It works out the sums in the formulas again. It works out the answers of the exercises a second time and compares them. It types the right answers and the typical wrong answers into the exercises and looks at what comes back. If one thing does not fit, the book is not published.
 
 A program can't find every mistake. If you find one, please [tell us on GitHub](https://github.com/guysnove/mathematics-for-machine-learning/issues).
 

@@ -7,7 +7,7 @@ terms:
   sigmoid: "The S-shaped function 1/(1 + e⁻ᶻ). It turns any number into one between 0 and 1."
   loss: "The number that says how wrong a model is. Smaller is better."
 ---
-A bakery raises its opening hours. More hours bring more customers, and that brings more money. But more hours also bring higher wages, and that costs money. What is the effect on the profit? There are two routes from "hours" to "profit". You need both.
+A bakery stays open longer. More hours bring more customers, and that brings more money. But more hours also bring higher wages, and that costs money. What is the effect on the profit? There are two routes from "hours" to "profit". You need both.
 
 ## One route
 

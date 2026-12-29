@@ -115,7 +115,7 @@ Q: Solve $\frac{x}{5}-2=1$.
 A: $x=$ || 15 := solve(x/5-2-1,x)[0]
 H: First add 2. Then multiply by 5.
 S: $\frac{x}{5}=3$, so $x=15$.
-W: 5 :: You multiplied only one side by 5, or forgot the 2.
+W: 5 :: You forgot the 2. First add 2 on both sides.
 :::
 
 ## Common mistakes

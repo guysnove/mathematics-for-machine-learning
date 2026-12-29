@@ -48,7 +48,7 @@ W: 600 :: You added 50 dollars two times. In the second year, the first 50 dolla
 :::
 
 ::: note Where this leads
-Layers in a deep network multiply. If every layer makes a signal a little smaller, say times 0.9, then after 100 layers almost nothing is left: $0.9^{100}\approx 0.00003$. This is called the vanishing gradient problem, and it stopped deep learning for years.
+When a deep network learns, a signal travels back through its layers and says what must change. If every layer makes this signal a little smaller, say times 0.9, then after 100 layers almost nothing is left: $0.9^{100}\approx 0.00003$. This is called the vanishing gradient problem, and it held deep learning back for years.
 :::
 
 ::: example Find the rule

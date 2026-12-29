@@ -40,7 +40,7 @@ Remember: a square bracket includes the end, a round one does not. $[3,\infty)$ 
 
 ::: sim intervals
 Two pieces of the line
-The yellow interval includes its ends, the blue one does not. The green part is in both. Which bracket does the green part get at each end? Make the two meet at one point.
+The yellow interval includes its ends, the blue one does not. The green part is in both. Which bracket does the green part get at each end? Then let the blue one start exactly where the yellow one ends. Do they share a number?
 :::
 
 The intersection of $[0,10]$ and $[5,15)$ is $[5,10]$. The union is $[0,15)$.

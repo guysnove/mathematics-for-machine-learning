@@ -7,7 +7,7 @@ terms:
   fitted values: "The predictions of a model for the data it was trained on, written ŷ."
   residual: "Real value minus prediction. The error that is left."
 ---
-At noon the sun stands straight above you. Your shadow falls on the ground exactly below you. No other point of the ground is closer to you. This picture explains the most used method in all of statistics.
+Imagine that you float above flat ground, and the sun stands straight above you. Your shadow falls on the ground exactly below you. No other point of the ground is closer to you. This picture explains one of the most used methods in all of statistics.
 
 ## The shadow on a line
 
