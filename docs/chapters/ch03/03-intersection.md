@@ -111,7 +111,7 @@ A: [ ] No, because 9 is in both :: 9 is neither prime nor even.
 S: The intersection is $\{2\}$, so it is not empty.
 
 Q: You roll a die. $A$ is "odd" and $B$ is "less than 4". Find $P(A\cap B)$ as a fraction.
-A: 1/3 := Rational(2,6) !simplest
+A: 1/3 := Rational(2,6) !fraction
 H: Which odd numbers are less than 4?
 S: $\{1,3\}$, so $\frac{2}{6}=\frac{1}{3}$.
 

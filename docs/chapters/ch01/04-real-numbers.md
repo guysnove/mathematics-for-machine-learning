@@ -132,7 +132,7 @@ A: [ ] No, because the calculator is broken. :: It works well. It just can't sho
 S: A calculator has room for only a few digits. It leaves out the rest, so it can't tell you whether a decimal ends.
 
 Q: A wheel has 8 equal parts, and 1 part is red. What fraction of the wheel is red?
-A: 1/8 := 1/8 !simplest
+A: 1/8 := 1/8 !fraction
 H: How many equal parts are there, and how many are red?
 S: 1 of 8 equal parts is red: $\frac{1}{8}$.
 :::

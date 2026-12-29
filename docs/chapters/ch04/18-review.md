@@ -90,7 +90,7 @@ H: Derivative of the inside, divided by the inside.
 S: $\frac{6x}{3x^2+2}$
 
 Q: Work out $\displaystyle\int_0^1 x(x^2+1)^3\,dx$. Give a fraction.
-A: 15/8 := integrate(x*(x^2+1)^3,(x,0,1)) !simplest
+A: 15/8 := integrate(x*(x^2+1)^3,(x,0,1)) !fraction
 H: $u=x^2+1$ goes from 1 to 2.
 S: $\frac{1}{2}\int_1^2 u^3\,du=\frac{1}{2}\cdot\frac{16-1}{4}=\frac{15}{8}$
 
@@ -100,7 +100,7 @@ H: $e^{-\lambda t}$
 S: $e^{-0.25\times 8}=e^{-2}\approx 0.135$
 
 Q: Four independent exponential waiting times are 1, 4, 4 and 3 minutes. Which $\lambda$ fits best? Give a fraction.
-A: 1/3 := 4/(1+4+4+3) !simplest
+A: 1/3 := 4/(1+4+4+3) !fraction
 H: 1 divided by the mean.
 S: The mean is $\frac{12}{4}=3$, so $\lambda=\frac{1}{3}$.
 

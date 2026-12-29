@@ -75,10 +75,11 @@ A: $1\le 5$, so the graph lies below the chord. It fits.
 :::
 
 ::: example Two errors added
-Q: Find the minimum of $f(w)=(w-2)^2+(w-4)^2$. Why is it the global one?
+Q: For which $w$ is $f(w)=(w-2)^2+(w-4)^2$ smallest, and how small is it? Why is no other place lower?
 S: Both parts are convex, so the sum is convex.
 S: $f'(w)=2(w-2)+2(w-4)=4w-12$, which is 0 at $w=3$.
-A: $w=3$. The function is convex, so no other place can be lower.
+S: The value there: $(3-2)^2+(3-4)^2=2$.
+A: $w=3$, and the smallest value is 2. The function is convex, so no other place can be lower.
 :::
 
 ::: example Is the log loss convex?
@@ -149,7 +150,7 @@ A convex function always has a minimum. => $e^x$ is convex and goes down forever
 
 ::: own
 Q: You know only this about a function: it is convex, $f(-2)=7$ and $f(5)=3$. How high can $f(3)$ be at most? Give a fraction.
-A: 29/7 := 7+(3-7)*5/7
+A: 29/7 := 7+(3-7)*5/7 !fraction
 S: The graph never lies above the chord between $(-2,7)$ and $(5,3)$.
 S: The slope of the chord: $\frac{3-7}{5-(-2)}=-\frac{4}{7}$.
 S: At $x=3$ you are 5 steps from the start: $7-5\times\frac{4}{7}=\frac{29}{7}\approx 4.14$.

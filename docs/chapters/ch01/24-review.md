@@ -79,7 +79,7 @@ S: $-9+4=-5$ and $-5\times 2=-10$.
 W: -26 :: You subtracted 4 instead of $-4$.
 
 Q: $\frac{5}{6}-\frac{3}{4}$, as a fraction.
-A: 1/12 := 5/6-3/4 !simplest
+A: 1/12 := 5/6-3/4 !fraction
 H: Use the bottom number 12.
 S: $\frac{10}{12}-\frac{9}{12}=\frac{1}{12}$
 

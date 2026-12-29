@@ -97,7 +97,7 @@ How good is a model that sorts photos? If it is right on 90 of 100 photos, we sa
 
 ::: practice
 Q: A circle is cut into 6 equal parts, and 5 of them are yellow. Which fraction is yellow?
-A: 5/6 := 5/6 !simplest
+A: 5/6 := 5/6 !fraction
 H: Yellow parts on top, all parts below.
 S: 5 of 6 equal parts: $\frac{5}{6}$.
 
@@ -113,7 +113,7 @@ H: How many full groups of 4 quarters are in 9 quarters?
 S: $9\div 4$ is 2, remainder 1. So $\frac{9}{4}=2\frac{1}{4}$.
 
 Q: Write $3\frac{2}{5}$ as one fraction.
-A: 17/5 := 3+2/5 !simplest
+A: 17/5 := 3+2/5 !fraction !single
 H: How many fifths are in 3 wholes?
 S: $3\times 5=15$ fifths, and 2 more make 17: $3\frac{2}{5}=\frac{17}{5}$.
 

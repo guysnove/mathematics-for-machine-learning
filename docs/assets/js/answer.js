@@ -39,6 +39,7 @@
   const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
   const same = (a, b, tol) => Math.abs(a - b) <= Math.max(tol || 0, 1e-9 * Math.max(1e-6, Math.abs(b))) + 1e-13 * (tol ? 1 : 0);
   const plain = s => String(s).toLowerCase().replace(/[−–—]/g, "-").replace(/[.!"'“”‘’]/g, "").replace(/\s+/g, " ").trim();
+  const flat = s => String(s).replace(/[−–—]/g, "-").replace(/[÷⁄∕]/g, "/").replace(/[½¼¾⅓⅔⅛⅜⅝⅞⅕]/g, c => " " + VUL[c]).replace(/^-\s+/, "-").trim();
   const isDec = s => /^[-−–+]?([\d ,]*\d)?\.?\d+$/.test(String(s).trim());   // 0.75 or .75, but not 3/4, ¾ or 75%
   function one(typed, want, kind, tol, unit) {
     if (!String(typed).trim()) return { ok: false, empty: true, msg: "Type an answer first." };
@@ -86,11 +87,18 @@
     if (!same(v, w, +tol || 0)) {
       if (w && same(v, -w)) return { ok: false, msg: "The size is right. Check the sign." };
       for (const p of [10, 100, 1000]) if (w && (same(v, w * p) || same(v, w / p))) return { ok: false, msg: "The digits are right. Check the place of the decimal point." };
+      if ((has("fraction") || has("simplest")) && isDec(s) && s.includes(".") && same(v, w, Math.abs(w) / 200)) return { ok: false, near: true, msg: "Very close, but this number is rounded. Write the exact value as a fraction." };
       return { ok: false, msg: "" };
     }
+    if (has("fraction")) {   // any one fraction: 23/30, 46/60, 1 3/4 or a whole number, but not 0.75, 75% or 1/2+1/4
+      const m = flat(s).match(/^-?(\d+\s+)?(\d+)\s*\/\s*(\d+)$/);
+      if (!m && !/^-?\d+$/.test(flat(s))) return { ok: false, near: true, msg: "The value is right. Now write it as one fraction, like 3/4." };
+      if (m && m[1] && has("single")) return { ok: false, near: true, msg: "This is still a whole number and a fraction. Now write it as one fraction." };
+      if (m && gcd(+m[2], +m[3]) !== 1) return { ok: true, note: "You can make this fraction simpler: divide the top and the bottom by the same number." };
+    }
     if (has("simplest")) {
-      const m = s.replace(/[−–]/g, "-").match(/^-?(?:\d+\s+)?(\d+)\s*\/\s*(\d+)$/);
-      if (!m && !/^[-−]?\d+$/.test(s)) return { ok: false, near: true, msg: "The value is right. Now write it as a fraction." };
+      const m = flat(s).match(/^-?(?:\d+\s+)?(\d+)\s*\/\s*(\d+)$/);
+      if (!m && !/^-?\d+$/.test(flat(s))) return { ok: false, near: true, msg: "The value is right. Now write it as one fraction, like 3/4." };
       if (m && gcd(+m[1], +m[2]) !== 1) return { ok: false, near: true, msg: "The value is right, but this fraction can still be made simpler." };
     }
     if (has("power") && !/^\(?\d+\)?\^\(?-?\d+\)?$/.test(clean(s).replace(/\s/g, ""))) return { ok: false, near: true, msg: "The value is right. Now write it as one power, like 2^5." };

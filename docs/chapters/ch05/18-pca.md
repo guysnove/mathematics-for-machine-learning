@@ -142,7 +142,7 @@ S: $(1,5)-(4,6)=(-3,-1)$
 
 Q: $\Sigma=\begin{pmatrix}3&1\\1&3\end{pmatrix}$.
 A: Variance along the first component || 4 := solve(x^2-6*x+8,x)[1]
-A: Share of the variance it keeps, as a fraction || 2/3 := 4/(4+2) !simplest
+A: Share of the variance it keeps, as a fraction || 2/3 := 4/(4+2) !fraction
 H: The variance along a component is its eigenvalue.
 S: The trace is 6 and the determinant is 8: the eigenvalues are 4 and 2.
 S: $\frac{4}{4+2}=\frac{2}{3}$
@@ -160,9 +160,9 @@ W: 2 :: Two keep 80%. That is not enough.
 
 Q: One column is a height in millimeters, the other one is a number of children. What should you do before PCA?
 A: [x] Turn both columns into z-scores :: Yes. Then both have the same spread, and no column wins only because of its unit.
-A: [ ] Nothing, PCA finds the important column :: It would find the column with the largest spread. In millimeters, that is the height, only because of its unit.
+A: [ ] Nothing, PCA finds the important column :: PCA looks for the direction with the largest variance. In millimeters, the height has a huge variance, so this direction would be almost only the height.
 A: [ ] Remove the height :: You would lose information. The problem is only the unit.
-S: The variance of millimeters is enormous compared with the variance of a small count. After standardizing, both start equal.
+S: Heights in millimeters differ by hundreds, and the number of children differs only by a few. So the variance of the height is enormous in comparison. After standardizing, both start equal.
 
 Q: What is true for the first two principal components?
 A: [ ] They are two columns of the table. :: They are new directions, mixed from all columns.

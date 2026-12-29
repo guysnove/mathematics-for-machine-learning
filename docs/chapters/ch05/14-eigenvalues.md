@@ -127,7 +127,7 @@ A: [ ] $A$ is the identity matrix. :: Its eigenvalues are all 1.
 S: Some vector that is not zero becomes zero. This can't be undone.
 
 Q: The variance table of some data has the eigenvalues 6 and 1. Which share of the whole variance lies in the main direction? Give a fraction.
-A: 6/7 := 6/(6+1) !simplest
+A: 6/7 := 6/(6+1) !fraction
 H: The whole variance is the sum of the eigenvalues.
 S: $\frac{6}{6+1}=\frac{6}{7}$, about 86%.
 :::

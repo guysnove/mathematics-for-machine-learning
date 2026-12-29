@@ -29,7 +29,7 @@ Something must happen, so all results together have the probability 1. The parts
 
 If two parts share results, the probability of the shared results is counted twice. If results are missing, their probability is missing too.
 
-But be careful: a sum of 1 does not prove that you have a partition. Take a random number between 0 and 1. The parts $[0,\frac{1}{2}]$ and $[\frac{1}{2},1]$ share the number $\frac{1}{2}$, so they are not a partition. Still, both have the probability $\frac{1}{2}$, because a single point has the length 0.
+But be careful: a sum of 1 does not prove that you have a partition. Take a random number between 0 and 1, with all places equally likely. Then the probability of a piece is its length. The parts $[0,\frac{1}{2}]$ and $[\frac{1}{2},1]$ share the number $\frac{1}{2}$, so they are not a partition. Still, both have the probability $\frac{1}{2}$, because a single point has the length 0.
 :::
 
 ::: ask
@@ -71,7 +71,7 @@ A: 65 adults.
 
 ::: example Go through the parts
 Q: A shop has three groups of customers: 50% are students, 30% are workers and 20% are retired. 10% of the students, 20% of the workers and 40% of the retired people buy a book. What percentage of all customers buy a book?
-S: The three groups are a partition, so every customer who buys a book is in exactly one of them.
+S: The shop puts every customer into exactly one group. So the three groups are a partition, and every customer who buys a book is in exactly one of them.
 S: Take 100 customers. Students: $0.1\times 50=5$ buy a book.
 S: Workers: $0.2\times 30=6$. Retired: $0.4\times 20=8$.
 S: Together: $5+6+8=19$ of 100.

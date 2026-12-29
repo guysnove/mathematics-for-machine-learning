@@ -162,7 +162,7 @@ The gradient points to the valley. => It points up. Walk against it to go down.
 
 ::: own
 Q: Fit the line $y=bx$, which goes through the origin, to the points $(1,2)$, $(2,3)$ and $(3,7)$ with least squares. Which $b$ is best? Give a fraction.
-A: 29/14 := (1*2+2*3+3*7)/(1+4+9)
+A: 29/14 := (1*2+2*3+3*7)/(1+4+9) !fraction
 S: $S(b)=(b-2)^2+(2b-3)^2+(3b-7)^2$.
 S: $S'(b)=2(b-2)+4(2b-3)+6(3b-7)=28b-58$.
 S: $28b-58=0$ gives $b=\frac{58}{28}=\frac{29}{14}\approx 2.07$.

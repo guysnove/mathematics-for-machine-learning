@@ -107,7 +107,7 @@ H: By how much is the sum too large?
 S: $25+22=47$, and this is 7 more than 40.
 
 Q: You draw one card from 52. Half of the cards are red, and there are 4 queens, 2 of them red. What is the probability of a red card or a queen? Give a fraction.
-A: 7/13 := (26+4-2)/52 !simplest
+A: 7/13 := (26+4-2)/52 !fraction
 H: How many cards are red or queens?
 S: $26+4-2=28$, and $\frac{28}{52}=\frac{7}{13}$.
 W: 15/26 :: The 2 red queens were counted twice.

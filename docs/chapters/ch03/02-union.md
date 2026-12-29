@@ -101,7 +101,7 @@ A: [ ] The set of all things :: The union has only what is in one of the two set
 S: The union collects the elements of $A$ and the elements of $\varnothing$. The second set has none.
 
 Q: You roll a die. $A$ is "less than 3" and $B$ is "odd". Find $P(A\cup B)$ as a fraction.
-A: 2/3 := Rational(len(FiniteSet(1,2,3,5)),6) !simplest
+A: 2/3 := Rational(len(FiniteSet(1,2,3,5)),6) !fraction
 H: List both sets and join them.
 S: $A=\{1,2\}$ and $B=\{1,3,5\}$. The union is $\{1,2,3,5\}$.
 S: $\frac{4}{6}=\frac{2}{3}$

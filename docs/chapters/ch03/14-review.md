@@ -75,7 +75,7 @@ H: By how much is $40+25$ too large?
 S: $40+25-55=10$
 
 Q: You roll two dice. What is the probability that the sum is 8 or that there is at least one 6? Give a fraction.
-A: 7/18 := (5+11-2)/36 !simplest
+A: 7/18 := (5+11-2)/36 !fraction
 H: Sum 8 has 5 cells, at least one 6 has 11. How many are in both?
 S: $(2,6)$ and $(6,2)$ are in both: $5+11-2=14$.
 S: $\frac{14}{36}=\frac{7}{18}$

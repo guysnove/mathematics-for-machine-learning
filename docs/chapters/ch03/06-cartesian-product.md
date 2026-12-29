@@ -100,7 +100,7 @@ A: [ ] No, the pair must be $(5,3)$ :: The first part comes from the first set. 
 S: First part from the first set, second part from the second set. Both fit.
 
 Q: You roll two dice. What is the probability of the sum 4? Give a fraction.
-A: 1/12 := 3/36 !simplest
+A: 1/12 := 3/36 !fraction
 H: List the pairs with the sum 4.
 S: $(1,3),(2,2),(3,1)$: three of 36, so $\frac{3}{36}=\frac{1}{12}$.
 W: 1/18 :: (1, 3) and (3, 1) are two different results.
@@ -134,8 +134,8 @@ $n(A\times B)$ is $n(A)+n(B)$. => It is a table: rows times columns.
 
 ::: own
 Q: You roll two dice and multiply the two numbers. What is the probability that the product is odd, and what is the probability that it is 12? Give fractions.
-A: odd || 1/4 := 9/36
-A: 12 || 1/9 := 4/36
+A: odd || 1/4 := 9/36 !fraction
+A: 12 || 1/9 := 4/36 !fraction
 S: Odd times odd is the only way to an odd product. That gives $3\times 3=9$ cells of 36: $\frac{9}{36}=\frac{1}{4}$.
 S: The product 12 comes from $(2,6)$, $(3,4)$, $(4,3)$ and $(6,2)$. That is 4 cells: $\frac{4}{36}=\frac{1}{9}$.
 :::

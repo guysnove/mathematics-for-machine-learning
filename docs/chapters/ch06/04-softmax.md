@@ -39,7 +39,7 @@ Three facts are good to know:
 
 ::: ask
 Q: Three scores are all equal to 4. Which probability does each one get, as a fraction?
-A: 1/3 := exp(4)/(3*exp(4)) !simplest
+A: 1/3 := exp(4)/(3*exp(4)) !fraction
 H: Only the differences matter, and here there are none.
 S: $\frac{e^4}{3e^4}=\frac{1}{3}$
 :::
@@ -170,7 +170,7 @@ Q: A model must choose between 4 answers. At the start it knows nothing and give
 A: loss at the start || 1.386 := log(4) !~0.0006
 A: probability || 0.5 := exp(-log(2))
 S: Equal scores give equal probabilities, $\frac{1}{4}$ each.
-S: The loss is $-\ln\frac{1}{4}=\ln 4\approx 1.386$. This is a good test: if a new model starts with a very different loss, something is wrong.
+S: The loss is $-\ln\frac{1}{4}=\ln 4\approx 1.386$. This is a useful test for a new model that should start with equal scores: if its loss is far from $\ln 4$, look for a mistake. (A model that starts with different scores can have another loss, and nothing has to be wrong.)
 S: $-\ln p=\ln 2$ means $p=\frac{1}{2}$.
 :::
 

@@ -161,7 +161,7 @@ S: Document $B$ is the most similar one, although the dot product of $A$ is larg
 ::: tell
 Q: Two people rate films. Explain what it means if the dot product of their ratings is large and positive, near 0, or negative.
 S: Positive: all in all they agree more than they disagree. The angle is less than 90°.
-S: Near 0: there is no common pattern. Agreement and disagreement cancel.
+S: Near 0: agreement and disagreement cancel in the sum. The angle is close to 90°, if the vectors are not very short. This does not prove that there is no pattern at all. For $(-2,-1,1,2)$ and $(4,1,1,4)$ the dot product is 0, but each second number is the square of the first one.
 S: Negative: all in all they disagree more. The angle is more than 90°.
 S: The size alone can mislead, because long vectors give large numbers. $(5,5,5,5)$ and $(5,0,0,0)$ have the dot product 25, but the cosine is only 0.5. To compare directions, use the cosine.
 :::

@@ -34,7 +34,7 @@ Add the parts. Find the value of one part. Multiply.
 
 ::: ask
 Q: In a group, the ratio of boys to girls is $2:3$. Which fraction of the group are boys?
-A: 2/5 := 2/(2+3) !simplest
+A: 2/5 := 2/(2+3) !fraction
 H: How many parts are there in all?
 S: $2+3=5$ parts, and 2 of them are boys: $\frac{2}{5}$.
 W: 2/3 :: This compares boys with girls. The question is about the whole group.

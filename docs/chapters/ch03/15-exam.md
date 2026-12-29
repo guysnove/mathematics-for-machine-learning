@@ -119,7 +119,7 @@ P: 9
 Q: You prove $2+6+10+\dots+(4n-2)=2n^2$ by induction.
 A: Both sides for $n=1$ || 2 := 2*1^2
 A: In the step you add this term to $2k^2$ || 4k+2 := 4*(k+1)-2 !expr
-A: The result is 2 times the square of || k+1 := k+1 !expr
+A: The result is 2 times the square of a positive number. Which one, for $k\ge 1$? || k+1 := k+1 !expr
 S: For $n=1$: $2=2\times 1^2$.
 S: The next term is $4(k+1)-2=4k+2$.
 S: $2k^2+4k+2=2(k+1)^2$, the claim for $k+1$. ∎ See [[3.13]].
@@ -133,10 +133,10 @@ P: 6
 
 ## Write one proof
 
-This part gives no points, because a program can't judge a proof. Write it on paper, or in the box. If you can, show it to a teacher or a friend.
+This part gives no points, because a program can't judge a proof. Write it on paper, or in the box. If you can, show it to a teacher or a friend. You can compare your proof as soon as you have checked the exam.
 
 ::: tell
-Q: Prove the last answer: with socks in 4 colors, 5 socks are always enough for a pair, and 4 socks are not.
+Q: Prove your answer to the last question, the one about the socks. Show why your number of socks is always enough. Then show with an example why one sock fewer may not be enough.
 S: 4 are not enough: it is possible to take one sock of each color. Then there is no pair.
 S: 5 are always enough: assume that there is no pair. Then all 5 socks have different colors.
 S: But there are only 4 colors. This is a contradiction, so there is a pair.

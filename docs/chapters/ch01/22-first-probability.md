@@ -106,7 +106,7 @@ When a model looks at a photo, it does not say "cat". It says "cat: 0.92, dog: 0
 
 ::: practice
 Q: A box has 4 dark and 3 milk chocolates. You take one without looking. What is the probability of a dark one, as a fraction?
-A: 4/7 := 4/(4+3) !simplest
+A: 4/7 := 4/(4+3) !fraction
 H: How many chocolates are there in all?
 S: 4 of 7: $\frac{4}{7}$.
 W: 4/3 :: This compares dark with milk. Also, a probability can't be greater than 1.

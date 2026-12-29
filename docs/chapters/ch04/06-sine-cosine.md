@@ -126,10 +126,11 @@ Many language models look at all the words of your question at the same time. Ho
 ## Practice
 
 ::: practice
-Q: Write 45° in radians, as a fraction of $\pi$. (Type pi for $\pi$.)
-A: pi/4 := 45*pi/180
+Q: Write 45° in radians. The answer is a fraction times $\pi$. Type only this fraction, without $\pi$.
+A: 1/4 := 45/180 !fraction
 H: Multiply by $\frac{\pi}{180}$.
-S: $45\cdot\frac{\pi}{180}=\frac{\pi}{4}$
+S: $45\cdot\frac{\pi}{180}=\frac{\pi}{4}$. That is $\frac{1}{4}$ times $\pi$.
+W: pi/4 :: This is the whole angle, and it is right. The box asks only for the number in front of $\pi$.
 
 Q: What is $\cos\pi$?
 A: -1 := cos(pi)

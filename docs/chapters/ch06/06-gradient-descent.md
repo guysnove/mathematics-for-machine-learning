@@ -42,7 +42,7 @@ Take the valley $f(w)=\frac{c}{2}w^2$. Its derivative is $c\,w$, and its second 
 
 $$w_{\text{new}}=w-\eta\,c\,w=(1-\eta c)\,w$$
 
-So each step multiplies the distance to the bottom by $1-\eta c$. The distance gets smaller only if this factor lies between $-1$ and 1. That means $0<\eta c<2$, so $0<\eta<\frac{2}{c}$.
+So each step multiplies $w$ by $1-\eta c$. This factor can be negative, and then $w$ jumps to the other side of the valley. The **distance** to the bottom is $|w|$, so it is multiplied by $|1-\eta c|$. For example, with $c=2$ and $\eta=0.9$ the factor is $-0.8$: from $w=5$ you jump to $-4$, and the distance falls from 5 to 4. The distance gets smaller only if $1-\eta c$ lies between $-1$ and 1. That means $0<\eta c<2$, so $0<\eta<\frac{2}{c}$.
 
 And why go against the gradient? In [[4.8]] you proved that this is the direction in which the height falls fastest. But this is true only for a small step, and so the size of the step matters.
 :::

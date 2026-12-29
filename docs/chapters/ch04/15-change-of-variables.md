@@ -24,7 +24,7 @@ If $Y=kX+c$ and $k$ is not 0, then the density of $Y$ is the density of $X$, str
 
 ::: ask
 Q: A temperature is spread evenly over 0 to 10 degrees Celsius, so its density is 0.1. In Fahrenheit, $Y=1.8X+32$. What is the height of the density of $Y$, as a fraction?
-A: 1/18 := (1/10)/(18/10) !simplest
+A: 1/18 := (1/10)/(18/10) !fraction
 H: The width grows 1.8 times.
 S: The values fill 32 to 50, a width of 18. So the height is $\frac{1}{18}$.
 W: 0.18 :: You multiplied. A wider density must be lower.
@@ -56,7 +56,7 @@ For the line $Y=2X+1$, the same rule gives $x=\frac{y-1}{2}$ and the factor $\fr
 
 ## Make random numbers with any distribution
 
-A computer can easily give you random numbers $U$, spread evenly between 0 and 1 (never exactly 0). How do you get waiting times? Take the formula $F(x)=1-e^{-\lambda x}$, set it equal to $U$ and solve for $x$. This gives $-\frac{\ln(1-U)}{\lambda}$. But $1-U$ is also spread evenly between 0 and 1, so you may use $U$ itself:
+A computer can easily give you random numbers $U$, spread evenly between 0 and 1 (never exactly 0). How do you get waiting times? Take the formula $F(x)=1-e^{-\lambda x}$, set it equal to $U$ and solve for $x$. This gives $-\frac{\ln(1-U)}{\lambda}$. But $1-U$ is also spread evenly between 0 and 1, so you may use $U$ itself. (For one and the same $U$, the two formulas give different waiting times. But over many draws, both give the same distribution.)
 
 $$X=-\frac{\ln U}{\lambda}$$
 
@@ -149,10 +149,11 @@ A: 0.25 := 1/4
 H: Which values does $Y$ fill?
 S: $Y$ fills 1 to 5, a width of 4. So the height is $\frac{1}{4}$.
 
-Q: The random number is $U=0.2$ and $\lambda=1$. Which waiting time do you get? Give two digits after the point.
+Q: The random number is $U=0.2$ and $\lambda=1$. Which waiting time does the short formula $X=-\frac{\ln U}{\lambda}$ give? Give two digits after the point.
 A: 1.61 := -log(0.2) !~0.005 !decimal
 H: $-\ln 0.2$
 S: $-\ln 0.2\approx 1.61$
+W: 0.22 :: This is the other formula, with $1-U$. It is also a correct way to make waiting times, but the question asks for the one with $U$.
 
 Q: Find the Jacobian determinant of $x=2u$, $y=3v$.
 A: 6 := 2*3
@@ -181,7 +182,7 @@ H: The density is $\frac{1}{2\sqrt{y}}$.
 S: $\sqrt{\frac{1}{4}}=\frac{1}{2}$, so the height is $\frac{1}{2\times 0.5}=1$.
 
 Q: $X$ is spread evenly over 0 to 1, and $Y=3X^2$. Then $x=\sqrt{y/3}$. How large is $\left|\frac{dx}{dy}\right|$ at $y=3$? Give a fraction.
-A: 1/6 := diff(sqrt(y/3),y).subs(y,3) !simplest
+A: 1/6 := diff(sqrt(y/3),y).subs(y,3) !fraction
 H: Use the chain rule. Or work out $\frac{dy}{dx}$ at $x=1$ and turn it over.
 S: $\frac{dy}{dx}=6x$. At $y=3$ we have $x=1$, so $\frac{dy}{dx}=6$.
 S: Turned over: $\frac{dx}{dy}=\frac{1}{6}$. This is also the height of the density there.

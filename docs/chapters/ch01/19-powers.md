@@ -111,7 +111,7 @@ S: $(-5)\times(-5)=25$
 S: $-5^2=-(5\times 5)=-25$
 
 Q: Write $2^{-4}$ as a fraction.
-A: 1/16 := 2^(-4) !simplest
+A: 1/16 := 2^(-4) !fraction
 H: $2^{-4}$ is 1 over something.
 S: $2^{-4}=\frac{1}{2^4}=\frac{1}{16}$
 W: -16 :: A negative exponent does not make the number negative. It means 1 divided by the power.
@@ -123,7 +123,7 @@ H: Subtract the exponents.
 S: $7^8\div 7^6=7^2=49$
 
 Q: $\left(\frac{2}{3}\right)^3$, as a fraction.
-A: 8/27 := (2/3)^3 !simplest
+A: 8/27 := (2/3)^3 !fraction
 H: The power is for the top and for the bottom.
 S: $\frac{2\times 2\times 2}{3\times 3\times 3}=\frac{8}{27}$
 

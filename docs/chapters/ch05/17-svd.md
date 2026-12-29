@@ -69,7 +69,7 @@ $$V^T=\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$$
 
 Multiply $U\,\Sigma\,V^T$, and you get $A$ again.
 
-(If some $\sigma_i$ is 0, you can't divide by it. Then fill up $U$ with any vectors of length 1 at right angles to the others. The matrix does not have to be square either. For $A=\begin{pmatrix}3&4\end{pmatrix}$ the shapes are $U$: $1\times 1$, $\Sigma$: $1\times 2$ and $V$: $2\times 2$. Here $A^TA$ has the eigenvalues 25 and 0. But the smaller number of 1 and 2 is 1, so there is only one singular value, 5.)
+(If some $\sigma_i$ is 0, you can't divide by it. Then fill up $U$ with any vectors of length 1 at right angles to the others. The matrix does not have to be square either. For $A=\begin{pmatrix}3&4\end{pmatrix}$ the shapes are $U$: $1\times 1$, $\Sigma$: $1\times 2$ and $V$: $2\times 2$. Here $A^TA$ has the eigenvalues 25 and 0. But the smaller number of 1 and 2 is 1, so there is only one singular value, 5. For the tall matrix $A=\begin{pmatrix}3\\4\end{pmatrix}$ it is the other way around. Its only singular value is 5 again, and step 3 gives $\mathbf{u}_1=(0.6,0.8)$. But $U$ must be $2\times 2$. So add a column of length 1 at a right angle, $(-0.8,0.6)$, and let $\Sigma$ be the column $(5,0)$.)
 
 ## A matrix in layers
 

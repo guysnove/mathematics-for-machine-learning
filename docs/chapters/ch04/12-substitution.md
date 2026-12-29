@@ -116,7 +116,7 @@ H: The derivative of the bottom is $2x$. The top is two times that.
 S: $2\ln(x^2+9)$
 
 Q: Work out $\displaystyle\int_0^2 x(x^2+1)^2\,dx$. Give a fraction.
-A: 62/3 := integrate(x*(x^2+1)^2,(x,0,2)) !simplest
+A: 62/3 := integrate(x*(x^2+1)^2,(x,0,2)) !fraction
 H: The new ends are 1 and 5.
 S: $\frac{1}{2}\int_1^5 u^2\,du=\frac{1}{2}\cdot\frac{125-1}{3}=\frac{62}{3}$
 

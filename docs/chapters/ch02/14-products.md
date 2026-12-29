@@ -159,7 +159,7 @@ $\prod 3$ with four factors is 12. => It is $3^4=81$.
 
 ::: own
 Q: Look at the product $\prod_{k=2}^{10}\left(1-\frac{1}{k}\right)$. Write the first factors as fractions. What is the whole product, as a fraction?
-A: 1/10 := factorial(9)/factorial(10)
+A: 1/10 := factorial(9)/factorial(10) !fraction
 S: The factors are $\frac{1}{2},\frac{2}{3},\frac{3}{4}$ and so on, up to $\frac{9}{10}$.
 S: Each top number cancels with the bottom number before it.
 S: Only the first top number and the last bottom number are left: $\frac{1}{10}$.

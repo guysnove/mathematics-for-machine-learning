@@ -128,7 +128,7 @@ A: [ ] The time a page needs to load :: Time can be any positive number.
 S: Discrete quantities jump from one value to the next. You count them.
 
 Q: You halve an interval of length 1 ten times. How long is it then? Give a fraction.
-A: 1/1024 := (1/2)^10 !simplest
+A: 1/1024 := (1/2)^10 !fraction
 H: $\left(\frac{1}{2}\right)^{10}$
 S: $\frac{1}{2^{10}}=\frac{1}{1024}$, less than one thousandth.
 :::

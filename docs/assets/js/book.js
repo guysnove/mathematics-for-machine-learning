@@ -10,16 +10,16 @@
     const inputs = $$(".ins input", ex);
     $$(".trap", ex).forEach(t => t.hidden = true);
     if (inputs.length) {
-      let good = 0, msg = "", near = false, empty = 0;
+      let good = 0, note = "", msg = "", near = false, empty = 0;
       inputs.forEach(i => {
         const unit = i.nextElementSibling ? i.nextElementSibling.textContent : "";
         const r = Answer.check(i.value, i.dataset.a, i.dataset.k, i.dataset.tol, unit);
         i.className = r.ok ? "ok" : r.empty ? "" : "no"; i.setAttribute("aria-invalid", !r.ok);
-        if (r.ok) good++; else { if (r.empty) empty++; else msg = msg || r.msg; near = near || r.near; }
+        if (r.ok) { good++; note = note || r.note || ""; } else { if (r.empty) empty++; else msg = msg || r.msg; near = near || r.near; }
         if (!r.ok && !r.empty) $$(".trap", ex).forEach(t => { if (/list|set/.test(i.dataset.k) ? Answer.check(i.value, t.dataset.w, i.dataset.k.replace("decimal", ""), i.dataset.tol).ok : Answer.same(Answer.value(i.value), Answer.value(t.dataset.w))) { t.hidden = false; msg = " "; } });
       });
       const all = good === inputs.length;
-      if (all) say(ex, "Correct.", true);
+      if (all) say(ex, ("Correct. " + note).trim(), true);
       else if (empty === inputs.length) say(ex, "Type an answer first.", false);
       else say(ex, inputs.length > 1 ? `${good} of ${inputs.length} correct. ${msg.trim()}` : near ? msg : ("Not yet. " + msg.trim()).trim(), false);
       return all;
@@ -42,7 +42,7 @@
   });
 
   // One score for the whole exam: all parts together, one button after the last part.
-  const parts = $$(".exam");
+  const parts = $$(".exam"); let graded = false;
   if (parts.length) {
     const exs = parts.flatMap(b => $$(".ex", b)), total = exs.reduce((n, e) => n + +e.dataset.points, 0); let checked = false;
     exs.forEach(e => { $(".q", e).dataset.p = e.dataset.points; $(".go", e).hidden = true; $(".sol", e).hidden = true; });
@@ -55,7 +55,7 @@
         got += all ? +e.dataset.points : n ? Math.floor(+e.dataset.points * ok / n) : 0;
         $(".go", e).hidden = false; $(".sol", e).hidden = false;
       });
-      checked = true;
+      checked = graded = true;
       const p = Math.floor(100 * got / total), last = parts[0].hasAttribute("data-last");
       say(end, `You have ${got} of ${total} points (${p}%). ` + (open ? `${open} of ${exs.length} questions have no answer yet. ` : "")
         + (p >= 80 ? last ? "You have finished the book. Well done!" : "You are ready for the next chapter." : p >= 60 ? "Good. Go back to the lessons of the questions you missed, then try those questions again." : "Do the review lesson again, and the practice of the lessons you missed. Then come back."), p >= 60);
@@ -66,6 +66,7 @@
   $$(".tell").forEach(x => {
     const box = $("textarea", x), pts = $(".pts", x), go = $(".cmp", x), all = $$("input", pts); let asked = false;
     go.onclick = () => {
+      if (parts.length && !graded) { say(x, "First press “Check the whole exam” above. The answer here would give away a question.", false); return; }
       if (pts.hidden && !box.value.trim() && !asked) { asked = true; say(x, "Write your own explanation first. If you said it out loud, press Compare again.", false); box.focus(); return; }
       pts.hidden = !pts.hidden; go.textContent = pts.hidden ? "Compare" : "Hide the answer"; say(x, "", true);
     };

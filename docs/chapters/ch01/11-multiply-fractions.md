@@ -110,7 +110,7 @@ The chance of heads on a fair coin is $\frac{1}{2}$. The second throw knows noth
 
 ::: practice
 Q: $\frac{2}{3}\times\frac{4}{5}$, as a fraction.
-A: 8/15 := (2/3)*(4/5) !simplest
+A: 8/15 := (2/3)*(4/5) !fraction
 H: Top times top, bottom times bottom.
 S: $\frac{2}{3}\times\frac{4}{5}=\frac{8}{15}$
 
@@ -138,7 +138,7 @@ S: $\frac{9}{4}\times\frac{4}{3}=\frac{36}{12}=3$
 W: 25/12 :: You multiplied the wholes and the fractions separately. That leaves out some of the parts.
 
 Q: $\frac{3}{5}$ of all families in a town have a pet. $\frac{2}{3}$ of these families have a dog. Which fraction of all families has a dog?
-A: 2/5 := (2/3)*(3/5) !simplest
+A: 2/5 := (2/3)*(3/5) !fraction
 H: It is two thirds of three fifths.
 S: $\frac{2}{3}\times\frac{3}{5}=\frac{6}{15}=\frac{2}{5}$
 :::
@@ -154,7 +154,7 @@ $1\frac{1}{2}\times 2\frac{2}{3}=2\frac{1}{3}$ => Write single fractions first: 
 
 ::: own
 Q: A ball drops from a height of 4 meters. After every bounce it reaches $\frac{3}{4}$ of the height before. How high does it come after the third bounce, as a fraction of a meter?
-A: 27/16 := 4*(3/4)^3
+A: 27/16 := 4*(3/4)^3 !fraction
 S: First bounce: $\frac{3}{4}\times 4=3$ meters.
 S: Second bounce: $\frac{3}{4}\times 3=\frac{9}{4}$ meters.
 S: Third bounce: $\frac{3}{4}\times\frac{9}{4}=\frac{27}{16}$ meters. That is a bit less than 2.

@@ -151,6 +151,7 @@ Q: Find the smallest value of $x^2+2y^2$ if $x+y=6$. At which point is it? How l
 A: x || 4 := 6*2/3
 A: y || 2 := 6/3
 A: lambda || 8 := 2*4
+A: smallest value || 24 := 4^2+2*2^2
 S: $\nabla f=(2x,4y)$ and $\nabla g=(1,1)$. So $2x=\lambda$ and $4y=\lambda$, which gives $x=2y$.
 S: With the condition: $3y=6$, so $y=2$ and $x=4$. The value is $16+8=24$.
 S: $\lambda=2\times 4=8$. If the 6 becomes 6.1, the smallest value grows by about $0.1\times 8=0.8$.

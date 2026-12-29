@@ -157,7 +157,7 @@ S: Only the 8 brings the boat across: $2\div 8=0.25$ hours. In this time the wat
 
 ::: tell
 Q: Explain why "Spread is distance": how does the length of the centered vector fit together with the standard deviation?
-S: The centered vector holds the distance of every value from the mean.
-S: Its squared length is the sum of the squared distances. Divided by the number of values, this is the variance.
-S: So the more the values are spread out, the longer this vector is.
+S: The centered vector holds the difference between every value and the mean, with its sign.
+S: Its squared length is the sum of the squared differences. Divided by the number of values $n$, this is the variance. So the standard deviation is the length divided by $\sqrt{n}$.
+S: If $n$ stays the same, more spread means a longer vector. But compare lengths only for the same $n$: if you write down every value twice, the vector gets longer, and the spread stays the same.
 :::

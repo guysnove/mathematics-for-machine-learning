@@ -87,7 +87,7 @@ S: The derivative $3x(x-2)$ is 0 at 0 and 2. Values: $f(-1)=-4$, $f(0)=0$, $f(2)
 P: 5
 
 Q: Work out $\displaystyle\int_0^1 2x(x^2+1)^4\,dx$. Give a fraction.
-A: 31/5 := integrate(2*x*(x^2+1)^4,(x,0,1)) !simplest
+A: 31/5 := integrate(2*x*(x^2+1)^4,(x,0,1)) !fraction
 S: $u=x^2+1$ goes from 1 to 2: $\frac{2^5-1}{5}=\frac{31}{5}$. See [[4.12]].
 P: 5
 
@@ -99,7 +99,7 @@ S: The density is the same on both sides of 0, so half of it lies on the right. 
 P: 5
 
 Q: Each try succeeds with probability $\frac{1}{4}$, independently.
-A: Probability of the first success in try 2, as a fraction || 3/16 := (3/4)*(1/4) !simplest
+A: Probability of the first success in try 2, as a fraction || 3/16 := (3/4)*(1/4) !fraction
 A: Mean number of tries || 4 := 4
 S: $\frac{3}{4}\times\frac{1}{4}=\frac{3}{16}$, and the mean is $\frac{1}{p}=4$. See [[4.16]].
 P: 5

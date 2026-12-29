@@ -93,7 +93,8 @@ A: 0.875.
 Q: How large is the area between $y=x$ and $y=x^2$?
 S: Where do they meet? $x=x^2$ gives $x(1-x)=0$, so at 0 and at 1.
 S: Between 0 and 1 the line is higher: for $x=0.5$ it is 0.5, and the curve is only 0.25.
-S: The height of a strip is the difference: $\int_0^1(x-x^2)\,dx$.
+S: Cut the area into thin strips. At the place $x$, the strip has the height $x-x^2$. For example, at $x=0.5$ the height is $0.5-0.25=0.25$.
+S: Each strip has the area height times width. The integral adds up all strips: $\int_0^1(x-x^2)\,dx$.
 S: Antiderivative: $\frac{x^2}{2}-\frac{x^3}{3}$. At 1 this is $\frac{1}{2}-\frac{1}{3}=\frac{1}{6}$, and at 0 it is 0.
 A: $\frac{1}{6}$.
 :::

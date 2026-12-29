@@ -112,8 +112,8 @@ P: 5
 
 ::: exam
 Q: Fit $\hat{y}=wx$ to the points $(1,1)$, $(2,2)$, $(3,2)$. The loss is $L(w)=\frac{1}{3}\sum(wx_i-y_i)^2$.
-A: The derivative at $w=0$, as a fraction || -22/3 := 2*(-1-4-6)/3 !simplest
-A: The best $w$, as a fraction || 11/14 := 11/14 !simplest
+A: The derivative at $w=0$, as a fraction || -22/3 := 2*(-1-4-6)/3 !fraction
+A: The best $w$, as a fraction || 11/14 := 11/14 !fraction
 A: Gradient of the single example $(3,2)$ at $w=0$ || -12 := 2*3*(0-2)
 S: $L'(w)=\frac{2}{3}\sum x_i(wx_i-y_i)=\frac{2}{3}(14w-11)$. At 0 this is $-\frac{22}{3}$.
 S: $14w=11$ gives $w=\frac{11}{14}$. The single example: $2\times 3\times(0-2)=-12$. See [[6.7]].

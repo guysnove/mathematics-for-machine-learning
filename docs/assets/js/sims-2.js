@@ -86,7 +86,7 @@ SIMS.machine = s => {
   s.select("f", "Rule", F.map(f => f[0]), 0); s.on = k => { if (k === "f") T = []; }; s.slider("x", "Input", -3, 3, 1, 2);
   s.button("Send it through", () => { const x = s.v.x; if (!T.includes(x)) T.push(x); s.last = x; }); s.button("Clear", () => { T = []; }, 1);
   s.draw = W => {
-    const f = F[s.v.f][1], P = s.plane(-4, 4, -3, 10, { H: 210, xn: "input", yn: "output" }); T.forEach(x => s.dot(P.X(x), P.Y(f(x)), x === s.last ? 9 : 6, x === s.last ? "p" : "y"));
+    const f = F[s.v.f][1], P = s.plane(-4, 4, -6, 10, { H: 240, xn: "input", yn: "output" }); T.forEach(x => s.dot(P.X(x), P.Y(f(x)), x === s.last ? 9 : 6, x === s.last ? "p" : "y"));
     const t = [...T].sort((a, b) => a - b); s.say(T.length ? `${t.map(x => `${fmt(x)} goes to ${fmt(f(x))}`).join(", ")}. ` + (new Set(t.map(f)).size < t.length ? "Two inputs share one output. That is allowed." : "Each input has exactly one output. Send the same number again: the output never changes.") : "The machine is empty. Choose an input and send it through.");
   };
 };

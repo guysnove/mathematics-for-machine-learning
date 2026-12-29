@@ -72,17 +72,18 @@ How do you choose $\lambda$? Not with the training data: there, no penalty alway
 ## Worked examples
 
 ::: example Ridge
-Q: Find the minimum of $(w-4)^2+3w^2$.
+Q: Which $w$ makes $(w-4)^2+3w^2$ smallest? How small is it?
 S: Derivative: $2(w-4)+6w=8w-8$.
 S: $8w-8=0$ gives $w=1$.
-A: $w=1$. The formula $\frac{4}{1+3}$ gives the same.
+S: The value there: $(1-4)^2+3\times 1^2=12$.
+A: $w=1$, and the smallest value is 12. The formula $\frac{4}{1+3}$ also gives $w=1$.
 :::
 
 ::: example Lasso
-Q: Find the minimum of $(w-4)^2+\lambda|w|$ for $\lambda=2$ and for $\lambda=10$.
-S: $\lambda=2$: $4-\frac{2}{2}=3$.
-S: $\lambda=10$: $4-\frac{10}{2}=-1$. This is negative, and then the weight stops at 0.
-A: 3 and 0.
+Q: Which $w$ makes $(w-4)^2+\lambda|w|$ smallest, for $\lambda=2$ and for $\lambda=10$? How small is it?
+S: $\lambda=2$: $w=4-\frac{2}{2}=3$. The value there: $(3-4)^2+2\times 3=7$.
+S: $\lambda=10$: $4-\frac{10}{2}=-1$. This is negative, and then the weight stops at 0. The value there: $(0-4)^2+10\times 0=16$.
+A: The best weights are 3 and 0. The smallest values are 7 and 16.
 :::
 
 ::: example Two columns that are the same
@@ -121,7 +122,7 @@ A: 7 := 3+4
 H: Subtract first. Then take the L1 norm.
 S: The difference is $(3,4)$, and $3+4=7$.
 
-Q: Find the minimum of $(w-6)^2+2w^2$.
+Q: Which $w$ makes $(w-6)^2+2w^2$ smallest?
 A: $w=$ || 2 := solve(diff((w-6)^2+2*w^2,w),w)[0]
 H: $\frac{6}{1+\lambda}$
 S: $\frac{6}{1+2}=2$

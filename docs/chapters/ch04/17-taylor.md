@@ -118,7 +118,7 @@ H: $x=0.05$ in $x-\frac{x^2}{2}$
 S: $0.05-0.00125=0.04875$
 
 Q: What is the term with $x^3$ in the series of $e^{2x}$? Give the number in front of $x^3$ as a fraction.
-A: 4/3 := 2^3/factorial(3) !simplest
+A: 4/3 := 2^3/factorial(3) !fraction
 H: $\frac{(2x)^3}{6}$
 S: $\frac{8x^3}{6}=\frac{4}{3}x^3$
 

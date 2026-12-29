@@ -141,7 +141,7 @@ H: Outside: a fourth power. Inside: $5x-2$.
 S: $4(5x-2)^3\cdot 5=20(5x-2)^3$
 
 Q: What is the slope of $\sqrt{4x+1}$ at $x=2$? Give a fraction.
-A: 2/3 := diff(sqrt(4*x+1),x).subs(x,2) !simplest
+A: 2/3 := diff(sqrt(4*x+1),x).subs(x,2) !fraction
 H: The derivative is $\frac{1}{2\sqrt{4x+1}}\cdot 4$.
 S: $\frac{2}{\sqrt{4x+1}}$, and at 2 this is $\frac{2}{\sqrt{9}}=\frac{2}{3}$.
 W: 1/6 :: You forgot the derivative of the inside, which is 4.

@@ -139,7 +139,7 @@ S: The factor must lie between $-1$ and 1. Here it is $-\frac{1}{2}$, and the su
 Q: A machine fails each day with probability 0.1, independently. What is the probability that the first failure comes exactly on day 4? Give three digits after the point.
 A: 0.073 := 0.9^3*0.1 !~0.0005 !decimal
 H: Three good days, then a failure.
-S: $0.9^3\times 0.1=0.0729$
+S: $0.9^3\times 0.1=0.0729$, which is about 0.073.
 
 Q: On which day do you expect the first failure on average?
 A: 10 := 1/0.1
@@ -169,7 +169,7 @@ Using $\frac{a}{1-r}$ for $r=2$. => It gives a negative number for $1+2+4+\dots$
 
 ::: own
 Q: Two people roll one die in turns. The one who rolls the first 6 wins. What is the probability that the person who starts wins? Give a fraction.
-A: 6/11 := 1/6/(1-(5/6)^2)
+A: 6/11 := 1/6/(1-(5/6)^2) !fraction
 S: The first person wins at once with the probability $\frac{1}{6}$.
 S: If not, both must miss before the first person rolls again: $\frac{5}{6}\times\frac{5}{6}=\frac{25}{36}$.
 S: So it is a geometric series with $a=\frac{1}{6}$ and $r=\frac{25}{36}$.

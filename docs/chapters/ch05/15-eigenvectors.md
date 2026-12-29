@@ -144,7 +144,7 @@ A: [ ] You must know the eigenvalues first :: For a symmetric matrix with differ
 S: The eigenvalues are 4 and 2. For a symmetric matrix, eigenvectors of different eigenvalues are orthogonal. Check: $(1,1)\cdot(1,-1)=0$.
 
 Q: A customer who has a subscription keeps it next month with probability 0.7. A customer without one takes it with probability 0.6. What share has a subscription in the long run? Give a fraction.
-A: 2/3 := solve(w-0.7*w-0.6*(1-w),w)[0] !simplest
+A: 2/3 := solve(w-0.7*w-0.6*(1-w),w)[0] !fraction
 H: $w=0.7w+0.6(1-w)$
 S: $0.3w=0.6-0.6w$, so $0.9w=0.6$ and $w=\frac{2}{3}$.
 
@@ -195,7 +195,8 @@ S: Check with the matrix: $0.9\times 600+0.2\times 300=540+60=600$.
 
 ::: tell
 Q: Why does a Markov chain usually forget how it started? Explain it with the eigenvalues.
-S: The start can be written as a mix of the eigenvectors.
+S: Take a chain like the machine above. The start can be written as a mix of the eigenvectors.
 S: The part with the eigenvalue 1 never changes. This is the long-run distribution.
-S: The other parts have eigenvalues smaller than 1 in size. They are multiplied by them again and again, and fade away.
+S: If all other eigenvalues are smaller than 1 in size, the other parts are multiplied by them again and again, and fade away.
+S: "Usually" matters. A chain with two states that changes its state every day has the eigenvalue $-1$. This part never fades, and the chain never forgets its start.
 :::

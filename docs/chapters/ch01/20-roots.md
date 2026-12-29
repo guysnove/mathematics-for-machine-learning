@@ -105,7 +105,7 @@ H: Try 12, 13 and 14.
 S: $13\times 13=169$
 
 Q: $\sqrt{\frac{9}{25}}$, as a fraction.
-A: 3/5 := sqrt(9/25) !simplest
+A: 3/5 := sqrt(9/25) !fraction
 H: Take the root of the top and of the bottom.
 S: $\frac{3}{5}\times\frac{3}{5}=\frac{9}{25}$, so the root is $\frac{3}{5}$.
 

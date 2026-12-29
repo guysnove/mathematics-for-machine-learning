@@ -96,7 +96,7 @@ A: $\frac{3}{4}$.
 ## In machine learning
 
 ::: note
-A gray picture with a million dots is one point in a space with a million dimensions, one number for each dot. A model that creates pictures works with a joint density over this whole space: it says which combinations of dots look like a real picture. Nobody can work out an integral over a million variables directly. Finding good shortcuts is a large part of modern machine learning.
+A gray picture with a million dots is one point in a space with a million dimensions, one number for each dot. If a model treats the brightness of each dot as a continuous number, it can use a joint density over this whole space: it says which combinations of dots are likely in a real picture. Some integrals over a million variables are easy. For example, a density that is 1 everywhere on a box with sides of length 1 has the integral 1. But for the complicated densities of real pictures, cutting the space into small boxes and adding them up is hopeless. Finding good shortcuts is a large part of modern machine learning.
 :::
 
 ## Practice

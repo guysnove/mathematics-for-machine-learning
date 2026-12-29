@@ -39,7 +39,7 @@ You can always multiply the two bottom numbers to get a common denominator. It m
 
 ::: ask
 Q: What is $\frac{1}{3}+\frac{1}{4}$? Give a fraction.
-A: 7/12 := 1/3+1/4 !simplest
+A: 7/12 := 1/3+1/4 !fraction
 H: 12 is in the 3 times table and in the 4 times table.
 S: $\frac{1}{3}=\frac{4}{12}$ and $\frac{1}{4}=\frac{3}{12}$.
 S: $\frac{4}{12}+\frac{3}{12}=\frac{7}{12}$
@@ -93,7 +93,7 @@ In a survey, everybody chooses exactly one answer. $\frac{1}{4}$ of the people c
 
 ::: practice
 Q: $\frac{3}{7}+\frac{2}{7}$, as a fraction.
-A: 5/7 := 3/7+2/7 !simplest
+A: 5/7 := 3/7+2/7 !fraction
 H: The parts already have the same size.
 S: $\frac{3}{7}+\frac{2}{7}=\frac{5}{7}$
 W: 5/14 :: Keep the bottom number. Only the top numbers are added.
@@ -122,7 +122,7 @@ S: $\frac{7}{2}-\frac{5}{3}=\frac{21}{6}-\frac{10}{6}=\frac{11}{6}$
 S: $\frac{11}{6}=1\frac{5}{6}$
 
 Q: In a survey $\frac{2}{5}$ of the people like tea best and $\frac{1}{3}$ like coffee best. All the others like water best. Which fraction likes water best?
-A: 4/15 := 1-2/5-1/3 !simplest
+A: 4/15 := 1-2/5-1/3 !fraction
 H: The whole group is 1. First add tea and coffee.
 S: Tea or coffee: $\frac{6}{15}+\frac{5}{15}=\frac{11}{15}$.
 S: Water: $1-\frac{11}{15}=\frac{4}{15}$.
@@ -140,7 +140,7 @@ $\frac{1}{2}=\frac{1}{6}$ when you look for a common denominator. => Multiply bo
 
 ::: own
 Q: Find the sum $\frac{1}{2}+\frac{1}{4}+\frac{1}{8}+\frac{1}{16}$ as a fraction. How much is missing to 1?
-A: sum || 15/16 := 1/2+1/4+1/8+1/16
+A: sum || 15/16 := 1/2+1/4+1/8+1/16 !fraction
 A: missing || 1/16 := 1/16
 S: All bottom numbers fit into 16: $\frac{8}{16}+\frac{4}{16}+\frac{2}{16}+\frac{1}{16}=\frac{15}{16}$.
 S: Missing to 1: $\frac{16}{16}-\frac{15}{16}=\frac{1}{16}$. It is always as much as the last piece.
