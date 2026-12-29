@@ -30,7 +30,27 @@ S: The values fill 32 to 50, a width of 18. So the height is $\frac{1}{18}$.
 W: 0.18 :: You multiplied. A wider density must be lower.
 :::
 
-For a function that is not a line, the stretching differs from place to place. The derivative tells you how strong it is. That is why substitution has the factor $\frac{dx}{du}$.
+## When the stretching is not the same everywhere
+
+Take $Y=X^2$ instead of a line. Now small values are pushed together, and others are pulled apart. So the factor changes from place to place, and the derivative tells you how large it is.
+
+Look at one thin strip. The probability in it must stay the same, before and after: height times width of the new strip = height times width of the old strip. So the new height is the old height, times old width divided by new width.
+
+::: rule Density after a curved change
+Let $Y=g(X)$, where $g$ only rises or only falls. Then
+
+$$f_Y(y)=f_X(x)\cdot\left|\frac{dx}{dy}\right|$$
+
+Here $x$ is the value that gives this $y$. Write $x$ with the help of $y$ first (this is the inverse function from [[2.9]]), then take the derivative.
+:::
+
+Let $X$ be spread evenly over 0 to 1, so $f_X=1$, and $Y=X^2$. Going back, $x=\sqrt{y}$, and $\frac{dx}{dy}=\frac{1}{2\sqrt{y}}$. So the density of $Y$ is
+
+$$f_Y(y)=\frac{1}{2\sqrt{y}}\qquad\text{for }0<y\le 1$$
+
+Does it make sense? Near 0 it is very high, because squaring pushes small numbers even closer to 0. And the whole area is still 1: an antiderivative is $\sqrt{y}$, and $\sqrt{1}-\sqrt{0}=1$.
+
+For the line $Y=2X+1$, the same rule gives $x=\frac{y-1}{2}$ and the factor $\frac{1}{2}$, just as before. Substitution in [[4.12]] uses the factor $\frac{dx}{du}$ for the same reason.
 
 ## Make random numbers with any distribution
 
@@ -52,6 +72,10 @@ $$J=\frac{\partial x}{\partial u}\cdot\frac{\partial y}{\partial v}-\frac{\parti
 This is the **Jacobian determinant**. For $x=2u+v$ and $y=u+3v$ it is $2\times 3-1\times 1=5$. So a square of size 1 becomes a shape of size 5. In Chapter 5 you will see this number again, under the name determinant.
 
 For a circle it is easier to use the distance $r$ from the middle and the angle $\theta$ in radians ([[4.6]]), so a full turn is $2\pi$. Then a small area is $r\,dr\,d\theta$. The further out you are, the wider a small angle becomes.
+
+You can check the factor $r$ with the formula for $J$. The point is $x=r\cos\theta$ and $y=r\sin\theta$. The four partial derivatives give
+
+$$J=\cos\theta\cdot r\cos\theta-(-r\sin\theta)\cdot\sin\theta=r\left((\cos\theta)^2+(\sin\theta)^2\right)=r$$
 
 ## The bell curve
 
@@ -83,6 +107,9 @@ S: The angle goes once around, $2\pi$: $\frac{9}{2}\cdot 2\pi=9\pi$.
 A: $9\pi$, and this fits the well-known formula $\pi r^2$.
 :::
 
+%% integrate(1/(2*sqrt(y)),(y,0,1)) == 1
+%% diff(sqrt(y),y) == 1/(2*sqrt(y))
+%% simplify(cos(t)*r*cos(t)+r*sin(t)*sin(t)) == r
 %% integrate(exp(-x**2/2),(x,-oo,oo)) == sqrt(2*pi)
 %% integrate(r,(r,0,3))*2*pi == 9*pi
 %% 2*3-1*1 == 5
@@ -121,6 +148,17 @@ A: [x] It moves 10 to the right and keeps its shape. :: Yes. Nothing is stretche
 A: [ ] It becomes 10 times lower. :: This would happen if you multiplied by 10.
 A: [ ] It becomes 10 higher. :: The area would not be 1 any more.
 S: Adding only moves the curve. The width and the height stay.
+
+Q: $X$ is spread evenly over 0 to 1, and $Y=X^2$. What is the height of the density of $Y$ at $y=\frac{1}{4}$?
+A: 1 := 1/(2*sqrt(1/4))
+H: The density is $\frac{1}{2\sqrt{y}}$.
+S: $\sqrt{\frac{1}{4}}=\frac{1}{2}$, so the height is $\frac{1}{2\times 0.5}=1$.
+
+Q: $X$ is spread evenly over 0 to 1, and $Y=3X^2$. Then $x=\sqrt{y/3}$. How large is $\left|\frac{dx}{dy}\right|$ at $y=3$? Give a fraction.
+A: 1/6 := diff(sqrt(y/3),y).subs(y,3) !simplest
+H: Use the chain rule. Or work out $\frac{dy}{dx}$ at $x=1$ and turn it over.
+S: $\frac{dy}{dx}=6x$. At $y=3$ we have $x=1$, so $\frac{dy}{dx}=6$.
+S: Turned over: $\frac{dx}{dy}=\frac{1}{6}$. This is also the height of the density there.
 :::
 
 ## Common mistakes

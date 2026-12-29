@@ -26,6 +26,7 @@ So $0.05m=15$ and $m=300$. Below 300 minutes take plan A, above it take plan B. 
 |---|---|
 | Substitute | Negative numbers in brackets |
 | Simplify | Only like terms; the factor meets every term in the bracket |
+| Two brackets | Every term meets every term: $(a+b)^2=a^2+2ab+b^2$ |
 | Equation | Do the same on both sides, then check |
 | Inequality | Turn the sign when you multiply or divide by a negative number |
 | System | Two unknowns, two facts that say different things |

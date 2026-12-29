@@ -59,6 +59,12 @@ $$\sigma(z)=\frac{1}{1+e^{-z}}\qquad\sigma'(z)=\sigma(z)\,(1-\sigma(z))$$
 
 At $z=0$ it is 0.5, and its slope there is $0.5\times 0.5=0.25$. Its derivative is easy to work out when you already know its value. That is one reason why it became so popular.
 
+Where does this short formula come from? Use the chain rule on $(1+e^{-z})^{-1}$. The outside gives $-(1+e^{-z})^{-2}$, and the inside gives $-e^{-z}$. The two minus signs cancel:
+
+$$\sigma'(z)=\frac{e^{-z}}{(1+e^{-z})^2}=\frac{1}{1+e^{-z}}\cdot\frac{e^{-z}}{1+e^{-z}}$$
+
+The first factor is $\sigma(z)$. The second one is $1-\sigma(z)$, because both fractions together make $\frac{1+e^{-z}}{1+e^{-z}}=1$.
+
 ::: note Where this leads
 In a network, one weight can reach the loss over thousands of routes. The rule stays the same: multiply along each route, add all routes. The next step is to organize this work in a clever way. This is backpropagation, in [[6.3]].
 :::
@@ -78,6 +84,7 @@ S: $2\times(-0.5)\times 0.25\times 1=-0.25$
 A: $-0.25$. Make $w$ larger to reduce the loss.
 :::
 
+%% simplify(1/(1+exp(-z))+exp(-z)/(1+exp(-z))) == 1
 %% diff(t**2*t**2,t) == 4*t**3
 %% diff((w*3-2)**2,w).subs(w,1) == 6
 %% simplify(diff(1/(1+exp(-z)),z)-(1/(1+exp(-z)))*(1-1/(1+exp(-z)))) == 0

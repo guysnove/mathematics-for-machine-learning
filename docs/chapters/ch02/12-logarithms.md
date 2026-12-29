@@ -67,6 +67,24 @@ If $2^x=1000$, take the logarithm of both sides. The third law brings the $x$ do
 
 $$x\log 2=\log 1000\quad\text{so}\quad x=\frac{\log 1000}{\log 2}\approx 9.97$$
 
+## The exponential and the logarithm undo each other
+
+The logarithm asks for the exponent. So it takes you back from $b^x$ to $x$. It is the inverse function from [[2.9]]. You will meet this most often with the base $e$:
+
+::: rule $e$ and $\ln$ cancel
+$\ln(e^x)=x$ for every $x$.
+
+$e^{\ln x}=x$ for every $x>0$.
+:::
+
+With this you can solve equations that have $e$ in them. Take $5e^{2x}=40$.
+
+- Divide by 5: $e^{2x}=8$.
+- Take $\ln$ on both sides. On the left, $\ln$ and $e$ cancel: $2x=\ln 8$.
+- Divide by 2: $x=\frac{\ln 8}{2}\approx 1.04$.
+
+To get rid of an $e$, use $\ln$. To get rid of an $\ln$, use $e$: from $\ln x=3$ follows $x=e^3\approx 20.09$.
+
 ## Very different sizes in one picture
 
 ::: sim logscale
@@ -94,6 +112,9 @@ S: The exponent comes down: $3\log x-\log y$.
 A: $3\log x-\log y$.
 :::
 
+%% log(8)/2 ~ 1.04
+%% exp(3) ~ 20.09
+%% 5*exp(2*(log(8)/2)) == 40
 %% log(1000)/log(2) ~ 9.97
 %% log(2)/log(1.05) ~ 14.2
 %% log(50)/log(3) ~ 3.561
@@ -137,6 +158,21 @@ A: [ ] Because $-5$ is an odd number :: Odd or even plays no role here.
 A: [x] Because no power of 10 is negative :: Yes. Powers of 10 are always positive.
 A: [ ] Because the calculator is too small :: The number does not exist, whatever calculator you use.
 S: $\log(-5)$ asks for an exponent with $10^x=-5$. But $10^x$ is always positive.
+
+Q: What is $\ln(e^4)$?
+A: 4 := log(exp(4))
+H: Which exponent does $e$ need to give $e^4$?
+S: $\ln$ and $e$ cancel, and 4 is left.
+
+Q: What is $e^{\ln 7}$?
+A: 7 := exp(log(7))
+H: You don't need a calculator.
+S: $\ln 7$ is the exponent that $e$ needs to give 7. So $e^{\ln 7}=7$.
+
+Q: Solve $e^{2x}=5$. Give three digits after the point.
+A: $x=$ || 0.805 := log(5)/2 !~0.0005
+H: Take $\ln$ on both sides.
+S: $2x=\ln 5\approx 1.609$, so $x\approx 0.805$.
 :::
 
 ## Common mistakes

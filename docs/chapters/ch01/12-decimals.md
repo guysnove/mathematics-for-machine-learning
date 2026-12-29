@@ -41,6 +41,18 @@ Does this make sense? Yes: $\frac{3}{10}\times\frac{2}{10}=\frac{6}{100}$.
 Multiply the digits. Then give the answer as many digits after the point as both numbers have together.
 :::
 
+**Divide by a whole number** as usual. When you pass the point, write the point in the answer too: $7.2\div 3=2.4$.
+
+**Divide by a decimal number** with a trick. How many times do 0.3 dollars fit into 12 dollars? Count in tenths of a dollar instead. Then the question is: how many times do 3 tenths fit into 120 tenths? So
+
+$$12\div 0.3=120\div 3=40$$
+
+::: rule Divide by a decimal number
+Multiply **both** numbers by 10, 100 or 1,000, until the second one is a whole number. Then divide. The answer stays the same.
+:::
+
+This is the same idea as for fractions: you multiply the top and the bottom by the same number. And don't be surprised that 40 is larger than 12. Dividing by a number between 0 and 1 makes a positive number larger.
+
 ## Round
 
 **Rounding** makes a number shorter. Look at the first digit that you drop. If it is 5 or more, round up. If it is 4 or less, keep the digit before it. (This is the usual rule for positive numbers.)
@@ -69,6 +81,13 @@ Q: Order 1.62, 1.7 and 1.65 from small to large.
 S: Give all of them two digits: 1.62, 1.70, 1.65.
 S: The ones are equal. Compare the hundredths: $62<65<70$.
 A: 1.62, 1.65, 1.7.
+:::
+
+::: example How many glasses?
+Q: A bottle holds 1.5 liters. A glass holds 0.25 liters. How many glasses can you fill?
+S: The question is $1.5\div 0.25$. Two digits after the point, so multiply both numbers by 100.
+S: $150\div 25=6$
+A: 6 glasses.
 :::
 
 ## Practice
@@ -106,11 +125,24 @@ Q: $0.05\times 100$
 A: 5 := 0.05*100
 H: Times 100 moves the digits two places to the left.
 S: $0.05\times 100=5$
+
+Q: $5.4\div 0.6$
+A: 9 := 5.4/0.6
+H: Multiply both numbers by 10.
+S: $5.4\div 0.6=54\div 6=9$
+W: 0.9 :: You multiplied only one of the two numbers by 10.
+
+Q: $4.2\div 0.07$
+A: 60 := 4.2/0.07
+H: Multiply both numbers by 100. Then 4.2 becomes 420.
+S: $4.2\div 0.07=420\div 7=60$
+W: 6 :: 4.2 times 100 is 420, not 42.
 :::
 
 ## Common mistakes
 
 ::: mistakes
+$12\div 0.3=4$ => $12\div 0.3=120\div 3=40$. Multiply both numbers by 10.
 $0.45>0.5$, because 45 is greater than 5. => $0.45<0.50$. Compare digits in the same place.
 $0.3\times 0.2=0.6$ => $0.3\times 0.2=0.06$. Two digits after the points.
 :::

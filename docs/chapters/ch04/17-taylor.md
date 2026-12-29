@@ -1,7 +1,7 @@
 ---
 title: Taylor Series
 idea: Near a point, almost every smooth function looks like a simple polynomial.
-needs: ["4.16", "4.5"]
+needs: ["4.16", "4.6", "4.9"]
 terms:
   Taylor polynomial: "A polynomial that has the same value and the same first derivatives as a function at one point."
   Taylor series: "The Taylor polynomial with endlessly many terms."
@@ -23,7 +23,7 @@ A **Taylor polynomial** with the highest power $n$ has the same value as the fun
 ::: rule Taylor polynomial near 0
 $$f(x)\approx f(0)+f'(0)\,x+\frac{f''(0)}{2!}x^2+\frac{f'''(0)}{3!}x^3+\dots$$
 
-Near another point $a$, write $a$ instead of 0 and $x-a$ instead of $x$.
+Here $f''$ is the second derivative from [[4.9]], and $f'''$ is the third one: take the derivative three times. Near another point $a$, write $a$ instead of 0 and $x-a$ instead of $x$.
 :::
 
 Why the factorials? If you differentiate $x^3$ three times, you get $3\times 2\times 1=6=3!$. Dividing by $3!$ removes this factor.
@@ -39,10 +39,14 @@ H: $0.1^2=0.01$
 S: $1+0.1+0.005=1.105$. The true value is about 1.10517.
 :::
 
-Two more that you will meet:
+Four more that you will meet:
 
 - $\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\dots$, for $x$ above $-1$ and up to 1
 - $\frac{1}{1-x}=1+x+x^2+\dots$, for $x$ between $-1$ and 1. This is the geometric series.
+- $\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots$, for every $x$ in radians
+- $\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\dots$, for every $x$ in radians
+
+Why does the sine have only odd powers? Its derivatives are $\cos x$, $-\sin x$, $-\cos x$, $\sin x$, and then it starts again ([[4.6]]). At 0 they are 1, 0, $-1$, 0. So every second term is missing, and the signs change.
 
 The copy is good near the point and gets worse further away.
 
@@ -72,6 +76,9 @@ S: $1+(-x)+\frac{(-x)^2}{2}+\frac{(-x)^3}{6}$
 A: $1-x+\frac{x^2}{2}-\frac{x^3}{6}+\dots$
 :::
 
+%% series(sin(x),x,0,6).removeO() == x-x**3/6+x**5/120
+%% series(cos(x),x,0,5).removeO() == 1-x**2/2+x**4/24
+%% sin(0.3) ~ 0.29552
 %% exp(0.1) ~ 1.10517
 %% sqrt(4.1) ~ 2.02485
 %% series(exp(-x),x,0,4).removeO() == 1-x+x**2/2-x**3/6
@@ -113,6 +120,11 @@ A: [x] Close to 0 :: Yes. There it copies the value and the derivatives.
 A: [ ] Far away from 0 :: There the copy usually drifts away from the function.
 A: [ ] Everywhere equally :: Look at the experiment: the curves separate further out.
 S: It is built from information at 0, so it is best close to 0.
+
+Q: Estimate $\sin 0.3$ with $x-\frac{x^3}{6}$. Give four digits after the point.
+A: 0.2955 := 0.3-0.3^3/6 !~0.00005
+H: $0.3^3=0.027$
+S: $0.3-0.027\div 6=0.3-0.0045=0.2955$. The true value is about 0.29552.
 :::
 
 ## Common mistakes

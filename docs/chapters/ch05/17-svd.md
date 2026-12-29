@@ -37,11 +37,39 @@ H: Take the roots.
 S: $\sqrt{16}=4$ and $\sqrt{1}=1$.
 :::
 
+## One matrix, all three parts
+
+Now find $U$ and $V$ for the same matrix.
+
+::: rule How to find the SVD
+1. Find the eigenvalues of $A^TA$. Their roots are the singular values.
+2. The eigenvectors of $A^TA$, made to length 1, are $\mathbf{v}_1,\mathbf{v}_2,\dots$, the columns of $V$.
+3. For each $\sigma_i>0$, the column of $U$ is $\mathbf{u}_i=\frac{1}{\sigma_i}A\mathbf{v}_i$.
+:::
+
+**Step 2.** $\begin{pmatrix}25&20\\20&25\end{pmatrix}$ has the eigenvector $(1,1)$ for 45 and $(1,-1)$ for 5. Both have the length $\sqrt{2}$. So $\mathbf{v}_1=\frac{1}{\sqrt{2}}(1,1)$ and $\mathbf{v}_2=\frac{1}{\sqrt{2}}(1,-1)$.
+
+**Step 3.** $A(1,1)=(3,9)$, which points in the direction $(1,3)$. And $A(1,-1)=(3,-1)$. Both $(1,3)$ and $(3,-1)$ have the length $\sqrt{10}$. So $\mathbf{u}_1=\frac{1}{\sqrt{10}}(1,3)$ and $\mathbf{u}_2=\frac{1}{\sqrt{10}}(3,-1)$. They stand at a right angle, as promised: $1\times 3+3\times(-1)=0$.
+
+Now all three parts are known:
+
+$$U=\frac{1}{\sqrt{10}}\begin{pmatrix}1&3\\3&-1\end{pmatrix}\qquad\Sigma=\begin{pmatrix}\sqrt{45}&0\\0&\sqrt{5}\end{pmatrix}$$
+
+$$V^T=\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$$
+
+Multiply $U\,\Sigma\,V^T$, and you get $A$ again.
+
+(If some $\sigma_i$ is 0, you can't divide by it. Then fill up $U$ with any vectors of length 1 at right angles to the others.)
+
 ## A matrix in layers
 
 The same formula can be read as a sum of simple layers:
 
 $$A=\sigma_1\mathbf{u}_1\mathbf{v}_1^T+\sigma_2\mathbf{u}_2\mathbf{v}_2^T+\dots$$
+
+For the matrix above, the two layers are
+
+$$\begin{pmatrix}3&0\\4&5\end{pmatrix}=\begin{pmatrix}1.5&1.5\\4.5&4.5\end{pmatrix}+\begin{pmatrix}1.5&-1.5\\-0.5&0.5\end{pmatrix}$$
 
 Each layer with $\sigma>0$ has the rank 1: all its rows are multiples of one row. The first layer is the most important one. If you keep only the first $k$ layers, you get a **low-rank approximation**. No other matrix of rank $k$ or less comes closer to $A$. (To measure how close, square the differences of all entries and add them up.)
 
@@ -76,6 +104,9 @@ S: $\frac{36}{46}\approx 0.78$
 A: About 78%.
 :::
 
+%% M([1,3],[3,-1])/sqrt(10)*M([sqrt(45),0],[0,sqrt(5)])*M([1,1],[1,-1])/sqrt(2) == M([3,0],[4,5])
+%% sqrt(45)*V(1,3)/sqrt(10)*V(1,1).T/sqrt(2) == M([3/2,3/2],[9/2,9/2])
+%% sqrt(5)*V(3,-1)/sqrt(10)*V(1,-1).T/sqrt(2) == M([3/2,-3/2],[-1/2,1/2])
 %% (M([3,0],[4,5]).T*M([3,0],[4,5])).eigenvals() == {45:1,5:1}
 %% sqrt(45) ~ 6.71
 %% sqrt(5) ~ 2.24
@@ -115,6 +146,12 @@ A: [ ] A photo has fewer pixels. :: Take a photo and noise of the same size. The
 A: [x] Neighboring rows of a photo are similar. :: Yes. A few patterns describe most of it.
 A: [ ] Noise has no singular values. :: Every matrix has them. For noise they are all of similar size.
 S: Similar rows are almost multiples of each other, so a few layers are enough.
+
+Q: Let $A=\begin{pmatrix}0&2\\3&0\end{pmatrix}$. Then $A^TA=\begin{pmatrix}9&0\\0&4\end{pmatrix}$, so $\sigma_1=3$ and $\mathbf{v}_1=(1,0)$. Find $\mathbf{u}_1$.
+A: 0, 1 := list(M([0,2],[3,0])*V(1,0)/3) !list
+H: $\mathbf{u}_1=\frac{1}{\sigma_1}A\mathbf{v}_1$
+S: $A(1,0)=(0,3)$, the first column of $A$.
+S: Divide by 3: $(0,1)$.
 :::
 
 ## Common mistakes

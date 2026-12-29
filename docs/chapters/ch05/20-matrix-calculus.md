@@ -21,6 +21,13 @@ $\nabla(\mathbf{b}\cdot\mathbf{x})=\mathbf{b}$
 $\nabla(\mathbf{x}^TA\mathbf{x})=2A\mathbf{x}$, if $A$ is symmetric
 :::
 
+Why are they true? Write them out for two components, and use only what you know from [[4.7]].
+
+- $\mathbf{b}\cdot\mathbf{x}=b_1x_1+b_2x_2$. The partial derivatives are $b_1$ and $b_2$. Together they are $\mathbf{b}$.
+- For $A=\begin{pmatrix}a&b\\b&c\end{pmatrix}$ we have $\mathbf{x}^TA\mathbf{x}=ax_1^2+2bx_1x_2+cx_2^2$. The partial derivatives are $2ax_1+2bx_2$ and $2bx_1+2cx_2$. Take out the 2, and what is left is row 1 and row 2 of $A\mathbf{x}$. So together they are $2A\mathbf{x}$.
+
+With more components it works in the same way.
+
 With $A=I$ the second one says: the gradient of $\|\mathbf{x}\|^2$ is $2\mathbf{x}$.
 
 ::: sim bowl {"grad":1}
@@ -41,7 +48,7 @@ The sum of the squared errors of a linear model is
 
 $$S(\mathbf{b})=\|\mathbf{y}-X\mathbf{b}\|^2=\mathbf{y}^T\mathbf{y}-2\,\mathbf{b}^TX^T\mathbf{y}+\mathbf{b}^TX^TX\,\mathbf{b}$$
 
-Use the two rules:
+(The products $\mathbf{y}^TX\mathbf{b}$ and $\mathbf{b}^TX^T\mathbf{y}$ are the same number, so they appear together, with a 2.) Use the two rules:
 
 $$\nabla S=-2X^T\mathbf{y}+2X^TX\,\mathbf{b}$$
 
@@ -72,6 +79,8 @@ S: Gradient at $(2,1)$: $(-4,-2)$. Step: $(2,1)+(1,0.5)=(3,1.5)$.
 A: $(2,1)$ and then $(3,1.5)$. Each step covers half of the way that is left.
 :::
 
+%% diff(a*x**2+2*b*x*y+c*y**2,x) == 2*a*x+2*b*y
+%% diff(a*x**2+2*b*x*y+c*y**2,y) == 2*b*x+2*c*y
 %% diff(x**2+3*x*y,x) == 2*x+3*y
 %% 2*M([1,2],[2,5])*V(1,1) == V(6,14)
 %% V(2,4)-V(4,8)/10 == V(8/5,16/5)

@@ -1,8 +1,9 @@
 ---
 title: Vector Spaces and Rank
 idea: The rank counts how many really different directions a matrix has.
-needs: ["5.9"]
+needs: ["5.9", "5.6"]
 terms:
+  vector space: "A collection of vectors that you can't leave by adding two of them or by multiplying one by a number."
   subspace: "A flat space through the origin: only the origin itself, a line, a plane, or a larger one."
   basis: "Independent vectors that reach the whole space. The smallest complete set of directions."
   dimension: "How many vectors a basis has."
@@ -12,9 +13,13 @@ terms:
 ---
 A budget table has three columns: food, rent, and total. The total is food plus rent. So the table has three columns, but only two pieces of information. The number 2 is more honest than the number 3. It is called the rank.
 
+## What is a vector space?
+
+A **vector space** is a collection of vectors in which two things are always allowed: you may add any two of them, and you may multiply any one by a number. The result never leaves the collection. The plane $\mathbb{R}^2$ is a vector space, and so is every $\mathbb{R}^n$. The vectors with only positive components are not one: multiply $(1,2)$ by $-1$, and you are outside.
+
 ## Flat spaces through the origin
 
-A **subspace** is a part of space that you can't leave by adding and stretching. In $\mathbb{R}^3$, these are: the origin alone, a line through the origin, a plane through the origin, and the whole space.
+Often a smaller vector space lies inside a larger one. A **subspace** is a part of space that you can't leave by adding and stretching. In $\mathbb{R}^3$, these are: the origin alone, a line through the origin, a plane through the origin, and the whole space.
 
 Why through the origin? If you may stretch, you may multiply by 0, and then you are at the origin. So $y=3x$ is a subspace, but $y=3x-2$ is not.
 
@@ -53,6 +58,21 @@ For $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$, the rank is 1. The outputs lie on 
 
 The equation $A\mathbf{x}=\mathbf{b}$ has a solution exactly when $\mathbf{b}$ lies in the column space.
 
+## How to find the rank
+
+For a small matrix you can see the rank. For a larger one, use the staircase from [[5.6]].
+
+::: rule Count the pivots
+Use row operations until you have a staircase. The number of pivots is the rank.
+:::
+
+Take $A=\begin{pmatrix}1&2&3\\2&4&6\\1&3&5\end{pmatrix}$.
+
+- Row 2 minus 2 times row 1: $(0,0,0)$. Row 3 minus row 1: $(0,1,2)$.
+- Swap rows 2 and 3. The staircase is $(1,2,3)$, $(0,1,2)$, $(0,0,0)$.
+
+There are two pivots, so the rank is 2. Then the null space has the dimension $3-2=1$. The staircase finds it too. The last unknown $z$ has no pivot, so choose $z=1$. Row 2 says $y+2z=0$, so $y=-2$. Row 1 says $x+2y+3z=0$, so $x=1$. The null space is the line through $(1,-2,1)$.
+
 ::: note Where this leads
 Large models can be adapted to a new task by adding a matrix of very low rank to the big ones. Low rank means few numbers to train. This trick is called LoRA, for "low-rank adaptation".
 :::
@@ -72,6 +92,8 @@ S: $(6,3)=3(2,1)$. But $(1,1)$ is not a multiple of $(2,1)$.
 A: $(6,3)$ yes, $(1,1)$ no.
 :::
 
+%% M([1,2,3],[2,4,6],[1,3,5]).rank() == 2
+%% M([1,2,3],[2,4,6],[1,3,5])*V(1,-2,1) == V(0,0,0)
 %% M([4,9,13],[5,9,14],[3,8,11]).rank() == 2
 %% M([4,9,13],[5,9,14],[3,8,11])*V(1,1,-1) == V(0,0,0)
 %% 9/2*V(1,1)+5/2*V(1,-1) == V(7,2)
@@ -112,6 +134,18 @@ Q: A centered vector has the five components $2,-1,0,3$ and one more. What is th
 A: -4 := -(2-1+0+3)
 H: The components of a centered vector add up to 0.
 S: $2-1+0+3=4$, so the last one is $-4$. Only four of the five are free. Statisticians say: four degrees of freedom.
+
+Q: Find the rank of $\begin{pmatrix}1&1&2\\2&2&4\\3&4&7\end{pmatrix}$ with a staircase.
+A: 2 := M([1,1,2],[2,2,4],[3,4,7]).rank()
+H: Use row 1 to clear the first column. Then count the pivots.
+S: Row 2 minus 2 times row 1: $(0,0,0)$. Row 3 minus 3 times row 1: $(0,1,1)$.
+S: Two rows with a pivot are left, so the rank is 2.
+
+Q: Which one is a vector space?
+A: [ ] All vectors of the length 1 :: Add $(1,0)$ and $(0,1)$. The sum has the length $\sqrt{2}$, so it is outside.
+A: [x] All vectors $(x,y,z)$ :: Yes. This is $\mathbb{R}^3$. Adding and stretching never lead out of it.
+A: [ ] All vectors with positive components :: Multiply one by $-1$, and you are outside.
+S: Test both rules: adding two vectors, and multiplying one by any number, also by a negative one or by 0.
 :::
 
 ## Common mistakes

@@ -3,6 +3,7 @@ title: Function Notation
 idea: f(3) means the output of f for the input 3.
 needs: ["2.8"]
 terms:
+  inverse function: "The function that goes back: it takes the output of f and gives the input."
   function notation: "Writing f(x) for the output of the function f at the input x."
   composition: "Using the output of one function as the input of the next one, such as f(g(x))."
 ---
@@ -53,6 +54,20 @@ The upper row does g first and then f. The lower row turns the order around. Fin
 
 With $f(x)=x+2$ and $g(x)=3x$: $f(g(4))=f(12)=14$, but $g(f(4))=g(6)=18$.
 
+## From the output back to the input
+
+$f(x)=2x+1$ does two things: times 2, then plus 1. To go back, undo them in the opposite order: minus 1, then divide by 2. This backward machine is the **inverse function**. It is written $f^{-1}$:
+
+$$f^{-1}(x)=\frac{x-1}{2}$$
+
+$f$ turns 3 into 7, and $f^{-1}$ turns 7 back into 3. The small $-1$ is only a name here. It does not mean $\frac{1}{f(x)}$.
+
+::: rule Find the inverse function
+Write $y=f(x)$. Solve this equation for $x$. Now you have a rule that starts with the output $y$ and gives back the input $x$.
+:::
+
+Going back works only if every output comes from **one** input. For $x^2$ the output 9 comes from 3 and from $-3$, so there is no way to know. If you allow only inputs from 0 on, it works, and the inverse function is the square root.
+
 ::: note Where this leads
 A deep neural network is a long composition: the output of the first layer goes into the second, the output of the second goes into the third, and so on. The word "deep" means only that there are many of them.
 :::
@@ -69,6 +84,14 @@ Q: Let $f(x)=x^2$. Find $f(a+1)$ and write it without brackets.
 S: Put $a+1$ in the place of $x$: $f(a+1)=(a+1)^2$.
 S: $(a+1)(a+1)=a^2+a+a+1$
 A: $f(a+1)=a^2+2a+1$.
+:::
+
+::: example Back from Fahrenheit
+Q: $F=1.8C+32$ turns Celsius into Fahrenheit. Find the inverse function. What is 68 °F in Celsius?
+S: Solve for $C$. First take away 32: $F-32=1.8C$.
+S: Then divide by 1.8: $C=\frac{F-32}{1.8}$.
+S: $\frac{68-32}{1.8}=\frac{36}{1.8}=20$
+A: $C=\frac{F-32}{1.8}$, and 68 °F is 20 °C.
 :::
 
 %% 3*2**2-2*2+1 == 9
@@ -112,6 +135,17 @@ Q: A fair die has $p(x)=\frac{1}{6}$ for each number $x$ from 1 to 6. Find $p(2)
 A: 1/2 := 3/6 !simplest
 H: Three equal numbers are added.
 S: $\frac{1}{6}+\frac{1}{6}+\frac{1}{6}=\frac{3}{6}=\frac{1}{2}$. This is the probability of an even number.
+
+Q: Let $f(x)=3x-6$. Find $f^{-1}(9)$.
+A: 5 := (9+6)/3
+H: Which input gives the output 9?
+S: Solve $3x-6=9$. So $3x=15$ and $x=5$.
+W: 21 :: This is $f(9)$. You need the way back.
+
+Q: Let $f(x)=\frac{x}{4}+2$. Find a formula for $f^{-1}(x)$.
+A: $f^{-1}(x)=$ || 4x-8 := 4*(x-2) !expr
+H: $f$ divides by 4, then adds 2. Undo the last step first.
+S: Take away 2, then multiply by 4: $4(x-2)=4x-8$.
 :::
 
 ## Common mistakes

@@ -3,6 +3,7 @@ title: Multiplying and Dividing
 idea: Multiplying is counting in equal groups, and dividing goes backwards.
 needs: ["1.6"]
 terms:
+  long division: "A way to divide large numbers, one digit at a time from the left."
   product: "The answer when you multiply."
   factor: "A number that you multiply. In 3 × 5 the factors are 3 and 5."
   quotient: "The answer when you divide."
@@ -51,6 +52,22 @@ S: $45-42=3$ students still need a seat.
 S: So you need one more table: $6+1=7$.
 W: 6 :: Six tables are full, but 3 students are still standing.
 :::
+
+## Divide larger numbers
+
+For larger numbers, go from left to right, one digit at a time. This is **long division**. Take $952\div 4$.
+
+1. **Hundreds.** How many times does 4 fit into 9? Two times. Write 2. You have used $2\times 4=8$, and $9-8=1$ hundred is left.
+2. **Tens.** 1 hundred is 10 tens. With the 5 tens of the number, you have 15 tens. 4 fits into 15 three times. Write 3. $15-3\times 4=3$ tens are left.
+3. **Ones.** 3 tens are 30 ones. With the 2 ones, you have 32. 4 fits into 32 exactly 8 times. Write 8. Nothing is left.
+
+The digits are 2, 3, 8, so $952\div 4=238$. Check: $238\times 4=952$.
+
+::: rule Long division
+Take the next digit. How many times does it fit? Write this number down. Multiply, and take the result away. Then do the same with what is left and the next digit.
+:::
+
+If it does not fit at all, write a 0 and take the next digit too. In $612\div 6$, the 6 fits into 6 once, then into 1 zero times, then into 12 twice: 102.
 
 ## Signs
 
@@ -129,11 +146,25 @@ A: 16 := 50//3
 H: How many groups of 3 are in 50?
 S: $3\times 16=48$, and 2 eggs are left. That is not enough for one more.
 W: 17 :: For 17 recipes you need 51 eggs. You have only 50.
+
+Q: $861\div 7$
+A: 123 := 861/7
+H: Start with the 8. How many times does 7 fit?
+S: 7 fits into 8 once, and 1 is left. With the 6 that makes 16.
+S: 7 fits into 16 two times, and 2 are left. With the 1 that makes 21.
+S: 7 fits into 21 three times. So the answer is 123.
+
+Q: $782\div 23$
+A: 34 := 782/23
+H: 23 does not fit into 7. So start with 78.
+S: 23 fits into 78 three times: $3\times 23=69$, and $78-69=9$ is left.
+S: With the 2 that makes 92, and $4\times 23=92$. So the answer is 34.
 :::
 
 ## Common mistakes
 
 ::: mistakes
+$612\div 6=12$ => $612\div 6=102$. The 6 does not fit into the 1, so write a 0 there.
 $34\times 12=340+2$ => $34\times 12=340+68=408$. Multiply both parts by 34.
 $-8\times(-3)=-24$ => $-8\times(-3)=24$. Same signs give a positive answer.
 "50 students, 12 in a bus, so 4 buses." => Two students are left. You need 5 buses.

@@ -29,6 +29,15 @@ SIMS.spread = s => {
     const A = a === 1 ? "" : a; s.say(`$${a}(x+${b})=${A}x+${a * b}$. The height ${a} meets both parts. Check with $x=${x}$: $${a}\\times${x + b}=${a * (x + b)}$ and $${a * x}+${a * b}=${a * x + a * b}$.`);
   };
 };
+SIMS.fourparts = s => {
+  s.slider("b", "Extra length of the first side", 1, 6, 1, 2); s.slider("d", "Extra length of the second side", 1, 6, 1, 3); s.slider("x", "Value of x", 2, 6, .5, 4);
+  s.draw = W => {
+    const { b, d, x } = s.v, u = Math.min(20, (W - 60) / 12.2); s.h((x + b) * u + 66); const X = 44, Y = 36, R = (i, j, w, h, c, t) => { s.rect(i, j, w * u, h * u, c, "k", 2); if (Math.min(w, h) * u > 15) s.text(i + w * u / 2, j + h * u / 2 + 5, t, "k", 15, "middle", 1); };
+    const c = n => n === 1 ? "x" : n + "x"; R(X, Y, x, x, "b", "x²"); R(X + x * u, Y, d, x, "y", c(d)); R(X, Y + x * u, x, b, "y", c(b)); R(X + x * u, Y + x * u, d, b, "g", b * d);
+    s.text(X + x * u / 2, Y - 10, "x", "b", 18, "middle", 1); s.text(X + (x + d / 2) * u, Y - 10, d, "y", 17, "middle", 1); s.text(X - 12, Y + x * u / 2 + 5, "x", "b", 18, "end", 1); s.text(X - 12, Y + (x + b / 2) * u + 5, b, "y", 17, "end", 1);
+    s.say(`$(x+${b})(x+${d})=x^2+${c(d)}+${c(b)}+${b * d}=x^2+${c(b + d)}+${b * d}$. The two yellow pieces go together. Check with $x=${x}$: $${x + b}\\times${x + d}=${(x + b) * (x + d)}$ and $${x * x}+${(b + d) * x}+${b * d}=${x * x + (b + d) * x + b * d}$.`);
+  };
+};
 SIMS.scales = s => {
   const Q = [[2, 1, 0, 9], [3, 2, 1, 8], [4, 1, 2, 7], [5, 0, 2, 6]]; let L, R, msg; const eq = q => [q[0] ? (q[0] > 1 ? q[0] : "") + "x" : "", q[1] || !q[0] ? q[1] : ""].filter(v => v !== "").join(" + ");
   const load = () => { const q = Q[s.v.q]; L = [q[0], q[1]]; R = [q[2], q[3]]; msg = "Do the same on both sides until one x stands alone."; };

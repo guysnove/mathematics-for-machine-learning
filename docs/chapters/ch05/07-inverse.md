@@ -1,7 +1,7 @@
 ---
 title: The Inverse
 idea: The inverse undoes what a matrix did, if nothing was lost.
-needs: ["5.5", "2.6"]
+needs: ["5.5", "5.6"]
 terms:
   inverse: "The matrix A⁻¹ that undoes A. A⁻¹A is the identity matrix."
   singular: "A square matrix without an inverse. It loses information."
@@ -40,6 +40,26 @@ H: $ad-bc$ must be 0.
 S: $3k-12=0$, so $k=4$. Then the first row is 2 times the second.
 :::
 
+## Larger matrices
+
+For a $3\times 3$ matrix, use the row operations from [[5.6]]. Write $A$ on the left and the identity $I$ on the right. Then change the rows until the left side is $I$. What stands on the right is the inverse. Take
+
+$$\left(\begin{array}{ccc|ccc}1&0&1&1&0&0\\1&1&1&0&1&0\\0&1&1&0&0&1\end{array}\right)$$
+
+- Row 2 minus row 1: $(0,1,0)$ on the left, $(-1,1,0)$ on the right.
+- Row 3 minus the new row 2: $(0,0,1)$ and $(1,-1,1)$.
+- Now clear the 1 at the end of row 1: row 1 minus the new row 3 gives $(1,0,0)$ and $(0,1,-1)$.
+
+$$\left(\begin{array}{ccc|ccc}1&0&0&0&1&-1\\0&1&0&-1&1&0\\0&0&1&1&-1&1\end{array}\right)$$
+
+So the inverse is
+
+$$A^{-1}=\begin{pmatrix}0&1&-1\\-1&1&0\\1&-1&1\end{pmatrix}$$
+
+Why does it work? Every row operation is a small matrix that multiplies from the left. All of them together turn $A$ into $I$. So together they are $A^{-1}$, and the right side, which started as $I$, has become $A^{-1}$.
+
+If a row of zeros appears on the left, stop. Then $A$ has no inverse.
+
 ## Solve a system in one line
 
 The system $2x+y=5$, $5x+3y=13$ is one matrix equation, $A\mathbf{x}=\mathbf{b}$. Multiply both sides by $A^{-1}$ from the left:
@@ -77,6 +97,7 @@ S: $\frac{1}{6}(35-30,\ -21+30)=\frac{1}{6}(5,9)$
 A: $\mathbf{b}=\left(\frac{5}{6},\frac{3}{2}\right)$. It is the line that you found by hand in [[4.7]].
 :::
 
+%% M([1,0,1],[1,1,1],[0,1,1]).inv() == M([0,1,-1],[-1,1,0],[1,-1,1])
 %% M([2,1],[5,3]).inv() == M([3,-1],[-5,2])
 %% M([4,2],[3,2]).inv() == M([1,-1],[-3/2,2])
 %% M([3,3],[3,5]).inv()*V(7,10) == V(5/6,3/2)
@@ -113,6 +134,11 @@ A: [ ] First undo $A$, then undo $B$ :: Think of socks and shoes.
 A: [x] First undo $B$, then undo $A$ :: Yes. The last step is undone first.
 A: [ ] The order does not matter :: With matrices, the order usually matters.
 S: The last thing you did must be undone first.
+
+Q: Let $A=\begin{pmatrix}1&0&0\\2&1&0\\0&0&1\end{pmatrix}$. What is row 2 of $A^{-1}$?
+A: -2, 1, 0 := list(M([1,0,0],[2,1,0],[0,0,1]).inv().row(1)) !list
+H: Write $I$ next to $A$. Which one row operation turns the left side into $I$?
+S: Row 2 minus 2 times row 1. On the right: $(0,1,0)-2\,(1,0,0)=(-2,1,0)$.
 :::
 
 ## Common mistakes

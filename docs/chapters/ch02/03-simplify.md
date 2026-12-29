@@ -1,6 +1,6 @@
 ---
 title: Simplifying Expressions
-idea: Count like terms together, and open brackets by multiplying every term inside.
+idea: Count like terms together, and open brackets by multiplying every term with every term.
 needs: ["2.2", "1.7"]
 terms:
   distributive law: "A number in front of a bracket multiplies every term inside: a(b + c) = ab + ac."
@@ -52,6 +52,31 @@ S: $-2\times a=-2a$ and $-2\times(-6)=12$.
 S: So $-2(a-6)=-2a+12$.
 :::
 
+## Two brackets
+
+What is $(x+2)(x+3)$? Think of a rectangle again. This time both sides have two parts, so there are four pieces.
+
+::: sim fourparts
+Two sides, four pieces
+Change the two extra lengths. Which four pieces do you see? Which two of them can you put together?
+:::
+
+::: rule Multiply two brackets
+Every term of the first bracket multiplies every term of the second one:
+
+$(a+b)(c+d)=ac+ad+bc+bd$
+:::
+
+So $(x+2)(x+3)=x^2+3x+2x+6=x^2+5x+6$. With minus signs, take each sign along with its term: $(x-4)(x+1)=x^2+x-4x-4=x^2-3x-4$.
+
+Three cases come up so often that it helps to know them:
+
+- $(a+b)^2=a^2+2ab+b^2$
+- $(a-b)^2=a^2-2ab+b^2$
+- $(a+b)(a-b)=a^2-b^2$
+
+The square of a sum is **not** just $a^2+b^2$. The middle part $2ab$ comes from the two equal pieces in the picture. In the third case, these two pieces cancel.
+
 ## Go backwards
 
 To **factor out** means to go the other way. In $6x+9$, both terms have the factor 3:
@@ -83,6 +108,18 @@ S: Both parts are equal, so the difference is 0.
 A: Always 0, for any three numbers. You saw this in [[1.23]]. Now you know why.
 :::
 
+::: example Two brackets with numbers in front
+Q: Expand $(2x-1)(x+4)$.
+S: $2x$ meets both terms: $2x^2+8x$.
+S: $-1$ meets both terms: $-x-4$.
+S: Together: $2x^2+8x-x-4$.
+A: $2x^2+7x-4$.
+:::
+
+%% expand((x+2)*(x+3)) == x**2+5*x+6
+%% expand((x-4)*(x+1)) == x**2-3*x-4
+%% expand((2*x-1)*(x+4)) == 2*x**2+7*x-4
+%% expand((a-b)**2) == a**2-2*a*b+b**2
 %% 2*(x+5)-3*(x-2) == 16-x
 %% 3*(x+2)+4*(x-1) == 7*x+2
 %% -3*(x-4) == -3*x+12
@@ -122,11 +159,27 @@ Q: Factor out the largest number you can: $8t+12$. Which bracket stays?
 A: $8t+12=4($ ___ $)$ || 2t+3 := (8*t+12)/4 !expr
 H: Divide both terms by 4.
 S: $8t\div 4=2t$ and $12\div 4=3$, so $8t+12=4(2t+3)$.
+
+Q: Expand $(x+4)(x+5)$.
+A: x^2+9x+20 := (x+4)*(x+5) !expr !expanded
+H: There are four products. Two of them are like terms.
+S: $x^2+5x+4x+20=x^2+9x+20$
+
+Q: Expand $(x-3)^2$.
+A: x^2-6x+9 := (x-3)^2 !expr !expanded
+H: It means $(x-3)(x-3)$.
+S: $x^2-3x-3x+9=x^2-6x+9$
+
+Q: Expand $(y+7)(y-7)$.
+A: y^2-49 := (y+7)*(y-7) !expr !expanded
+H: What happens to the two middle terms?
+S: $y^2-7y+7y-49=y^2-49$
 :::
 
 ## Common mistakes
 
 ::: mistakes
+$(x+3)^2=x^2+9$ => $(x+3)^2=x^2+6x+9$. Don't forget the two middle pieces.
 $x+x=x^2$ => $x+x=2x$, and $x\times x=x^2$.
 $2(x+3)=2x+3$ => The 2 multiplies both terms: $2(x+3)=2x+6$.
 $-3(x-4)=-3x-12$ => $-3\times(-4)$ is positive: $-3x+12$.

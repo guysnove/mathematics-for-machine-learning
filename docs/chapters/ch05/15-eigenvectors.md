@@ -3,6 +3,7 @@ title: Eigenvectors at Work
 idea: In the right directions, a complicated matrix becomes a simple list of stretches.
 needs: ["5.14", "5.10"]
 terms:
+  transition matrix: "The matrix of a Markov chain. Each column says where you can go from one state, and with which probability."
   diagonalization: "Writing A as PDP⁻¹, with the eigenvectors in P and the eigenvalues in D."
   Markov chain: "A process where the next state depends only on the present one."
   long-run distribution: "The probabilities that a Markov chain settles down to."
@@ -38,11 +39,29 @@ $$A=PDP^{-1}\qquad\text{and}\qquad A^k=PD^kP^{-1}$$
 
 This is the **diagonalization** of $A$. Read it from right to left. $P^{-1}$ changes to the special directions, $D$ stretches each one, and $P$ changes back. In $D^k$ you simply raise each number on the diagonal to the power $k$.
 
+Take the matrix from above, with $\lambda=5$ for $(1,1)$ and $\lambda=2$ for $(1,-2)$:
+
+$$\begin{pmatrix}4&1\\2&3\end{pmatrix}=\underbrace{\begin{pmatrix}1&1\\1&-2\end{pmatrix}}_{P}\underbrace{\begin{pmatrix}5&0\\0&2\end{pmatrix}}_{D}\underbrace{\frac{1}{3}\begin{pmatrix}2&1\\1&-1\end{pmatrix}}_{P^{-1}}$$
+
+$P^{-1}$ comes from the rule in [[5.7]]. Multiply it out to check: $PD=\begin{pmatrix}5&2\\5&-4\end{pmatrix}$, and this times $P^{-1}$ gives $A$ again.
+
+Now powers are easy. For $A^2$, only the diagonal changes: 5 and 2 become 25 and 4.
+
+$$A^2=P\begin{pmatrix}25&0\\0&4\end{pmatrix}P^{-1}=\begin{pmatrix}18&7\\14&11\end{pmatrix}$$
+
+For $A^{100}$ the work is the same. You would write $5^{100}$ and $2^{100}$ on the diagonal.
+
 For a symmetric matrix it is even nicer. The eigenvectors can be chosen orthonormal, so $A=QDQ^T$, without any inverse.
 
 ## A machine that breaks and is repaired
 
 A machine works today. Tomorrow it works with probability 0.9. If it is broken today, it is repaired by tomorrow with probability 0.5. Such a process is a **Markov chain**: tomorrow depends only on today.
+
+Write the chances into a matrix. Column 1 belongs to "works today", column 2 to "broken today". Row 1 belongs to "works tomorrow", row 2 to "broken tomorrow":
+
+$$T=\begin{pmatrix}0.9&0.5\\0.1&0.5\end{pmatrix}$$
+
+This is the **transition matrix**. Each column adds up to 1. One multiplication is one day. If the machine works today, start with $(1,0)$. Then $T(1,0)=(0.9,0.1)$, and one more day gives $T(0.9,0.1)=(0.86,0.14)$.
 
 ::: sim markov
 Does the start matter?
@@ -53,7 +72,7 @@ In the long run, the probabilities stop changing. Let $w$ be the long-run probab
 
 $$w=0.9w+0.5(1-w)\quad\text{so}\quad 0.6w=0.5\quad\text{and}\quad w=\frac{5}{6}$$
 
-This is the **long-run distribution**. As a vector it is $\left(\frac{5}{6},\frac{1}{6}\right)$, an eigenvector with the eigenvalue 1. The other eigenvalue is $0.9-0.5=0.4$. Each day the influence of the start is multiplied by 0.4, so it fades quickly.
+This is the **long-run distribution**. As a vector it is $\left(\frac{5}{6},\frac{1}{6}\right)$, an eigenvector of $T$ with the eigenvalue 1: $T\left(\frac{5}{6},\frac{1}{6}\right)=\left(\frac{5}{6},\frac{1}{6}\right)$. The trace of $T$ is 1.4, and it is the sum of the eigenvalues. So the other one is 0.4. Each day the influence of the start is multiplied by 0.4, so it fades quickly.
 
 ::: note Where this leads
 The first version of Google's search did this with the web. Imagine a person who clicks on random links forever. The long-run probability of being on a page tells how important the page is. It is one eigenvector of a matrix with billions of rows.
@@ -72,6 +91,11 @@ S: For $\lambda=6$: $\begin{pmatrix}-1&2\\2&-4\end{pmatrix}\mathbf{v}=\mathbf{0}
 A: $(2,1)$. The data are spread out most in this direction.
 :::
 
+%% M([1,1],[1,-2]).inv() == M([2/3,1/3],[1/3,-1/3])
+%% M([4,1],[2,3])**2 == M([18,7],[14,11])
+%% M([9/10,1/2],[1/10,1/2])*V(5/6,1/6) == V(5/6,1/6)
+%% M([9/10,1/2],[1/10,1/2])**2*V(1,0) == V(86/100,14/100)
+%% M([9/10,1/2],[1/10,1/2]).eigenvals() == {1:1,2/5:1}
 %% M([4,1],[2,3])*V(1,1) == 5*V(1,1)
 %% M([4,1],[2,3])*V(1,-2) == 2*V(1,-2)
 %% M([5,2],[2,2])*V(2,1) == 6*V(2,1)
@@ -112,6 +136,19 @@ A: [ ] Because both states have the same probability :: They don't: here it is $
 A: [x] Because its part is multiplied by a number below 1 in every step :: Yes. Powers of 0.1 go to 0 very fast.
 A: [ ] Because the matrix changes over time :: The matrix stays the same.
 S: Only the part with the eigenvalue 1 stays. All other parts fade.
+
+Q: $A=PDP^{-1}$ with $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ and $D=\begin{pmatrix}4&0\\0&2\end{pmatrix}$. Find $A$. (The inverse is $P^{-1}=\frac{1}{2}P$.)
+A: Row 1 || 3, 1 := list((M([1,1],[1,-1])*M([4,0],[0,2])*M([1,1],[1,-1])/2).row(0)) !list
+A: Row 2 || 1, 3 := list((M([1,1],[1,-1])*M([4,0],[0,2])*M([1,1],[1,-1])/2).row(1)) !list
+H: First work out $PD$. Then multiply by $\frac{1}{2}P$.
+S: $PD=\begin{pmatrix}4&2\\4&-2\end{pmatrix}$
+S: Times $\frac{1}{2}P$: row 1 is $\frac{1}{2}(4+2,\ 4-2)=(3,1)$, and row 2 is $\frac{1}{2}(4-2,\ 4+2)=(1,3)$.
+
+Q: The transition matrix is $T=\begin{pmatrix}0.8&0.4\\0.2&0.6\end{pmatrix}$, and you start with $(1,0)$. What do you have after two steps?
+A: 0.72, 0.28 := list(M([8/10,4/10],[2/10,6/10])**2*V(1,0)) !list
+H: Multiply by $T$ two times.
+S: After one step: $(0.8,0.2)$.
+S: $0.8\times 0.8+0.4\times 0.2=0.72$ and $0.2\times 0.8+0.6\times 0.2=0.28$.
 :::
 
 ## Common mistakes

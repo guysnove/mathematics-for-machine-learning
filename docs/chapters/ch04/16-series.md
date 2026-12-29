@@ -37,6 +37,18 @@ $$a+ar+ar^2+ar^3+\dots=\frac{a}{1-r}$$
 For all other $r$ (and $a$ not 0) there is no sum.
 :::
 
+Why is this true? Add only the first $n$ terms and call the sum $S$. Then multiply $S$ by $r$ and write it below:
+
+$$S=a+ar+ar^2+\dots+ar^{n-1}$$
+
+$$rS=\quad\ \ ar+ar^2+\dots+ar^{n-1}+ar^n$$
+
+Take the second line away from the first. Nearly everything cancels: $S-rS=a-ar^n$. The left side is $(1-r)S$, so
+
+$$S=\frac{a\,(1-r^n)}{1-r}$$
+
+This is the sum of the first $n$ terms, for every $r$ except 1. Now let $n$ grow. If $r$ lies between $-1$ and 1, then $r^n$ goes to 0, and $\frac{a}{1-r}$ is left.
+
 For the cake, $a=\frac{1}{2}$ and $r=\frac{1}{2}$: $\frac{1/2}{1-1/2}=1$.
 
 ::: ask
@@ -75,6 +87,7 @@ S: She makes two and misses one: $0.8\times 0.8\times 0.2$.
 A: 0.128.
 :::
 
+%% Sum(3*2**k,(k,0,5)).doit() == 3*(1-2**6)/(1-2)
 %% Sum((1/2)**k,(k,1,oo)).doit() == 1
 %% 45/99 == 5/11
 %% 0.8*0.8*0.2 == 0.128
@@ -115,6 +128,11 @@ A: [ ] Yes :: Think of $1+\frac{1}{2}+\frac{1}{3}+\dots$
 A: [x] No, they must also shrink fast enough :: Yes. The terms $\frac{1}{n}$ go to 0, but their sum grows without end.
 A: [ ] No, a series never has a sum :: The cake series has the sum 1.
 S: Going to 0 is needed, but not enough. In the words of [[3.9]]: necessary, but not sufficient.
+
+Q: What is $3+6+12+24+48+96$? Use the formula for the first $n$ terms.
+A: 189 := 3*(1-2^6)/(1-2)
+H: $a=3$, $r=2$, and there are 6 terms.
+S: $\frac{3(1-2^6)}{1-2}=\frac{3\times(-63)}{-1}=189$
 :::
 
 ## Common mistakes

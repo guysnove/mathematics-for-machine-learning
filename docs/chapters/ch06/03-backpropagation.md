@@ -3,6 +3,7 @@ title: Backpropagation
 idea: Go forward to find the error, then go backward to find out who is responsible.
 needs: ["6.2", "5.5"]
 terms:
+  bias: "A number that a layer adds after multiplying: h = wx + b. It is learned like a weight."
   forward pass: "Working out the output and the loss from the input."
   backward pass: "Working out the derivative of the loss for every weight, from the end to the start."
   backpropagation: "The chain rule, done from the loss back to the weights, with every result used again."
@@ -53,6 +54,22 @@ S: The output was 0 and stays 0 for small changes. So the slope is $5\times 0=0$
 W: 5 :: It would be 5 for a positive input.
 :::
 
+## One more number: the bias
+
+Most layers do not only multiply. They also add a number of their own, the **bias** $b$:
+
+$$h=wx+b$$
+
+What is it good for? Without a bias, the input 0 always gives 0, whatever the weight is. In the line $y=mx+b$ from [[2.10]], the $b$ moves the line up or down. Here it does the same, and so it moves the place where the ReLU bends.
+
+The bias is learned like a weight. If $b$ grows by a little, $h$ grows by exactly as much. So $\frac{\partial h}{\partial b}=1$.
+
+::: rule Slope for a bias
+The slope for $b$ is simply the slope that comes back to $h$. There is no input to multiply with.
+:::
+
+For example, $x=2$, $w=3$ and $b=-4$ give $h=2$. If the slope 5 comes back, the slope for $w$ is $5\times 2=10$, and the slope for $b$ is 5.
+
 ## Why backward?
 
 You could also change each weight a little and look at the loss. With a million weights, you would need a million forward passes. Backpropagation needs one pass forward and one pass back, and then you know **all** slopes. The price is memory: you must keep the numbers of the forward pass.
@@ -63,7 +80,7 @@ For a layer $\mathbf{z}=W\mathbf{x}$, call the slopes that come back $\boldsymbo
 
 $$\frac{\partial L}{\partial W}=\boldsymbol\delta\,\mathbf{x}^T\qquad\frac{\partial L}{\partial\mathbf{x}}=W^T\boldsymbol\delta$$
 
-Look at the shapes. If $W$ is $3\times 2$, then $\boldsymbol\delta$ is $3\times 1$ and $\mathbf{x}^T$ is $1\times 2$. The product is $3\times 2$, just like $W$. The transpose in the second formula carries the slopes back.
+Look at the shapes. If $W$ is $3\times 2$, then $\boldsymbol\delta$ is $3\times 1$ and $\mathbf{x}^T$ is $1\times 2$. The product is $3\times 2$, just like $W$. If the layer has biases, $\mathbf{z}=W\mathbf{x}+\mathbf{b}$, then $\frac{\partial L}{\partial\mathbf{b}}=\boldsymbol\delta$. The transpose in the second formula carries the slopes back.
 
 ## Trust, but check
 
@@ -88,6 +105,8 @@ S: $W^T\boldsymbol\delta=\begin{pmatrix}1&0\\2&1\end{pmatrix}\begin{pmatrix}2\\0
 A: $\begin{pmatrix}2&2\\0&0\end{pmatrix}$ and $(2,4)$.
 :::
 
+%% diff((w*3+b-5)**2,b).subs({w:2,b:1}) == 4
+%% diff((w*3+b-5)**2,w).subs({w:2,b:1}) == 12
 %% diff((p*2*q-1)**2,p).subs({p:3,q:1/2}) == 4
 %% diff((p*2*q-1)**2,q).subs({p:3,q:1/2}) == 24
 %% (3.01*2*0.5-1)**2 == 4.0401
@@ -127,6 +146,13 @@ A: [ ] Because the input is not known :: The input is known before the forward p
 A: [x] Because one backward pass gives the slopes for all weights :: Yes. There is one loss but there are many weights.
 A: [ ] Because matrices can only be multiplied from the right :: This is not true.
 S: There is only one output, the loss. Going back from it, every result can be used again for all earlier weights.
+
+Q: $h=wx+b$ and $L=(h-y)^2$ with $x=3$, $w=2$, $b=1$, $y=5$.
+A: $\frac{\partial L}{\partial w}$ || 12 := 2*(2*3+1-5)*3
+A: $\frac{\partial L}{\partial b}$ || 4 := 2*(2*3+1-5)
+H: First go forward: what is $h$? Then find the slope for $h$.
+S: $h=7$, so the slope for $h$ is $2(7-5)=4$.
+S: For $w$: $4\times 3=12$. For $b$: 4.
 :::
 
 ## Common mistakes

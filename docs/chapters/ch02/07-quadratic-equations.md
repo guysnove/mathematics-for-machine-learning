@@ -3,6 +3,7 @@ title: Quadratic Equations
 idea: An equation with x squared can have two solutions, one, or none.
 needs: ["2.4", "1.20"]
 terms:
+  completing the square: "Adding a number so that one side of an equation becomes a square such as (x + 3)²."
   quadratic equation: "An equation that can be written as ax² + bx + c = 0, where a is not 0."
   discriminant: "The part under the root, b² − 4ac. It tells you how many solutions there are."
 ---
@@ -54,6 +55,20 @@ Where the curve meets the axis
 The curve shows the left side of the equation for every x. The solutions are the points where it is 0. Move c up slowly. When do the two points meet, and when do they disappear?
 :::
 
+## Where does the formula come from?
+
+It comes from one good idea: turn the left side into a square. Take $x^2+6x+5=0$.
+
+1. Bring the 5 to the other side: $x^2+6x=-5$.
+2. You know from [[2.3]] that $(x+3)^2=x^2+6x+9$. So a 9 is missing. (Half of 6 is 3, and $3^2=9$.) Add it on both sides: $x^2+6x+9=4$.
+3. Now the left side is a square: $(x+3)^2=4$. So $x+3$ is 2 or $-2$, and $x$ is $-1$ or $-5$.
+
+This is called **completing the square**. Do the same three steps with letters. First divide $ax^2+bx+c=0$ by $a$. Half of $\frac{b}{a}$ is $\frac{b}{2a}$, so add its square on both sides:
+
+$$\left(x+\frac{b}{2a}\right)^2=\frac{b^2-4ac}{4a^2}$$
+
+Take the root on both sides, then take $\frac{b}{2a}$ away. What you get is the quadratic formula. So it is not magic. Somebody did these steps once for all equations.
+
 ::: note Where this leads
 The error of a simple model, drawn as a curve, often has exactly this shape: one smooth valley. The lowest point of the valley is the best model. In Chapter 4 you will find it with calculus.
 :::
@@ -74,6 +89,8 @@ S: This gives $p=0.5$ or $p=1.5$. A probability can't be 1.5.
 A: $p=0.5$.
 :::
 
+%% solve(x**2+6*x+5,x) == [-5,-1]
+%% expand((x+b/(2*a))**2-(b**2-4*a*c)/(4*a**2)-(x**2+b/a*x+c/a)) == 0
 %% solve(2*x**2-3*x-2,x) == [-1/2,2]
 %% expand((x-2)*(x-3)) == x**2-5*x+6
 %% solve((x-3)**2-16,x) == [-1,7]
@@ -112,6 +129,12 @@ Q: How many real solutions does $x^2+2x+5=0$ have?
 A: 0 := Poly(x^2+2*x+5,x).count_roots()
 H: Work out $b^2-4ac$.
 S: $2^2-4\times 1\times 5=4-20=-16$. This is negative, so there is no real solution.
+
+Q: Complete the square: which number is missing in $x^2+8x+$ ___ $=(x+4)^2$?
+A: 16 := 4^2
+H: Take half of 8, and square it.
+S: Half of 8 is 4, and $4^2=16$. Check: $(x+4)(x+4)=x^2+8x+16$.
+W: 64 :: First take half of 8, then square.
 :::
 
 ## Common mistakes

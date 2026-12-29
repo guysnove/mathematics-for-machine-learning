@@ -3,6 +3,7 @@ title: Finding the Best
 idea: At a smooth top or bottom the slope is zero, so look there, and at the ends.
 needs: ["4.7", "2.7"]
 terms:
+  second derivative: "The derivative of the derivative, written f″. It says which way a curve bends."
   critical point: "A point where the derivative is 0 or does not exist."
   local minimum: "A point with no lower point nearby."
   global minimum: "The lowest point of all."
@@ -43,19 +44,21 @@ Up, down, up
 Walk along the curve. The derivative is 0 at two places. Which one is a top, and which one is a bottom? Then go to the right end. Is the local top really the highest point?
 :::
 
+The derivative is a function too, so you can take its derivative again. This is the **second derivative**. We write it $f''(x)$ and say "f double prime". For $f(x)=x^3$ the first derivative is $f'(x)=3x^2$, and the second one is $f''(x)=6x$. The first says how steep the curve is. The second says how the slope changes, so it shows which way the curve bends.
+
 ::: rule Two tests
 These tests are for a point where the slope is 0.
 
 **Look at the signs.** Slope from $+$ to $-$: a top. From $-$ to $+$: a bottom.
 
-**Use the second derivative** (the derivative of the derivative). If it is positive, the curve bends up, and you have a bottom. If it is negative, you have a top. If it is 0, this test tells you nothing.
+**Use the second derivative** $f''(x)$. If it is positive, the curve bends up, and you have a bottom. If it is negative, you have a top. If it is 0, this test tells you nothing.
 :::
 
 At a **local minimum**, nothing nearby is lower. The **global minimum** is the lowest point of all. On an interval, compare the heights at all critical points **and at both ends**. The highest or lowest point may be at an end, where the slope is not 0.
 
 ## With two inputs
 
-For $f(x,y)$, set both partial derivatives to 0. Now there is a third possibility. $x^2-y^2$ is flat at $(0,0)$. Along $x$ it is a valley, and along $y$ it is a hill. This is a **saddle point**, like the seat of a horse saddle.
+For $f(x,y)$, set both partial derivatives to 0. Now there is a third possibility. $x^2-y^2$ is flat at $(0,0)$. Along $x$ it is a valley, and along $y$ it is a hill. This is a **saddle point**, like the seat of a horse saddle. How can you tell the three kinds apart by calculating? With two inputs there are several second derivatives, and you need all of them. The test is in [[6.2]].
 
 ::: note Where this leads
 The error of a large model has a landscape with millions of directions. For a bottom, the curve must bend up in every one of them. In large networks, people have found that many flat points are saddle points, not bottoms. This is good news. At a saddle there is still a way down.
@@ -118,6 +121,13 @@ Q: Two numbers have the sum 20. How large can their product be?
 A: 100 := 10*10
 H: Call one of them $x$. The other is $20-x$.
 S: $20-2x=0$ gives $x=10$, so the product is $10\times 10=100$.
+
+Q: Let $f(x)=x^4-5x$. Find $f''(2)$.
+A: 48 := diff(x^4-5*x,x,x).subs(x,2)
+H: Take the derivative two times. Then put 2 in.
+S: $f'(x)=4x^3-5$ and $f''(x)=12x^2$.
+S: $f''(2)=12\times 4=48$
+W: 27 :: This is the first derivative, $f'(2)$.
 :::
 
 ## Common mistakes

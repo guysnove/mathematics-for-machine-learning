@@ -3,6 +3,7 @@ title: "Review: Train a Model"
 idea: Data, model, loss, gradient, step. Put the whole book to work.
 needs: ["6.4", "6.8", "6.10"]
 terms:
+  binary cross-entropy: "The log loss for a yes-or-no answer: −ln of the probability that the model gave to the right answer."
   logistic regression: "A model that gives a probability: the sigmoid of a weighted sum."
 ---
 You started this book by counting apples. Now you will train two models. Almost nothing here is new. Nearly every part has been a lesson before.
@@ -19,7 +20,20 @@ You started this book by counting apples. Now you will train two models. Almost 
 
 ## First model: blue or yellow?
 
-Each point has two features. The model works out $z=w_1x_1+w_2x_2+b$ and then $\sigma(z)$, the probability of "yellow". This is **logistic regression**. The loss is the log loss from [[4.5]].
+Each point has two features. The model works out $z=w_1x_1+w_2x_2+b$ and then $\sigma(z)$, the probability of "yellow". This is **logistic regression**. The number $b$ is the bias from [[6.3]].
+
+Now the loss. Write $p=\sigma(z)$ for the prediction, and $y$ for the right answer: 1 for yellow and 0 for blue. This is the log loss from [[4.5]], for one point:
+
+::: rule Loss for a yes-or-no answer
+$$L=-\left(y\ln p+(1-y)\ln(1-p)\right)$$
+:::
+
+It looks complicated, but one of the two parts is always 0.
+
+- For a yellow point, $y=1$ and only $-\ln p$ is left. With $p=0.8$ the loss is $-\ln 0.8\approx 0.22$.
+- For a blue point, $y=0$ and only $-\ln(1-p)$ is left. With the same $p=0.8$ the model is wrong, and the loss is $-\ln 0.2\approx 1.61$.
+
+So the loss is small when the model gives a high probability to the right color. For all points together, take the mean. This is also called **binary cross-entropy**. It is the softmax loss from [[6.4]], with only two answers.
 
 ::: sim trainer
 Teach a line to separate
@@ -30,7 +44,9 @@ The gradient has a beautifully simple form. For each example it is
 
 $$(\sigma(z)-y)\,\mathbf{x}$$
 
-The error times the input. It is the same "prediction minus answer" as for softmax in [[6.4]].
+Where does it come from? Go back step by step. Take a yellow point, so $L=-\ln\sigma(z)$. The derivative for $z$ is $-\frac{\sigma'(z)}{\sigma(z)}$. With $\sigma'=\sigma(1-\sigma)$ from [[6.1]], this is $-(1-\sigma(z))=\sigma(z)-1$, and that is $\sigma(z)-y$. For a blue point the same steps give $\sigma(z)$, which is again $\sigma(z)-y$. Then use the rules from [[6.3]]: times $\mathbf{x}$ for the weights, and just $\sigma(z)-y$ for the bias.
+
+So it is the error times the input. It is the same "prediction minus answer" as for softmax in [[6.4]].
 
 ::: rule Right is not the same as sure
 Take a yellow point. A model that says "yellow with 80%" is right. A model that says "yellow with 95%" is right too, but its loss is smaller: $-\ln 0.95\approx 0.05$ instead of $-\ln 0.8\approx 0.22$.
@@ -77,6 +93,10 @@ S: The gradient is $(2,8)$, and $(1,1)-0.2(2,8)=(0.6,-0.6)$.
 A: $\eta$ must be below 0.25. The step goes to $(0.6,-0.6)$: the steep direction jumps over the valley.
 :::
 
+%% -log(0.8) ~ 0.22
+%% -log(0.2) ~ 1.61
+%% simplify(diff(-log(1/(1+exp(-z))),z)-(1/(1+exp(-z))-1)) == 0
+%% simplify(diff(-log(1-1/(1+exp(-z))),z)-1/(1+exp(-z))) == 0
 %% (1/(1+exp(-1))-1)**2 ~ 0.072
 %% 1/(1+exp(-1)) ~ 0.731
 %% V(1,1)-V(2,8)/5 == V(3/5,-3/5)
@@ -134,6 +154,12 @@ A: [ ] The learning rate is too small. :: Then both losses would fall slowly.
 A: [x] The model learns the noise by heart. :: Yes. This is overfitting.
 A: [ ] The gradient has the wrong sign. :: Then the training loss would rise.
 S: The model gets better only on what it has already seen. Stop earlier, or use more regularization or more data.
+
+Q: The right answer is $y=0$, and the model predicts $p=0.1$. How large is the log loss? Give three digits after the point.
+A: 0.105 := -log(0.9) !~0.0005
+H: Only the part with $1-y$ is left.
+S: $L=-\ln(1-0.1)=-\ln 0.9\approx 0.105$. The model was right and quite sure, so the loss is small.
+W: 2.303 :: This is $-\ln 0.1$. It would be right for $y=1$.
 :::
 
 ## Common mistakes

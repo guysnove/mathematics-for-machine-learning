@@ -51,9 +51,32 @@ A squared length is never negative. So $X^TX$ is always positive semidefinite. I
 
 ## The covariance matrix
 
-The **covariance** of two quantities is like a variance for two: for each pair of values, take both differences from the mean and multiply them. Then take the mean of these products. Put all variances on a diagonal and all covariances next to it. This is the **covariance matrix** $\Sigma$. (The Greek letter $\Sigma$ is only a name here, not a sum.)
+The **covariance** of two quantities is like a variance for two: for each pair of values, take both differences from the mean and multiply them. Then take the mean of these products:
 
-It answers questions about mixtures. For the mixture $\mathbf{w}\cdot(X,Y)$, the variance is $\mathbf{w}^T\Sigma\,\mathbf{w}$. So
+$$\text{Cov}(X,Y)=\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})$$
+
+Take $x=(1,1,3,3)$ and $y=(2,4,4,6)$. The means are 2 and 4.
+
+| $x-2$ | $y-4$ | Product |
+|---|---|---|
+| $-1$ | $-2$ | 2 |
+| $-1$ | 0 | 0 |
+| 1 | 0 | 0 |
+| 1 | 2 | 2 |
+
+The covariance is $\frac{2+0+0+2}{4}=1$. It is positive if the two quantities rise together, and negative if one rises while the other falls.
+
+Put all variances on a diagonal and all covariances next to it. This is the **covariance matrix** $\Sigma$. (The Greek letter $\Sigma$ is only a name here, not a sum.) For the example, the variances are 1 and 2:
+
+$$\Sigma=\begin{pmatrix}1&1\\1&2\end{pmatrix}$$
+
+For a centered data table $X$ there is a short way to write it: $\Sigma=\frac{1}{n}X^TX$.
+
+The size of a covariance depends on the units. Divide it by both standard deviations, and the units disappear. What you get is the correlation $r$ from [[5.11]]:
+
+$$r=\frac{\text{Cov}(X,Y)}{\sigma_X\,\sigma_Y}=\frac{1}{\sqrt{1}\,\sqrt{2}}\approx 0.71$$
+
+The covariance matrix also answers questions about mixtures. For the mixture $\mathbf{w}\cdot(X,Y)$, the variance is $\mathbf{w}^T\Sigma\,\mathbf{w}$. So
 
 $$\text{Var}(X+Y)=\text{Var}(X)+\text{Var}(Y)+2\,\text{Cov}(X,Y)$$
 
@@ -77,6 +100,9 @@ S: $\mathbf{w}\cdot(15,11)=15+22=37$
 A: 37.
 :::
 
+%% V(-1,-1,1,1).dot(V(-2,0,0,2))/4 == 1
+%% V(-2,0,0,2).dot(V(-2,0,0,2))/4 == 2
+%% 1/sqrt(2) ~ 0.71
 %% V(1,2).dot(M([9,3],[3,4])*V(1,2)) == 37
 %% expand((V(x,y).T*M([3,2],[2,5])*V(x,y))[0]) == 3*x**2+4*x*y+5*y**2
 %% M([3,2],[2,5]).is_positive_definite == True
@@ -118,6 +144,17 @@ A: [ ] Because its entries are positive :: Covariances can be negative.
 A: [x] Because then some mixture would have a negative variance :: Yes. A variance is a mean of squares.
 A: [ ] Because it is square :: Many square matrices have negative eigenvalues.
 S: In the direction of the eigenvector, the variance is the eigenvalue. A variance is never negative.
+
+Q: Find the covariance of $x=(2,4,6)$ and $y=(9,6,3)$.
+A: -4 := V(-2,0,2).dot(V(3,0,-3))/3
+H: The means are 4 and 6. Multiply the differences in pairs, then take the mean.
+S: Differences: $(-2,0,2)$ and $(3,0,-3)$. Products: $-6$, 0, $-6$.
+S: $-12\div 3=-4$. It is negative: when $x$ rises, $y$ falls.
+
+Q: $\text{Var}(X)=4$, $\text{Var}(Y)=9$ and $\text{Cov}(X,Y)=3$. Find the correlation.
+A: 0.5 := 3/(sqrt(4)*sqrt(9))
+H: First take the roots of the variances.
+S: The standard deviations are 2 and 3, so $r=\frac{3}{2\times 3}=0.5$.
 :::
 
 ## Common mistakes
