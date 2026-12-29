@@ -148,11 +148,11 @@ $0.05=\frac{5}{10}$ => The 5 is in the hundredths place: $0.05=\frac{5}{100}=\fr
 ## On your own
 
 ::: own
-Q: What is the digit number 50 after the point in $\frac{1}{7}=0.142857142857\dots$?
+Q: What is the 50th digit after the point in $\frac{1}{7}=0.142857142857\dots$?
 A: 4 := Mod(floor(10^50/7),10)
 S: The group 142857 has 6 digits, and it repeats.
 S: $6\times 8=48$, so after 48 digits a group has just ended.
-S: Digit 49 is 1, and digit 50 is 4.
+S: The 49th digit is 1, and the 50th digit is 4.
 :::
 
 ## Explain it yourself

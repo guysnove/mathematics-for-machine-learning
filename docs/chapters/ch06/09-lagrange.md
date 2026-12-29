@@ -84,7 +84,8 @@ S: The condition is $g=p_1+p_2+p_3=1$, so $\nabla g=(1,1,1)$.
 S: The derivative of $-p\ln p$ is $-\ln p-1$.
 S: Lagrange: $-\ln p_1-1=\lambda$, and the same for $p_2$ and $p_3$. So all three logarithms are equal, and all three probabilities are equal.
 S: With the condition: $3p=1$, so $p=\frac{1}{3}$.
-S: The entropy there is $-3\cdot\frac{1}{3}\ln\frac{1}{3}=\ln 3\approx 1.10$. If one of them is 1 and the others are 0, it is 0.
+S: The entropy there is $-3\cdot\frac{1}{3}\ln\frac{1}{3}=\ln 3\approx 1.10$. If one of them is 1 and the others are 0, it is 0. (Here $0\ln 0$ counts as 0, because $p\ln p$ goes to 0 when $p$ does.)
+S: Why is it the largest value of all? The second derivative of $-p\ln p$ is $-\frac{1}{p}$, which is negative. So the curve bends down everywhere, and a flat point under this condition is the highest one.
 A: $p_1=p_2=p_3=\frac{1}{3}$. You are most uncertain when all answers are equally likely.
 :::
 

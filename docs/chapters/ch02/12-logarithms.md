@@ -56,7 +56,9 @@ Give the two logarithms names. Let $x$ be the logarithm of $a$ and $y$ the logar
 
 $$ab=10^x\times 10^y=10^{x+y}$$
 
-The exponent of $ab$ is $x+y$. So $\log(ab)=x+y=\log a+\log b$. A logarithm is an exponent, and exponents are added when you multiply. Dividing subtracts them. A power $a^n$ multiplies $a$ by itself $n$ times, so its logarithm is added $n$ times.
+The exponent of $ab$ is $x+y$. So $\log(ab)=x+y=\log a+\log b$. A logarithm is an exponent, and exponents are added when you multiply. Dividing subtracts them. 
+
+For a power, use $a=10^x$ again: $a^n=(10^x)^n=10^{xn}$. So $\log(a^n)=xn=n\log a$. For a whole number $n$ you can also see it like this: $a^n$ has $n$ factors $a$, so you add the logarithm of $a$ $n$ times. But the rule $(10^x)^n=10^{xn}$ also holds when $n$ is not a whole number, for example 9.97. That is why you may use the third law to find a hidden exponent.
 :::
 
 There is no law for $\log(a+b)$.
@@ -170,7 +172,7 @@ S: $2^6=64$
 W: 32 :: You divided by 2. Count how many times you double.
 
 Q: Solve $3^x=50$. Give two digits after the point.
-A: $x=$ || 3.56 := log(50)/log(3) !~0.005
+A: $x=$ || 3.56 := log(50)/log(3) !~0.005 !decimal
 H: $x=\frac{\log 50}{\log 3}$
 S: $3^3=27$ and $3^4=81$, so $x$ lies between 3 and 4.
 S: $\frac{\log 50}{\log 3}\approx 3.56$
@@ -192,7 +194,7 @@ H: You don't need a calculator.
 S: $\ln 7$ is the exponent that $e$ needs to give 7. So $e^{\ln 7}=7$.
 
 Q: Solve $e^{2x}=5$. Give three digits after the point.
-A: $x=$ || 0.805 := log(5)/2 !~0.0005
+A: $x=$ || 0.805 := log(5)/2 !~0.0005 !decimal
 H: Take $\ln$ on both sides.
 S: $2x=\ln 5\approx 1.609$, so $x\approx 0.805$.
 :::

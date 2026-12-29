@@ -21,13 +21,15 @@ For $\{1,2,3,4,5,6\}$, the parts $\{1,2\},\{3,4\},\{5,6\}$ are a partition. The 
 A set $A$ and its complement always make a partition, if neither of them is empty.
 
 ::: rule Probabilities of a partition
-If the parts of a partition cover everything that can happen, their probabilities add to 1.
+Cut everything that can happen into a partition with 2, 3 or any other number of parts that you can count to the end. Then the probabilities of the parts add to 1.
 :::
 
 ::: why why the probabilities add to 1
 Something must happen, so all results together have the probability 1. The parts of a partition have nothing in common. So you may simply add their probabilities, as in [[3.5]]. And no result is left out, so together they are everything. That makes the sum exactly 1.
 
-If one result were in two parts, it would be counted twice, and the sum would be too large. If one were left out, the sum would be too small.
+If two parts share results, the probability of the shared results is counted twice. If results are missing, their probability is missing too.
+
+But be careful: a sum of 1 does not prove that you have a partition. Take a random number between 0 and 1. The parts $[0,\frac{1}{2}]$ and $[\frac{1}{2},1]$ share the number $\frac{1}{2}$, so they are not a partition. Still, both have the probability $\frac{1}{2}$, because a single point has the length 0.
 :::
 
 ::: ask

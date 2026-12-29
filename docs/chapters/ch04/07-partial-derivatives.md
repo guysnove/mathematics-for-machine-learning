@@ -95,8 +95,9 @@ Q: A box without a lid should hold 32 liters (32 cubic decimeters). Its bottom i
 S: The height is $\frac{32}{xy}$. Cardboard: the bottom $xy$, and four sides: $2x\cdot\frac{32}{xy}+2y\cdot\frac{32}{xy}=\frac{64}{y}+\frac{64}{x}$.
 S: So $f(x,y)=xy+\frac{64}{x}+\frac{64}{y}$.
 S: Both partial derivatives are 0: $y-\frac{64}{x^2}=0$ and $x-\frac{64}{y^2}=0$.
-S: The two equations look the same with $x$ and $y$ swapped, so try $x=y$: $x^3=64$ and $x=4$.
-S: Height: $\frac{32}{16}=2$. Cardboard: $16+16+16=48$ square decimeters. For $x=y=5$ it would be $25+12.8+12.8=50.6$, which is more.
+S: So $x^2y=64$ and $xy^2=64$. Divide the first one by the second one: $\frac{x}{y}=1$. So $x=y$, and then $x^3=64$ gives $x=4$.
+S: Height: $\frac{32}{16}=2$. Cardboard: $16+16+16=48$ square decimeters.
+S: Why is this the lowest value? If $x$ or $y$ gets close to 0, then $\frac{64}{x}$ or $\frac{64}{y}$ grows without end. If both stay away from 0 and one of them gets very large, then $xy$ grows without end. So the lowest value lies somewhere in between, at a flat point. And there is only one flat point.
 A: $x=y=4$ decimeters, and the box is 2 decimeters high.
 :::
 

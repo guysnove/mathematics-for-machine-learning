@@ -95,7 +95,7 @@ H: $u=x^2+1$ goes from 1 to 2.
 S: $\frac{1}{2}\int_1^2 u^3\,du=\frac{1}{2}\cdot\frac{16-1}{4}=\frac{15}{8}$
 
 Q: Waiting times are exponential with the rate $\lambda=0.25$ in a minute. What is the probability of waiting longer than 8 minutes? Give three digits after the point.
-A: 0.135 := exp(-2) !~0.0005
+A: 0.135 := exp(-2) !~0.0005 !decimal
 H: $e^{-\lambda t}$
 S: $e^{-0.25\times 8}=e^{-2}\approx 0.135$
 
@@ -138,7 +138,7 @@ Mixing up the two lists. => Check an integral by taking the derivative of your a
 
 ::: own
 Q: A model has the error $E(w)=\frac{1}{2}(3w-6)^2+\frac{1}{2}(w-4)^2$. For which $w$ is the error smallest? Give a decimal number.
-A: 2.2 := 22/10
+A: 2.2 := 22/10 !decimal
 S: Chain rule: $E'(w)=3(3w-6)+(w-4)=10w-22$.
 S: $10w-22=0$ gives $w=2.2$.
 S: $E''(w)=10$ is positive, so this is a bottom. The best $w$ lies between 2 and 4, the best values of the two parts alone.

@@ -153,7 +153,7 @@ S: 4 and 6 share the factor 2. That is why you can't simply multiply them.
 
 ::: tell
 Q: Explain "necessary" and "sufficient" with a cake. Is flour necessary for a cake? Is it sufficient?
-S: Necessary means: without it, it does not work. For an ordinary cake you need flour.
-S: Sufficient means: it is enough. Flour alone is not enough to make a cake.
-S: To test it, look for a counterexample: a case with flour and no cake, or a cake without flour.
+S: Necessary means: without it, it does not work. There are cakes made with nuts instead of flour. So flour is not necessary for every cake. It is necessary only for a recipe that asks for it.
+S: Sufficient means: it is enough. A bag of flour is not a cake, so flour is not sufficient.
+S: Both tests look for a counterexample: a cake without flour, or flour without a cake.
 :::

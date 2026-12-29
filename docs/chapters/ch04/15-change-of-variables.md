@@ -39,11 +39,11 @@ Look at one thin strip. The probability in it must stay the same, before and aft
 :::
 
 ::: rule Density after a curved change
-Let $Y=g(X)$, where $g$ only rises or only falls. Then
+Let $Y=g(X)$, where $g$ only rises or only falls, and never stands still. Then
 
 $$f_Y(y)=f_X(x)\cdot\left|\frac{dx}{dy}\right|$$
 
-Here $x$ is the value that gives this $y$. Write $x$ with the help of $y$ first (this is the inverse function from [[2.9]]), then take the derivative.
+Here $x$ is the value that gives this $y$. Write $x$ with the help of $y$ first (this is the inverse function from [[2.9]]), then take the derivative. (The rule holds at every place where this derivative exists.)
 :::
 
 Let $X$ be spread evenly over 0 to 1, so $f_X=1$, and $Y=X^2$. Going back, $x=\sqrt{y}$, and $\frac{dx}{dy}=\frac{1}{2\sqrt{y}}$. So the density of $Y$ is
@@ -59,6 +59,14 @@ For the line $Y=2X+1$, the same rule gives $x=\frac{y-1}{2}$ and the factor $\fr
 A computer can easily give you random numbers $U$, spread evenly between 0 and 1 (never exactly 0). How do you get waiting times? Take the formula $F(x)=1-e^{-\lambda x}$, set it equal to $U$ and solve for $x$. This gives $-\frac{\ln(1-U)}{\lambda}$. But $1-U$ is also spread evenly between 0 and 1, so you may use $U$ itself:
 
 $$X=-\frac{\ln U}{\lambda}$$
+
+::: why why this gives the right distribution
+Let $F$ be a distribution function that is continuous and only rises. Draw $U$, and take the $x$ with $F(x)=U$. Call this random value $X$. When is $X$ at most some number $x$? Because $F$ only rises, exactly when $U$ is at most $F(x)$. So
+
+$$P(X\le x)=P(U\le F(x))=F(x)$$
+
+The last step is true because $U$ is spread evenly between 0 and 1: the probability of a piece from 0 to $F(x)$ is its length. So $X$ has exactly the distribution function $F$.
+:::
 
 ::: sim sampler
 From even to exponential
@@ -142,7 +150,7 @@ H: Which values does $Y$ fill?
 S: $Y$ fills 1 to 5, a width of 4. So the height is $\frac{1}{4}$.
 
 Q: The random number is $U=0.2$ and $\lambda=1$. Which waiting time do you get? Give two digits after the point.
-A: 1.61 := -log(0.2) !~0.005
+A: 1.61 := -log(0.2) !~0.005 !decimal
 H: $-\ln 0.2$
 S: $-\ln 0.2\approx 1.61$
 

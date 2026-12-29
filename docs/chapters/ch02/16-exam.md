@@ -118,8 +118,8 @@ S: $2\times 6+2\times 10=32$. See [[2.7]].
 P: 10
 
 Q: You guess the answers to 4 independent questions. Each guess is right with probability 0.25. Give four digits after the point.
-A: All four right || 0.0039 := 0.25^4 !~0.00005
-A: At least one right || 0.6836 := 1-0.75^4 !~0.00005
+A: All four right || 0.0039 := 0.25^4 !~0.00005 !decimal
+A: At least one right || 0.6836 := 1-0.75^4 !~0.00005 !decimal
 A: How many questions are needed for a chance of at least 90% to get one or more right? || 9 := ceiling(log(0.1)/log(0.75))
 S: $0.25^4\approx 0.0039$ and $1-0.75^4\approx 0.6836$.
 S: $0.75^n\le 0.1$ gives $n\ge\frac{\log 0.1}{\log 0.75}\approx 8.004$, so 9 questions. See [[2.14]] and [[2.12]].

@@ -131,9 +131,9 @@ A: 0, 4 := list(V(3,4)-V(3,4).dot(V(2,0))/4*V(2,0)) !list
 H: What is the shadow of $(3,4)$ on the $x$-axis?
 S: The shadow is $\frac{6}{4}(2,0)=(3,0)$. What is left is $(0,4)$.
 
-Q: The residuals of a least squares line are $1,-2,3$ and one more. The line has a free height. What is the last error?
+Q: The residuals of a least squares line are $1,-2,3$ and one more. The line has a free height. What is the last residual?
 A: -2 := -(1-2+3)
-H: The errors are orthogonal to the column of ones.
+H: The residuals are orthogonal to the column of ones.
 S: So they add up to 0: $1-2+3=2$, and the last one is $-2$.
 :::
 

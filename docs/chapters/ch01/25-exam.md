@@ -47,7 +47,7 @@ S: $0.36=\frac{36}{100}=\frac{9}{25}$ and $0.36=36\%$. See [[1.13]] and [[1.15]]
 P: 2
 
 Q: Write $\frac{2}{9}$ as a decimal number with three digits after the point.
-A: 0.222 := 2/9 !~0.0005
+A: 0.222 := 2/9 !~0.0005 !decimal !round3
 S: $2\div 9=0.222\dots$, so about 0.222. See [[1.13]].
 P: 2
 

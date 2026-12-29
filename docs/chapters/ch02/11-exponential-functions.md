@@ -36,7 +36,9 @@ Loss of 20% in each step: multiply by $1-0.20=0.8$.
 :::
 
 ::: why why percent becomes a factor
-1,000 dollars with 5% interest a year become $1000\cdot 1.05^t$ dollars after $t$ years. After 2 years: $1000\times 1.05^2=1102.5$. After 10 years: about 1,628.89.
+Take any amount $A$. After a growth of 5% you have the old amount and 5% of it: $A+0.05A$. Take out the $A$, as in [[2.3]]: $(1+0.05)A=1.05A$. So one step is always one multiplication, and it does not matter how large $A$ is. For a loss of 20% it is $A-0.2A=0.8A$.
+
+The next step multiplies again. 1,000 dollars with 5% interest a year become $1000\cdot 1.05^t$ dollars after $t$ years. After 2 years: $1000\times 1.05^2=1102.5$. After 10 years: about 1,628.89.
 :::
 
 A medicine may have a **half-life** of 6 hours. This means that after every 6 hours, half of it is left: 200, 100, 50, 25 milligrams. It never becomes exactly 0. The graph comes closer and closer to 0, but it does not touch it.

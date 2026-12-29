@@ -39,7 +39,7 @@ Call the two ends $a$ and $b$. The midpoint is $(a+b)\div 2$.
 :::
 
 ::: why adding and halving gives the middle
-To reach the middle, start at $a$ and go half of the distance. The distance to $b$ is $b-a$. So the middle is $a$, plus half of $b$, minus half of $a$. Half of $a$ is left, plus half of $b$. That is the same as half of $a+b$. With numbers: between 4 and 10 you go $4+3=7$, and $(4+10)\div 2=7$ gives the same.
+Let $a$ be the smaller number. To reach the middle, start at $a$ and go half of the distance to the right. The distance to $b$ is $b-a$. So the middle is $a$, plus half of $b$, minus half of $a$. Half of $a$ is left, plus half of $b$. That is the same as half of $a+b$. With numbers: between 4 and 10 you go $4+3=7$, and $(4+10)\div 2=7$ gives the same. (If you start with the larger number, you walk to the left and arrive at the same place. So in the rule $(a+b)\div 2$ the order does not matter.)
 :::
 
 For $-4$ and 6, the midpoint is $(-4+6)\div 2=1$. Check: 1 is 5 steps from each end. You can also walk: the distance is 10, so go half of it, 5 steps, from $-4$ to the right. You arrive at 1.
@@ -135,11 +135,12 @@ Giving a negative distance. => Distance is never negative. From 8 to 3 is 5, and
 ## On your own
 
 ::: own
-Q: Two villages lie on a road at kilometer 12 and kilometer 48. A fuel station stands between them. It is twice as far from the first village as from the second one. At which kilometer is it?
-A: 36 := 12+2*(48-12)/3
-S: The distance between the villages is $48-12=36$ kilometers.
-S: "Twice as far" means 2 parts on one side and 1 part on the other, so 3 equal parts. One part is $36\div 3=12$ kilometers.
-S: From the first village go 2 parts: $12+24=36$. The second village is then 12 kilometers away. That fits.
+Q: On a number line, only two marks have a number: $-10$ and 30. Between them are three more marks without a number. All gaps are equal. How much does one gap stand for? Which number belongs to the mark that is one gap to the left of $-10$?
+A: one gap || 10 := (30+10)/4
+A: the mark on the left || -20 := -10-10
+S: From $-10$ to 0 are 10 steps, and from 0 to 30 are 30 more. The distance is 40.
+S: Three marks between the two ends make 4 gaps, not 3. Four equal gaps make 40, so one gap is 10. Check: $-10$, 0, 10, 20, 30.
+S: One gap to the left of $-10$ is $-10-10=-20$.
 :::
 
 ## Explain it yourself

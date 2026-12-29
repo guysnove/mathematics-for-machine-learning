@@ -102,7 +102,7 @@ A: 4 kilometers from the nearest point. You need 2.25 hours.
 ## In machine learning
 
 ::: note
-The error of a large model has a landscape with millions of directions. For a bottom, the curve must bend up in every one of them. In large networks, people have found that many flat points are saddle points, not bottoms. This is good news. At a saddle there is still a way down.
+The error of a large model has a landscape with millions of directions. At a bottom, the curve can't bend down in any of them. (In some directions it may be flat, like the valley $x^2$ on the plane, which does not change along $y$.) One direction that bends down is enough, and it is not a bottom. In large networks, people have found that many flat points are saddle points, not bottoms. This is good news. At a saddle there is still a way down.
 :::
 
 ## Practice

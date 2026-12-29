@@ -110,7 +110,7 @@ H: How many cups of flour go with 1 cup of sugar?
 S: $3\div 2=1.5$ cups for each cup of sugar, and $1.5\times 5=7.5$.
 
 Q: The probability of blue is 0.25. You spin the wheel three times. What is the probability of at least one blue, with two digits after the point?
-A: 0.58 := 1-0.75^3 !~0.005
+A: 0.58 := 1-0.75^3 !~0.005 !decimal
 H: First find the probability of no blue.
 S: No blue: $0.75\times 0.75\times 0.75\approx 0.42$.
 S: At least one: $1-0.42=0.58$.
@@ -119,7 +119,7 @@ W: 0.75 :: Adding 0.25 three times does not work, because blue can come more tha
 Q: Look at 1, 4, 4, 5, 6.
 A: Mean || 4 := (1+4+4+5+6)/5
 A: Median || 4 := sorted([1,4,4,5,6])[2]
-A: Standard deviation, two digits after the point || 1.67 := sqrt((9+0+0+1+4)/5) !~0.005
+A: Standard deviation, two digits after the point || 1.67 := sqrt((9+0+0+1+4)/5) !~0.005 !decimal
 H: The differences from the mean are $-3$, 0, 0, 1, 2.
 S: Mean: $20\div 5=4$. The middle value is 4.
 S: Variance: $(9+0+0+1+4)\div 5=2.8$. Root: $\sqrt{2.8}\approx 1.67$.

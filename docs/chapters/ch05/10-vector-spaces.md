@@ -11,15 +11,15 @@ terms:
   column space: "All outputs Ax that a matrix can produce."
   null space: "All inputs that a matrix sends to zero."
 ---
-A budget table has three columns: food, rent, and total. The total is food plus rent. So the table has three columns, but at most two pieces of information. (If the rent were always twice the food, it would be only one.) Here it is 2, and the number 2 is more honest than the number 3. It is called the rank.
+A budget table has three columns: food, rent, and total. The total is food plus rent. So the table has three columns, but at most two pieces of information. If food and rent go up and down on their own, it is exactly two. (If the rent were always twice the food, it would be only one.) The number 2 is more honest than the number 3. It is called the rank.
 
 ## What is a vector space?
 
-A **vector space** is a collection of vectors in which two things are always allowed: you may add any two of them, and you may multiply any one by a number. The result never leaves the collection. The plane $\mathbb{R}^2$ is a vector space, and so is every $\mathbb{R}^n$. The vectors with only positive components are not one: multiply $(1,2)$ by $-1$, and you are outside.
+A **vector space** is a collection with at least one vector, in which two things are always allowed: you may add any two of them, and you may multiply any one by a number. The result never leaves the collection. The plane $\mathbb{R}^2$ is a vector space, and so is every $\mathbb{R}^n$. The vectors with only positive components are not one: multiply $(1,2)$ by $-1$, and you are outside.
 
 ## Flat spaces through the origin
 
-Often a smaller vector space lies inside a larger one. A **subspace** is a part of space that you can't leave by adding and stretching. In $\mathbb{R}^3$, these are: the origin alone, a line through the origin, a plane through the origin, and the whole space.
+Often a smaller vector space lies inside a larger one. A **subspace** is a part of space, with at least one vector in it, that you can't leave by adding and stretching. In $\mathbb{R}^3$, these are: the origin alone, a line through the origin, a plane through the origin, and the whole space.
 
 Why through the origin? If you may stretch, you may multiply by 0, and then you are at the origin. So $y=3x$ is a subspace, but $y=3x-2$ is not.
 

@@ -164,8 +164,8 @@ S: If Ben lies, then Ana and Cleo are honest, and both say so. This fits.
 ## Explain it yourself
 
 ::: tell
-Q: A friend says: "If it is a dog, it has four legs. My cat has four legs, so it is a dog." Explain the mistake, and name it.
-S: The first sentence is true. It says something about all dogs.
-S: But it does not say anything about animals with four legs that are not dogs.
-S: Your friend used the converse: "if it has four legs, it is a dog". A converse does not follow, and the cat is a counterexample.
+Q: A friend says: "Every square is a rectangle. This shape is a rectangle, so it is a square." Explain the mistake, and name it.
+S: The first sentence is true. It says something about all squares.
+S: But it does not say that every rectangle is a square.
+S: Your friend used the converse: "if it is a rectangle, it is a square". A converse does not follow from the first sentence. A rectangle with the sides 2 and 3 is a counterexample.
 :::

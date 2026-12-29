@@ -141,7 +141,7 @@ S: 6 appears three times. The range is $9-2=7$.
 
 Q: Find the variance and the standard deviation of 3, 5, 7, 9.
 A: Variance || 5 := ((3-6)^2+(5-6)^2+(7-6)^2+(9-6)^2)/4
-A: Standard deviation, two digits after the point || 2.24 := sqrt(5) !~0.005
+A: Standard deviation, two digits after the point || 2.24 := sqrt(5) !~0.005 !decimal
 H: The mean is 6.
 S: Differences: $-3$, $-1$, 1, 3. Squares: 9, 1, 1, 9.
 S: $(9+1+1+9)\div 4=20\div 4=5$, and $\sqrt{5}\approx 2.24$.
@@ -178,11 +178,14 @@ S: Multiplying by 2 doubles the mean: $2\times 106=212$.
 S: It also doubles every difference. The squares become 4 times as large, so the variance is $4\times 5=20$.
 :::
 
+%% ((9*75+25)/10) == 70
+%% (9*(75-70)**2+(25-70)**2)/10 == 15**2
+
 ## Explain it yourself
 
 ::: tell
 Q: Two classes have the same mean in a test, 70 points. Class A has the standard deviation 3, and class B has 15. What does this tell you about the two classes?
 S: The center is the same. On average the classes are equally good.
-S: In class A most students are close to 70 points.
-S: In class B the points are spread out much more: some are far above 70, and some are far below.
+S: The points in class B are spread out much more. A typical distance from the mean is about 15 points, and only about 3 in class A.
+S: The two numbers do not tell you the shape. Nine students with 75 points and one with 25 also have the mean 70 and the standard deviation 15, and nobody is far above 70. To know more, you must look at the data.
 :::

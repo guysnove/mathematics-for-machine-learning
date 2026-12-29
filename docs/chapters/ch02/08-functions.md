@@ -149,4 +149,5 @@ Q: "Student to seat number" and "seat number to student": your class writes both
 S: A function has exactly one output for each input.
 S: On one single day, every student has one seat. So "student to seat" is a function for this day.
 S: Over the whole week, a student can have two different seats. Then one input has two outputs, and it is not a function any more.
+S: The other direction has the same problem. On one day, a seat that is taken has one student. Over the week, two students can use seat 4 on different days. If the day is a part of the input, both directions are functions again.
 :::

@@ -42,7 +42,9 @@ $$\int_a^b f(x)\,dx=F(b)-F(a)$$
 For $x^2$, take $F(x)=\frac{x^3}{3}$, because its derivative is $x^2$. So the area from 0 to 2 is $\frac{2^3}{3}-0=\frac{8}{3}$.
 
 ::: why speed and distance
-Why does it work? Think of the car. $F$ is the distance, and $f$ is the speed. Adding up all the tiny distances, speed times time, gives the whole distance: where you are at the end, minus where you were at the start.
+Why does it work? Think of a car that drives along a road and never turns around. $F$ says at which kilometer it is, and $f$ is the speed. Adding up all the tiny distances, speed times time, gives the whole distance: where you are at the end, minus where you were at the start.
+
+What if the car turns around? Then count the speed as negative on the way back. (This is called the velocity.) One kilometer out and one kilometer back add up to 0, and indeed you are back at the start.
 :::
 
 ::: ask
@@ -156,7 +158,7 @@ Reading the height of a density as a probability. => Only areas are probabilitie
 
 ::: own
 Q: For $x$ from 0 to 1 a quantity has the density $f(x)=2x$. For which number $m$ is $P(X\le m)$ exactly a half? Give two digits after the point. (This $m$ is the median.)
-A: 0.71 := sqrt(1/2) !~0.0051
+A: 0.71 := sqrt(1/2) !~0.0051 !decimal
 S: $P(X\le m)=\int_0^m 2x\,dx=m^2$.
 S: $m^2=\frac{1}{2}$, so $m=\sqrt{\frac{1}{2}}\approx 0.71$.
 S: Does it make sense? The density is higher on the right side, so the median lies to the right of 0.5.

@@ -102,7 +102,7 @@ A: $m=5$, and that is the mean of the data. So the mean is the guess with the sm
 :::
 
 ::: example A soft step from 0 to 1
-Q: Let $s(x)=\frac{1}{1+g(x)}$, where $g$ is a function with $g'=-g$. (You will meet such a $g$ in the next lesson.) Show that $s'=s(1-s)$.
+Q: Let $s(x)=\frac{1}{1+g(x)}$ with $g(x)=e^{-x}$. The number $e\approx 2.718$ comes in the next lesson. For now you need only two facts: $e^{-x}$ is always positive, and its derivative is $g'=-g$. Show that $s'=s(1-s)$.
 S: Write it as a power: $s=(1+g)^{-1}$.
 S: Chain rule: $s'=-(1+g)^{-2}\cdot g'$. With $g'=-g$ this is $\frac{g}{(1+g)^2}$.
 S: Now the other side: $1-s=1-\frac{1}{1+g}=\frac{g}{1+g}$.

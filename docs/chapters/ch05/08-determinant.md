@@ -23,13 +23,13 @@ Its size says how many times larger every area becomes. A negative sign says tha
 :::
 
 ::: why why the area is $ad-bc$
-Take the parallelogram with the sides $(a,c)$ and $(b,d)$, and let all four numbers be positive. Put it into a large rectangle that is $a+b$ wide and $c+d$ high. Outside of the parallelogram there are left over:
+Take the parallelogram with the sides $(a,c)$ and $(b,d)$, and let all four numbers be positive. Let the second side be the steeper one. (That means $ad>bc$.) Put it into a large rectangle that is $a+b$ wide and $c+d$ high. Outside of the parallelogram there are left over:
 
 - two small rectangles, each with the area $bc$,
 - two triangles that make a rectangle $a\times c$ together,
 - two triangles that make a rectangle $b\times d$ together.
 
-So the area is $(a+b)(c+d)-2bc-ac-bd$. Multiply out: $ac+ad+bc+bd-2bc-ac-bd=ad-bc$. (If the second arrow lies on the other side of the first one, you get the same number with a minus sign.)
+So the area is $(a+b)(c+d)-2bc-ac-bd$. Multiply out: $ac+ad+bc+bd-2bc-ac-bd=ad-bc$. If the first side is the steeper one, swap the two. Then the area is $bc-ad$, and the determinant $ad-bc$ is the same number with a minus sign. For $(1,3)$ and $(2,1)$ the determinant is $1\times 1-2\times 3=-5$, and the area is 5.
 :::
 
 ::: ask

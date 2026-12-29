@@ -137,7 +137,7 @@ A: [ ] $1+1+1+\dots$ :: The factor is 1. The sum grows forever.
 S: The factor must lie between $-1$ and 1. Here it is $-\frac{1}{2}$, and the sum is $\frac{1}{1+\frac{1}{2}}=\frac{2}{3}$.
 
 Q: A machine fails each day with probability 0.1, independently. What is the probability that the first failure comes exactly on day 4? Give three digits after the point.
-A: 0.073 := 0.9^3*0.1 !~0.0005
+A: 0.073 := 0.9^3*0.1 !~0.0005 !decimal
 H: Three good days, then a failure.
 S: $0.9^3\times 0.1=0.0729$
 

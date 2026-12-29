@@ -17,7 +17,7 @@ A **Venn diagram** shows sets as circles. Two circles make four areas: only $A$,
 35 have a phone case, 22 have headphones, and 12 have both. Look at the four areas. Then make the overlap 0 and as large as possible.
 :::
 
-Always fill the **middle first**. The 35 people in $A$ include the 12 in the middle. So only $35-12=23$ are in $A$ alone.
+It helps to fill the **middle first**, if you know it. The 35 people in $A$ include the 12 in the middle. So only $35-12=23$ are in $A$ alone.
 
 ::: rule Size of a union
 $$n(A\cup B)=n(A)+n(B)-n(A\cap B)$$

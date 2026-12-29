@@ -156,7 +156,7 @@ $(x-2)^2$ moves the curve to the left. => It moves 2 to the right.
 ## On your own
 
 ::: own
-Q: A candle is 20 centimeters long. After 2 hours it is 17 centimeters long. The length falls along a straight line. What is the slope, in centimeters for each hour? After how many hours is the candle burned down?
+Q: A candle is 20 centimeters long. After 2 hours it is 17 centimeters long. The length falls along a straight line. What is the slope, in centimeters for each hour? After how many hours is the candle burned down? Give the exact number, as a fraction.
 A: slope || -1.5 := (17-20)/(2-0)
 A: hours || 40/3 := 20/1.5
 S: The points are $(0,20)$ and $(2,17)$. Slope: $\frac{17-20}{2-0}=-1.5$.

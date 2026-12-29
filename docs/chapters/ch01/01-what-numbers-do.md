@@ -56,34 +56,33 @@ Your shop writes down the number of customers every day.
 
 This is **data**: numbers that somebody recorded. Now you can answer questions. Thursday was the busiest day. Wednesday was the quietest.
 
-Data also helps you decide. If you sell about 5 apples a day, and new apples come every 7 days, you need about $5\times 7=35$ apples each time. Without numbers, your order is a guess. With numbers, it is a plan.
+Data also helps you decide. Suppose you sell about 5 apples a day, and new apples come after 7 days. Count 5 apples for each day: 5, 10, 15, 20, 25, 30, 35. So you need about 35 apples each time. Without numbers, your order is a guess. With numbers, it is a plan.
 
 ## Worked examples
 
-::: example Dry days
-Q: June has 30 days. A calendar shows 9 rainy days. How many days were dry?
-S: Every day is rainy or dry, so take the rainy days away from all the days.
-S: $30-9=21$
-S: Check: $9+21=30$.
-A: 21 dry days.
+::: example Read the table
+Q: Look at the customers in the table above. On which day did the most people come? On which day did the fewest people come? On how many days did more than 12 people come?
+S: Go through the numbers: 12, 15, 9, 18, 14. The largest one is 18. That is Thursday.
+S: The smallest one is 9. That is Wednesday.
+S: More than 12: Tuesday with 15, Thursday with 18 and Friday with 14. Monday has exactly 12, and that is not more than 12.
+A: Thursday, Wednesday, and 3 days.
 :::
 
-The next example and some of the questions below use larger numbers. If that is too early for you, go on and come back after [[1.7]].
-
-::: example A bank account
-Q: An account starts with \$250. On Tuesday \$80 comes in. On Thursday a bill of \$45 is paid. How much is left?
-S: After Tuesday: $250+80=330$.
-S: After Thursday: $330-45=285$.
-A: \$285.
+::: example What is each number for?
+Q: "Mia finished in 3rd place. The race was 5 kilometers long, and 40 people took part." Which number counts, which one measures, and which one gives an order?
+S: 3rd place says where Mia stands in a line. It is an order.
+S: The length of a race could also be 5 and a half kilometers. It is a measurement.
+S: People come one by one. So 40 is a count.
+A: 3 is an order, 5 is a measurement, and 40 is a count.
 :::
 
-::: example Which number is missing?
-Q: On Monday morning a shop has 40 apples. On Monday it sells 12. On Tuesday a box with 25 new apples comes in, and some apples are sold. On Tuesday evening 38 apples are left. How many were sold on Tuesday?
-S: Monday evening: $40-12=28$.
-S: With the new box: $28+25=53$. So many could be sold on Tuesday.
-S: 38 are left, so $53-38=15$ were sold.
-S: Check with the whole story: $40-12+25-15=38$.
-A: 15 apples.
+::: example Which shop had the better week?
+Q: Shop A had these customers from Monday to Friday: 12, 15, 9, 18, 14. Shop B had 10, 16, 11, 13, 12. On how many days did shop A have more customers? Does this prove that more money came in at shop A?
+S: Compare day by day. Monday: 12 is more than 10. Shop A.
+S: Tuesday: 15 is less than 16. Shop B. Wednesday: 9 is less than 11. Shop B.
+S: Thursday: 18 is more than 13. Friday: 14 is more than 12. Shop A both times.
+S: So shop A had more customers on 3 days. But the table counts people, not dollars. Nobody wrote down what they bought.
+A: On 3 days. The numbers say nothing about the money. Always ask what a number stands for.
 :::
 
 ## In machine learning
@@ -94,6 +93,25 @@ A machine learning model learns from data. It never sees your apples or your cus
 
 ## Practice
 
+
+::: practice
+Q: Look at the table of customers again. On how many days did fewer than 15 people come?
+A: 3 := len([1 for x in [12,15,9,18,14] if x<15]) !udays
+H: Go through the five numbers, one after another. Is 15 itself fewer than 15?
+S: Monday with 12, Wednesday with 9 and Friday with 14. Tuesday has exactly 15, and that is not fewer.
+
+Q: Which of these is a measurement, not a count?
+A: [ ] The number of eggs in a box :: Eggs come one by one. You count them.
+A: [x] The weight of a bag of rice :: Yes. The weight can be any value between two whole numbers.
+A: [ ] The number of people in a room :: People come in whole numbers, so this is a count.
+A: [ ] Your place in a line :: A place says who is first or second. That is an order.
+S: Ask whether a value between two whole numbers makes sense. For a weight it does. For eggs and people it does not.
+
+Q: Why is the mark 7 not the same thing as seven apples? Say it in your own words.
+S: You can hold and eat apples. The mark 7 only records how many there are. The same 7 also works for cars or students.
+:::
+
+The next questions use plus and minus with larger numbers. If you can't do them yet, go on with the next lesson. Come back after [[1.6]].
 
 ::: practice
 Q: A warehouse had 120 boxes. It sent 45 boxes away. How many boxes are left?
@@ -114,20 +132,10 @@ H: Add one day at a time and keep a running total.
 S: $12+15=27$, then $27+9=36$, then $36+18=54$.
 S: $54+14=68$
 
-Q: Which of these is a measurement, not a count?
-A: [ ] The number of eggs in a box :: Eggs come one by one. You count them.
-A: [x] The weight of a bag of rice :: Yes. The weight can be any value between two whole numbers.
-A: [ ] The number of people in a room :: People come in whole numbers, so this is a count.
-A: [ ] Your place in a line :: A place says who is first or second. That is an order.
-S: Ask whether a value between two whole numbers makes sense. For a weight it does. For eggs and people it does not.
-
 Q: A parking lot has 40 spaces. 31 cars are there. How many spaces are free?
 A: 9 := 40-31 !uspaces
 H: Every space is free or taken.
 S: $40-31=9$
-
-Q: Why is the mark 7 not the same thing as seven apples? Say it in your own words.
-S: You can hold and eat apples. The mark 7 only records how many there are. The same 7 also works for cars or students.
 :::
 
 ## Common mistakes
@@ -140,10 +148,11 @@ Giving a number alone, such as "285". => Say what it stands for: "285 dollars".
 ## On your own
 
 ::: own
-Q: A bus starts empty. At the first stop 14 people get on. At the second stop 6 get off and 9 get on. At the third stop some people get off, nobody gets on, and 11 people are on the bus. How many got off at the third stop?
-A: 6 := 14-6+9-11
-S: After the second stop: $14-6+9=17$ people.
-S: At the end there are 11, so $17-11=6$ people got off.
+Q: At a bakery everybody takes a ticket with a number. The numbers go up one by one. The first customer today got the ticket 15, and the last one got the ticket 23. How many customers came today?
+A: 9 := 23-15+1 !ucustomers
+S: Count the tickets with your fingers: 15, 16, 17, 18, 19, 20, 21, 22, 23.
+S: These are 9 tickets, so 9 customers. If you said 8, you counted the steps from ticket to ticket, and not the tickets.
+S: Also note: the 23 is a name for a place in the line. It does not say that 23 customers came.
 :::
 
 ## Explain it yourself

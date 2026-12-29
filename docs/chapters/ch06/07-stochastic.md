@@ -43,7 +43,7 @@ S: $50{,}000\div 250=200$
 
 ## How much noise?
 
-If the examples are drawn at random and independently, the noise of a mean shrinks with the square root of their number. ("Noise" means the standard deviation here: how far the small-batch gradient typically lies from the full one.) If the batch is 4 times larger, the noise is only halved, but the work is 4 times as much. So very large batches are often not worth it.
+Keep the weights fixed for a moment. If each example of a batch is drawn at random from all the data, independently of the others, the noise of the mean shrinks with the square root of their number. (Then the same example can come twice.) ("Noise" means the standard deviation here: how far the small-batch gradient typically lies from the full one.) If the batch is 4 times larger, the noise is only halved, but the work is 4 times as much. So very large batches are often not worth it.
 
 ::: why why a small group is right on average, and how the noise shrinks
 **Right on average.** Draw one example at random. Each one has the probability $\frac{1}{n}$. So the expected value of its gradient is $\sum_{i=1}^{n}\frac{1}{n}\nabla\ell_i$. That is exactly the full gradient. The mean of several such draws has the same expected value.
@@ -54,6 +54,8 @@ $$\frac{B\sigma^2}{B^2}=\frac{\sigma^2}{B}$$
 
 The standard deviation is the root of this: $\frac{\sigma}{\sqrt{B}}$. So for half of the noise you need a batch that is 4 times larger.
 :::
+
+In practice, as in the experiment above, all examples of one batch are different. Then the noise is a little smaller than $\frac{\sigma}{\sqrt{B}}$. And if the batch holds all 40 examples, there is no noise left: it is the full gradient.
 
 With a fixed learning rate, SGD usually never stands still. It keeps shaking around the best point. If you make the learning rate smaller over time, the shaking dies down.
 

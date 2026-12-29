@@ -39,6 +39,7 @@
   const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
   const same = (a, b, tol) => Math.abs(a - b) <= Math.max(tol || 0, 1e-9 * Math.max(1e-6, Math.abs(b))) + 1e-13 * (tol ? 1 : 0);
   const plain = s => String(s).toLowerCase().replace(/[−–—]/g, "-").replace(/[.!"'“”‘’]/g, "").replace(/\s+/g, " ").trim();
+  const isDec = s => /^[-−–+]?([\d ,]*\d)?\.?\d+$/.test(String(s).trim());   // 0.75 or .75, but not 3/4, ¾ or 75%
   function one(typed, want, kind, tol, unit) {
     if (!String(typed).trim()) return { ok: false, empty: true, msg: "Type an answer first." };
     const has = k => (" " + kind + " ").includes(" " + k + " ");
@@ -57,7 +58,7 @@
       if (has("set")) a = a.filter((x, i) => !a.slice(0, i).some(y => same(x, y)));   // in a set, repeating does not matter
       const signs = String(typed).match(/[<>]/g);   // 89 < 98 is fine as a list, 89 > 98 is not true
       if (signs && !(signs.length === a.length - 1 && signs.every((g, i) => g === "<" ? a[i] < a[i + 1] : a[i] > a[i + 1]))) return { ok: false, msg: "Check the direction of the signs, or write commas between the numbers." };
-      if (has("decimal") && /\d\s*\/\s*\d/.test(typed)) return { ok: false, near: true, msg: "Write decimal numbers, not fractions." };
+      if (has("decimal") && !a.some(isNaN) && !String(typed).trim().replace(/^[a-z]\s*=\s*/i, "").replace(/^[[({]([^()]*)[\])}]$/, "$1").replace(/\b(and|or)\b/g, ",").split(/[;,<>]/).filter(x => x.trim()).every(isDec)) return { ok: false, near: true, msg: "Write every number as a decimal number, like 0.75. No fractions and no percent signs." };
       if (a.some(isNaN)) return { ok: false, msg: "Write the numbers with commas between them, like 1, 2, 3." };
       const srt = x => [...x].sort((m, n) => m - n), eq = (m, n) => m.length === n.length && m.every((v, i) => same(v, n[i], +tol || 0));
       if (has("set") ? eq(srt(a), srt(b)) : eq(a, b)) return { ok: true };
@@ -96,7 +97,9 @@
     if (has("power") && clean(s).match(/\d+/)[0] !== clean(want).match(/\d+/)[0]) return { ok: false, near: true, msg: "The value is right. Now use the base of the question." };
     if (has("mixed")) { const m = s.match(/(\d+)\s*\/\s*(\d+)$/); if (m && /\d\s+\d/.test(s) && +m[1] >= +m[2]) return { ok: false, near: true, msg: "The value is right, but the fraction part must be less than 1." }; }
     if (has("mixed") && !/^[-−]?\d+\s+\d+\s*\/\s*\d+$/.test(s) && !/[½¼¾⅓⅔⅛⅜⅝⅞⅕]/.test(s)) return { ok: false, near: true, msg: "The value is right. Now write it as a mixed number, like 1 3/4." };
-    if (has("decimal") && !/^[-−]?[\d ,]*\.?\d+\s*%?$/.test(s)) return { ok: false, near: true, msg: "The value is right. Now write it as a decimal number." };
+    if (has("decimal") && !isDec(s)) return { ok: false, near: true, msg: /%/.test(s) ? "The value is right. Now write it as a decimal number, without the percent sign." : "The value is right. Now write it as a decimal number." };
+    const rd = kind.match(/round(\d)/);
+    if (rd && (s.split(".")[1] || "").trim().length > +rd[1]) return { ok: false, near: true, msg: `That is close. Now round it to ${rd[1]} digits after the point.` };
     if (has("sci")) {
       const m = clean(s).replace(/\s/g, "").match(/^(-?[\d.]+)\*10\^\(?(-?\d+)\)?$/);
       if (!m) return { ok: false, near: true, msg: "The value is right. Now write it as a number times a power of ten, like 4.5 x 10^6." };

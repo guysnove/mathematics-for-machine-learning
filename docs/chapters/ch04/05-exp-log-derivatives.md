@@ -98,7 +98,7 @@ A: $x^x(\ln x+1)$.
 ## In machine learning
 
 ::: note
-Models that sort things into classes are trained with exactly this function, only with a minus sign, so that smaller is better. It is called cross-entropy or log loss. The simple derivative $\frac{1}{x}$ makes it easy for a computer.
+Above, one single $p$ was used for all throws. A model that sorts things into classes gives every example its own probability. But the idea is the same: take the logarithm of the probability that the model gave to the right answer, and add these up over all examples. With a minus sign, smaller is better. This is called cross-entropy or log loss, and very many models are trained with it. The simple derivative $\frac{1}{x}$ makes it easy for a computer.
 :::
 
 ## Practice
@@ -148,7 +148,7 @@ The derivative of $\ln(5x)$ is $\frac{1}{5x}$. => The inside has the derivative 
 ::: own
 Q: The curve $y=xe^{-x}$ rises at first and falls later. At which $x$ is its slope 0? How high is it there? Give two digits after the point for the height.
 A: x || 1 := 1
-A: height || 0.37 := exp(-1) !~0.0051
+A: height || 0.37 := exp(-1) !~0.0051 !decimal
 S: Product rule: $1\cdot e^{-x}+x\cdot(-e^{-x})=e^{-x}(1-x)$.
 S: $e^{-x}$ is never 0. So the slope is 0 only for $1-x=0$, at $x=1$.
 S: The height there is $1\cdot e^{-1}\approx 0.37$.

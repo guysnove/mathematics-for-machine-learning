@@ -140,6 +140,12 @@ Q: The day starts at $-7$ degrees. It gets 12 degrees warmer, then 4 degrees col
 A: 1 := -7+12-4 !udegrees
 H: Take one step at a time.
 S: $-7+12=5$, and then $5-4=1$.
+
+Q: A bus starts empty. At the first stop 14 people get on. At the second stop 6 get off and 9 get on. At the third stop some people get off, nobody gets on, and 11 people are on the bus. How many got off at the third stop?
+A: 6 := 14-6+9-11 !upeople
+H: First find out how many people were on the bus before the third stop.
+S: After the second stop: $14-6+9=17$ people.
+S: At the end there are 11, so $17-11=6$ people got off.
 :::
 
 ## Common mistakes

@@ -83,7 +83,7 @@ Q: 50 people read the news. 28 read it online, 22 on paper, 9 do both.
 A: Only online || 19 := 28-9
 A: At least one || 41 := 28+22-9
 A: Neither || 9 := 50-41
-A: Probability of exactly one, as a decimal number || 0.64 := (19+13)/50
+A: Probability of exactly one, as a decimal number || 0.64 := (19+13)/50 !decimal
 S: $28-9=19$ and $28+22-9=41$. Neither: $50-41=9$.
 S: Exactly one: $19+13=32$, and $\frac{32}{50}=0.64$. See [[3.5]].
 P: 8
@@ -129,4 +129,16 @@ Q: A drawer has socks in 4 colors. How many must you take in the dark to be sure
 A: 5 := 4+1
 S: Four socks can all be different. The fifth must match one of them. See [[3.12]].
 P: 6
+:::
+
+## Write one proof
+
+This part gives no points, because a program can't judge a proof. Write it on paper, or in the box. If you can, show it to a teacher or a friend.
+
+::: tell
+Q: Prove the last answer: with socks in 4 colors, 5 socks are always enough for a pair, and 4 socks are not.
+S: 4 are not enough: it is possible to take one sock of each color. Then there is no pair.
+S: 5 are always enough: assume that there is no pair. Then all 5 socks have different colors.
+S: But there are only 4 colors. This is a contradiction, so there is a pair.
+S: Both parts are needed. The first one shows that you can't do it with fewer, and the second one shows that 5 always work.
 :::

@@ -53,7 +53,7 @@ These are the normal equations. You have now found them in three ways: with calc
 
 ::: sim regress
 Pull on the data
-Drag the points. The line follows. The errors always add up to zero, because the line may move up and down freely. Pull one point far away: what does it do to the line?
+Drag the points. The line follows. The residuals (real value minus prediction) always add up to zero, because the line may move up and down freely. Pull one point far away: what does it do to the line?
 :::
 
 ## Worked examples
@@ -108,7 +108,7 @@ H: $\mathbf{v}\cdot\mathbf{u}=4$ and $\mathbf{u}\cdot\mathbf{u}=2$.
 S: $2(1,0,1)=(2,0,2)$
 
 Q: How far is $(6,2)$ from the line through the origin and $(1,1)$? Give two digits after the point.
-A: 2.83 := norm(V(6,2)-4*V(1,1)) !~0.005
+A: 2.83 := norm(V(6,2)-4*V(1,1)) !~0.005 !decimal
 H: First find the projection: $\frac{8}{2}(1,1)$.
 S: The projection is $(4,4)$. What is left is $(2,-2)$.
 S: $\sqrt{4+4}=\sqrt{8}\approx 2.83$

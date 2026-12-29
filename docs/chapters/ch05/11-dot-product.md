@@ -148,7 +148,7 @@ A correlation of 0 means that there is no connection at all. => There is no **li
 
 ::: own
 Q: Three documents are the vectors $A=(3,0,4)$, $B=(1,2,2)$ and $C=(0,5,0)$. Which one is most similar to the question $(1,1,2)$? Give its cosine similarity with two digits after the point.
-A: 0.95 := (1+2+4)/(3*sqrt(6)) !~0.0051
+A: 0.95 := (1+2+4)/(3*sqrt(6)) !~0.0051 !decimal
 S: The question has the length $\sqrt{1+1+4}=\sqrt{6}\approx 2.449$.
 S: $A$: $\frac{3+0+8}{5\sqrt{6}}\approx 0.90$.
 S: $B$: $\frac{1+2+4}{3\sqrt{6}}\approx 0.95$.
@@ -160,7 +160,8 @@ S: Document $B$ is the most similar one, although the dot product of $A$ is larg
 
 ::: tell
 Q: Two people rate films. Explain what it means if the dot product of their ratings is large and positive, near 0, or negative.
-S: Large and positive: they often like and dislike the same films. The vectors point in similar directions.
+S: Positive: all in all they agree more than they disagree. The angle is less than 90°.
 S: Near 0: there is no common pattern. Agreement and disagreement cancel.
-S: Negative: what one person likes, the other one often dislikes. The angle is more than 90°.
+S: Negative: all in all they disagree more. The angle is more than 90°.
+S: The size alone can mislead, because long vectors give large numbers. $(5,5,5,5)$ and $(5,0,0,0)$ have the dot product 25, but the cosine is only 0.5. To compare directions, use the cosine.
 :::

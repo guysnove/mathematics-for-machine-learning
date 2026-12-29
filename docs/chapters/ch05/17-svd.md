@@ -42,7 +42,7 @@ S: $\sqrt{16}=4$ and $\sqrt{1}=1$.
 Now find $U$ and $V$ for the same matrix.
 
 ::: rule How to find the SVD
-1. Find the eigenvalues of $A^TA$. Their roots are the singular values.
+1. Find the eigenvalues of $A^TA$. Their roots are the singular values. (For an $m\times n$ matrix, take only the largest ones: as many as the smaller one of the two numbers $m$ and $n$.)
 2. The eigenvectors of $A^TA$, made to length 1 and at right angles to each other, are $\mathbf{v}_1,\mathbf{v}_2,\dots$, the columns of $V$. (For different eigenvalues the right angles come by themselves. If an eigenvalue appears twice, you must choose two directions at a right angle.)
 3. For each $\sigma_i>0$, the column of $U$ is $\mathbf{u}_i=\frac{1}{\sigma_i}A\mathbf{v}_i$.
 :::
@@ -69,7 +69,7 @@ $$V^T=\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$$
 
 Multiply $U\,\Sigma\,V^T$, and you get $A$ again.
 
-(If some $\sigma_i$ is 0, you can't divide by it. Then fill up $U$ with any vectors of length 1 at right angles to the others. The matrix does not have to be square either. For $A=\begin{pmatrix}3&4\end{pmatrix}$ the shapes are $U$: $1\times 1$, $\Sigma$: $1\times 2$ and $V$: $2\times 2$.)
+(If some $\sigma_i$ is 0, you can't divide by it. Then fill up $U$ with any vectors of length 1 at right angles to the others. The matrix does not have to be square either. For $A=\begin{pmatrix}3&4\end{pmatrix}$ the shapes are $U$: $1\times 1$, $\Sigma$: $1\times 2$ and $V$: $2\times 2$. Here $A^TA$ has the eigenvalues 25 and 0. But the smaller number of 1 and 2 is 1, so there is only one singular value, 5.)
 
 ## A matrix in layers
 
@@ -156,7 +156,7 @@ H: $m+n+1$ for each layer.
 S: $5\times 501=2{,}505$, instead of 40,000.
 
 Q: The singular values are 10, 4 and 2. What share of the squared size do the first two layers keep? Give a percentage with one digit after the point.
-A: 96.7 := (100+16)/120*100 !~0.05 !u%
+A: 96.7 := (100+16)/120*100 !~0.05 !u% !decimal
 H: Use the squares: 100, 16, 4.
 S: $\frac{116}{120}\approx 0.967$
 

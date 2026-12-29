@@ -29,7 +29,7 @@ So $0.05m=15$ and $m=300$. Below 300 minutes take plan A, above it take plan B. 
 | Two brackets | Every term meets every term: $(a+b)^2=a^2+2ab+b^2$ |
 | Equation | Do the same on both sides, then check |
 | Inequality | Turn the sign when you multiply or divide by a negative number |
-| System | Two unknowns, two facts that say different things |
+| System | One solution needs two facts for two unknowns: they say different things, and they fit together |
 | Quadratic | Two solutions, one, or none |
 | Function | One output for each input |
 | Slope | Up divided by across |
@@ -110,7 +110,7 @@ S: $g(2)=4$ and $f(4)=11$.
 S: $f(2)=5$ and $g(5)=25$.
 
 Q: 5,000 dollars grow by 4% a year. After how many years are there 6,000 dollars? Give two digits after the point.
-A: 4.65 := log(6000/5000)/log(1.04) !~0.005 !uyears
+A: 4.65 := log(6000/5000)/log(1.04) !~0.005 !uyears !decimal
 H: First divide by 5,000.
 S: $1.04^t=1.2$, so $t=\frac{\log 1.2}{\log 1.04}\approx 4.65$.
 

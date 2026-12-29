@@ -164,7 +164,7 @@ Using $(3,4)$ as a direction. => First divide by the length 5: $(0.6,0.8)$. Othe
 ## On your own
 
 ::: own
-Q: The height of a hill is $f(x,y)=100-x^2-2y^2$. You stand at $(4,1)$. A path starts here on which the height does not change at first. Its direction has the length 1, and its first number is positive. Which direction is it? Give fractions with a root, or decimal numbers with three digits after the point.
+Q: The height of a hill is $f(x,y)=100-x^2-2y^2$. You stand at $(4,1)$. A path starts here on which the height does not change at first. Its direction has the length 1, and its first number is positive. Which direction is it? You may type a root, as in `3/sqrt(7)`, or a decimal number with three digits after the point.
 A: x || 0.447 := 1/sqrt(5) !~0.0006
 A: y || -0.894 := -2/sqrt(5) !~0.0006
 S: The gradient is $(-2x,-4y)$, and at $(4,1)$ this is $(-8,-4)$.
@@ -178,5 +178,5 @@ S: Divide by its length $\sqrt{16+64}=\sqrt{80}$: $4\div\sqrt{80}\approx 0.447$ 
 Q: The slope is 3 to the east and 4 to the north. Explain to a friend why it is not 7 to the north-east.
 S: A slope is the rise for one meter of walking.
 S: One meter to the north-east is not one meter east and one meter north. It is only about 0.71 meters of each.
-S: So the rise is $0.71\times 3+0.71\times 4$, about 4.95. The steepest slope of all is 5.
+S: So the rise is $\frac{3+4}{\sqrt{2}}$, about 4.95. The steepest slope of all is 5.
 :::

@@ -146,7 +146,7 @@ SIMS.likelihood = s => {
   s.slider("h", "Heads seen", 0, 10, 1, 2); s.slider("t", "Tails seen", 0, 10, 1, 1); s.slider("p", "Guess: probability of heads", 0, 1, .01, .5, x => x.toFixed(2)); s.on = () => { if (s.v.h + s.v.t === 0) s.v.h = 1; };
   s.draw = W => {
     const { h, t, p } = s.v, f = x => x ** h * (1 - x) ** t, b = h / (h + t), M = f(b), P = s.plane(0, 1, 0, M * 1.15, { sx: .25, sy: M, fy: () => "", H: 210, xn: "p" }); s.curve(P, f, "y"); s.line(P.X(p), P.Y(0), P.X(p), P.Y(f(p)), "b", 2); s.dot(P.X(p), P.Y(f(p)), 8, "b");
-    s.say(`$L(p)=p^{${h}}(1-p)^{${t}}\\approx${f(p) < 1e-3 && f(p) > 0 ? f(p).toExponential(2).replace(/e([+-]\d+)/, (m, e) => `\\times10^{${+e}}`) : +f(p).toFixed(4)}$. ` + (Math.abs(p - b) < .0051 ? `This is the top: ${h} heads in ${h + t} throws fit best with p = ${fmt(b, 3)}.` : `Move your guess ${p < b ? "to the right" : "to the left"} to make what you saw more likely.`));
+    s.say(`$L(p)=p^{${h}}(1-p)^{${t}}\\approx${f(p) < 1e-3 && f(p) > 0 ? f(p).toExponential(2).replace(/e([+-]\d+)/, (m, e) => `\\times10^{${+e}}`) : +f(p).toFixed(4)}$. ` + (Math.abs(p - b) < 1e-9 ? `This is the top: ${h} heads in ${h + t} throws fit best with p = ${fmt(b, 3)}.` : Math.abs(p - b) < .0051 ? `You can’t get closer with this slider. The top is at p = ${h}/${h + t}, which is ${Math.abs(b - +b.toFixed(3)) < 1e-9 ? "" : "about "}${b.toFixed(3)}.` : `Move your guess ${p < b ? "to the right" : "to the left"} to make what you saw more likely.`));
   };
 };
 SIMS.plans = s => {

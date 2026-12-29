@@ -139,7 +139,7 @@ A: [ ] Everywhere equally :: Look at the experiment: the curves separate further
 S: It is built from information at 0, so it is best close to 0.
 
 Q: Estimate $\sin 0.3$ with $x-\frac{x^3}{6}$. Give four digits after the point.
-A: 0.2955 := 0.3-0.3^3/6 !~0.00005
+A: 0.2955 := 0.3-0.3^3/6 !~0.00005 !decimal
 H: $0.3^3=0.027$
 S: $0.3-0.027\div 6=0.3-0.0045=0.2955$. The true value is about 0.29552.
 :::
@@ -155,7 +155,7 @@ Using a copy at 0 for a value far away. => Choose a point close to the value you
 
 ::: own
 Q: Estimate $\int_0^1 e^{-x^2}\,dx$. No formula with ordinary functions gives this area. Use the first four terms of the series: $e^u\approx 1+u+\frac{u^2}{2}+\frac{u^3}{6}$ with $u=-x^2$. Give three digits after the point.
-A: 0.743 := 1-1/3+1/10-1/42 !~0.0006
+A: 0.743 := 1-1/3+1/10-1/42 !~0.0006 !decimal
 S: Put in $u=-x^2$: $1-x^2+\frac{x^4}{2}-\frac{x^6}{6}$.
 S: Integrate each term from 0 to 1: $1-\frac{1}{3}+\frac{1}{10}-\frac{1}{42}\approx 0.743$.
 S: The true value is about 0.747. Only four terms, and the error is less than 0.005.

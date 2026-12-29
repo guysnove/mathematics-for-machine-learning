@@ -142,7 +142,7 @@ S: The step says "if one, then the next". Without a first true case, nothing sta
 ## Common mistakes
 
 ::: mistakes
-Leaving out the base case. => Nothing has started. Check $n=1$ first.
+Leaving out the base case. => Nothing has started. Check the smallest allowed number first. Often it is 1, and for the coins above it was 8.
 Writing down the claim for $k+1$ and going on from there. => Start from the claim for $k$ and arrive at $k+1$.
 :::
 

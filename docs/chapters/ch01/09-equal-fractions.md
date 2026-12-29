@@ -156,6 +156,6 @@ S: $3\times 5=15$ and $5\times 5=25$. Check: $15+25=40$.
 ::: tell
 Q: Why may you multiply the top and the bottom of a fraction by 4, but not add 4 to both? Use a picture or an example.
 S: Multiplying both by 4 cuts every part into 4 smaller ones. You have 4 times as many parts, and each is 4 times smaller. The amount stays the same.
-S: Adding the same number changes the amount. For example, $\frac{1}{2}$ would become $\frac{5}{6}$.
+S: Adding the same number usually changes the amount. For example, $\frac{1}{2}$ would become $\frac{5}{6}$.
 S: $\frac{4}{4}$ is 1, and times 1 changes nothing.
 :::

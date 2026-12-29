@@ -144,7 +144,7 @@ Using the intermediate value theorem for a function with a jump. => A jump can s
 
 ::: own
 Q: The equation $x^2=5$ has a solution between 2 and 3. Halve the interval, keep the half with the solution, and do this three times. Which interval do you have then? Type the two ends as decimal numbers.
-A: 2.125, 2.25 := [2+1/8,2+1/4] !list
+A: 2.125, 2.25 := [2+1/8,2+1/4] !list !decimal
 S: Middle 2.5: $2.5^2=6.25$, too large. Keep 2 to 2.5.
 S: Middle 2.25: $2.25^2=5.0625$, still too large. Keep 2 to 2.25.
 S: Middle 2.125: $2.125^2=4.515625$, too small. Keep 2.125 to 2.25.

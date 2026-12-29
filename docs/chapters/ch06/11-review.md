@@ -173,7 +173,7 @@ A: [ ] The gradient has the wrong sign. :: Then the training loss would rise.
 S: The model gets better only on what it has already seen. Stop earlier, or use more regularization or more data.
 
 Q: The right answer is $y=0$, and the model predicts $p=0.1$. How large is the log loss? Give three digits after the point.
-A: 0.105 := -log(0.9) !~0.0005
+A: 0.105 := -log(0.9) !~0.0005 !decimal
 H: Only the part with $1-y$ is left.
 S: $L=-\ln(1-0.1)=-\ln 0.9\approx 0.105$. The model was right and quite sure, so the loss is small.
 W: 2.303 :: This is $-\ln 0.1$. It would be right for $y=1$.
@@ -195,19 +195,19 @@ Q: **Train a whole model by hand.** There are three points. For $x=-1$ and for $
 2. Find the mean gradient for $w$ and for $b$, over all three points.
 3. Take one step. What are $w$ and $b$ now?
 4. The model has never seen $x=2$. Which probability does it give for the answer 1? (Three digits after the point.)
-A: mean loss || 0.693 := log(2) !~0.0006
+A: mean loss || 0.693 := log(2) !~0.0006 !decimal
 A: gradient for w || -1/3 := ((1/2)*(-1)+(1/2)*0+(-1/2)*1)/3
 A: gradient for b || 1/6 := (1/2+1/2-1/2)/3
 A: new w || 1/3 := 0+1/3
 A: new b || -1/6 := 0-1/6
-A: p for x = 2 || 0.622 := 1/(1+exp(-1/2)) !~0.0006
+A: p for x = 2 || 0.622 := 1/(1+exp(-1/2)) !~0.0006 !decimal
 S: With $w=0$ and $b=0$, every $z$ is 0, and every $p$ is $\sigma(0)=\frac{1}{2}$. Each loss is $-\ln\frac{1}{2}=\ln 2\approx 0.693$, and so is the mean.
 S: The differences $p-y$ are $\frac{1}{2}$, $\frac{1}{2}$ and $-\frac{1}{2}$.
 S: For $w$, multiply each difference by its $x$: $-\frac{1}{2}$, 0 and $-\frac{1}{2}$. The mean is $-\frac{1}{3}$.
 S: For $b$, take the mean of the differences: $\frac{1}{2}\div 3=\frac{1}{6}$.
 S: Go against the gradient: $w=0+\frac{1}{3}$ and $b=0-\frac{1}{6}$.
 S: For $x=2$: $z=\frac{2}{3}-\frac{1}{6}=\frac{1}{2}$ and $\sigma\left(\frac{1}{2}\right)\approx 0.622$.
-S: After one step the model already leans to the right answer. You have done, by hand, what every training program does millions of times.
+S: The model gives the answer 1 a bit more than a half. Nobody has told us the right answer for $x=2$, so we can't say if this is correct. But it fits the data: the only point with the answer 1 was on the right side. You have done, by hand, what every training program does millions of times.
 :::
 
 ## Explain it yourself

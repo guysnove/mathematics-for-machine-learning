@@ -203,7 +203,8 @@ S: You can also see it: $x^2+4xy+5y^2=(x+2y)^2+y^2$. A sum of squares is never n
 
 ::: tell
 Q: What does a positive covariance tell you about two quantities? What does a negative one tell you? Give an example for each, and explain why the number itself is hard to read.
-S: Positive: if one is above its mean, the other one usually is too. For example, height and weight.
-S: Negative: if one is above its mean, the other one is usually below. For example, outside temperature and heating costs.
+S: For each pair, multiply the two differences from the mean. The covariance is the mean of these products.
+S: Positive: the products with a plus sign weigh more. All in all, the two rise together, for example height and weight. (A few very large products can weigh more than many small ones with the other sign.)
+S: Negative: the products with a minus sign weigh more. All in all, one falls when the other one rises, for example outside temperature and heating costs.
 S: The number depends on the units. The correlation removes the units and always lies between $-1$ and 1.
 :::

@@ -33,7 +33,7 @@ A: -4, -3 := solve(x^2+7*x+12,x) !set
 H: Which two numbers have the product 12 and the sum 7?
 S: 3 and 4, so $(x+3)(x+4)=0$.
 S: The solutions are $-3$ and $-4$.
-W: 3 :: Look at the signs: $x+3=0$ gives $x=-3$.
+W: 3, 4 :: Look at the signs: $x+3=0$ gives $x=-3$.
 :::
 
 ## The formula that always works

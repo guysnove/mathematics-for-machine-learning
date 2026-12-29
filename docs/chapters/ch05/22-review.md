@@ -9,7 +9,7 @@ Four students studied 1, 2, 3 and 4 hours. They got 2, 3, 5 and 6 points. With t
 
 ::: sim regress
 The whole story in one picture
-This is the data set from above. Look at the line and at the errors. Then change the points and see which rules stay true.
+This is the data set from above. Look at the line and at the residuals. Then change the points and see which rules stay true.
 :::
 
 | Step | Tool | Result |
@@ -97,7 +97,7 @@ A: $k=$ || 2 := sqrt(4)
 H: The determinant must be 0.
 S: $4-k^2=0$, so $k=2$.
 
-Q: Project $(4,2,0)$ onto the line through $(1,1,1)$.
+Q: Project $(4,2,0)$ onto the line through the origin and $(1,1,1)$.
 A: 2, 2, 2 := [2,2,2] !list
 H: $\frac{6}{3}$
 S: $\frac{4+2+0}{3}(1,1,1)=2(1,1,1)$
@@ -113,7 +113,7 @@ H: $2b=-4$, so $b=-2$.
 S: $3\times 2-(-2)^2=6-4=2>0$, and $a=3>0$. Yes, it is a bowl.
 
 Q: The covariance matrix is $\begin{pmatrix}6&2\\2&3\end{pmatrix}$. Which percentage of the variance does the first principal component keep? Give one digit after the point.
-A: 77.8 := 7/9*100 !~0.05 !u%
+A: 77.8 := 7/9*100 !~0.05 !u% !decimal
 H: The trace is 9 and the determinant is 14.
 S: $\lambda^2-9\lambda+14=0$ gives 7 and 2.
 S: $\frac{7}{7+2}\approx 0.778$

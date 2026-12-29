@@ -124,7 +124,7 @@ A: [ ] $(0.5,0.5)$ :: Its length is $\sqrt{0.5}$, about 0.71.
 S: A unit vector has the length 1. $0.6^2+0.8^2=1$.
 
 Q: You walk $(2,5)$ and then $(-6,1)$. How far are you from the start? Give two digits after the point.
-A: 7.21 := sqrt(16+36) !~0.005
+A: 7.21 := sqrt(16+36) !~0.005 !decimal
 H: First add the two walks.
 S: $(2,5)+(-6,1)=(-4,6)$
 S: $\sqrt{16+36}=\sqrt{52}\approx 7.21$

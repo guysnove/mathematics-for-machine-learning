@@ -68,7 +68,9 @@ $$f(\mathbf{x}+\mathbf{h})\approx f(\mathbf{x})+\nabla f\cdot\mathbf{h}+\tfrac{1
 At a flat point the middle part is gone, and the Hessian usually decides.
 
 ::: rule Flat point: which kind?
-$H$ positive definite: a minimum, at least compared with all points nearby.
+These tests are for functions whose second derivatives have no jumps. "Minimum" and "maximum" mean here: compared with the points nearby.
+
+$H$ positive definite: a minimum.
 
 All eigenvalues negative: a maximum.
 
@@ -181,9 +183,9 @@ Forgetting the $\frac{1}{2}$ in front of $\mathbf{h}^TH\mathbf{h}$. => It is the
 ## On your own
 
 ::: own
-Q: Look for the lowest point of $f(x)=\frac{x^3}{3}-5x$ for $x>0$ with Newton's method. Start at $x=2$. Where are you after one step, and after two steps? Give four digits after the point for the second one. Which famous number do you come close to?
+Q: Look for the lowest point of $f(x)=\frac{x^3}{3}-5x$ for $x>0$ with Newton's method. Start at $x=2$. Where are you after one step (exactly), and after two steps (four digits after the point)? Which famous number do you come close to?
 A: after one step || 2.25 := 2-(4-5)/4
-A: after two steps || 2.2361 := 2.25-(2.25^2-5)/4.5 !~0.00006
+A: after two steps || 2.2361 := 2.25-(2.25^2-5)/4.5 !~0.00006 !decimal
 S: $f'(x)=x^2-5$ and $f''(x)=2x$. So the step is $x-\frac{x^2-5}{2x}$.
 S: From 2: $2-\frac{-1}{4}=2.25$.
 S: From 2.25: $2.25-\frac{0.0625}{4.5}\approx 2.2361$.
@@ -196,5 +198,5 @@ S: The flat point is where $x^2=5$. So you come close to $\sqrt{5}$, with four r
 Q: What is the difference between the Jacobian and the Hessian? Explain it with a landscape and with a map.
 S: The Jacobian holds all first derivatives. It says how the outputs react to small steps, like a small map of the function near one point.
 S: The Hessian holds all second derivatives of a function with one output. It says how the landscape bends.
-S: At a flat point the Hessian tells you if you stand in a bowl, on a hill or on a saddle.
+S: At a flat point the Hessian usually tells you if you stand in a bowl, on a hill or on a saddle. If an eigenvalue is 0, it may not be enough: $x^4+y^2$ and $-x^4+y^2$ have the same Hessian at the origin, but only the first one has a minimum there.
 :::

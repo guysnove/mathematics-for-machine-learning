@@ -122,7 +122,7 @@ A language model does this for every word it writes. It gives one score to each 
 
 ::: practice
 Q: The scores are $\ln 3$ and 0. Find both probabilities as decimal numbers.
-A: 0.75, 0.25 := [3/(3+1),1/(3+1)] !list
+A: 0.75, 0.25 := [3/(3+1),1/(3+1)] !list !decimal
 H: $e^{\ln 3}=3$ and $e^0=1$.
 S: The sum is $3+1=4$. So $\frac{3}{4}=0.75$ and $\frac{1}{4}=0.25$.
 
@@ -132,15 +132,15 @@ H: Prediction minus one-hot.
 S: $(0.1,0.6,0.3)-(0,1,0)=(0.1,-0.4,0.3)$
 
 Q: What is the loss in the last question? Give two digits after the point.
-A: 0.51 := -log(0.6) !~0.005
+A: 0.51 := -log(0.6) !~0.005 !decimal
 H: $-\ln$ of the probability of the right answer.
 S: $-\ln 0.6\approx 0.51$
 
 Q: The scores are $(\ln 1,\ln 6,\ln 3)$, about $(0,1.79,1.10)$. They give exactly the probabilities $(0.1,0.6,0.3)$ from above, so the gradient is $(0.1,-0.4,0.3)$. Take one step with $\eta=1$. Give two digits after the point.
-A: -0.1, 2.19, 0.8 := [0-0.1,log(6)+0.4,log(3)-0.3] !list !~0.0051
+A: -0.1, 2.19, 0.8 := [0-0.1,log(6)+0.4,log(3)-0.3] !list !~0.0051 !decimal
 H: New scores = old scores minus the gradient.
 S: $(0,1.79,1.10)-(0.1,-0.4,0.3)=(-0.1,2.19,0.8)$. The right score went up, and the two others went down.
-W: 1.1 :: You added the gradient. Go against it.
+W: 0.1, 1.39, 1.4 :: You added the gradient. Go against it.
 
 Q: You add 100 to every score. What happens to the probabilities?
 A: [x] Nothing :: Yes. The factor $e^{100}$ is on top and below, so it cancels.

@@ -109,10 +109,10 @@ P: 5
 
 ::: exam
 Q: Waiting times have the density $\frac{1}{3}e^{-x/3}$ for $x\ge 0$ (in minutes). Give decimals with three digits after the point.
-A: Probability of waiting longer than 6 minutes || 0.135 := exp(-2) !~0.0005
-A: Probability of at most 3 minutes || 0.632 := 1-exp(-1) !~0.0005
+A: Probability of waiting longer than 6 minutes || 0.135 := exp(-2) !~0.0005 !decimal
+A: Probability of at most 3 minutes || 0.632 := 1-exp(-1) !~0.0005 !decimal
 A: Mean waiting time || 3 := integrate(x*exp(-x/3)/3,(x,0,oo)) !uminutes
-A: Half of all waits are shorter than this time || 2.079 := 3*log(2) !~0.0005 !uminutes
+A: Half of all waits are shorter than this time || 2.079 := 3*log(2) !~0.0005 !uminutes !decimal
 S: $e^{-6/3}=e^{-2}\approx 0.135$ and $1-e^{-1}\approx 0.632$.
 S: The mean is $\frac{1}{\lambda}=3$.
 S: $1-e^{-t/3}=\frac{1}{2}$ gives $t=3\ln 2\approx 2.079$. See [[4.18]].
@@ -126,7 +126,7 @@ S: $\frac{6}{p}=\frac{9}{1-p}$ gives $6-6p=9p$, so $p=0.4$. See [[4.5]].
 P: 11
 
 Q: Use Taylor polynomials.
-A: Estimate $\ln 1.2$ with $x-\frac{x^2}{2}+\frac{x^3}{3}$, four digits after the point || 0.1827 := 0.2-0.02+0.008/3 !~0.00005
+A: Estimate $\ln 1.2$ with $x-\frac{x^2}{2}+\frac{x^3}{3}$, four digits after the point || 0.1827 := 0.2-0.02+0.008/3 !~0.00005 !decimal
 A: Estimate $\sqrt{9.6}$ with the tangent at 9 || 3.1 := 3+0.6/6
 A: $X$ has the mean 9 and the standard deviation 0.6. Rough standard deviation of $\sqrt{X}$ || 0.1 := 0.6/6
 S: $0.2-0.02+0.00267\approx 0.1827$. The true value is about 0.1823.

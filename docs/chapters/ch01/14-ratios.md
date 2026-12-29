@@ -124,6 +124,12 @@ Q: 6 of 150 tested lamps are broken. About how many of 5,000 lamps are broken?
 A: 200 := 6*5000/150 !ulamps
 H: Make $\frac{6}{150}$ simpler first.
 S: $\frac{6}{150}=\frac{1}{25}$, and $5{,}000\div 25=200$.
+
+Q: Two villages lie on a road at kilometer 12 and kilometer 48. A fuel station stands between them. It is twice as far from the first village as from the second one. At which kilometer is it?
+A: 36 := 12+2*(48-12)/3
+H: The two distances have the ratio $2:1$. How many parts is that in all?
+S: The distance between the villages is $48-12=36$ kilometers. The ratio $2:1$ makes 3 equal parts, and one part is $36\div 3=12$ kilometers.
+S: From the first village go 2 parts: $12+24=36$. The second village is then 12 kilometers away. That fits.
 :::
 
 ## Common mistakes

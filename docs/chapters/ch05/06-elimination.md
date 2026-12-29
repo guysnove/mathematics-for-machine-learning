@@ -167,7 +167,7 @@ S: You can undo the other two steps. Multiplying by 0 can't be undone.
 Q: A system has 4 unknowns and only 3 pivots, and no row says something false. How many solutions are there?
 A: [ ] None :: No row is false, so there is a solution.
 A: [ ] Exactly one :: For this, every unknown needs its own pivot.
-A: [x] Endlessly many :: Yes. One unknown has no pivot, so you may choose it freely.
+A: [x] Endlessly many :: Yes. No row says something false, and one unknown has no pivot. So you may choose it freely.
 S: Each choice of the free unknown gives you another solution.
 :::
 
@@ -198,5 +198,6 @@ S: Row 1: $p+11+7=20$, so a pen costs 2. Check box B: $4+11+21=36$.
 Q: At the end of the elimination you see the row $(0,0,0,0)$. Does that mean that there is no solution? Explain what it tells you.
 S: No. The row says that 0 equals 0. That is always true.
 S: It tells you that one equation said nothing new. It was a mix of the others.
-S: If some unknown then has no pivot, you may choose it freely, and there are endlessly many solutions.
+S: Now check the other rows. If one of them says something false, such as 0 equals 5, there is no solution at all.
+S: If no row says something false, look for an unknown without a pivot. You may choose it freely, and then there are endlessly many solutions.
 :::

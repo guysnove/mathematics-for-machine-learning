@@ -133,6 +133,14 @@ H: $6-\frac{\lambda}{2}$, but not below 0.
 S: $6-2=4$. And $6-7=-1$ is below 0, so the weight stops at 0.
 W: -1 :: The lasso stops at 0. It does not push the weight to the other side.
 
+Q: Now the best weight without a penalty is negative: $(w+6)^2+\lambda|w|$. Find the best $w$.
+A: For $\lambda=4$ || -4 := -Max(0,6-4/2)
+A: For $\lambda=14$ || 0 := -Max(0,6-14/2)
+H: The penalty always pulls towards 0. From which side does it pull here?
+S: Without the penalty the best weight is $-6$. The lasso moves it by $\frac{\lambda}{2}$ towards 0, and stops there.
+S: For $\lambda=4$ it moves by 2: $-6+2=-4$. For $\lambda=14$ it would move by 7, more than the 6 steps to 0. So the weight is 0.
+W: -8 :: You moved away from 0. The penalty makes weights smaller in size.
+
 Q: You have 1,000 features and think that only a few of them matter. Which penalty do you try first?
 A: [ ] Ridge (L2) :: It usually makes the weights smaller, but hardly ever exactly 0. So most of the 1,000 features stay.
 A: [x] Lasso (L1) :: Yes. With a penalty that is strong enough, it sets many weights to exactly 0.
@@ -149,7 +157,7 @@ S: The goal is a model that works on new data. So test on data that the model ha
 ## Common mistakes
 
 ::: mistakes
-Ridge switches weights off, as the lasso does. => It only shrinks them. A weight that is not 0 without the penalty never becomes exactly 0. The lasso can give exact zeros.
+Ridge switches weights off, as the lasso does. => It shrinks the weights as a whole, and an exact 0 is only a rare accident. With the lasso, exact zeros are normal.
 A larger error on the training data is always bad. => With regularization you accept it, to do better on new data.
 :::
 

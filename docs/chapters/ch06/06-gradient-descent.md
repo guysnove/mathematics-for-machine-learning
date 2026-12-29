@@ -137,11 +137,12 @@ A: [x] $(-3,2)$ :: Yes. Against the gradient.
 A: [ ] $(2,3)$ :: This is along the contour line. The loss would not change at first.
 S: The gradient points uphill. Turn both signs around.
 
-Q: The loss falls very slowly but without any jumps. What do you try first?
+Q: The loss falls very slowly. The weights change only a tiny bit in each step, and always in the same direction. What do you try first?
 A: [x] A larger learning rate :: Yes. The steps are probably too small.
 A: [ ] A smaller learning rate :: It would become even slower.
 A: [ ] More data :: This does not make the steps larger.
-S: A smooth and slow curve is typical for small steps. Make $\eta$ larger until the first small jumps appear.
+S: Tiny steps in the same direction are typical for a small learning rate. Make $\eta$ larger until the first small jumps appear.
+S: Look at the weights and not only at the loss. In the valley $w^2$, the rates 0.01 and 0.99 make the loss fall equally slowly. But with 0.99 the weight jumps from side to side, and there a **smaller** rate helps.
 :::
 
 ## Common mistakes

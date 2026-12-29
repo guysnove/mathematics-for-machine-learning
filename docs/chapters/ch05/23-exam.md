@@ -101,7 +101,7 @@ S: $\frac{10}{5}(2,1)=(4,2)$ and $(3,4)-(4,2)=(-1,2)$. See [[5.13]].
 P: 5
 
 Q: Find the correlation of $\mathbf{x}=(2,4,6,8)$ and $\mathbf{y}=(1,3,2,6)$. Give two digits after the point.
-A: 0.84 := V(-3,-1,1,3).dot(V(-2,0,-1,3))/(norm(V(-3,-1,1,3))*norm(V(-2,0,-1,3))) !~0.005
+A: 0.84 := V(-3,-1,1,3).dot(V(-2,0,-1,3))/(norm(V(-3,-1,1,3))*norm(V(-2,0,-1,3))) !~0.005 !decimal
 S: Centered: $(-3,-1,1,3)$ and $(-2,0,-1,3)$. Dot product: $6+0-1+9=14$.
 S: $\frac{14}{\sqrt{20}\times\sqrt{14}}\approx 0.84$. See [[5.11]].
 P: 5

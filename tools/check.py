@@ -142,7 +142,7 @@ for p in src:
         m = re.search(r"ch0?(\d+)/0?(\d+)-", n); key = f"{int(m[1])}.{int(m[2])}"; meta = yaml.safe_load(re.match(r"---\n(.*?)\n---", t, re.S)[1])
         exam = meta.get("exam")
         if exam:
-            q = len(re.findall(r"^Q: ", t, re.M)); pt = sum(map(int, re.findall(r"^P: (\d+)$", t, re.M)))
+            q = len(re.findall(r"^Q: ", t.split("::: tell")[0], re.M)); pt = sum(map(int, re.findall(r"^P: (\d+)$", t, re.M)))
             if f"{q} questions, {pt} points" not in meta["idea"]: bad(n, f"the exam has {q} questions and {pt} points")
         for k in ("title", "idea"):
             if not meta.get(k): bad(n, f"no {k}")
@@ -240,19 +240,24 @@ for e in ex:
         l = next((x for x in lessons if re.search(rf"ch0?{i.split('-')[0]}/0?{int(i.split('-')[1])}-", x)), "") if i[0] != "p" else ""
         if l and "exam: true" not in read(l): bad(i, "no hint")
     for w in e["wrong"]:
-        for p in pa[:1]: ask.append([i, w, p["answer"], "", "", "", False])
+        for p in pa[:1]:
+            ls = " ".join(f[1:] for f in p["flags"] if f in ("!list", "!set")); ask.append([i, w, p["answer"], ls, next((f[2:] for f in p["flags"] if f.startswith("!~")), "") if ls else "", "", False])
 js = """const A=require('./docs/assets/js/answer.js');const q=JSON.parse(require('fs').readFileSync(0));
-console.log(JSON.stringify(q.map(x=>A.check(x[1],x[2],x[3],x[4],x[5]).ok===x[6]&&!A.check('',x[2],x[3],x[4],x[5]).ok&&!isNaN(x[6]?0:A.value(x[1])))))"""
+console.log(JSON.stringify(q.map(x=>A.check(x[1],x[2],x[3],x[4],x[5]).ok===x[6]&&!A.check('',x[2],x[3],x[4],x[5]).ok&&(x[6]||A.check(x[1],x[1],x[3],x[4],'').ok))))"""
 # Right value, wrong form; and right answers in another form. Every line was once a mistake in this book.
-for typed_, want, k, ok_ in [("1 5/4", "9/4", "mixed", 0), ("2 1/4", "9/4", "mixed", 1), ("2¼", "9/4", "mixed", 1), ("0:0", "3:4", "ratio", 0), ("19683", "3^9", "power", 0), ("3^9", "3^9", "power", 1), ("3⁹", "3^9", "power", 1), ("27^3", "3^9", "power", 0), ("3^4*3^5", "3^9", "power", 0),
+for typed_, want, k, ok_, *tol_ in [("1 5/4", "9/4", "mixed", 0), ("2 1/4", "9/4", "mixed", 1), ("2¼", "9/4", "mixed", 1), ("0:0", "3:4", "ratio", 0), ("19683", "3^9", "power", 0), ("3^9", "3^9", "power", 1), ("3⁹", "3^9", "power", 1), ("27^3", "3^9", "power", 0), ("3^4*3^5", "3^9", "power", 0),
         ("-2(a-6)", "-2a+12", "expr expanded", 0), ("12-2a", "-2a+12", "expr expanded", 1), ("7x-3(x-2)", "4x+6", "expr expanded", 0), ("7x-3x+6", "4x+6", "expr expanded", 0), ("6 + 4x", "4x+6", "expr expanded", 1), ("(-2p)(7q)", "-14pq", "expr expanded", 0), ("-14qp", "-14pq", "expr expanded", 1), ("-2a-1", "-1-2a", "expr expanded", 1), ("5x−2x²", "-2x^2+5x", "expr expanded", 1), ("y=3x+2", "3x+2", "expr expanded", 1), ("7-1k", "7-k", "expr expanded", 1),
         ("{1,1,2,3,4}", "1, 2, 3, 4", "set", 1), ("1,2,3", "1, 2, 3, 4", "set", 0), ("{5}", "5", "set", 1), ("1,1,2", "1, 2", "list", 0), ("3.5!", "6", "", 0), ("(-1)!", "1", "", 0), ("4!", "24", "", 1),
-        ("89 > 98 > 809", "89, 98, 809", "list", 0), ("89 < 98 < 809", "89, 98, 809", "list", 1), ("89, 98, 809", "89, 98, 809", "list", 1), ("7 × 10^5", "7*10^5", "sci", 1), ("7 x 10^5", "7*10^5", "sci", 1), ("70 × 10^4", "7*10^5", "sci", 0), ("2/9", "0.2222222222", "decimal", 0), ("3/4, 1/4", "0.75, 0.25", "list decimal", 0), ("0.75, 0.25", "0.75, 0.25", "list decimal", 1), (".1", "1|0", "any", 0), ("1.0", "1|0", "any", 1), ("0", "1|0", "any", 1), ("0.25", "1/4", "", 1), ("66.7%", "66.7", "decimal", 0)]:
-    got_ = json.loads(subprocess.run(["node", "-e", "const A=require('./docs/assets/js/answer.js');console.log(JSON.stringify(A.check(...JSON.parse(process.argv[1]))))", json.dumps([typed_, want, k, "", ""])], capture_output=True, text=True, check=True).stdout)
+        ("89 > 98 > 809", "89, 98, 809", "list", 0), ("89 < 98 < 809", "89, 98, 809", "list", 1), ("89, 98, 809", "89, 98, 809", "list", 1), ("7 × 10^5", "7*10^5", "sci", 1), ("7 x 10^5", "7*10^5", "sci", 1), ("70 × 10^4", "7*10^5", "sci", 0), ("2/9", "0.2222222222", "decimal", 0), ("3/4, 1/4", "0.75, 0.25", "list decimal", 0), ("0.75, 0.25", "0.75, 0.25", "list decimal", 1), (".1", "1|0", "any", 0), ("1.0", "1|0", "any", 1), ("0", "1|0", "any", 1), ("0.25", "1/4", "", 1), ("66.7%", "66.7", "decimal", 0), ("75%, 25%", "0.75, 0.25", "list decimal", 0), ("3÷4, 1÷4", "0.75, 0.25", "list decimal", 0), ("¾, ¼", "0.75, 0.25", "list decimal", 0), ("(0.75, 0.25)", "0.75, 0.25", "list decimal", 1), ("-.5, +2", "-0.5, 2", "list decimal", 1), ("36%", "0.36", "decimal", 0), (".36", "0.36", "decimal", 1), ("−0.5", "-0.5", "decimal", 1), ("1,102.5", "1102.5", "decimal", 1),
+        ("1/sqrt(5)", "0.447", "", 1, "0.0006"), ("-2/sqrt(5)", "-0.894", "", 1, "0.0006"), ("9/4", "2.25", "", 1), ("0.222", "0.222", "decimal round3", 1, "0.0005"), (".222", "0.222", "decimal round3", 1, "0.0005"), ("0.2224", "0.222", "decimal round3", 0, "0.0005"), ("22.2%", "0.222", "decimal round3", 0, "0.0005")]:
+    got_ = json.loads(subprocess.run(["node", "-e", "const A=require('./docs/assets/js/answer.js');console.log(JSON.stringify(A.check(...JSON.parse(process.argv[1]))))", json.dumps([typed_, want, k, *(tol_ or [""]), ""])], capture_output=True, text=True, check=True).stdout)
     if bool(got_["ok"]) != bool(ok_): bad("answer.js", f"{typed_} for {want} ({k}) should be {'accepted' if ok_ else 'refused'}")
 for e in ex:   # a fraction may be demanded only if the question says so
     for p in e["parts"]:
         if "!simplest" in p["flags"] and not re.search("fraction|simplest", e["q"] + p.get("label", "")): bad(e["id"], "demands a fraction, but does not say so")
+for e in ex:   # digits after the point, or a decimal number: at least one field must check it, and each field says so itself
+    q_ = e["q"] + " ".join(p["label"] for p in e["parts"])
+    if e["parts"] and re.search(r"(digits|one digit) after the point|as (a|an ordinary) decimal|as decimal", q_) and "type a root" not in q_ and not any("!decimal" in p["flags"] or "!mixed" in p["flags"] or "!simplest" in p["flags"] for p in e["parts"]): bad(e["id"], "asks for a decimal number, but no field checks it (!decimal)")
 for e in ex:   # an exercise that says "simplify" or "expand" must check the form
     if re.match(r"\**(Simplify|Expand)\b", e["q"].strip()) and "$" in e["q"] and any(re.search("[a-z]", p["answer"]) and "!expanded" not in p["flags"] for p in e["parts"]): bad(e["id"], "asks for a short form, but does not check the form (!expanded)")
 res = json.loads(subprocess.run(["node", "-e", js], input=json.dumps(ask), capture_output=True, text=True, check=True).stdout)

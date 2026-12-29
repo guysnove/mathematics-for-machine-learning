@@ -34,11 +34,11 @@ Add $d$ to every value: the mean grows by $d$. The standard deviation and the va
 :::
 
 ::: why why the variance grows with the square
-Let the values be $x_1,\dots,x_n$ with the mean $\bar{x}$. Multiply each one by $c$ and add $d$. The new mean is $c\,\bar{x}+d$. Now look at the distance of one value from the mean:
+Let the values be $x_1,\dots,x_n$ with the mean $\bar{x}$. Multiply each one by $c$ and add $d$. The new mean is $c\,\bar{x}+d$. Now look at the difference between one value and the mean. It has a sign: plus above the mean, minus below.
 
 $$(c\,x_i+d)-(c\,\bar{x}+d)=c\,(x_i-\bar{x})$$
 
-The $d$ cancels, so moving the data changes no distance. Every distance is multiplied by $c$. The variance is the mean of the squared distances, so it is multiplied by $c^2$. The standard deviation is the root of the variance, and $\sqrt{c^2}=|c|$.
+The $d$ cancels, so moving the data changes no difference. Every difference is multiplied by $c$. With $c=-3$, a difference of 2 becomes $-6$, and the distance grows from 2 to 6. So distances are multiplied by $|c|$. The variance is the mean of the squared differences, so it is multiplied by $c^2$. The standard deviation is the root of the variance, and $\sqrt{c^2}=|c|$.
 :::
 
 Why $|c|$? A spread is a kind of distance, and a distance is never negative.

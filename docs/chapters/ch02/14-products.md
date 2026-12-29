@@ -139,6 +139,13 @@ A: 120 := factorial(5)
 H: 5 choices for the first one, then 4, and so on.
 S: $5!=120$
 W: 25 :: After the first song, only 4 are left.
+
+Q: For heads, heads, tails the likelihood is $L(p)=p^2(1-p)$, with $0<p<1$. What is its logarithm?
+A: [x] $2\log p+\log(1-p)$ :: Yes. The product becomes a sum, and the exponent 2 comes down.
+A: [ ] $2\log p\cdot\log(1-p)$ :: The logarithm turns a product into a sum, not into a product of logarithms.
+A: [ ] $\log 2p+\log(1-p)$ :: The 2 is an exponent. It comes down in front of the logarithm.
+H: First take the product apart, then the power.
+S: $\log(p^2(1-p))=\log(p^2)+\log(1-p)$, and $\log(p^2)=2\log p$. You will use this in [[4.5]].
 :::
 
 ## Common mistakes

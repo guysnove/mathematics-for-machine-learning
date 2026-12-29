@@ -160,7 +160,7 @@ W: 2 :: Two keep 80%. That is not enough.
 
 Q: One column is a height in millimeters, the other one is a number of children. What should you do before PCA?
 A: [x] Turn both columns into z-scores :: Yes. Then both have the same spread, and no column wins only because of its unit.
-A: [ ] Nothing, PCA finds the important column :: It would find the column with the largest numbers, the millimeters.
+A: [ ] Nothing, PCA finds the important column :: It would find the column with the largest spread. In millimeters, that is the height, only because of its unit.
 A: [ ] Remove the height :: You would lose information. The problem is only the unit.
 S: The variance of millimeters is enormous compared with the variance of a small count. After standardizing, both start equal.
 

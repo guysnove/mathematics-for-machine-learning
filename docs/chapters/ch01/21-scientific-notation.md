@@ -135,7 +135,7 @@ Leaving the answer as $45\times 10^5$. => The front number must be less than 10:
 
 ::: own
 Q: Light travels $3\times 10^8$ meters in one second. The sun is $1.5\times 10^{11}$ meters away. How many minutes does its light need to reach us? Give one digit after the point.
-A: 8.3 := 1.5*10^11/(3*10^8)/60 !~0.051
+A: 8.3 := 1.5*10^11/(3*10^8)/60 !~0.051 !decimal
 S: Time is distance divided by speed: $1.5\div 3=0.5$ and $11-8=3$. That is $0.5\times 10^3=500$ seconds.
 S: One minute has 60 seconds: $500\div 60\approx 8.3$ minutes.
 :::

@@ -80,6 +80,8 @@ S: $\frac{3}{4}=0.75$. Then $\sqrt{2}\approx 1.41$ and $\pi\approx 3.14$.
 A: $-1.5$, $\frac{3}{4}$, $\sqrt{2}$, $\pi$.
 :::
 
+The next example is a challenge. It uses ideas from later lessons. If it is too early for you, go on and come back after [[1.13]].
+
 ::: example Which fraction hides behind it?
 Q: The decimal number 0.272727… never ends, but the group 27 repeats. Is it rational? If yes, which fraction is it?
 S: A group that repeats forever means that the number is rational. So there must be a fraction.
@@ -145,11 +147,13 @@ Thinking that every long decimal number is irrational. => If the digits repeat, 
 ## On your own
 
 ::: own
-Q: Find a number between 0.31 and 0.32 that is three times as close to 0.31 as to 0.32.
-A: 0.3125 := 0.31+0.01/4
-S: The gap is 0.01. Cut it into 4 equal parts. One part to the left and three parts to the right means: three times as close to 0.31.
-S: One part is half of a half of 0.01. Half of 0.01 is 0.005, and half of this is 0.0025.
-S: So the number is $0.31+0.0025=0.3125$.
+Q: Look at these six numbers: $-3$, $0.25$, $\sqrt{2}$, $\frac{2}{7}$, $\pi$ and $0.666\dots$ How many of them are rational? How many of them are integers?
+A: rational || 4 := 6-2
+A: integers || 1 := 1
+S: $-3=\frac{-3}{1}$, so it is rational. It is also an integer.
+S: 0.25 ends, and $\frac{2}{7}$ is already a fraction. $0.666\dots$ repeats forever. So all three are rational, but not integers.
+S: $\sqrt{2}$ and $\pi$ never end and never repeat. They are irrational.
+S: So 4 numbers are rational, and only $-3$ is an integer.
 :::
 
 ## Explain it yourself

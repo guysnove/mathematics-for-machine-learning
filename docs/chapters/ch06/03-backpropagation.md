@@ -202,6 +202,6 @@ S: $x$ is used two times. Add: $3+2=5$. (Networks with such direct paths are cal
 ::: tell
 Q: Why does backpropagation start at the loss and go backward? Explain it with the team of five people.
 S: The loss at the end tells how bad the product is. Only there do you know that something must change.
-S: The last person learns how much the result depends on the own work, and on what came from the person before. This message goes back.
-S: Each one needs only the message from behind and the own part. So after one pass back, everybody knows the own share.
+S: Each person gets a message from the next person: how did your output change the loss? With this, and with the numbers of the own step, everybody can work out what to change, and what to pass back.
+S: So one pass back is enough. In the example, the 4 that came back was used two times: once for $w_2$, and once to pass a slope on to $a$.
 :::

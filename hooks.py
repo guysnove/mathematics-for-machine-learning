@@ -117,7 +117,6 @@ def exercise(fs, pid, exam=False, own=False):
             lab, rest = (o.split("||", 1) + [None])[:2] if "||" in o else ("", o)
             m = re.match(r"\s*(.*?)\s*(?::=\s*(.*?))?\s*((?:!\S+\s*)*)$", rest, re.S)
             flags = m[3].split()
-            if re.search(r"digits? after the point|decimal", q + lab) and not re.search(r"[/|a-z:^]", m[1]) and "!decimal" not in flags: flags.append("!decimal")   # asked for a decimal number, so 2/9 is not enough
             unit = next((f[2:].replace("_", " ") for f in flags if f.startswith("!u")), "")
             tol = next((f[2:] for f in flags if f.startswith("!~")), "")
             kind = " ".join(f[1:] for f in flags if not f.startswith(("!u", "!~")))
@@ -223,7 +222,7 @@ def on_page_markdown(t, page, config, files):
     if m:
         l = BY[f"{int(m[1])}.{int(m[2])}"]
         n = "".join(f'<li><a href="../../{BY[str(x)]["src"][9:-3]}/">{x} {BY[str(x)]["title"]}</a><br>{line(take_math(BY[str(x)]["idea"]))}</li>' for x in l.get("needs", []))
-        n = "" if l.get("exam") else f'<div class="need"><p class="tag">What you need first</p>' + (f"<ul>{n}</ul>" if n else "<p>You only need to know how to count.</p>") + "</div>"
+        n = "" if l.get("exam") else f'<div class="need"><p class="tag">What you need first</p>' + (f"<ul>{n}</ul>" if n else "<p>Counting, and adding and taking away small numbers. Nothing else.</p>") + "</div>"
         t = (f'<p class="where"><a href="../">Chapter {l["ch"]}: {CH[l["ch"] - 1]["title"]}</a></p>\n\n# {l["ch"]}.{l["n"]} {l["title"]}\n\n' + (f"{n}\n\n" if n else "") + t
              + f'\n\n<div class="finish"><label><input type="checkbox" data-lesson="{key}"> I have finished this lesson</label></div>\n')
         page.title = page.title or l["title"]

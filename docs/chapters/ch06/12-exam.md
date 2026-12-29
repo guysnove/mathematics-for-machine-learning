@@ -123,7 +123,7 @@ Q: One neuron: $z=wx+b$, $a=\sigma(z)$, $L=(a-y)^2$ with $x=1$, $y=1$, $w=0$, $b
 A: Loss before the step || 0.25 := (0.5-1)^2
 A: $\frac{\partial L}{\partial w}$ || -0.25 := 2*(0.5-1)*0.25
 A: New $w$ (the new $b$ is the same) || 0.5 := 0+2*0.25
-A: New loss, three digits after the point || 0.072 := (1/(1+exp(-1))-1)^2 !~0.0005
+A: New loss, three digits after the point || 0.072 := (1/(1+exp(-1))-1)^2 !~0.0005 !decimal
 S: $a=\sigma(0)=0.5$, so $L=0.25$. The slope is $2\times(-0.5)\times 0.25\times 1=-0.25$, for $w$ and for $b$.
 S: Both become $0+2\times 0.25=0.5$. Then $z=1$, $a\approx 0.731$, and $L\approx 0.072$. See [[6.11]].
 P: 12

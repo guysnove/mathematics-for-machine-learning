@@ -173,8 +173,8 @@ Every square matrix has an inverse. => Not if $ad-bc=0$.
 
 ::: own
 Q: A matrix $A$ satisfies $A^2=3A-2I$. It has an inverse, and you can write it as $A^{-1}=pI+qA$. Find $p$ and $q$ as decimal numbers, without knowing $A$.
-A: p || 1.5 := 3/2
-A: q || -0.5 := -1/2
+A: p || 1.5 := 3/2 !decimal
+A: q || -0.5 := -1/2 !decimal
 S: Bring the terms with $A$ to one side: $3A-A^2=2I$.
 S: Take out $A$: $A(3I-A)=2I$.
 S: Divide by 2: $A\cdot\frac{1}{2}(3I-A)=I$. So the second factor is the inverse.

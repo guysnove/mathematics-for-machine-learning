@@ -74,7 +74,7 @@ Blue is plain gradient descent, yellow is Adam. Take steps. Then make the valley
 
 ## What Adam does not do
 
-- You still have to choose $\eta$. Only the choice is easier. If you multiply all gradients of a weight by 100, the steps stay the same. But a change from one step to the next still counts: after the gradients 4 and 4 the second step is $0.1$, and after 4 and 2 it is about $0.093$ (both with $\eta=0.1$).
+- You still have to choose $\eta$. Only the choice is easier. If you multiply all gradients of a weight by 100, the steps stay practically the same. (Without the tiny $\varepsilon$ they are exactly the same. It matters only when the gradients are almost as tiny as $\varepsilon$.) But a change from one step to the next still counts: after the gradients 4 and 4 the second step is $0.1$, and after 4 and 2 it is about $0.093$ (both with $\eta=0.1$).
 - With a fixed $\eta$, Adam usually keeps shaking around the best point, like SGD. So people make $\eta$ smaller towards the end.
 - It is not always the winner. For some tasks, SGD with momentum gives a model that works better on new data. Try both if you can.
 
@@ -171,7 +171,7 @@ Leaving out the bias correction. => With $\beta_1=0.9$ and $\beta_2=0.999$, the 
 
 ::: own
 Q: The first gradient of a weight is 3, and the second one is $-3$. Use $\beta_1=0.9$ and $\beta_2=0.999$. Find $\hat{m}$ and $\sqrt{\hat{v}}$ after the second step. Give three digits after the point for the first one.
-A: m-hat || -0.158 := (0.9*0.3-0.3)/0.19 !~0.0006
+A: m-hat || -0.158 := (0.9*0.3-0.3)/0.19 !~0.0006 !decimal
 A: root of v-hat || 3 := sqrt((0.999*0.009+0.009)/(1-0.999^2))
 S: $m$: after the first step $0.1\times 3=0.3$. After the second: $0.9\times 0.3+0.1\times(-3)=-0.03$.
 S: Correct it: $\frac{-0.03}{0.19}\approx -0.158$.

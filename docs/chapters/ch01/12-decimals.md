@@ -33,7 +33,7 @@ Write zeros at the end until both numbers have the same number of digits after t
 
 **Times 10** moves every digit one place to the left: $3.47\times 10=34.7$. **Divided by 10** moves them to the right: $3.47\div 10=0.347$.
 
-**Multiply** as if there were no points. Then count the digits after the points in both numbers. The answer needs that many. In $0.3\times 0.2$ we have $3\times 2=6$, and two digits after the points: $0.06$.
+**Multiply** as if both numbers were whole. Then count the digits after the point in both numbers together. Place the point in the answer so that it has the same number of digits after it. In $0.3\times 0.2$ we have $3\times 2=6$. Each number has one digit after the point, together two. So the answer is $0.06$.
 
 Does this make sense? Yes: $\frac{3}{10}\times\frac{2}{10}=\frac{6}{100}$.
 
@@ -90,13 +90,12 @@ S: $150\div 25=6$
 A: 6 glasses.
 :::
 
-::: example The best rounding
-Q: You want to work out $2.6\times 3.4$, rounded to a whole number. One friend rounds first, and another friend rounds at the end. Who is closer to the exact answer?
-S: Exact: $26\times 34=884$. Two digits after the points, so $2.6\times 3.4=8.84$.
-S: Rounding at the end: 8.84 becomes 9.
-S: Rounding first: $3\times 3=9$. Here it gives the same by luck.
-S: Try $2.4\times 3.4$: exact $8.16$, which rounds to 8. Rounding first gives $2\times 3=6$. That is far away.
-A: The friend who rounds at the end. Rounding first can be right by luck, but it can also be wrong by a lot.
+::: example Round first, or at the end?
+Q: You want $2.6\times 3.4$ and $2.4\times 3.4$, both rounded to a whole number. One friend rounds the numbers first. Another friend rounds only at the end. Who gets the right whole number?
+S: First product. Exact: $26\times 34=884$. Two digits after the points together, so $2.6\times 3.4=8.84$. The right whole number is 9.
+S: Rounding first gives $3\times 3=9$. Both friends say 9. That is a tie.
+S: Second product. Exact: $2.4\times 3.4=8.16$. The right whole number is 8. Rounding first gives $2\times 3=6$. That is wrong.
+A: For the first product both are right. For the second one, only the friend who rounds at the end is right. Rounding at the end always works. Rounding first works only sometimes.
 :::
 
 ## In machine learning
@@ -114,7 +113,7 @@ H: Write 0.3 as 0.30.
 S: 29, 30 and 31 hundredths: $0.29<0.30<0.31$.
 
 Q: Round 5.382 to one digit after the point.
-A: 5.4 := floor(5.382*10+1/2)/10
+A: 5.4 := floor(5.382*10+1/2)/10 !decimal
 H: Look at the second digit after the point.
 S: The next digit is 8, so round up: $5.382\approx 5.4$.
 W: 5.3 :: The first digit you drop is 8. That is 5 or more, so round up.
@@ -178,5 +177,5 @@ S: Does it make sense? About a tenth of a millimeter for a sheet of paper. Yes.
 Q: A friend says: "0.125 is larger than 0.4, because 125 is larger than 4." Explain with tenths and hundredths what is wrong.
 S: The first place after the point is tenths. 0.4 has 4 tenths, and 0.125 has only 1 tenth.
 S: With the same number of digits you see it: $0.4=0.400$, and 400 thousandths are more than 125 thousandths.
-S: More digits do not make a decimal number larger. They only make it more exact.
+S: More digits do not make a decimal number larger. They can only describe its place on the line in more detail. And zeros at the end change nothing: 0.50 and 0.5 are the same number.
 :::

@@ -16,7 +16,7 @@
         const r = Answer.check(i.value, i.dataset.a, i.dataset.k, i.dataset.tol, unit);
         i.className = r.ok ? "ok" : r.empty ? "" : "no"; i.setAttribute("aria-invalid", !r.ok);
         if (r.ok) good++; else { if (r.empty) empty++; else msg = msg || r.msg; near = near || r.near; }
-        if (!r.ok && !r.empty) $$(".trap", ex).forEach(t => { if (Answer.same(Answer.value(i.value), Answer.value(t.dataset.w))) { t.hidden = false; msg = " "; } });
+        if (!r.ok && !r.empty) $$(".trap", ex).forEach(t => { if (/list|set/.test(i.dataset.k) ? Answer.check(i.value, t.dataset.w, i.dataset.k.replace("decimal", ""), i.dataset.tol).ok : Answer.same(Answer.value(i.value), Answer.value(t.dataset.w))) { t.hidden = false; msg = " "; } });
       });
       const all = good === inputs.length;
       if (all) say(ex, "Correct.", true);
@@ -69,7 +69,7 @@
       if (pts.hidden && !box.value.trim() && !asked) { asked = true; say(x, "Write your own explanation first. If you said it out loud, press Compare again.", false); box.focus(); return; }
       pts.hidden = !pts.hidden; go.textContent = pts.hidden ? "Compare" : "Hide the answer"; say(x, "", true);
     };
-    all.forEach(c => c.onchange = () => { const n = all.filter(c => c.checked).length; say(x, n === all.length ? "You can explain it. That is the best sign that you have understood it." : `${n} of ${all.length}. Read the missing part of the lesson again. Then explain it once more, without looking.`, n === all.length); });
+    all.forEach(c => c.onchange = () => { const n = all.filter(c => c.checked).length; say(x, n === all.length ? "Good. If you really said all of this in your own words, you have understood it. One more test: invent your own example, and explain it to somebody." : `${n} of ${all.length}. Read the missing part of the lesson again. Then explain it once more, without looking.`, n === all.length); });
   });
 
   $$(".example").forEach(x => {
