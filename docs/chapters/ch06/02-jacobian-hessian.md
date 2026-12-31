@@ -59,7 +59,7 @@ For a function with **one** output, take all second derivatives. This is the **H
 
 $$H=\begin{pmatrix}6x&2\\2&2\end{pmatrix}$$
 
-For all functions in this book it is symmetric. It does not matter which variable you use first.
+If the second derivatives are continuous, it is symmetric: it does not matter which variable you use first. (At a corner, as in ReLU, there is no Hessian.)
 
 Near a point, the function looks like its Taylor polynomial, now with vectors:
 
@@ -133,7 +133,7 @@ A: $(0,0)$ is a saddle point. $(1,1)$ is a minimum, at least compared with the p
 ## In machine learning
 
 ::: note
-Why does nobody train large networks with Newton's method? With a million parameters, the Hessian has a million times a million entries. With 4 bytes for each entry, that is 4 terabytes, far more than the memory of a normal computer, and you would need it again in every step. So people use only the gradient, and take many small steps.
+Why are large networks not trained with the plain form of Newton's method? With a million parameters, the Hessian has a million times a million entries. With 4 bytes for each entry, that is 4 terabytes, far more than the memory of a normal computer, and you would need it again in every step. So most people use only the gradient, and take many small steps. (Some methods use a part of the curvature without ever writing down the whole Hessian.)
 :::
 
 ## Practice

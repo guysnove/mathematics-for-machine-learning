@@ -1,6 +1,6 @@
 ---
 title: Taylor Series
-idea: Near a point, almost every smooth function looks like a simple polynomial.
+idea: Near a point, a smooth function usually looks like a simple polynomial.
 needs: ["4.16", "4.6", "4.9"]
 terms:
   Taylor polynomial: "A polynomial that has the same value and the same first derivatives as a function at one point."
@@ -52,7 +52,7 @@ Four more that you will meet:
 
 Why does the sine have only odd powers? Its derivatives are $\cos x$, $-\sin x$, $-\cos x$, $\sin x$, and then it starts again ([[4.6]]). At 0 they are 1, 0, $-1$, 0. So every second term is missing, and the signs change.
 
-The copy is good near the point and gets worse further away. Outside the allowed values it can fail completely. For $x=2$, the terms of the series for $\ln(1+x)$ are $2,-2,\frac{8}{3},-4,\dots$ They grow, so the sum never settles down, although $\ln 3$ is a perfectly good number.
+The copy is good near the point. Further away it usually gets worse. Outside the allowed values it can fail completely. For $x=2$, the terms of the series for $\ln(1+x)$ are $2,-2,\frac{8}{3},-4,\dots$ They grow, so the sum never settles down, although $\ln 3$ is a perfectly good number.
 
 ## How far can you trust it?
 

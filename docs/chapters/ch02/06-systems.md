@@ -97,7 +97,7 @@ A: 4 liters of juice A and 2 liters of juice B.
 ## In machine learning
 
 ::: note
-If you want exactly one solution, you need at least as many facts as unknowns: 3 for 3 unknowns, and 1,000 for 1,000. So many of them must say something new, and all of them must fit together. An extra fact does no harm if it fits: with $x=1$ and $y=1$, the fact $x+y=2$ changes nothing. But $x+y=3$ does not fit, and then there is no solution. Chapter 5 shows a way to write such large systems in one short line, and a computer solves them in a moment.
+For linear equations like these: if you want exactly one solution, you need at least as many facts as unknowns: 3 for 3 unknowns, and 1,000 for 1,000. So many of them must say something new, and all of them must fit together. An extra fact does no harm if it fits: with $x=1$ and $y=1$, the fact $x+y=2$ changes nothing. But $x+y=3$ does not fit, and then there is no solution. Chapter 5 shows a way to write such large systems in one short line, and a computer solves them in a moment.
 :::
 
 ## Practice

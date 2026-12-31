@@ -19,7 +19,7 @@ Fill the area with rectangles
 The curve is x², from 0 to 2. Take more strips. Which kind of height gives the smallest error?
 :::
 
-The more strips you take, the closer you come. The limit is the **integral**:
+With more and more strips you come as close as you like. The limit is the **integral**:
 
 $$\int_0^2 x^2\,dx=\frac{8}{3}$$
 
@@ -108,7 +108,7 @@ A: $\frac{1}{6}$.
 ## In machine learning
 
 ::: note
-Models that create pictures learn a density: a "landscape" over all possible pictures, high where pictures look real. Creating a new picture means drawing a point from this density.
+You can think of a model that creates pictures like this: there is a "landscape" over all possible pictures, a density, high where pictures look real. A new picture is a point drawn from this density. Some models describe the density itself. Others only learn how to draw from it.
 :::
 
 ## Practice

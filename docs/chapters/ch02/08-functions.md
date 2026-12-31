@@ -84,7 +84,7 @@ A: 8 dollars and 15 dollars. It is a function, and its range has only these eigh
 ## In machine learning
 
 ::: note
-A machine learning model is a function. The input may be a photo, a sentence, or the size of a house. The output is a label, the next word, or a price. Training does not change this idea. It only changes which function it is.
+You can see a trained machine learning model as a function. The input may be a photo, a sentence, or the size of a house. The output is a label, the next word, or a price. Training does not change this idea. It only changes which function it is.
 :::
 
 ## Practice

@@ -3,14 +3,14 @@ title: Convex Functions
 idea: In a convex landscape, every valley is the deepest one.
 needs: ["6.2", "4.9"]
 terms:
-  convex set: "A set in which the straight line between any two points stays inside."
+  convex set: "A set in which the straight piece of line between any two points stays inside."
   convex function: "A function whose chords never lie below the graph."
 ---
 You walk downhill in the fog until the ground is flat. Are you at the lowest point of the whole country? Usually you can't know. There may be a deeper valley behind the next hill. But for some landscapes you can be certain, and it is good to know which ones.
 
 ## Shapes without dents
 
-In a **convex set** you can connect any two points with a straight line, and the line stays inside. A filled circle is a convex set. A ring or a crescent moon is not.
+In a **convex set** you can connect any two points with a straight piece of line, and it stays inside. A filled circle is a convex set. A ring or a crescent moon is not.
 
 ## Functions without dents
 
@@ -22,12 +22,14 @@ Try the first three functions. The chord never lies below the curve. Then choose
 :::
 
 ::: rule How to test
-These tests work for functions that you can differentiate twice.
+These tests work for functions that you can differentiate twice on an open convex set, for example on a whole line, on an interval without its ends, or on the whole plane.
 
-One variable: $f$ is convex if $f''(x)\ge 0$ everywhere.
+One variable: $f$ is convex if $f''(x)\ge 0$ everywhere on this set.
 
-Many variables: $f$ is convex if the Hessian is positive semidefinite everywhere.
+Many variables: $f$ is convex if the Hessian is positive semidefinite everywhere on this set.
 :::
+
+Why must the set be convex? Look at $\frac{1}{x^2}$. Its second derivative $\frac{6}{x^4}$ is positive wherever the function exists. But at 0 there is a gap, and so the points $-1$ and 1 have no chord over allowed points. On $x>0$ alone, the function is convex.
 
 ::: why why a positive bend means no dents
 $f''\ge 0$ says that the slope never falls when you walk to the right. Draw the tangent at some point $a$. To the right of $a$, the slope of the curve is at least as large as the slope of the tangent. So the curve rises at least as fast, and it stays above the tangent. To the left of $a$, the slope is at most as large. If you walk back, the curve again stays above.
@@ -99,7 +101,7 @@ A: $f''(z)>0$ everywhere, so the loss is convex. And $z=\mathbf{w}\cdot\mathbf{x
 ## In machine learning
 
 ::: note
-Neural networks are not convex, and still they learn well. Why? This is not fully understood. One observation: in very large networks, many different places in the landscape are almost equally good. You don't need the lowest point. You need a good one.
+The loss of a neural network is usually not convex in the weights, and still such networks learn well. Why? This is not fully understood. One observation: in very large networks, many different places in the landscape are almost equally good. You don't need the lowest point. You need a good one.
 :::
 
 ## Practice

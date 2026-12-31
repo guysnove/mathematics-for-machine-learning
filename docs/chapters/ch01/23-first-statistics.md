@@ -1,6 +1,6 @@
 ---
 title: A First Look at Statistics
-idea: Two numbers describe a set of data well, one for its center and one for its spread.
+idea: Two numbers tell you a lot about a set of data, one about its center and one about its spread.
 needs: ["1.17", "1.18", "1.20"]
 terms:
   mean: "The sum of all values divided by how many there are."

@@ -96,7 +96,7 @@ A: $(7,1)=\frac{8}{3}(2,1)+\frac{5}{3}(1,-1)$.
 ## In machine learning
 
 ::: note
-A language model turns every word, or piece of a word, into a vector with hundreds or thousands of components. Words with a similar meaning get similar vectors. "Cat" lies near "kitten" and far from "tax".
+A language model turns every word, or piece of a word, into a vector with hundreds or thousands of components. Words with a similar meaning usually get similar vectors. "Cat" lies near "kitten" and far from "tax".
 :::
 
 ## Practice

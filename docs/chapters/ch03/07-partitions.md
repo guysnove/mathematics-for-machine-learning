@@ -84,7 +84,7 @@ A: 19%.
 ## In machine learning
 
 ::: note
-Before you train a model, you cut your data into a training part, a validation part and a test part. This must be a partition. If one example is in two parts, your test result is too good to be true. Two different rows can also belong to the same person. Then keep all rows of this person in one part. This mistake is called data leakage, and it happens to professionals too.
+Before you train a model, you cut your data into a training part, a validation part and a test part. This must be a partition. If one example is in the training part and in the test part, your test result can look better than it is. Two different rows can also belong to the same person. If the model must work for new people later, keep all rows of one person in one part. This mistake is called data leakage, and it happens to professionals too.
 :::
 
 ## Practice

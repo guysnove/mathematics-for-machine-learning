@@ -90,7 +90,7 @@ A: $\frac{29}{70}$ is one of endlessly many answers.
 ## In machine learning
 
 ::: note
-In one survey, 12 of 30 people say yes. In another one, 10 of 25 say yes. In simplest form both are $\frac{2}{5}$. The groups differ in size, but the proportion is the same. Models compare groups in exactly this way.
+In one survey, 12 of 30 people say yes. In another one, 10 of 25 say yes. In simplest form both are $\frac{2}{5}$. The groups differ in size, but the proportion is the same. This is a fair way to compare groups of different sizes.
 :::
 
 ## Practice

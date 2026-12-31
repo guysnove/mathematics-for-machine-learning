@@ -55,7 +55,7 @@ $$\frac{B\sigma^2}{B^2}=\frac{\sigma^2}{B}$$
 The standard deviation is the root of this: $\frac{\sigma}{\sqrt{B}}$. So for half of the noise you need a batch that is 4 times larger.
 :::
 
-In practice, as in the experiment above, all examples of one batch are different. Then the noise is a little smaller than $\frac{\sigma}{\sqrt{B}}$. And if the batch holds all 40 examples, there is no noise left: it is the full gradient.
+In the experiment above, and often in practice, all examples of one batch are different. Then the noise is a little smaller than $\frac{\sigma}{\sqrt{B}}$. And if the batch holds all 40 examples, there is no noise left: it is the full gradient.
 
 With a fixed learning rate, SGD usually never stands still. It keeps shaking around the best point. If you make the learning rate smaller over time, the shaking dies down.
 

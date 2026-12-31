@@ -43,7 +43,7 @@ A map of a hill
 The rings are contour lines: every point on a ring has the same height. Drag the yellow point. At which angle does the pink arrow cross the rings? Where does it disappear?
 :::
 
-A **contour line** joins places with the same height, as on a hiking map. The gradient always crosses it at a right angle.
+A **contour line** joins places with the same height, as on a hiking map. Where the gradient is not $(0,0)$, it crosses this line at a right angle.
 
 ## The best line through points
 

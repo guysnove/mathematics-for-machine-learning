@@ -98,7 +98,7 @@ A: $x^x(\ln x+1)$.
 ## In machine learning
 
 ::: note
-Above, one single $p$ was used for all throws. A model that sorts things into classes gives every example its own probability. But the idea is the same: take the logarithm of the probability that the model gave to the right answer, and add these up over all examples. With a minus sign, smaller is better. This is called cross-entropy or log loss, and very many models are trained with it. The simple derivative $\frac{1}{x}$ makes it easy for a computer.
+Above, one single $p$ was used for all throws. Many models that sort things into classes give every example its own probability. But the idea is the same: take the logarithm of the probability that the model gave to the right answer, and add these up over all examples. With a minus sign, smaller is better. This is called cross-entropy or log loss, and very many models are trained with it. The simple derivative $\frac{1}{x}$ makes it easy for a computer.
 :::
 
 ## Practice

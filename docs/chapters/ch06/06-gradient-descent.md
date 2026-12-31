@@ -1,6 +1,6 @@
 ---
 title: Gradient Descent
-idea: Step against the gradient, again and again. The size of the step decides everything.
+idea: Step against the gradient, again and again. A lot depends on the size of the step.
 needs: ["6.5", "5.21"]
 terms:
   gradient descent: "Repeat: new w = old w − η · gradient."

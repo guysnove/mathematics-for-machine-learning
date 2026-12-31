@@ -99,7 +99,7 @@ A: $\frac{3}{10}$. With putting the ball back it would be $\frac{9}{25}$, which 
 ## In machine learning
 
 ::: note
-When a model looks at a photo, it does not say "cat". It says "cat: 0.92, dog: 0.07, fox: 0.01". These are probabilities, and they add up to 1. Learning to read them is a large part of machine learning.
+Many models that look at a photo do not just say "cat". They say "cat: 0.92, dog: 0.07, fox: 0.01". If each photo shows exactly one of these animals, these are probabilities, and they add up to 1. Learning to read them is a large part of machine learning.
 :::
 
 ## Practice

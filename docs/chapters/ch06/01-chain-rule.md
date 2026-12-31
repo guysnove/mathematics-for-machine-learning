@@ -163,7 +163,7 @@ Q: At your place the temperature has the gradient $(3,4)$. You walk with the vel
 A: -4 := -4*3/3
 S: Two routes: the change is $3v+4\times 3$.
 S: It must be 0: $3v+12=0$, so $v=-4$.
-S: The velocity $(-4,3)$ stands at a right angle to the gradient $(3,4)$. You walk along a contour line.
+S: The velocity $(-4,3)$ stands at a right angle to the gradient $(3,4)$. At this moment you walk in the direction of the contour line. If the line bends, you must turn to stay on it.
 :::
 
 ## Explain it yourself

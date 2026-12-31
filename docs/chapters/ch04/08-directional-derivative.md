@@ -111,7 +111,7 @@ A: The gradient is $(6,8)$, and the steepest slope is 10.
 ## In machine learning
 
 ::: note
-A model has millions of weights, so there are endlessly many directions in which you could change them. Trying them all is hopeless. But the same proof works for any number of variables: the best direction for a small step is against the gradient. This is why training is called gradient **descent**.
+A model can have millions of weights, so there are endlessly many directions in which you could change them. Trying them all is hopeless. But the same proof works for any number of variables: the best direction for a small step is against the gradient. This is why training is called gradient **descent**.
 :::
 
 ## Practice
@@ -148,10 +148,11 @@ S: The length of the gradient is 5, so the slope against it is $-5$.
 W: 5 :: This is the way up.
 
 Q: The gradient is $(0,5)$. You walk east. What happens to your height at first?
-A: [x] It does not change. :: Yes. East is at a right angle to the gradient.
+A: [x] At this point the slope is 0. :: Yes. East is at a right angle to the gradient.
 A: [ ] It rises by 5 for each meter. :: This happens if you walk north.
-A: [ ] It falls. :: You would have to walk south, at least a little.
+A: [ ] It falls with a slope below 0. :: For a negative slope you need a direction with a part to the south.
 S: East is $(1,0)$, and $0\times 1+5\times 0=0$.
+S: This tells you only the slope at this point. A few steps further, the ground may rise or fall.
 :::
 
 ## Common mistakes

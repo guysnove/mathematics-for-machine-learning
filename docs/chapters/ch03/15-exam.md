@@ -133,7 +133,7 @@ P: 6
 
 ## Write one proof
 
-This part gives no points, because a program can't judge a proof. Write it on paper, or in the box. If you can, show it to a teacher or a friend. You can compare your proof as soon as you have checked the exam.
+This part gives no points, because the program behind this page can't judge a proof in your own words. Write it on paper, or in the box. If you can, show it to a teacher or a friend. You can compare your proof as soon as you have checked the exam.
 
 ::: tell
 Q: Prove your answer to the last question, the one about the socks. Show why your number of socks is always enough. Then show with an example why one sock fewer may not be enough.

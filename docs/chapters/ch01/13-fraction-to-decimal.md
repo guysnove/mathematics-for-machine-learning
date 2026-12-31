@@ -88,7 +88,7 @@ A: The first player.
 Q: Which of these decimal numbers end: $\frac{7}{40}$, $\frac{9}{60}$, $\frac{5}{12}$? Decide without dividing.
 S: $40=2\times 2\times 2\times 5$. Only 2s and 5s, so $\frac{7}{40}$ ends.
 S: $\frac{9}{60}$ is not in simplest form: $\frac{9}{60}=\frac{3}{20}$. And $20=2\times 2\times 5$, so it ends too.
-S: $12=2\times 2\times 3$. There is a 3, and 5 and 12 have no common factor. So $\frac{5}{12}$ repeats.
+S: $12=2\times 2\times 3$. There is a 3, and 5 and 12 have no common factor except 1. So $\frac{5}{12}$ repeats.
 S: Check: $\frac{7}{40}=0.175$ and $\frac{3}{20}=0.15$.
 A: The first two end. The third one repeats.
 :::

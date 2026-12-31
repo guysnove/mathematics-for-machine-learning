@@ -15,7 +15,7 @@ A budget table has three columns: food, rent, and total. The total is food plus 
 
 ## What is a vector space?
 
-A **vector space** is a collection with at least one vector, in which two things are always allowed: you may add any two of them, and you may multiply any one by a number. The result never leaves the collection. The plane $\mathbb{R}^2$ is a vector space, and so is every $\mathbb{R}^n$. The vectors with only positive components are not one: multiply $(1,2)$ by $-1$, and you are outside.
+In this book, a **vector space** is a collection of vectors as you know them, with at least one vector in it. Two things are always allowed: you may add any two of them, and you may multiply any one by a number. The result never leaves the collection. The plane $\mathbb{R}^2$ is a vector space, and so is every $\mathbb{R}^n$. The vectors with only positive components are not one: multiply $(1,2)$ by $-1$, and you are outside.
 
 ## Flat spaces through the origin
 

@@ -7,7 +7,7 @@ terms:
   function notation: "Writing f(x) for the output of the function f at the input x."
   composition: "Using the output of one function as the input of the next one, such as f(g(x))."
 ---
-"The price of 5 tickets is 40 dollars." With one letter for the price rule, this becomes $C(5)=40$. A few signs instead of a sentence. This short form is used in every book about machine learning.
+"The price of 5 tickets is 40 dollars." With one letter for the price rule, this becomes $C(5)=40$. A few signs instead of a sentence. This short form is used in nearly every book about machine learning.
 
 ## Read it aloud
 

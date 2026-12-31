@@ -145,21 +145,21 @@ W: 0.1, 1.39, 1.4 :: You added the gradient. Go against it.
 Q: You add 100 to every score. What happens to the probabilities?
 A: [x] Nothing :: Yes. The factor $e^{100}$ is on top and below, so it cancels.
 A: [ ] They all get larger :: They must still add up to 1.
-A: [ ] The largest one becomes almost 1 :: This would happen if you multiplied all scores by 100.
+A: [ ] The largest one becomes almost 1 :: That can happen if you **multiply** all scores by a large number and one score is clearly the largest.
 S: Softmax depends only on the differences between the scores.
 
 Q: Imagine that the model gives the right answer the probability 1. What is the gradient?
 A: [x] A list of zeros :: Yes. Prediction and answer are the same, so there is nothing to change.
 A: [ ] A list of ones :: Subtract the one-hot list from the prediction.
 A: [ ] It does not exist :: The loss is 0 here, and prediction minus answer is a normal list.
-S: $\mathbf{p}=\mathbf{y}$, so $\mathbf{p}-\mathbf{y}$ is zero everywhere. (In real training, softmax only comes very close to 1. So the gradient gets tiny, but never exactly 0.)
+S: $\mathbf{p}=\mathbf{y}$, so $\mathbf{p}-\mathbf{y}$ is zero everywhere. (With real scores, softmax comes only very close to 1, so the gradient gets tiny but is not 0. A computer may still round it to exactly 0.)
 :::
 
 ## Common mistakes
 
 ::: mistakes
 Dividing the scores by their sum. => Scores can be negative, or add up to 0. First use $e^z$.
-Working out $e^{1000}$ in a program. => The number is too large for a computer. First subtract the largest score from all scores. The result is the same.
+Working out $e^{1000}$ in a program. => The number is too large for a computer. First subtract the largest score from all scores. The result is the same, and nothing gets too large.
 Using softmax when several answers can be right at once. => A photo can show a cat and a dog. Then use one sigmoid for each answer.
 :::
 

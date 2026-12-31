@@ -86,7 +86,7 @@ A: $3.4\times 10^5$.
 ## In machine learning
 
 ::: note
-You will meet this notation in every training log. The learning rate, which sets how big each step of learning is, is often a number such as 1e-4 or 3e-5. The number of values inside a model may be $7\times 10^9$.
+You will meet this notation in many training logs. The learning rate, which sets how big each step of learning is, is often a number such as 1e-4 or 3e-5. The number of values inside a model may be $7\times 10^9$.
 :::
 
 ## Practice

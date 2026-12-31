@@ -151,7 +151,7 @@ S: 4 becomes $\frac{1}{4}$, and 0 stays 0.
 
 Q: Why do good programs avoid $(X^TX)^{-1}$?
 A: [ ] The formula is wrong. :: It is correct on paper. The problem is rounding.
-A: [x] $X^TX$ makes rounding errors grow much more. :: Yes. The condition number is squared.
+A: [x] $X^TX$ can make rounding errors grow much more. :: Yes. The condition number is squared.
 A: [ ] $X^TX$ is never square. :: It is always square.
 S: A condition number of 1,000 becomes 1,000,000. So many more digits get lost.
 

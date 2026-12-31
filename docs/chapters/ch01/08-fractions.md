@@ -58,7 +58,7 @@ Three quick ways help in most cases.
 
 ## A fraction of what?
 
-Half of a small pizza is less than half of a large pizza. A fraction always belongs to a whole. So always ask: "a fraction of what?"
+Half of a small pizza is less than half of a large pizza. When a fraction describes a part, it belongs to a whole. So ask: "a fraction of what?"
 
 In data, the whole is often a group of people. In class A, 12 of 30 students walk to school. In class B, 10 of 20 walk. More students walk in class A. But the fraction is $\frac{12}{30}$ in class A, which is less than a half, and $\frac{10}{20}$ in class B, which is exactly a half. The fraction of a group that has something is called a **proportion of a group**. It lets you compare groups of different sizes.
 

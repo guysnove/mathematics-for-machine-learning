@@ -1,6 +1,6 @@
 ---
 title: Norms and Regularization
-idea: Punish large weights a little, and the model stops learning the noise.
+idea: Punish large weights a little, and the model learns less of the noise.
 needs: ["6.11", "5.2", "5.9"]
 terms:
   L1 norm: "The sum of the sizes of all components. The distance along the streets."
@@ -25,14 +25,14 @@ Is the curve the better model? You can only find out with a point that neither o
 | Answer for $x=4$ | $0.8+3.2=4$ | $1-\frac{28}{3}+48-\frac{128}{3}=-3$ |
 | Squared error on the new point | $(4-5)^2=1$ | $(-3-5)^2=64$ |
 
-The curve is perfect on the old points and far off on the new one. It has learned the accidents of the four points by heart. This is **overfitting**. (One new point is only a hint. In practice you test with many.) Look at its weights too: $-\frac{7}{3}$, 3 and $-\frac{2}{3}$. They are larger than the one weight of the line, and they fight against each other.
+The curve is perfect on the old points and far off on the new one. It has learned the accidents of the four points by heart. This is **overfitting**. (One new point is only a hint. In practice you test with many.) Look inside the curve too: at $x=4$ its parts are $-9.33$, $+48$ and $-42.67$. Large numbers fight against each other, and a small change in the data changes the result a lot.
 
 ::: sim overfit
 Fit the old points, or the new ones?
 The model learns only from the yellow points. The blue rings are new points that it has never seen. Raise the degree step by step. The error on the yellow points falls and falls. What happens to the error on the new ones?
 :::
 
-A model that is too simple is bad on both. (This is called underfitting.) A model that is too flexible is perfect on the old points and bad on the new ones. The best one lies in between, and only new points can show you where.
+A model that is too simple is bad on both. (This is called underfitting.) A model that is too flexible can be excellent on the old points and bad on the new ones, as here with degree 7. The best one lies in between, and only new points can show you where.
 
 ## Three ways to measure
 
@@ -89,7 +89,7 @@ One step of gradient descent on $\lambda w^2$ alone gives $w-\eta\cdot 2\lambda 
 
 ## A cure for dependent columns
 
-In [[5.9]] you saw that dependent columns make $X^TX$ singular. Ridge uses $X^TX+\lambda I$ instead. For $\lambda>0$, all eigenvalues grow by $\lambda$, so none of them is 0. There is always exactly one best answer.
+In [[5.9]] you saw that dependent columns make $X^TX$ singular. Ridge uses $X^TX+\lambda I$ instead. For $\lambda>0$, all eigenvalues grow by $\lambda$, so none of them is 0. Then there is exactly one best answer.
 
 How do you choose $\lambda$? Not with the training data: there, no penalty always looks best. Keep some data aside, try several values, and take the one that works best on the data the model has not seen. At the very end, test the chosen model once on a third part that you have never used.
 
@@ -131,7 +131,7 @@ A: Ridge shares the work equally: $\left(\frac{4}{3},\frac{4}{3}\right)$. The la
 ## In machine learning
 
 ::: note
-There are other ways to fight overfitting: more data, stopping the training early, or switching off random parts of a network during training (dropout). All of them give up a little accuracy on the training data to be better on new data.
+There are other ways to fight overfitting: more data, stopping the training early, or switching off random parts of a network during training (dropout). All of them can make a model better on new data. Often the error on the training data gets a little larger. That is a fair price.
 :::
 
 ## Practice

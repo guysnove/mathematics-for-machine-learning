@@ -7,7 +7,7 @@ terms:
   critical point: "A point where the derivative is 0 or does not exist."
   local minimum: "A point with no lower point nearby."
   global minimum: "The lowest point of all."
-  saddle point: "A flat point that is a valley in one direction and a hill in another."
+  saddle point: "A flat point with higher and lower places right next to it. Usually it is a valley in one direction and a hill in another."
 ---
 A small theater sells tickets. If a ticket is free, 200 people come, but you earn nothing. If a ticket costs 10 dollars, nobody comes, and you also earn nothing. Somewhere between 0 and 10 dollars there must be a best price. How do you find it without trying all of them?
 
@@ -60,7 +60,7 @@ $f''$ is the slope of the slope. Suppose $f'(a)=0$ and $f''(a)$ is positive. The
 If $f''(a)$ is negative, everything is the other way around: first up, then down. That is a top. If $f''(a)=0$, you can't tell. $x^4$ has a bottom at 0, and $x^3$ has neither, although both have the second derivative 0 there.
 :::
 
-At a **local minimum**, nothing nearby is lower. The **global minimum** is the lowest point of all. On an interval, compare the heights at all critical points **and at both ends**. The highest or lowest point may be at an end, where the slope is not 0.
+At a **local minimum**, nothing nearby is lower. The **global minimum** is the lowest point of all. For a continuous function on an interval with both ends included, compare the heights at all critical points **and at both ends**. The highest or lowest point may be at an end, where the slope is not 0.
 
 ## With two inputs
 
@@ -170,7 +170,7 @@ S: There is no highest value. Near 0, $\frac{16}{x}$ grows without end, and for 
 ## Explain it yourself
 
 ::: tell
-Q: You want the highest value of a function on an interval. Your friend says: "Set the derivative to 0, and you are done." What is missing?
+Q: You want the highest value of a continuous function on an interval with both ends included. Your friend says: "Set the derivative to 0, and you are done." What is missing?
 S: The derivative can also be 0 at a bottom, or at a place that is neither a top nor a bottom.
 S: The highest value can be at an end of the interval, where the slope is not 0. Or at a corner without a derivative.
 S: So you compare the heights at all critical points and at both ends.

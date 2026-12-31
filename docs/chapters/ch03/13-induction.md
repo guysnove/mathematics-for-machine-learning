@@ -100,7 +100,7 @@ A: In both cases you can pay $k+1$. So it works for every number from 8 on. ∎
 ## In machine learning
 
 ::: note
-Programmers know induction under another name. A loop that is right before its first round, and stays right in every round, is right at the end. And a function that calls itself for a smaller problem is induction, running on a computer.
+Programmers know induction under another name. A loop that is right before its first round, and stays right in every round, is right at the end (if it ever ends). And a function that calls itself for a smaller problem is induction, running on a computer.
 :::
 
 ## Practice

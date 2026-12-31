@@ -8,7 +8,7 @@ terms:
   Markov chain: "A process where the next state depends only on the present one."
   long-run distribution: "The probabilities that a Markov chain settles down to."
 ---
-You want to know tomorrow's weather, and the weather in 100 days. Multiplying a matrix by itself 100 times is a lot of work. With eigenvectors it takes one line, and you also see why the weather in 100 days does not depend on today.
+You want to know tomorrow's weather, and the weather in 100 days. Multiplying a matrix by itself 100 times is a lot of work. With eigenvectors it takes one line, and you also see why the weather in 100 days hardly depends on today.
 
 ## Find the eigenvectors
 
@@ -155,7 +155,7 @@ S: $0.7-0.6=0.1$. The influence of the start almost disappears in one step.
 
 Q: Why does the start not matter in the long run?
 A: [ ] Because both states have the same probability :: They don't: here it is $\frac{2}{3}$ and $\frac{1}{3}$.
-A: [x] Because its part is multiplied by a number below 1 in every step :: Yes. Powers of 0.1 go to 0 very fast.
+A: [x] Because its part is multiplied by a number below 1 in size in every step :: Yes. Powers of 0.1 go to 0 very fast.
 A: [ ] Because the matrix changes over time :: The matrix stays the same.
 S: Only the part with the eigenvalue 1 stays. All other parts fade.
 

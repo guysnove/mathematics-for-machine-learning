@@ -125,7 +125,7 @@ A: $y=2x^2-x+5$.
 ## In machine learning
 
 ::: note
-When you call `solve(A, b)` in Python, a careful form of this recipe runs inside. For 1,000 equations it needs about 330 million multiplications, and a computer does them in a moment. One detail makes it reliable: it swaps the largest number of the column (by size) into the pivot place, so that rounding errors stay small.
+When you call `solve(A, b)` in Python, a careful form of this recipe runs inside. For 1,000 equations it needs about 330 million multiplications, and a computer does them in a moment. One detail makes it reliable: it swaps the largest number of the column (by size) into the pivot place, so that rounding errors usually stay small. (Some systems are so sensitive that even this is not enough.)
 :::
 
 ## Practice
@@ -199,5 +199,5 @@ Q: At the end of the elimination you see the row $(0,0,0,0)$. Does that mean tha
 S: No. The row says that 0 equals 0. That is always true.
 S: It tells you that one equation said nothing new. It was a mix of the others.
 S: Now check the other rows. If one of them says something false, such as 0 equals 5, there is no solution at all.
-S: If no row says something false, look for an unknown without a pivot. You may choose it freely, and then there are endlessly many solutions.
+S: If no row says something false, look for an unknown without a pivot. If there is one, you may choose it freely, and there are endlessly many solutions. If every unknown has a pivot, there is exactly one solution, in spite of the row of zeros.
 :::

@@ -3,7 +3,7 @@ title: Double Integrals
 idea: One integral measures an area. Two of them measure a volume, and the probability of two things together.
 needs: ["4.10", "4.7", "3.6"]
 terms:
-  double integral: "The volume under a surface: integrate for one variable, then for the other."
+  double integral: "The volume under a surface that is never below 0. Parts below 0 count as negative. Integrate for one variable, then for the other."
   joint density: "A surface over two quantities. The volume under it is a probability."
   marginal density: "The density of one quantity alone, after integrating the other one away."
 ---
@@ -11,7 +11,7 @@ Rain falls on a field. In one corner the water is 2 centimeters deep, in another
 
 ## Columns instead of strips
 
-A function $f(x,y)$ gives a height over each point of the ground. The **double integral** is the volume between the ground and the surface.
+A function $f(x,y)$ gives a height over each point of the ground. If the surface is never below the ground, the **double integral** is the volume between them. Where the surface lies below the ground, the volume counts as negative, just as area does in [[4.10]].
 
 ::: sim columns
 Build a volume from columns
@@ -46,7 +46,7 @@ S: $\int_0^2 9y\,dy=\frac{9\times 4}{2}=18$
 
 ## Two random things together
 
-Two quantities, such as height and weight, have a **joint density** $f(x,y)$: a surface that is never below 0 and has the total volume 1. The probability of a region is the volume above it.
+Two quantities, such as height and weight, can often be described by a **joint density** $f(x,y)$: a surface that is never below 0 and has the total volume 1. The probability of a region is the volume above it.
 
 If you want only $X$, integrate $y$ away. The result is the **marginal density** of $X$. For $f(x,y)=x+y$ on the square from 0 to 1, it is $\int_0^1(x+y)\,dy=x+\frac{1}{2}$.
 

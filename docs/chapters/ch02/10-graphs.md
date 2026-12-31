@@ -104,7 +104,7 @@ A: The area is 4, and the lines meet at $(1,6)$.
 ## In machine learning
 
 ::: note
-The slope is the most important idea on the way to machine learning. It answers the question "if I increase this number a little, what happens to the result?" A model that learns asks this question for every one of its numbers.
+The slope is the most important idea on the way to machine learning. It answers the question "if I increase this number a little, what happens to the result?" Many models, such as neural networks, learn by asking this question for every one of their numbers.
 :::
 
 ## Practice

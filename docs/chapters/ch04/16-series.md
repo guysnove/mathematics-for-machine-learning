@@ -148,9 +148,9 @@ S: $\frac{1}{0.1}=10$
 
 Q: The terms of a series go to 0. Does it have a sum for certain?
 A: [ ] Yes :: Think of $1+\frac{1}{2}+\frac{1}{3}+\dots$
-A: [x] No, they must also shrink fast enough :: Yes. The terms $\frac{1}{n}$ go to 0, but their sum grows without end.
+A: [x] No, going to 0 is not enough :: Yes. The terms $\frac{1}{n}$ go to 0, but their sum grows without end.
 A: [ ] No, a series never has a sum :: The cake series has the sum 1.
-S: Going to 0 is needed, but not enough. In the words of [[3.9]]: necessary, but not sufficient.
+S: Going to 0 is needed, but not enough. In the words of [[3.9]]: necessary, but not sufficient. It depends on how fast the terms shrink, and also on their signs: $1-\frac{1}{2}+\frac{1}{3}-\frac{1}{4}+\dots$ does have a sum.
 
 Q: What is $3+6+12+24+48+96$? Use the formula for the first $n$ terms.
 A: 189 := 3*(1-2^6)/(1-2)

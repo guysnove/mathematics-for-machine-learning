@@ -82,7 +82,7 @@ A: 14.
 ## In machine learning
 
 ::: note
-A model that guesses the price of a house also makes mistakes. How large is a mistake? It is the distance between the guess and the real price. Making that distance small is what "learning" means.
+A model that guesses the price of a house also makes mistakes. How large is a mistake? It is the distance between the guess and the real price. For such a model, "learning" means making that distance small.
 :::
 
 ## Practice

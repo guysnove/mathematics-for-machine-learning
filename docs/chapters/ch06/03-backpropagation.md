@@ -68,7 +68,7 @@ Most layers do not only multiply. They also add a number of their own, the **bia
 
 $$h=wx+b$$
 
-What is it good for? Without a bias, the input 0 always gives 0, whatever the weight is. In the line $y=mx+b$ from [[2.10]], the $b$ moves the line up or down. Here it does the same, and so it moves the place where the ReLU bends.
+What is it good for? Without a bias, the input $x=0$ always gives $h=0$, whatever the weight is. In the line $y=mx+b$ from [[2.10]], the $b$ moves the line up or down. Here it does the same, and so it moves the place where the ReLU bends.
 
 The bias is learned like a weight. If $b$ grows by a little, $h$ grows by exactly as much. So $\frac{\partial h}{\partial b}=1$.
 

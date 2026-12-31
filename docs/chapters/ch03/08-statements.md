@@ -99,7 +99,7 @@ A: The E and the 7. Most people choose the E and the 4, which mixes up a claim a
 ## In machine learning
 
 ::: note
-"Every photo with a cat contains the word cat in its file name." A model may learn such a rule from your data. One counterexample shows that the rule is false in general. Testing a model means looking for counterexamples.
+"Every photo with a cat contains the word cat in its file name." A model may learn such a rule from your data. One counterexample shows that the rule is false in general. Good testing also means looking for counterexamples.
 :::
 
 ## Practice

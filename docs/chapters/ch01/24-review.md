@@ -130,7 +130,7 @@ S: Variance: $(9+0+0+1+4)\div 5=2.8$. Root: $\sqrt{2.8}\approx 1.67$.
 ::: mistakes
 $-3^2=9$ => $-3^2=-9$, but $(-3)^2=9$.
 From 40% to 50% is "10 percent more". => It is 10 percentage points, or 25% more.
-Odds of $3:7$ mean $\frac{3}{7}$. => They mean $\frac{3}{10}$.
+Odds of $3:7$ mean the probability $\frac{3}{7}$. => The odds are $\frac{3}{7}$, but the probability is $\frac{3}{3+7}=\frac{3}{10}$.
 :::
 
 ## On your own

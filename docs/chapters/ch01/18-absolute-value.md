@@ -80,7 +80,7 @@ A: 8 and $-4$. There are two answers, one on each side.
 ## In machine learning
 
 ::: note
-You have just met your first loss function. That is the number that says how wrong a model is. The mean absolute error is a real one, used every day. Training a model means making a number like this small.
+You have just met your first loss function. That is the number that says how wrong a model is. The mean absolute error is a real one, used every day. Training a model usually means making a number like this small.
 :::
 
 ## Practice

@@ -40,7 +40,7 @@ In the plane, let $\mathbf{x}$ have the length $r$ and the turn $\alpha$, and le
 
 $$\mathbf{x}\cdot\mathbf{y}=rs\,(\cos\alpha\cos\beta+\sin\alpha\sin\beta)$$
 
-Now turn the whole picture so that $\mathbf{x}$ lies on the axis to the right. Turning changes no length and no angle, and also not the dot product, as you will see in the next lesson. Then $\mathbf{x}=(r,0)$ and $\mathbf{y}=(s\cos\theta,\ s\sin\theta)$, where $\theta$ is the angle between them. The dot product is $rs\cos\theta$. Divide by the lengths $r$ and $s$, and you have the rule.
+Now turn the whole picture so that $\mathbf{x}$ lies on the axis to the right. Turning changes no length and no angle, and also not the dot product, as you will see in the next lesson. Then $\mathbf{x}=(r,0)$ and $\mathbf{y}=(s\cos\theta,\ s\sin\theta)$, where $\theta$ is the angle between them. (If $\mathbf{y}$ points below the axis, its second component is $-s\sin\theta$. That changes nothing, because it is multiplied by 0.) The dot product is $rs\cos\theta$. Divide by the lengths $r$ and $s$, and you have the rule.
 :::
 
 For two vectors that are not zero: if the dot product is 0, they are **orthogonal**: they stand at a right angle.
@@ -97,7 +97,7 @@ A: 7.
 ## In machine learning
 
 ::: note
-This is how search by meaning works: turn the question into a vector, turn every document into a vector, and show the documents with the largest cosine similarity. And inside a language model, the "attention" mechanism decides with dot products which words should look at each other.
+This is how search by meaning often works: turn the question into a vector, turn every document into a vector, and show the documents with the largest cosine similarity. And inside a language model, the "attention" mechanism decides with dot products which words should look at each other.
 :::
 
 ## Practice

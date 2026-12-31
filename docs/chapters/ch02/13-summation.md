@@ -143,7 +143,7 @@ Q: A game pays 10 dollars with probability 0.2 and nothing otherwise. What is th
 A: 2 := 10*0.2+0*0.8 !udollars
 H: Each value times its probability.
 S: $10\times 0.2+0\times 0.8=2$
-W: 10 :: You win 10 only in one of five games.
+W: 10 :: You win 10 only with probability 0.2. That is one game in five on average, over many games.
 
 Q: Which one is $2+4+6+8$?
 A: [ ] $\sum_{i=1}^{8} i$ :: This adds all numbers from 1 to 8, also the odd ones.

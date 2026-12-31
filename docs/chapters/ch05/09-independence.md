@@ -1,6 +1,6 @@
 ---
 title: Linear Independence
-idea: A vector is useful only if the others can't already make it.
+idea: A vector brings something new only if the others can't already make it.
 needs: ["5.8", "5.2"]
 terms:
   span: "All the places you can reach with linear combinations of some vectors."

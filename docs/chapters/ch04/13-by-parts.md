@@ -57,7 +57,7 @@ An endless area can have a finite size. But not always: for $\frac{1}{x}$ you ge
 
 ## The mean waiting time
 
-The mean of a continuous quantity is $\int_{-\infty}^{\infty}x\,f(x)\,dx$: each value times its density, all added up. Where the density is 0, nothing is added. For the exponential distribution from [[4.11]], start at 0:
+The mean of a continuous quantity is $\int_{-\infty}^{\infty}x\,f(x)\,dx$: each value times its density, all added up. (This works if the integral has a finite value. In [[4.15]] you meet a density without a mean.) Where the density is 0, nothing is added. For the exponential distribution from [[4.11]], start at 0:
 
 $$\int_0^{\infty}x\,\lambda e^{-\lambda x}\,dx=\frac{1}{\lambda}$$
 

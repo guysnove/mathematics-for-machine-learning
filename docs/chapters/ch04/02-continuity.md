@@ -1,6 +1,6 @@
 ---
 title: Continuity
-idea: A function is continuous if you can draw it without lifting the pencil.
+idea: A function is continuous on an interval if you can draw it there without lifting the pencil.
 needs: ["4.1"]
 terms:
   continuous: "A function is continuous at a if the limit at a equals f(a)."
@@ -29,7 +29,7 @@ Join two pieces
 The blue line ends at x = 3, and the yellow curve starts there. Change the slope of the line until the two meet.
 :::
 
-Lines, parabolas and all other polynomials are continuous everywhere, and so is $e^x$. A fraction is continuous except where its bottom is 0. The logarithm is continuous for all $x>0$.
+Lines, parabolas and all other polynomials are continuous everywhere, and so is $e^x$. A fraction with a continuous top and a continuous bottom is continuous wherever the bottom is not 0. The logarithm is continuous for all $x>0$.
 
 ::: ask
 Q: For which $k$ is this function continuous at 3? $f(x)=kx+1$ for $x<3$, and $f(x)=x^2-2$ for $x\ge 3$.
@@ -93,7 +93,7 @@ A: $a=1$ and $b=3$.
 ## In machine learning
 
 ::: note
-"Is it a cat, yes or no?" is a jump: 0 or 1. A tiny change of the model often changes nothing, and then suddenly everything. That is terrible for learning. So models give a smooth score between 0 and 1 instead. A smooth score tells you if you are getting warmer.
+"Is it a cat, yes or no?" is a jump: 0 or 1. A tiny change of the model often changes nothing, and then suddenly everything. That is terrible for learning. So many models give a smooth score instead, often between 0 and 1. At the end, a limit such as 0.5 turns it into yes or no. A smooth score tells you if you are getting warmer.
 :::
 
 ## Practice

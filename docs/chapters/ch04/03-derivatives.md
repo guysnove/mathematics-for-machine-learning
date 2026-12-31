@@ -14,7 +14,7 @@ The slope of a line needs two points. On a curve, take the point at $a$ and anot
 
 $$\frac{f(a+h)-f(a)}{h}$$
 
-This is the average speed over the gap $h$. Now let the gap shrink.
+This is the average speed over the gap $h$. (For a function that is not a distance, it is called the average rate of change. It can be negative.) Now let the gap shrink.
 
 ::: sim secant
 Shrink the gap
@@ -96,7 +96,7 @@ A: $f'(x)=-\frac{1}{x^2}$. The slope is negative everywhere, because $\frac{1}{x
 ## In machine learning
 
 ::: note
-This is the most important lesson in the chapter. The derivative answers: "if I make this number a little larger, does the error grow or shrink, and how fast?" A model that learns asks this question again and again.
+This is the most important lesson in the chapter. The derivative answers: "if I make this number a little larger, does the error grow or shrink, and how fast?" Many models learn by asking this question again and again.
 :::
 
 ## Practice

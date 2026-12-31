@@ -99,7 +99,7 @@ A: You get the Fibonacci numbers. One matrix power does several steps at once.
 ## In machine learning
 
 ::: note
-One layer of a neural network is a matrix product, plus a simple bend for each number. The chips used for machine learning are famous for one thing: they multiply large matrices extremely fast.
+A typical layer of a neural network is a matrix product, plus a fixed number (the bias) for each output, and then a simple bend. The chips used for machine learning are famous for one thing: they multiply large matrices extremely fast.
 :::
 
 ## Practice

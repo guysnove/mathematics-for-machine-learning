@@ -57,7 +57,7 @@ W: 0.3 :: This is the whole vote. It is shared by 6 pages.
 On the real web, the plain surfer gets into trouble.
 
 - **A dead end.** A page has no links at all. The surfer can't go on. Repair: from such a page, jump to any page, all with the same probability.
-- **A closed loop.** Two pages link only to each other. Once inside, the surfer never comes out. In the end these two pages have everything, and all others have 0.
+- **A closed loop.** Two pages link only to each other. Once inside, the surfer never comes out. If every other page can lead there, and there is no other such loop, these two pages have everything in the end, and all others have 0.
 
 Go back to the experiment and choose the web with the trap. Then make the chance to follow a link smaller than 100%.
 
@@ -129,7 +129,7 @@ A: About 6.7%, 48.1% and 45.2%. Now there is one clear answer, and A is no longe
 ## In machine learning
 
 ::: note
-The idea works for every network, not only for web pages: scientific papers that cite each other, people who follow each other, products that are bought together. Some recommendation systems use a version in which the surfer always jumps back to **your** favorites. Then the ranks show what is close to you. At Google, links are still one of many signals, but the method has changed a lot since 1998.
+The idea works for many networks, not only for web pages: scientific papers that cite each other, people who follow each other, products that are bought together. Some recommendation systems use a version in which the surfer always jumps back to **your** favorites. Then the ranks show what is close to you. At Google, links are still one of many signals, but the method has changed a lot since 1998.
 :::
 
 ## Practice

@@ -97,7 +97,7 @@ A: After 2 hours. The first train has gone 140 kilometers.
 ## In machine learning
 
 ::: note
-In this lesson you find the exact answer in a few steps. A model with millions of unknowns can't be solved like this. It starts with a guess and improves it, again and again. But the question is the same: which numbers make this fit?
+In this lesson you find the exact answer in a few steps. For most large models, such as neural networks, there is no such short way. Training starts with a guess and improves it, again and again. But the question is the same: which numbers make this fit?
 :::
 
 ## Practice

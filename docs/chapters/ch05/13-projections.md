@@ -91,7 +91,7 @@ A: The projection is $(1.5,1.5,6)$, and the distance is about 0.71.
 ## In machine learning
 
 ::: note
-One point far away pulls the whole line towards it, because its error is squared. This is a real danger with real data. Look at your data before you fit a model.
+One point far away can pull the whole line towards it, because its error is squared. This is a real danger with real data. Look at your data before you fit a model.
 :::
 
 ## Practice
@@ -128,7 +128,7 @@ S: The mean is 5. The residuals are $-3,0,3$, and $9+0+9=18$.
 Q: Why are the residuals orthogonal to the columns of $X$?
 A: [ ] Because the data are normal :: No condition on the data is needed.
 A: [x] Because the closest point is exactly below :: Yes. If the angle were not 90°, a closer point would exist.
-A: [ ] Because $X$ is orthogonal :: This is true for any matrix $X$.
+A: [ ] Because $X$ is orthogonal :: It usually is not, and it does not have to be.
 S: The shortest way from a point to a flat space meets it at a right angle.
 :::
 

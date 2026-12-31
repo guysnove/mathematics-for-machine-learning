@@ -45,7 +45,7 @@ For a $2\times 2$ matrix this is $\lambda^2-(\text{trace})\,\lambda+\det A=0$, w
 
 Take $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ again. The trace is 4 and the determinant is 3: $\lambda^2-4\lambda+3=0$. The solutions are 1 and 3.
 
-This gives you a quick check. The sum of the eigenvalues is the **trace**. Their product is the determinant.
+This gives you a quick check. The sum of the eigenvalues is the **trace**. Their product is the determinant. (Count an eigenvalue twice if it is a double solution of the equation. Complex solutions count too.)
 
 ## Special cases
 
@@ -56,7 +56,7 @@ This gives you a quick check. The sum of the eigenvalues is the **trace**. Their
 
 ## Many steps become easy
 
-If $A\mathbf{v}=2\mathbf{v}$, then $A$ used ten times gives $2^{10}\mathbf{v}=1024\,\mathbf{v}$. If you use $A$ again and again, the part along an eigenvector is multiplied by $\lambda$ each time. If $\lambda$ is larger than 1 in size, this part grows without end. If it is smaller than 1 in size, it fades away. The eigenvalue itself never changes.
+If $A\mathbf{v}=2\mathbf{v}$, then $A$ used ten times gives $2^{10}\mathbf{v}=1024\,\mathbf{v}$. If you use $A$ again and again, the part along an eigenvector is multiplied by $\lambda$ each time. If $\lambda$ is larger than 1 in size, this part grows without end. If it is smaller than 1 in size, it fades away. (Can you split every vector into such parts? For many matrices, but not for all. [[5.15]] says when.) The eigenvalue itself never changes.
 
 ## Worked examples
 
@@ -93,7 +93,7 @@ A: $a=10$ and $d=2$.
 ## In machine learning
 
 ::: note
-Take the table of variances of your data. Its eigenvectors show the main directions. Each eigenvalue is the variance in its direction, and their sum is the whole variance. The largest one belongs to the direction in which the data are spread out most. Keeping only the strongest directions is called principal component analysis, PCA. It can turn 1,000 columns into 20. [[5.19]] is about it.
+Take the covariance matrix of your data: the table with all variances and covariances ([[5.17]]). Its eigenvectors show the main directions. Each eigenvalue is the variance in its direction, and their sum is the whole variance. The largest one belongs to the direction in which the data are spread out most. Keeping only the strongest directions is called principal component analysis, PCA. It can turn 1,000 columns into 20. [[5.19]] is about it.
 :::
 
 ## Practice
@@ -142,7 +142,7 @@ The eigenvalues are always the diagonal entries. => You can be sure of this only
 ## On your own
 
 ::: own
-Q: The matrix $A$ has the eigenvalues 2 and 5. What are the eigenvalues of $A+3I$, and what is the determinant of $A+3I$?
+Q: A $2\times 2$ matrix $A$ has the eigenvalues 2 and 5. What are the eigenvalues of $A+3I$, and what is the determinant of $A+3I$?
 A: eigenvalues || 5, 8 := 2+3,5+3 !set
 A: determinant || 40 := 5*8
 S: Take an eigenvector: $A\mathbf{v}=2\mathbf{v}$. Then $(A+3I)\mathbf{v}=2\mathbf{v}+3\mathbf{v}=5\mathbf{v}$.

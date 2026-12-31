@@ -89,7 +89,7 @@ Whenever a result looks strange, print the shape of everything first.
 
 ## Many matrix products at once
 
-If tensors have more than two axes, a matrix product works on the **last two**. All axes before them count examples. So $(32,5,4)$ times $(32,4,7)$ gives $(32,5,7)$: 32 products, each $(5\times 4)$ times $(4\times 7)$.
+If tensors have more than two axes, a matrix product works on the **last two**. The axes before them count the matrices. Often these are the examples of a batch, but they can also stand for other groups. So $(32,5,4)$ times $(32,4,7)$ gives $(32,5,7)$: 32 products, each $(5\times 4)$ times $(4\times 7)$.
 
 ## Worked examples
 
@@ -123,7 +123,7 @@ A: Give the means the shape $(4,1)$. In NumPy, `X.mean(axis=1, keepdims=True)` d
 ## In machine learning
 
 ::: note
-In a language model, a batch of texts is a tensor with the shape (batch, words, features), for example $(8,512,768)$. Nearly every line of its code changes one shape into another. People who write such code put the shape next to each line as a comment. Do it too.
+In a language model, a batch of texts is a tensor with the shape (batch, words, features), for example $(8,512,768)$. Many lines of its code change one shape into another. People who write such code put the shape next to each line as a comment. Do it too.
 :::
 
 ## Practice

@@ -96,7 +96,7 @@ A: It is on floor $-5$, and that is also the lowest floor.
 ## In machine learning
 
 ::: note
-When a model learns, it keeps asking: "should I make this number larger or smaller, and by how much?" The answer is one number with a sign. The sign gives the direction.
+When a model learns, it often asks: "should I make this number larger or smaller, and by how much?" The answer is one number with a sign. The sign gives the direction.
 :::
 
 ## Practice

@@ -35,7 +35,7 @@ If you sell 3 of the 7 apples, then $7-3=4$ are left. If one apple costs \$1, th
 Counting and measuring are different in one important way. Counts jump. A shop has 3 customers or 4 customers, never 3 and a half. Measurements flow. A temperature can be 72, or 72.5, or anything between.
 
 ::: rule Count or measure?
-If only whole numbers make sense, you are counting. If any value between two numbers also makes sense, you are measuring.
+Ask what the number stands for. If it says how many, you are counting, and only whole numbers make sense. If any value between two numbers also makes sense, you are measuring. (A whole number can also be just a place in an order, such as third in a race.)
 :::
 
 ::: ask

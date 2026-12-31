@@ -33,10 +33,10 @@ W: 0 :: This is $b_{21}$. Rows come first.
 
 ## Data as a matrix
 
-In a data table, each row is one case and each column is one kind of fact. For 200 people with 5 facts each, the matrix has the size $200\times 5$. The name $x_{ij}$ means: fact $j$ of person $i$.
+In this book, each row of a data table is one case, and each column is one kind of fact. (Some other books turn the table around. Check this first.) For 200 people with 5 facts each, the matrix has the size $200\times 5$. The name $x_{ij}$ means: fact $j$ of person $i$.
 
 ::: rule Data matrix
-Rows are cases. Columns are features.
+In this book, rows are cases and columns are features.
 :::
 
 ::: why why one address can only fit one way

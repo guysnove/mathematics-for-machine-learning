@@ -46,11 +46,11 @@ For the bowl above: $\lambda_{\min}=1$, $\lambda_{\max}=9$ and $\kappa=9$. The s
 Why "for the worst start"? From a lucky start, another step can be faster. If you stand at $(0,1)$, the step $\eta=\frac{1}{9}$ takes you to the bottom at once, because $1-9\times\frac{1}{9}=0$. But from $(1,0)$ the same step has the factor $\frac{8}{9}$, and that is slower than 0.8. You don't know where you stand, so you choose the step that is safe for every start. In this lesson, "best" always means this.
 
 ::: why where the best step comes from
-**The factors.** Let $\mathbf{e}$ be the arrow from the bottom to your point. For a bowl with the Hessian $H$, the gradient is $H\mathbf{e}$. So one step gives $\mathbf{e}_{\text{new}}=\mathbf{e}-\eta H\mathbf{e}$. Now write $\mathbf{e}$ as a mix of eigenvectors of $H$. The part with the eigenvalue $\lambda$ gets the factor $1-\eta\lambda$. So every bowl works like the simple one above, also if it lies at an angle. (The eigenvectors stand at right angles, because $H$ is symmetric. So if every part shrinks at least by some factor, the whole length does too.)
+**The factors.** Let $\mathbf{e}$ be the arrow from the bottom to your point. For a bowl with the Hessian $H$, the gradient is $H\mathbf{e}$. So one step gives $\mathbf{e}_{\text{new}}=\mathbf{e}-\eta H\mathbf{e}$. Now write $\mathbf{e}$ as a mix of eigenvectors of $H$. The part with the eigenvalue $\lambda$ gets the factor $1-\eta\lambda$. So every bowl works like the simple one above, also if it lies at an angle. (Because $H$ is symmetric, you can choose eigenvectors that stand at right angles. So if every part shrinks at least by some factor, the whole length does too.)
 
 **The limit.** Each factor must lie between $-1$ and 1. So $\eta\lambda<2$ for every eigenvalue. The largest one is the strictest.
 
-**The best step.** Only the two extreme eigenvalues matter. The factor of the flat direction, $1-\eta\lambda_{\min}$, gets smaller when $\eta$ grows. The size of the other one, $\eta\lambda_{\max}-1$, gets larger. The larger of the two is smallest where they are equal:
+**The best step.** Only the two extreme eigenvalues matter. The factor of the flat direction, $1-\eta\lambda_{\min}$, gets smaller when $\eta$ grows. For the steep direction, look at $\eta\lambda_{\max}-1$. It gets larger when $\eta$ grows. The size of the worst factor is always the larger one of these two numbers. It is smallest where they are equal:
 
 $$1-\eta\lambda_{\min}=\eta\lambda_{\max}-1\qquad\text{so}\qquad\eta=\frac{2}{\lambda_{\min}+\lambda_{\max}}$$
 

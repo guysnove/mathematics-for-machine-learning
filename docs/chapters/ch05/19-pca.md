@@ -84,7 +84,7 @@ Common choices are: enough to keep 90% or 95% of the variance, or exactly two, b
 
 ## Two warnings
 
-**Units matter.** PCA looks for spread. Write a column of heights in millimeters instead of meters, and its variance becomes a million times larger. Then this column wins, only because of its unit. (Large numbers alone don't matter, because you center first. A column with 999 and 1001 has less spread than one with 0 and 10.) So people usually turn every column into z-scores first ([[5.1]]). A column with the same value everywhere has no spread. Leave it out.
+**Units matter.** PCA looks for spread. Write a column of heights in millimeters instead of meters, and its variance becomes a million times larger. Then this column can dominate the first component, only because of its unit. (Large numbers alone don't matter, because you center first. A column with 999 and 1001 has less spread than one with 0 and 10.) So people usually turn every column into z-scores first ([[5.1]]). A column with the same value everywhere has no spread. Leave it out.
 
 **The sign is free.** $(2,1)$ and $(-2,-1)$ lie on the same line. Two programs may give you opposite signs, and both are right.
 
@@ -128,7 +128,7 @@ A: The direction is about $(0.60,0.80)$, and it keeps about 97% of the variance.
 ## In machine learning
 
 ::: note
-Programs do not build the covariance matrix for large data. They use the SVD of the centered table $X$ ([[5.18]]). The columns of $V$ are the principal components, and each eigenvalue is $\frac{\sigma^2}{n}$. Many programs divide by $n-1$ instead of $n$. This changes the eigenvalues a little, but not the directions and not the percentages.
+Many programs do not build the covariance matrix. They use the SVD of the centered table $X$ ([[5.18]]). (With many rows and only a few columns, the covariance matrix is small, and then it is a good way too.) The columns of $V$ are the principal components, and each eigenvalue is $\frac{\sigma^2}{n}$. Many programs divide by $n-1$ instead of $n$. This changes the eigenvalues a little, but not the directions and not the percentages.
 :::
 
 ## Practice
@@ -165,7 +165,7 @@ A: [ ] Remove the height :: You would lose information. The problem is only the 
 S: Heights in millimeters differ by hundreds, and the number of children differs only by a few. So the variance of the height is enormous in comparison. After standardizing, both start equal.
 
 Q: What is true for the first two principal components?
-A: [ ] They are two columns of the table. :: They are new directions, mixed from all columns.
+A: [ ] They are two columns of the table. :: They are new directions, usually mixed from all columns.
 A: [x] They stand at a right angle to each other. :: Yes. They are eigenvectors of a symmetric matrix.
 A: [ ] They always keep all of the variance. :: Only if the other eigenvalues are 0.
 S: The covariance matrix is symmetric, so its eigenvectors can be chosen at right angles.
@@ -187,7 +187,7 @@ A: covariances 0 || 10 := 1/10*100 !u%
 S: The whole variance is the trace: 10 columns with the variance 1 make 10.
 S: $\frac{4}{10}=40\%$.
 S: If all covariances are 0, the matrix is the identity. Every eigenvalue is 1: $\frac{1}{10}=10\%$.
-S: So PCA helps only if the columns have something in common.
+S: All these columns have the same variance. So the first component can win only if the columns have something in common. (Without z-scores, one column with a large variance can also be enough.)
 :::
 
 ## Explain it yourself

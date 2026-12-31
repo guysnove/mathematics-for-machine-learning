@@ -56,7 +56,7 @@ Sometimes the value itself is a percentage. A rate goes from 40% to 50%. There a
 A news story that does not say which one it means can mislead you.
 
 ::: ask
-Q: The unemployment rate (the share of workers without a job) goes from 4% to 6%. Which sentence is correct?
+Q: The unemployment rate (of all people who work or look for work, the share without a job) goes from 4% to 6%. Which sentence is correct?
 A: [ ] It went up by 2%. :: 2% of 4% would be tiny. The plain difference is 2 percentage points.
 A: [x] It went up by 2 percentage points. :: Yes. And as a percentage change it went up by 50%.
 A: [ ] It went up by 6 percentage points. :: 6% is the new value, not the change.

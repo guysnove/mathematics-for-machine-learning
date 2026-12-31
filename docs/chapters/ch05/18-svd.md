@@ -1,6 +1,6 @@
 ---
 title: Singular Value Decomposition
-idea: Every matrix is a turn, a stretch, and another turn. The largest stretches carry most of the picture.
+idea: Every matrix is a turn, a stretch, and another turn. The largest stretches often carry most of the picture.
 needs: ["5.15", "5.12"]
 terms:
   singular value decomposition: "A = UΣVᵀ: turn, stretch along the axes, turn again. It exists for every matrix."
@@ -134,7 +134,7 @@ A: $\sigma_1=\sqrt{2}$, $\sigma_2=0$, and $A$ is one single layer. Its rank is 1
 ## In machine learning
 
 ::: note
-Take a data matrix, center its columns, and find its SVD. The directions in $V$ are the main directions of the data. This is how computers do PCA, which comes next in [[5.19]]. Shops use the same idea: a huge table of people and products becomes a few hidden "tastes", and with these you can guess what somebody will like.
+Take a data matrix, center its columns, and find its SVD. The directions in $V$ are the main directions of the data. This is how many programs do PCA, which comes next in [[5.19]]. Shops use the same idea: a huge table of people and products becomes a few hidden "tastes", and with these you can guess what somebody will like.
 :::
 
 ## Practice
@@ -168,7 +168,7 @@ S: $5\times 0.5=2.5$, so the area is $2.5\pi$.
 Q: Why does a photo need far fewer layers than random noise?
 A: [ ] A photo has fewer pixels. :: Take a photo and noise of the same size. The difference is still there.
 A: [x] Neighboring rows of a photo are similar. :: Yes. A few patterns describe most of it.
-A: [ ] Noise has no singular values. :: Every matrix has them. For noise they are all of similar size.
+A: [ ] Noise has no singular values. :: Every matrix has them. For noise they get smaller only slowly.
 S: Similar rows are almost multiples of each other, so a few layers are enough.
 
 Q: Let $A=\begin{pmatrix}0&2\\3&0\end{pmatrix}$. Then $A^TA=\begin{pmatrix}9&0\\0&4\end{pmatrix}$, so $\sigma_1=3$ and $\mathbf{v}_1=(1,0)$. Find $\mathbf{u}_1$.

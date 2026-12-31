@@ -167,10 +167,10 @@ H: $8-\frac{\lambda}{2}$
 S: $8-3=5$
 
 Q: The loss on the training data falls, but the loss on the data kept aside rises. What is happening?
-A: [ ] The learning rate is too small. :: Then both losses would fall slowly.
-A: [x] The model learns the noise by heart. :: Yes. This is overfitting.
+A: [ ] The learning rate is too small. :: That makes the training slow. It does not explain why the two losses go in different directions.
+A: [x] The model probably starts to learn the noise by heart. :: Yes. If this goes on for a while, it is the typical sign of overfitting.
 A: [ ] The gradient has the wrong sign. :: Then the training loss would rise.
-S: The model gets better only on what it has already seen. Stop earlier, or use more regularization or more data.
+S: The model gets better only on what it has already seen. One bad value can be chance, but a lasting rise is a warning. Stop earlier, or use more regularization or more data.
 
 Q: The right answer is $y=0$, and the model predicts $p=0.1$. How large is the log loss? Give three digits after the point.
 A: 0.105 := -log(0.9) !~0.0005 !decimal
@@ -207,7 +207,7 @@ S: For $w$, multiply each difference by its $x$: $-\frac{1}{2}$, 0 and $-\frac{1
 S: For $b$, take the mean of the differences: $\frac{1}{2}\div 3=\frac{1}{6}$.
 S: Go against the gradient: $w=0+\frac{1}{3}$ and $b=0-\frac{1}{6}$.
 S: For $x=2$: $z=\frac{2}{3}-\frac{1}{6}=\frac{1}{2}$ and $\sigma\left(\frac{1}{2}\right)\approx 0.622$.
-S: The model gives the answer 1 a bit more than a half. Nobody has told us the right answer for $x=2$, so we can't say if this is correct. But it fits the data: the only point with the answer 1 was on the right side. You have done, by hand, what every training program does millions of times.
+S: The model gives the answer 1 a bit more than a half. Nobody has told us the right answer for $x=2$, so we can't say if this is correct. But it fits the data: the only point with the answer 1 was on the right side. You have done, by hand, what training programs do again and again.
 :::
 
 ## Explain it yourself

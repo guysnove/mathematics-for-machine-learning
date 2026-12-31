@@ -142,7 +142,7 @@ A: $x=5$.
 ## In machine learning
 
 ::: note
-A model that reads a long text multiplies thousands of small probabilities. The product is so small that a computer rounds it to 0. So everybody adds the logarithms instead. The most common error function for models that choose between labels is called "log loss".
+A model that reads a long text multiplies thousands of small probabilities. The product can be so small that a computer rounds it to 0. So people usually add the logarithms instead. The most common error function for models that choose between labels is called "log loss".
 :::
 
 ## Practice

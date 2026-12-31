@@ -61,9 +61,9 @@ The last term is 0, by test 4. And $-\lambda g(\mathbf{y})$ is not negative, bec
 
 For one fence and convex functions, there is a simple recipe:
 
-1. Forget the fence. Find the point where $\nabla f=\mathbf{0}$.
-2. Is it allowed? Then you are done, with $\lambda=0$.
-3. If not, the best point lies on the fence. Set $g=0$ and use $\nabla f+\lambda\nabla g=\mathbf{0}$. Check that $\lambda\ge 0$.
+1. Forget the fence. Look for a point where $\nabla f=\mathbf{0}$.
+2. Is there one, and is it allowed? Then you are done, with $\lambda=0$.
+3. If not, a best point, if there is one, lies on the fence. Set $g=0$ and use $\nabla f+\lambda\nabla g=\mathbf{0}$. Check that $\lambda\ge 0$.
 
 In [[6.10]] the rule was $\nabla f=\lambda\nabla g$, and $\lambda$ could have any sign, because you had to stay **on** the line. Here the sign matters. You look for a minimum, the gradient $\nabla g$ points out of the meadow, and the fence can only push you back in.
 
@@ -119,7 +119,7 @@ A: The best point is $(2,3)$, with $\lambda_1=4$ and $\lambda_2=0$. The wish bro
 ## In machine learning
 
 ::: note
-You already know one answer to such a problem. Which number that is not negative lies closest to $z$? If $z$ is positive, it is $z$ itself. If not, the fence at 0 stops you, and the answer is 0. So the answer is $\max(0,z)$: this is ReLU from [[6.3]]. Conditions with "at most" also stand behind regularization ([[6.12]]): "the weights may have at most this size". And there is a famous method, the support vector machine, that draws the widest possible straight street between two groups of points. There every point is a fence, and only the few points at the edge of the street push.
+You already know one answer to such a problem. Which number that is not negative lies closest to $z$? If $z$ is positive, it is $z$ itself. If not, the fence at 0 stops you, and the answer is 0. So the answer is $\max(0,z)$: this is ReLU from [[6.3]]. Conditions with "at most" also stand behind regularization ([[6.12]]): "the weights may have at most this size". And there is a famous method, the support vector machine, that draws the widest possible straight street between two groups of points. If the groups can be separated, every point is a fence there, and only points at the edge of the street can push.
 :::
 
 ## Practice
@@ -188,7 +188,7 @@ A: one more hour, estimate with lambda || 4 := 12-2*4
 A: one more hour, exact gain || 3.5 := 12*9/2-(9/2)^2+8*5/2-(5/2)^2-44
 A: x with 12 hours || 6 := solve(12-2*x,x)[0]
 A: y with 12 hours || 4 := solve(8-2*y,y)[0]
-S: The largest gain is the smallest value of $f=x^2-12x+y^2-8y$. The condition is $g=x+y-6\le 0$.
+S: To make the gain as large as possible, make its opposite $f=x^2-12x+y^2-8y$ as small as possible. The best hours are the same. The condition is $g=x+y-6\le 0$.
 S: Without the fence: $2x-12=0$ and $2y-8=0$, so $(6,4)$. That needs 10 hours, too many.
 S: At the fence: $2x-12+\lambda=0$ and $2y-8+\lambda=0$. Subtract: $2x-2y=4$, so $x=y+2$. With $x+y=6$ you get $x=4$ and $y=2$.
 S: The gain is $48-16+16-4=44$ points, and $\lambda=12-8=4$. So the estimate for one more hour is 4 points.

@@ -114,7 +114,7 @@ A: Gradient descent: $(-0.5,-0.00005)$. Adam: $(-0.05,-0.05)$.
 ## In machine learning
 
 ::: note
-Many large language models are trained with a small variation called AdamW. It makes all weights a little smaller in each step, separate from the division by $\sqrt{\hat{v}}$. You will see in [[6.12]] why small weights are good. In PyTorch it is one line: `torch.optim.AdamW(model.parameters(), lr=1e-3)`.
+Many large language models are trained with a small variation called AdamW. It makes all weights a little smaller in each step, separate from the division by $\sqrt{\hat{v}}$. You will see in [[6.12]] why small weights can help. In PyTorch it is one line: `torch.optim.AdamW(model.parameters(), lr=1e-3)`.
 :::
 
 ## Practice
@@ -147,10 +147,10 @@ H: After the first step $m=0.1$.
 S: $0.9\times 0.1+0.1\times 1=0.19$. The correction divides by $1-0.9^2=0.19$, and the result is 1.
 
 Q: The gradient of a weight jumps between 5 and $-5$ in every step. What does Adam do after a while?
-A: [x] It takes small steps. :: Yes. The average $m$ is close to 0, while $\sqrt{v}$ stays at 5.
+A: [x] It takes small steps. :: Yes. The average $m$ is close to 0, while the corrected $\sqrt{\hat{v}}$ stays at 5.
 A: [ ] It takes large steps. :: The directions cancel in the average $m$.
 A: [ ] It takes steps of the size 5. :: The step is $\eta$ times a fraction, never the gradient itself.
-S: $m$ is an average of 5 and $-5$, so it is small. $\sqrt{v}$ is about 5. The fraction is small: Adam becomes careful when the direction is not clear.
+S: $m$ is an average of 5 and $-5$, so it is small. $\sqrt{\hat{v}}$ is 5. The fraction is small: Adam becomes careful when the direction is not clear.
 
 Q: Why does Adam divide by $\sqrt{\hat{v}}$?
 A: [ ] To make the loss smaller :: Dividing does not change the loss. It changes the step.
